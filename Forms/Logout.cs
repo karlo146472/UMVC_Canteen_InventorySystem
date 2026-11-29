@@ -28,5 +28,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.DialogResult = DialogResult.No;
             this.Close();
         }
+
+        private void Logout_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

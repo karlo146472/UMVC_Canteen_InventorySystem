@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Forms;
 
 namespace UMVC_Canteen_InventorySystem.UserControls
 {
@@ -55,6 +56,15 @@ namespace UMVC_Canteen_InventorySystem.UserControls
         private void lblChange_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnCompleteSale_Click(object sender, EventArgs e)
+        {
+            using (Receipt modalReceipt = new Receipt())
+            {
+                modalReceipt.StartPosition = FormStartPosition.CenterParent;
+                modalReceipt.ShowDialog(this.FindForm());
+            }
         }
     }
 }

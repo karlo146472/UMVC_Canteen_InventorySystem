@@ -101,6 +101,12 @@
     <Compile Include="Forms\RefundApprovalForm.Designer.cs">
       <DependentUpon>RefundApprovalForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\RequestRefund.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\RequestRefund.Designer.cs">
+      <DependentUpon>RequestRefund.cs</DependentUpon>
+    </Compile>
     <Compile Include="Interfaces\IInventoryRepository.cs" />
     <Compile Include="Interfaces\IProductRepository.cs" />
     <Compile Include="Interfaces\IReportManager.cs" />
@@ -157,12 +163,6 @@
     </Compile>
     <Compile Include="UserControls\ucInventory.Designer.cs">
       <DependentUpon>ucInventory.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\ucLogoutConfirmation.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\ucLogoutConfirmation.Designer.cs">
-      <DependentUpon>ucLogoutConfirmation.cs</DependentUpon>
     </Compile>
     <Compile Include="UserControls\ucPOS.cs">
       <SubType>UserControl</SubType>
@@ -239,6 +239,9 @@
     <EmbeddedResource Include="Forms\Receipt.resx">
       <DependentUpon>Receipt.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\RequestRefund.resx">
+      <DependentUpon>RequestRefund.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <SubType>Designer</SubType>
@@ -252,9 +255,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\ucInventory.resx">
       <DependentUpon>ucInventory.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\ucLogoutConfirmation.resx">
-      <DependentUpon>ucLogoutConfirmation.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\ucPOS.resx">
       <DependentUpon>ucPOS.cs</DependentUpon>

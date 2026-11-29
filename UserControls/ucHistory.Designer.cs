@@ -176,6 +176,7 @@
             this.btnRequestRefund.TabIndex = 20;
             this.btnRequestRefund.Text = "Request Refund";
             this.btnRequestRefund.UseVisualStyleBackColor = false;
+            this.btnRequestRefund.Click += new System.EventHandler(this.btnRequestRefund_Click);
             // 
             // btnRequestVoid
             // 

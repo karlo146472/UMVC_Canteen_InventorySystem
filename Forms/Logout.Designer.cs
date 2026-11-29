@@ -81,9 +81,9 @@
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.IsMdiContainer = true;
             this.Name = "Logout";
             this.Text = "Logout";
+            this.Load += new System.EventHandler(this.Logout_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

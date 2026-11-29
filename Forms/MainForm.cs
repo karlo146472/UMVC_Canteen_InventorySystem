@@ -87,6 +87,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
             using (Logout frmLogout = new Logout())
             {
+
+                frmLogout.StartPosition = FormStartPosition.CenterParent;
+                frmLogout.ShowDialog(this.FindForm());
+
                 DialogResult result = frmLogout.ShowDialog(this);
 
                 if (result == DialogResult.Yes)
