@@ -1,19 +1,34 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
+using System.Data;
 using System.Drawing;
 using System.Drawing.Text;
 using System.IO;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Interfaces;
+using UMVC_Canteen_InventorySystem.Repositories;
+using UMVC_Canteen_InventorySystem.Services;
 using UMVC_Canteen_InventorySystem.UserControls;
+
 
 namespace UMVC_Canteen_InventorySystem.Forms
 {
     public partial class MainForm : Form
     {
+
+        private readonly IProductService productService;
         private PrivateFontCollection fonts = new PrivateFontCollection();
 
         public MainForm()
         {
             InitializeComponent();
+
+            IDatabaseConnection database = new Database();
+
+            IProductRepository repository =
+                new ProductRepository(database);
+
+            productService = new ProductService(repository);
 
             fonts.AddFontFile(
                 Path.Combine(Application.StartupPath,
@@ -33,6 +48,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             btnHistory.Font = navFont;
 
             LoadPOSUserControl(new ucDashboard());
+
         }
 
         // Method for loading UserControls
@@ -59,7 +75,9 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void button2_Click(object sender, EventArgs e)
         {
-            LoadPOSUserControl(new ucInventory());
+            LoadPOSUserControl(
+                    new ucInventory(productService)
+                );
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)
@@ -81,6 +99,8 @@ namespace UMVC_Canteen_InventorySystem.Forms
         {
             LoadPOSUserControl(new ucHistory());
         }
+
+     
 
         private void btnLogout_Click(object sender, EventArgs e)
         {

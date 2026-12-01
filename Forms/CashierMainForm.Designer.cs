@@ -35,8 +35,8 @@
             this.btnInventory = new System.Windows.Forms.Button();
             this.btnPOS = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
-            this.pnlContent = new System.Windows.Forms.Panel();
             this.pcbLogo = new System.Windows.Forms.PictureBox();
+            this.pnlContent = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pcbLogo)).BeginInit();
             this.SuspendLayout();
@@ -52,7 +52,7 @@
             this.panel1.Controls.Add(this.pcbLogo);
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(260, 595);
+            this.panel1.Size = new System.Drawing.Size(230, 595);
             this.panel1.TabIndex = 0;
             // 
             // btnLogout
@@ -135,16 +135,6 @@
             this.btnDashboard.UseVisualStyleBackColor = false;
             this.btnDashboard.Click += new System.EventHandler(this.btnDashboard_Click);
             // 
-            // pnlContent
-            // 
-            this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(223)))));
-            this.pnlContent.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.pnlContent.Location = new System.Drawing.Point(230, 0);
-            this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Size = new System.Drawing.Size(751, 595);
-            this.pnlContent.TabIndex = 1;
-            this.pnlContent.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
-            // 
             // pcbLogo
             // 
             this.pcbLogo.BackColor = System.Drawing.Color.Transparent;
@@ -155,6 +145,16 @@
             this.pcbLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pcbLogo.TabIndex = 1;
             this.pcbLogo.TabStop = false;
+            // 
+            // pnlContent
+            // 
+            this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(223)))));
+            this.pnlContent.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.pnlContent.Location = new System.Drawing.Point(230, 0);
+            this.pnlContent.Name = "pnlContent";
+            this.pnlContent.Size = new System.Drawing.Size(751, 595);
+            this.pnlContent.TabIndex = 1;
+            this.pnlContent.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
             // MainForm
             // 

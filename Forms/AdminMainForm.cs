@@ -1,0 +1,65 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.UserControls;
+using UMVC_Canteen_InventorySystem.UserControls.Admin;
+
+namespace UMVC_Canteen_InventorySystem.Forms
+{
+    public partial class AdminMainForm : Form
+    {
+        public AdminMainForm()
+        {
+            InitializeComponent();
+           
+        }
+        private void LoadUserControl(UserControl uc)
+        {
+            pnlContent.Controls.Clear();
+
+            uc.Dock = DockStyle.Fill;
+
+            pnlContent.Controls.Add(uc);
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void btnInventoryManagement_Click(object sender, EventArgs e)
+        {
+            pnlInventorySubmenu.Visible =
+             !pnlInventorySubmenu.Visible;
+        }
+
+        private void btnProducts_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucProducts());
+        }
+
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucAdminDashboard());
+        }
+
+        private void btnSalesManagement_Click(object sender, EventArgs e)
+        {
+            pnlSalesSubmenu.Visible =
+            !pnlSalesSubmenu.Visible;
+        }
+
+        private void btnAdministration_Click(object sender, EventArgs e)
+        {
+            pnlAdministrationSubmenu.Visible =
+            !pnlAdministrationSubmenu.Visible;
+        }
+    }
+    }
+

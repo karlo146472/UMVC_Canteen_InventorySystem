@@ -8,13 +8,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace UMVC_Canteen_InventorySystem.UserControls
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
-    public partial class ucInventory : UserControl
+    public partial class ucAdminDashboard : UserControl
     {
-        public ucInventory()
+        public ucAdminDashboard()
         {
             InitializeComponent();
+            this.Dock = DockStyle.Fill;
         }
     }
 }

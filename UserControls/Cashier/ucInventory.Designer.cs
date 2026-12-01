@@ -33,14 +33,14 @@
             this.txtGetBarcode = new System.Windows.Forms.TextBox();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvProducts = new System.Windows.Forms.DataGridView();
             this.dgvProduct = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel3.SuspendLayout();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
             this.SuspendLayout();
             // 
             // panel3
@@ -90,7 +90,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.dataGridView1);
+            this.panel1.Controls.Add(this.dgvProducts);
             this.panel1.Controls.Add(this.cmbCategory);
             this.panel1.Controls.Add(this.txtGetBarcode);
             this.panel1.Location = new System.Drawing.Point(17, 63);
@@ -98,44 +98,48 @@
             this.panel1.Size = new System.Drawing.Size(715, 508);
             this.panel1.TabIndex = 15;
             // 
-            // dataGridView1
+            // dgvProducts
             // 
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dataGridView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.dataGridView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dgvProducts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvProducts.BackgroundColor = System.Drawing.Color.White;
+            this.dgvProducts.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvProducts.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
+            this.dgvProducts.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dgvProducts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvProducts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvProduct,
             this.dgvPrice,
             this.dgvStock,
             this.dgvStatus});
-            this.dataGridView1.GridColor = System.Drawing.Color.White;
-            this.dataGridView1.Location = new System.Drawing.Point(18, 66);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dataGridView1.RowHeadersVisible = false;
-            this.dataGridView1.Size = new System.Drawing.Size(681, 141);
-            this.dataGridView1.TabIndex = 2;
+            this.dgvProducts.GridColor = System.Drawing.Color.White;
+            this.dgvProducts.Location = new System.Drawing.Point(18, 66);
+            this.dgvProducts.Name = "dgvProducts";
+            this.dgvProducts.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dgvProducts.RowHeadersVisible = false;
+            this.dgvProducts.Size = new System.Drawing.Size(681, 439);
+            this.dgvProducts.TabIndex = 2;
             // 
             // dgvProduct
             // 
+            this.dgvProduct.DataPropertyName = "ProductName";
             this.dgvProduct.HeaderText = "Product";
             this.dgvProduct.Name = "dgvProduct";
             // 
             // dgvPrice
             // 
+            this.dgvPrice.DataPropertyName = "SellingPrice";
             this.dgvPrice.HeaderText = "Price";
             this.dgvPrice.Name = "dgvPrice";
             // 
             // dgvStock
             // 
+            this.dgvStock.DataPropertyName = "StockQuantity";
             this.dgvStock.HeaderText = "Stock";
             this.dgvStock.Name = "dgvStock";
             // 
             // dgvStatus
             // 
+            this.dgvStatus.DataPropertyName = "StockStatus";
             this.dgvStatus.HeaderText = "Status";
             this.dgvStatus.Name = "dgvStatus";
             // 
@@ -152,7 +156,7 @@
             this.panel3.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -163,7 +167,7 @@
         private System.Windows.Forms.TextBox txtGetBarcode;
         private System.Windows.Forms.ComboBox cmbCategory;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvProducts;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvProduct;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn dgvStock;

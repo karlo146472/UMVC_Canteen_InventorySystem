@@ -6,7 +6,29 @@ using System.Threading.Tasks;
 
 namespace UMVC_Canteen_InventorySystem.Models
 {
-    internal class Product
+    public class Product
     {
+        public int ProductID { get; set; }
+
+        public int CategoryID { get; set; }
+
+        public string ProductCode { get; set; }
+
+        public string ProductName { get; set; }
+
+        public string Description { get; set; }
+
+        public decimal SellingPrice { get; set; }
+
+        public decimal CostPrice { get; set; }
+
+        public int StockQuantity { get; set; }
+
+        public int CriticalStockLevel { get; set; }
+
+        public string ProductImage { get; set; }
+
+        public bool IsActive { get; set; }
     }
 }
+    
