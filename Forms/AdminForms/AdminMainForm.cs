@@ -17,7 +17,8 @@ namespace UMVC_Canteen_InventorySystem.Forms
         public AdminMainForm()
         {
             InitializeComponent();
-           
+            LoadUserControl(new ucAdminDashboard());
+
         }
         private void LoadUserControl(UserControl uc)
         {
@@ -59,6 +60,26 @@ namespace UMVC_Canteen_InventorySystem.Forms
         {
             pnlAdministrationSubmenu.Visible =
             !pnlAdministrationSubmenu.Visible;
+        }
+
+        private void btnStocks_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucStocks());
+        }
+
+        private void btnCategories_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucCategory());
+        }
+
+        private void btnSupplier_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucSupplier());
+        }
+
+        private void btnOrders_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucOrders());
         }
     }
     }

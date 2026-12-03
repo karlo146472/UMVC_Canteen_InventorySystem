@@ -30,34 +30,34 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminMainForm));
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btnLogout = new System.Windows.Forms.Button();
-            this.pcbLogo = new System.Windows.Forms.PictureBox();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.btnDashboard = new System.Windows.Forms.Button();
             this.btnInventoryManagement = new System.Windows.Forms.Button();
             this.pnlInventorySubmenu = new System.Windows.Forms.Panel();
-            this.btnProducts = new System.Windows.Forms.Button();
-            this.btnStocks = new System.Windows.Forms.Button();
-            this.btnCategories = new System.Windows.Forms.Button();
-            this.btnSupplies = new System.Windows.Forms.Button();
             this.btnOrders = new System.Windows.Forms.Button();
-            this.pnlContent = new System.Windows.Forms.Panel();
+            this.btnSupplier = new System.Windows.Forms.Button();
+            this.btnCategories = new System.Windows.Forms.Button();
+            this.btnStocks = new System.Windows.Forms.Button();
+            this.btnProducts = new System.Windows.Forms.Button();
             this.btnSalesManagement = new System.Windows.Forms.Button();
             this.pnlSalesSubmenu = new System.Windows.Forms.Panel();
-            this.btnTransactionHistory = new System.Windows.Forms.Button();
-            this.btnRefundVoid = new System.Windows.Forms.Button();
             this.btnReportAnalysis = new System.Windows.Forms.Button();
+            this.btnRefundVoid = new System.Windows.Forms.Button();
+            this.btnTransactionHistory = new System.Windows.Forms.Button();
             this.btnAdministration = new System.Windows.Forms.Button();
             this.pnlAdministrationSubmenu = new System.Windows.Forms.Panel();
-            this.btnUserManagement = new System.Windows.Forms.Button();
-            this.btnActivityLogs = new System.Windows.Forms.Button();
             this.btnDatabaseBackup = new System.Windows.Forms.Button();
+            this.btnActivityLogs = new System.Windows.Forms.Button();
+            this.btnUserManagement = new System.Windows.Forms.Button();
+            this.btnLogout = new System.Windows.Forms.Button();
+            this.pnlContent = new System.Windows.Forms.Panel();
+            this.pcbLogo = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pcbLogo)).BeginInit();
             this.flowLayoutPanel1.SuspendLayout();
             this.pnlInventorySubmenu.SuspendLayout();
             this.pnlSalesSubmenu.SuspendLayout();
             this.pnlAdministrationSubmenu.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pcbLogo)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -72,32 +72,6 @@
             this.panel1.Size = new System.Drawing.Size(230, 789);
             this.panel1.TabIndex = 1;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
-            // 
-            // btnLogout
-            // 
-            this.btnLogout.BackColor = System.Drawing.Color.Transparent;
-            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogout.FlatAppearance.BorderSize = 0;
-            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogout.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogout.ForeColor = System.Drawing.Color.White;
-            this.btnLogout.Location = new System.Drawing.Point(44, 726);
-            this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(142, 34);
-            this.btnLogout.TabIndex = 5;
-            this.btnLogout.Text = "Logout";
-            this.btnLogout.UseVisualStyleBackColor = false;
-            // 
-            // pcbLogo
-            // 
-            this.pcbLogo.BackColor = System.Drawing.Color.Transparent;
-            this.pcbLogo.Image = ((System.Drawing.Image)(resources.GetObject("pcbLogo.Image")));
-            this.pcbLogo.Location = new System.Drawing.Point(60, 36);
-            this.pcbLogo.Name = "pcbLogo";
-            this.pcbLogo.Size = new System.Drawing.Size(100, 100);
-            this.pcbLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pcbLogo.TabIndex = 1;
-            this.pcbLogo.TabStop = false;
             // 
             // flowLayoutPanel1
             // 
@@ -145,7 +119,7 @@
             // pnlInventorySubmenu
             // 
             this.pnlInventorySubmenu.Controls.Add(this.btnOrders);
-            this.pnlInventorySubmenu.Controls.Add(this.btnSupplies);
+            this.pnlInventorySubmenu.Controls.Add(this.btnSupplier);
             this.pnlInventorySubmenu.Controls.Add(this.btnCategories);
             this.pnlInventorySubmenu.Controls.Add(this.btnStocks);
             this.pnlInventorySubmenu.Controls.Add(this.btnProducts);
@@ -154,6 +128,62 @@
             this.pnlInventorySubmenu.Size = new System.Drawing.Size(181, 175);
             this.pnlInventorySubmenu.TabIndex = 2;
             this.pnlInventorySubmenu.Visible = false;
+            // 
+            // btnOrders
+            // 
+            this.btnOrders.FlatAppearance.BorderSize = 0;
+            this.btnOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOrders.ForeColor = System.Drawing.Color.White;
+            this.btnOrders.Location = new System.Drawing.Point(37, 129);
+            this.btnOrders.Name = "btnOrders";
+            this.btnOrders.Size = new System.Drawing.Size(73, 28);
+            this.btnOrders.TabIndex = 7;
+            this.btnOrders.Text = "Orders";
+            this.btnOrders.UseVisualStyleBackColor = true;
+            this.btnOrders.Click += new System.EventHandler(this.btnOrders_Click);
+            // 
+            // btnSupplier
+            // 
+            this.btnSupplier.FlatAppearance.BorderSize = 0;
+            this.btnSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSupplier.ForeColor = System.Drawing.Color.White;
+            this.btnSupplier.Location = new System.Drawing.Point(37, 95);
+            this.btnSupplier.Name = "btnSupplier";
+            this.btnSupplier.Size = new System.Drawing.Size(88, 28);
+            this.btnSupplier.TabIndex = 6;
+            this.btnSupplier.Text = "Supplier";
+            this.btnSupplier.UseVisualStyleBackColor = true;
+            this.btnSupplier.Click += new System.EventHandler(this.btnSupplier_Click);
+            // 
+            // btnCategories
+            // 
+            this.btnCategories.FlatAppearance.BorderSize = 0;
+            this.btnCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCategories.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCategories.ForeColor = System.Drawing.Color.White;
+            this.btnCategories.Location = new System.Drawing.Point(37, 61);
+            this.btnCategories.Name = "btnCategories";
+            this.btnCategories.Size = new System.Drawing.Size(100, 28);
+            this.btnCategories.TabIndex = 5;
+            this.btnCategories.Text = "Categories";
+            this.btnCategories.UseVisualStyleBackColor = true;
+            this.btnCategories.Click += new System.EventHandler(this.btnCategories_Click);
+            // 
+            // btnStocks
+            // 
+            this.btnStocks.FlatAppearance.BorderSize = 0;
+            this.btnStocks.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStocks.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnStocks.ForeColor = System.Drawing.Color.White;
+            this.btnStocks.Location = new System.Drawing.Point(37, 32);
+            this.btnStocks.Name = "btnStocks";
+            this.btnStocks.Size = new System.Drawing.Size(73, 23);
+            this.btnStocks.TabIndex = 4;
+            this.btnStocks.Text = "Stocks";
+            this.btnStocks.UseVisualStyleBackColor = true;
+            this.btnStocks.Click += new System.EventHandler(this.btnStocks_Click);
             // 
             // btnProducts
             // 
@@ -168,66 +198,6 @@
             this.btnProducts.Text = "Products";
             this.btnProducts.UseVisualStyleBackColor = true;
             this.btnProducts.Click += new System.EventHandler(this.btnProducts_Click);
-            // 
-            // btnStocks
-            // 
-            this.btnStocks.FlatAppearance.BorderSize = 0;
-            this.btnStocks.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnStocks.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnStocks.ForeColor = System.Drawing.Color.White;
-            this.btnStocks.Location = new System.Drawing.Point(37, 32);
-            this.btnStocks.Name = "btnStocks";
-            this.btnStocks.Size = new System.Drawing.Size(73, 23);
-            this.btnStocks.TabIndex = 4;
-            this.btnStocks.Text = "Stocks";
-            this.btnStocks.UseVisualStyleBackColor = true;
-            // 
-            // btnCategories
-            // 
-            this.btnCategories.FlatAppearance.BorderSize = 0;
-            this.btnCategories.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCategories.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCategories.ForeColor = System.Drawing.Color.White;
-            this.btnCategories.Location = new System.Drawing.Point(37, 61);
-            this.btnCategories.Name = "btnCategories";
-            this.btnCategories.Size = new System.Drawing.Size(100, 28);
-            this.btnCategories.TabIndex = 5;
-            this.btnCategories.Text = "Categories";
-            this.btnCategories.UseVisualStyleBackColor = true;
-            // 
-            // btnSupplies
-            // 
-            this.btnSupplies.FlatAppearance.BorderSize = 0;
-            this.btnSupplies.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSupplies.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSupplies.ForeColor = System.Drawing.Color.White;
-            this.btnSupplies.Location = new System.Drawing.Point(37, 95);
-            this.btnSupplies.Name = "btnSupplies";
-            this.btnSupplies.Size = new System.Drawing.Size(88, 28);
-            this.btnSupplies.TabIndex = 6;
-            this.btnSupplies.Text = "Supplies";
-            this.btnSupplies.UseVisualStyleBackColor = true;
-            // 
-            // btnOrders
-            // 
-            this.btnOrders.FlatAppearance.BorderSize = 0;
-            this.btnOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOrders.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOrders.ForeColor = System.Drawing.Color.White;
-            this.btnOrders.Location = new System.Drawing.Point(37, 129);
-            this.btnOrders.Name = "btnOrders";
-            this.btnOrders.Size = new System.Drawing.Size(73, 28);
-            this.btnOrders.TabIndex = 7;
-            this.btnOrders.Text = "Orders";
-            this.btnOrders.UseVisualStyleBackColor = true;
-            // 
-            // pnlContent
-            // 
-            this.pnlContent.Location = new System.Drawing.Point(232, 1);
-            this.pnlContent.Margin = new System.Windows.Forms.Padding(0);
-            this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Size = new System.Drawing.Size(749, 789);
-            this.pnlContent.TabIndex = 2;
             // 
             // btnSalesManagement
             // 
@@ -254,18 +224,18 @@
             this.pnlSalesSubmenu.TabIndex = 4;
             this.pnlSalesSubmenu.Visible = false;
             // 
-            // btnTransactionHistory
+            // btnReportAnalysis
             // 
-            this.btnTransactionHistory.FlatAppearance.BorderSize = 0;
-            this.btnTransactionHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTransactionHistory.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTransactionHistory.ForeColor = System.Drawing.Color.White;
-            this.btnTransactionHistory.Location = new System.Drawing.Point(18, 3);
-            this.btnTransactionHistory.Name = "btnTransactionHistory";
-            this.btnTransactionHistory.Size = new System.Drawing.Size(160, 23);
-            this.btnTransactionHistory.TabIndex = 8;
-            this.btnTransactionHistory.Text = "Transaction History";
-            this.btnTransactionHistory.UseVisualStyleBackColor = true;
+            this.btnReportAnalysis.FlatAppearance.BorderSize = 0;
+            this.btnReportAnalysis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReportAnalysis.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReportAnalysis.ForeColor = System.Drawing.Color.White;
+            this.btnReportAnalysis.Location = new System.Drawing.Point(18, 61);
+            this.btnReportAnalysis.Name = "btnReportAnalysis";
+            this.btnReportAnalysis.Size = new System.Drawing.Size(160, 23);
+            this.btnReportAnalysis.TabIndex = 10;
+            this.btnReportAnalysis.Text = "Report and Analysis";
+            this.btnReportAnalysis.UseVisualStyleBackColor = true;
             // 
             // btnRefundVoid
             // 
@@ -280,18 +250,18 @@
             this.btnRefundVoid.Text = "Refunds and Void";
             this.btnRefundVoid.UseVisualStyleBackColor = true;
             // 
-            // btnReportAnalysis
+            // btnTransactionHistory
             // 
-            this.btnReportAnalysis.FlatAppearance.BorderSize = 0;
-            this.btnReportAnalysis.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReportAnalysis.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnReportAnalysis.ForeColor = System.Drawing.Color.White;
-            this.btnReportAnalysis.Location = new System.Drawing.Point(18, 61);
-            this.btnReportAnalysis.Name = "btnReportAnalysis";
-            this.btnReportAnalysis.Size = new System.Drawing.Size(160, 23);
-            this.btnReportAnalysis.TabIndex = 10;
-            this.btnReportAnalysis.Text = "Report and Analysis";
-            this.btnReportAnalysis.UseVisualStyleBackColor = true;
+            this.btnTransactionHistory.FlatAppearance.BorderSize = 0;
+            this.btnTransactionHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTransactionHistory.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTransactionHistory.ForeColor = System.Drawing.Color.White;
+            this.btnTransactionHistory.Location = new System.Drawing.Point(18, 3);
+            this.btnTransactionHistory.Name = "btnTransactionHistory";
+            this.btnTransactionHistory.Size = new System.Drawing.Size(160, 23);
+            this.btnTransactionHistory.TabIndex = 8;
+            this.btnTransactionHistory.Text = "Transaction History";
+            this.btnTransactionHistory.UseVisualStyleBackColor = true;
             // 
             // btnAdministration
             // 
@@ -318,18 +288,18 @@
             this.pnlAdministrationSubmenu.TabIndex = 6;
             this.pnlAdministrationSubmenu.Visible = false;
             // 
-            // btnUserManagement
+            // btnDatabaseBackup
             // 
-            this.btnUserManagement.FlatAppearance.BorderSize = 0;
-            this.btnUserManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUserManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnUserManagement.ForeColor = System.Drawing.Color.White;
-            this.btnUserManagement.Location = new System.Drawing.Point(18, 3);
-            this.btnUserManagement.Name = "btnUserManagement";
-            this.btnUserManagement.Size = new System.Drawing.Size(160, 23);
-            this.btnUserManagement.TabIndex = 11;
-            this.btnUserManagement.Text = "User Management";
-            this.btnUserManagement.UseVisualStyleBackColor = true;
+            this.btnDatabaseBackup.FlatAppearance.BorderSize = 0;
+            this.btnDatabaseBackup.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDatabaseBackup.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDatabaseBackup.ForeColor = System.Drawing.Color.White;
+            this.btnDatabaseBackup.Location = new System.Drawing.Point(18, 61);
+            this.btnDatabaseBackup.Name = "btnDatabaseBackup";
+            this.btnDatabaseBackup.Size = new System.Drawing.Size(160, 23);
+            this.btnDatabaseBackup.TabIndex = 13;
+            this.btnDatabaseBackup.Text = "Database Backup";
+            this.btnDatabaseBackup.UseVisualStyleBackColor = true;
             // 
             // btnActivityLogs
             // 
@@ -344,18 +314,52 @@
             this.btnActivityLogs.Text = "Activity Logs";
             this.btnActivityLogs.UseVisualStyleBackColor = true;
             // 
-            // btnDatabaseBackup
+            // btnUserManagement
             // 
-            this.btnDatabaseBackup.FlatAppearance.BorderSize = 0;
-            this.btnDatabaseBackup.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDatabaseBackup.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDatabaseBackup.ForeColor = System.Drawing.Color.White;
-            this.btnDatabaseBackup.Location = new System.Drawing.Point(18, 61);
-            this.btnDatabaseBackup.Name = "btnDatabaseBackup";
-            this.btnDatabaseBackup.Size = new System.Drawing.Size(160, 23);
-            this.btnDatabaseBackup.TabIndex = 13;
-            this.btnDatabaseBackup.Text = "Database Backup";
-            this.btnDatabaseBackup.UseVisualStyleBackColor = true;
+            this.btnUserManagement.FlatAppearance.BorderSize = 0;
+            this.btnUserManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUserManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnUserManagement.ForeColor = System.Drawing.Color.White;
+            this.btnUserManagement.Location = new System.Drawing.Point(18, 3);
+            this.btnUserManagement.Name = "btnUserManagement";
+            this.btnUserManagement.Size = new System.Drawing.Size(160, 23);
+            this.btnUserManagement.TabIndex = 11;
+            this.btnUserManagement.Text = "User Management";
+            this.btnUserManagement.UseVisualStyleBackColor = true;
+            // 
+            // btnLogout
+            // 
+            this.btnLogout.BackColor = System.Drawing.Color.Transparent;
+            this.btnLogout.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogout.FlatAppearance.BorderSize = 0;
+            this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogout.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogout.ForeColor = System.Drawing.Color.White;
+            this.btnLogout.Location = new System.Drawing.Point(44, 726);
+            this.btnLogout.Name = "btnLogout";
+            this.btnLogout.Size = new System.Drawing.Size(142, 34);
+            this.btnLogout.TabIndex = 5;
+            this.btnLogout.Text = "Logout";
+            this.btnLogout.UseVisualStyleBackColor = false;
+            // 
+            // pnlContent
+            // 
+            this.pnlContent.Location = new System.Drawing.Point(232, 1);
+            this.pnlContent.Margin = new System.Windows.Forms.Padding(0);
+            this.pnlContent.Name = "pnlContent";
+            this.pnlContent.Size = new System.Drawing.Size(749, 789);
+            this.pnlContent.TabIndex = 2;
+            // 
+            // pcbLogo
+            // 
+            this.pcbLogo.BackColor = System.Drawing.Color.Transparent;
+            this.pcbLogo.Image = ((System.Drawing.Image)(resources.GetObject("pcbLogo.Image")));
+            this.pcbLogo.Location = new System.Drawing.Point(60, 36);
+            this.pcbLogo.Name = "pcbLogo";
+            this.pcbLogo.Size = new System.Drawing.Size(100, 100);
+            this.pcbLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pcbLogo.TabIndex = 1;
+            this.pcbLogo.TabStop = false;
             // 
             // AdminMainForm
             // 
@@ -367,11 +371,11 @@
             this.Name = "AdminMainForm";
             this.Text = "AdminMainFormcs";
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pcbLogo)).EndInit();
             this.flowLayoutPanel1.ResumeLayout(false);
             this.pnlInventorySubmenu.ResumeLayout(false);
             this.pnlSalesSubmenu.ResumeLayout(false);
             this.pnlAdministrationSubmenu.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pcbLogo)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -386,7 +390,7 @@
         private System.Windows.Forms.Button btnInventoryManagement;
         private System.Windows.Forms.Panel pnlInventorySubmenu;
         private System.Windows.Forms.Button btnOrders;
-        private System.Windows.Forms.Button btnSupplies;
+        private System.Windows.Forms.Button btnSupplier;
         private System.Windows.Forms.Button btnCategories;
         private System.Windows.Forms.Button btnStocks;
         private System.Windows.Forms.Button btnProducts;

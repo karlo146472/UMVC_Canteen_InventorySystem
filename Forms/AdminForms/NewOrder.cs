@@ -8,13 +8,18 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace UMVC_Canteen_InventorySystem.UserControls
+namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
-    public partial class ucSupplier : UserControl
+    public partial class NewOrder : Form
     {
-        public ucSupplier()
+        public NewOrder()
         {
             InitializeComponent();
+        }
+
+        private void txtProductCode_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
