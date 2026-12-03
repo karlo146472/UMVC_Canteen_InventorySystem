@@ -81,6 +81,26 @@ namespace UMVC_Canteen_InventorySystem.Forms
         {
             LoadUserControl(new ucOrders());
         }
+
+        private void btnTransactionHistory_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucTransactionHistory());
+        }
+
+        private void btnRefundVoid_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucRefundVoid());
+        }
+
+        private void btnReportAnalysis_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucReportsAnalytics());
+        }
+
+        private void btnActivityLogs_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucActivityLogs());
+        }
     }
     }
 

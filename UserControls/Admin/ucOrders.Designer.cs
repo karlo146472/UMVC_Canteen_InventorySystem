@@ -156,7 +156,7 @@
             // 
             // txtSearch
             // 
-            this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
             this.txtSearch.Location = new System.Drawing.Point(18, 204);
             this.txtSearch.Multiline = true;
             this.txtSearch.Name = "txtSearch";

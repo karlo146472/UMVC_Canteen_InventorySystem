@@ -106,6 +106,18 @@
     <Compile Include="Forms\AdminForms\AdminMainForm.Designer.cs">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\AdminForms\Approval.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminForms\Approval.Designer.cs">
+      <DependentUpon>Approval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminForms\CreateUserAccount.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminForms\CreateUserAccount.Designer.cs">
+      <DependentUpon>CreateUserAccount.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\AdminForms\EditProduct.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -123,6 +135,9 @@
     </Compile>
     <Compile Include="Forms\AdminForms\NewProduct.Designer.cs">
       <DependentUpon>NewProduct.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminForms\SalesChart.cs">
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Forms\AdminForms\StockAdjustment.cs">
       <SubType>Form</SubType>
@@ -238,6 +253,12 @@
     <Compile Include="Repositories\TransactionRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Services\ProductService.cs" />
+    <Compile Include="UserControls\Admin\ucActivityLogs.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucActivityLogs.Designer.cs">
+      <DependentUpon>ucActivityLogs.cs</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Admin\ucAdminDashboard.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -262,6 +283,18 @@
     <Compile Include="UserControls\Admin\ucProducts.Designer.cs">
       <DependentUpon>ucProducts.cs</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Admin\ucRefundVoid.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucRefundVoid.Designer.cs">
+      <DependentUpon>ucRefundVoid.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucReportsAnalytics.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucReportsAnalytics.Designer.cs">
+      <DependentUpon>ucReportsAnalytics.cs</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Admin\ucStocks.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -273,6 +306,18 @@
     </Compile>
     <Compile Include="UserControls\Admin\ucSupplier.Designer.cs">
       <DependentUpon>ucSupplier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucTransactionHistory.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucTransactionHistory.Designer.cs">
+      <DependentUpon>ucTransactionHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucUserManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucUserManagement.Designer.cs">
+      <DependentUpon>ucUserManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Cashier\ucDashboard.cs">
       <SubType>UserControl</SubType>
@@ -346,6 +391,12 @@
     <EmbeddedResource Include="Forms\AdminForms\AdminMainForm.resx">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminForms\Approval.resx">
+      <DependentUpon>Approval.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminForms\CreateUserAccount.resx">
+      <DependentUpon>CreateUserAccount.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\AdminForms\EditProduct.resx">
       <DependentUpon>EditProduct.cs</DependentUpon>
     </EmbeddedResource>
@@ -384,6 +435,9 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\Admin\ucActivityLogs.resx">
+      <DependentUpon>ucActivityLogs.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\ucAdminDashboard.resx">
       <DependentUpon>ucAdminDashboard.cs</DependentUpon>
     </EmbeddedResource>
@@ -396,11 +450,23 @@
     <EmbeddedResource Include="UserControls\Admin\ucProducts.resx">
       <DependentUpon>ucProducts.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\Admin\ucRefundVoid.resx">
+      <DependentUpon>ucRefundVoid.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\Admin\ucReportsAnalytics.resx">
+      <DependentUpon>ucReportsAnalytics.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\ucStocks.resx">
       <DependentUpon>ucStocks.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\ucSupplier.resx">
       <DependentUpon>ucSupplier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\Admin\ucTransactionHistory.resx">
+      <DependentUpon>ucTransactionHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\Admin\ucUserManagement.resx">
+      <DependentUpon>ucUserManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Cashier\ucDashboard.resx">
       <DependentUpon>ucDashboard.cs</DependentUpon>

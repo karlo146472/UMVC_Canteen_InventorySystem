@@ -54,5 +54,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
 
         }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtSearch_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                string barcode = txtSearch.Text.Trim();
+                e.SuppressKeyPress = true;
+            }
+
+
+        }
     }
 }

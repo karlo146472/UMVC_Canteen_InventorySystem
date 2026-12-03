@@ -236,6 +236,7 @@
             this.btnReportAnalysis.TabIndex = 10;
             this.btnReportAnalysis.Text = "Report and Analysis";
             this.btnReportAnalysis.UseVisualStyleBackColor = true;
+            this.btnReportAnalysis.Click += new System.EventHandler(this.btnReportAnalysis_Click);
             // 
             // btnRefundVoid
             // 
@@ -249,6 +250,7 @@
             this.btnRefundVoid.TabIndex = 9;
             this.btnRefundVoid.Text = "Refunds and Void";
             this.btnRefundVoid.UseVisualStyleBackColor = true;
+            this.btnRefundVoid.Click += new System.EventHandler(this.btnRefundVoid_Click);
             // 
             // btnTransactionHistory
             // 
@@ -262,6 +264,7 @@
             this.btnTransactionHistory.TabIndex = 8;
             this.btnTransactionHistory.Text = "Transaction History";
             this.btnTransactionHistory.UseVisualStyleBackColor = true;
+            this.btnTransactionHistory.Click += new System.EventHandler(this.btnTransactionHistory_Click);
             // 
             // btnAdministration
             // 
@@ -313,6 +316,7 @@
             this.btnActivityLogs.TabIndex = 12;
             this.btnActivityLogs.Text = "Activity Logs";
             this.btnActivityLogs.UseVisualStyleBackColor = true;
+            this.btnActivityLogs.Click += new System.EventHandler(this.btnActivityLogs_Click);
             // 
             // btnUserManagement
             // 
