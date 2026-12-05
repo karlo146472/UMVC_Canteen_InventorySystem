@@ -202,9 +202,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.pnlLoginForm.Controls.Add(this.lnkForgotPassword);
             this.pnlLoginForm.Controls.Add(this.btnSignIn);
             this.pnlLoginForm.Controls.Add(this.pnlDivider);
-            this.pnlLoginForm.Location = new System.Drawing.Point(204, 296);
+            this.pnlLoginForm.Location = new System.Drawing.Point(156, 296);
             this.pnlLoginForm.Name = "pnlLoginForm";
-            this.pnlLoginForm.Size = new System.Drawing.Size(478, 360);
+            this.pnlLoginForm.Padding = new System.Windows.Forms.Padding(5);
+            this.pnlLoginForm.Size = new System.Drawing.Size(526, 379);
             this.pnlLoginForm.TabIndex = 0;
             // 
             // lblSignInTitle
@@ -212,7 +213,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblSignInTitle.AutoSize = true;
             this.lblSignInTitle.Font = new System.Drawing.Font("Segoe UI", 32F, System.Drawing.FontStyle.Bold);
             this.lblSignInTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
-            this.lblSignInTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblSignInTitle.Location = new System.Drawing.Point(30, 6);
             this.lblSignInTitle.Name = "lblSignInTitle";
             this.lblSignInTitle.Size = new System.Drawing.Size(164, 59);
             this.lblSignInTitle.TabIndex = 0;
@@ -223,7 +224,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblSignInDescription.AutoSize = true;
             this.lblSignInDescription.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.lblSignInDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
-            this.lblSignInDescription.Location = new System.Drawing.Point(3, 63);
+            this.lblSignInDescription.Location = new System.Drawing.Point(33, 69);
             this.lblSignInDescription.Name = "lblSignInDescription";
             this.lblSignInDescription.Size = new System.Drawing.Size(383, 20);
             this.lblSignInDescription.TabIndex = 1;
@@ -234,7 +235,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblEmail.AutoSize = true;
             this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
-            this.lblEmail.Location = new System.Drawing.Point(0, 104);
+            this.lblEmail.Location = new System.Drawing.Point(30, 110);
             this.lblEmail.Name = "lblEmail";
             this.lblEmail.Size = new System.Drawing.Size(87, 19);
             this.lblEmail.TabIndex = 2;
@@ -244,9 +245,9 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             this.pnlEmailInput.BackColor = System.Drawing.Color.White;
             this.pnlEmailInput.Controls.Add(this.txtEmail);
-            this.pnlEmailInput.Location = new System.Drawing.Point(0, 126);
+            this.pnlEmailInput.Location = new System.Drawing.Point(25, 132);
             this.pnlEmailInput.Name = "pnlEmailInput";
-            this.pnlEmailInput.Size = new System.Drawing.Size(460, 46);
+            this.pnlEmailInput.Size = new System.Drawing.Size(460, 41);
             this.pnlEmailInput.TabIndex = 3;
             this.pnlEmailInput.Paint += new System.Windows.Forms.PaintEventHandler(this.RoundedInput_Paint);
             // 
@@ -268,7 +269,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblPassword.AutoSize = true;
             this.lblPassword.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
-            this.lblPassword.Location = new System.Drawing.Point(0, 184);
+            this.lblPassword.Location = new System.Drawing.Point(30, 190);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(73, 19);
             this.lblPassword.TabIndex = 4;
@@ -279,9 +280,9 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.pnlPasswordInput.BackColor = System.Drawing.Color.White;
             this.pnlPasswordInput.Controls.Add(this.txtPassword);
             this.pnlPasswordInput.Controls.Add(this.btnTogglePassword);
-            this.pnlPasswordInput.Location = new System.Drawing.Point(0, 206);
+            this.pnlPasswordInput.Location = new System.Drawing.Point(25, 212);
             this.pnlPasswordInput.Name = "pnlPasswordInput";
-            this.pnlPasswordInput.Size = new System.Drawing.Size(460, 46);
+            this.pnlPasswordInput.Size = new System.Drawing.Size(460, 41);
             this.pnlPasswordInput.TabIndex = 5;
             this.pnlPasswordInput.Paint += new System.Windows.Forms.PaintEventHandler(this.RoundedInput_Paint);
             // 
@@ -307,9 +308,9 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnTogglePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTogglePassword.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnTogglePassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(69)))), ((int)(((byte)(28)))));
-            this.btnTogglePassword.Location = new System.Drawing.Point(384, 0);
+            this.btnTogglePassword.Location = new System.Drawing.Point(384, 3);
             this.btnTogglePassword.Name = "btnTogglePassword";
-            this.btnTogglePassword.Size = new System.Drawing.Size(74, 46);
+            this.btnTogglePassword.Size = new System.Drawing.Size(73, 40);
             this.btnTogglePassword.TabIndex = 2;
             this.btnTogglePassword.Text = "Show";
             this.btnTogglePassword.UseVisualStyleBackColor = false;
@@ -320,7 +321,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.chkKeepSignedIn.AutoSize = true;
             this.chkKeepSignedIn.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.chkKeepSignedIn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
-            this.chkKeepSignedIn.Location = new System.Drawing.Point(0, 268);
+            this.chkKeepSignedIn.Location = new System.Drawing.Point(30, 274);
             this.chkKeepSignedIn.Name = "chkKeepSignedIn";
             this.chkKeepSignedIn.Size = new System.Drawing.Size(140, 23);
             this.chkKeepSignedIn.TabIndex = 3;
@@ -335,7 +336,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lnkForgotPassword.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lnkForgotPassword.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline;
             this.lnkForgotPassword.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(69)))), ((int)(((byte)(28)))));
-            this.lnkForgotPassword.Location = new System.Drawing.Point(342, 271);
+            this.lnkForgotPassword.Location = new System.Drawing.Point(357, 274);
             this.lnkForgotPassword.Name = "lnkForgotPassword";
             this.lnkForgotPassword.Size = new System.Drawing.Size(128, 19);
             this.lnkForgotPassword.TabIndex = 4;
@@ -351,7 +352,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnSignIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSignIn.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnSignIn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
-            this.btnSignIn.Location = new System.Drawing.Point(0, 308);
+            this.btnSignIn.Location = new System.Drawing.Point(25, 309);
             this.btnSignIn.Name = "btnSignIn";
             this.btnSignIn.Size = new System.Drawing.Size(460, 48);
             this.btnSignIn.TabIndex = 5;

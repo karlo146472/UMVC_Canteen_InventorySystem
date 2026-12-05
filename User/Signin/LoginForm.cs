@@ -119,9 +119,16 @@ namespace UMVC_Canteen_InventorySystem.Forms
             MessageBox.Show("Authentication will be connected in a future version.", "Sign in",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            if(txtEmail.Text == "karl" && txtPassword.Text == "karlo")
+            if(txtEmail.Text == "cashier" && txtPassword.Text == "cashier")
             {
                 MainForm cashierForm = new MainForm();
+                cashierForm.Show();
+                this.Hide();
+            }
+
+            else if (txtEmail.Text == "admin" && txtPassword.Text == "admin")
+            {
+                AdminMainForm cashierForm = new AdminMainForm();
                 cashierForm.Show();
                 this.Hide();
             }

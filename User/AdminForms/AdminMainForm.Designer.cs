@@ -50,8 +50,8 @@
             this.btnActivityLogs = new System.Windows.Forms.Button();
             this.btnUserManagement = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
-            this.pnlContent = new System.Windows.Forms.Panel();
             this.pcbLogo = new System.Windows.Forms.PictureBox();
+            this.pnlContent = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             this.flowLayoutPanel1.SuspendLayout();
             this.pnlInventorySubmenu.SuspendLayout();
@@ -345,14 +345,7 @@
             this.btnLogout.TabIndex = 5;
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
-            // 
-            // pnlContent
-            // 
-            this.pnlContent.Location = new System.Drawing.Point(232, 1);
-            this.pnlContent.Margin = new System.Windows.Forms.Padding(0);
-            this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Size = new System.Drawing.Size(749, 789);
-            this.pnlContent.TabIndex = 2;
+            this.btnLogout.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // pcbLogo
             // 
@@ -364,6 +357,14 @@
             this.pcbLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pcbLogo.TabIndex = 1;
             this.pcbLogo.TabStop = false;
+            // 
+            // pnlContent
+            // 
+            this.pnlContent.Location = new System.Drawing.Point(232, 1);
+            this.pnlContent.Margin = new System.Windows.Forms.Padding(0);
+            this.pnlContent.Name = "pnlContent";
+            this.pnlContent.Size = new System.Drawing.Size(749, 789);
+            this.pnlContent.TabIndex = 2;
             // 
             // AdminMainForm
             // 
