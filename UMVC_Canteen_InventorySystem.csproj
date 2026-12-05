@@ -277,6 +277,12 @@
     <Compile Include="UserControls\Admin\ucCategory.Designer.cs">
       <DependentUpon>ucCategory.cs</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Admin\ucDatabaseBackup.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucDatabaseBackup.Designer.cs">
+      <DependentUpon>ucDatabaseBackup.cs</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Admin\ucOrders.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -452,6 +458,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\ucCategory.resx">
       <DependentUpon>ucCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\Admin\ucDatabaseBackup.resx">
+      <DependentUpon>ucDatabaseBackup.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\ucOrders.resx">
       <DependentUpon>ucOrders.cs</DependentUpon>

@@ -16,19 +16,14 @@ namespace UMVC_Canteen_InventorySystem.Forms
     public partial class MainForm : Form
     {
 
-        private readonly IProductService productService;
         private PrivateFontCollection fonts = new PrivateFontCollection();
 
         public MainForm()
         {
             InitializeComponent();
 
-            IDatabaseConnection database = new Database();
 
-            IProductRepository repository =
-                new ProductRepository(database);
-
-            productService = new ProductService(repository);
+         
 
             fonts.AddFontFile(
                 Path.Combine(Application.StartupPath,
@@ -76,8 +71,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         private void button2_Click(object sender, EventArgs e)
         {
             LoadPOSUserControl(
-                    new ucInventory(productService)
-                );
+                    new ucInventory());
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)

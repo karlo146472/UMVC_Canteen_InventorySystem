@@ -5,6 +5,5 @@ namespace UMVC_Canteen_InventorySystem.Interfaces
 {
     public interface IProductRepository
     {
-        List<Product> GetActiveProducts();
     }
 }

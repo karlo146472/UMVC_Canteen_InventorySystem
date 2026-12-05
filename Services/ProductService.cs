@@ -6,17 +6,7 @@ namespace UMVC_Canteen_InventorySystem.Services
 {
     public class ProductService : IProductService
     {
-        private readonly IProductRepository repository;
-
-        public ProductService(IProductRepository repository)
-        {
-            this.repository = repository;
-        }
-
-        public List<Product> GetProducts()
-        {
-            return repository.GetActiveProducts();
-        }
+     
 
         public string GetStockStatus(Product product)
         {
