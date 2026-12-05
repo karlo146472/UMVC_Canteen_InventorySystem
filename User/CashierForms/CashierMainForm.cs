@@ -94,30 +94,24 @@ namespace UMVC_Canteen_InventorySystem.Forms
             LoadPOSUserControl(new ucHistory());
         }
 
-     
+
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
-
             using (Logout frmLogout = new Logout())
             {
-
                 frmLogout.StartPosition = FormStartPosition.CenterParent;
-                frmLogout.ShowDialog(this.FindForm());
 
                 DialogResult result = frmLogout.ShowDialog(this);
 
                 if (result == DialogResult.Yes)
                 {
-                    // Proceed with logout
                     LoginForm login = new LoginForm();
                     login.Show();
 
                     this.Close();
                 }
             }
-
-
         }
     }
 }

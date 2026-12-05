@@ -199,6 +199,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.panel3);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Name = "RequestRefund";
             this.Text = "RequestRefund";
             this.Load += new System.EventHandler(this.RequestRefund_Load);
