@@ -121,4 +121,47 @@
   <data name="UMV_CanteenLogo" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\UMV_CanteenLogo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="AdminDashboard" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons\AdminDashboard.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="AdminInventory" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons\AdminInventory.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="AdminPointOfSale" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons\AdminPointOfSale.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="AdminReports" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons\AdminReports.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="AdminSuppliers" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons\AdminSuppliers.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="AdminTransactions" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons\AdminTransactions.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="AdminUsers" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons\AdminUsers.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="AdminProfile" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons\AdminProfile.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="AdminBrand" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\icons\AdminBrand.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PosArrowIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosArrowIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosBagIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosBagIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosBreadIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosBreadIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosCupIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosCupIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosDashboardIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosDashboardIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosMilkIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosMilkIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosMinusIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosMinusIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosPlusIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosPlusIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosPlusIcon1" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosPlusIcon1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosPointOfSaleIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosPointOfSaleIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosSearchIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosSearchIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="PosTrashIcon" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\PosTrashIcon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="ReceiptCheck" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\ReceiptCheck.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="ReceiptBrand" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\ReceiptBrand.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="InventoryEdit" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\InventoryEdit.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
+  <data name="InventorySelected" type="System.Resources.ResXFileRef, System.Windows.Forms"><value>..\Resources\icons\InventorySelected.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value></data>
 </root>

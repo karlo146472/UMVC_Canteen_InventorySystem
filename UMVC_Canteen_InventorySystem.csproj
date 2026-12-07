@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -340,6 +340,9 @@
     <Compile Include="Utilities\BarcodeHelper.cs" />
     <Compile Include="Utilities\Logger.cs" />
     <Compile Include="Utilities\PasswordHelper.cs" />
+    <EmbeddedResource Include="UserControls\Admin\PosReceiptPanel.resx">
+      <DependentUpon>PosReceiptPanel.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="User\AdminForms\AdminMainForm.resx">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -450,6 +453,9 @@
     </Compile>
     <Compile Include="Utilities\ReceiptPrinter.cs" />
     <Compile Include="Utilities\SessionManager.cs" />
+    <Compile Include="Utilities\RoundedCorners.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Utilities\UiTheme.cs" />
     <Compile Include="Utilities\ValidationHelper.cs" />
   </ItemGroup>
@@ -471,4 +477,122 @@
     <None Include="Resources\UMV_CanteenLogo.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <ItemGroup>
+    <None Include="Resources\icons\AdminBrand.png" />
+    <None Include="Resources\icons\AdminDashboard.png" />
+    <None Include="Resources\icons\AdminDashboard.svg" />
+    <None Include="Resources\icons\AdminInventory.png" />
+    <None Include="Resources\icons\AdminInventory.svg" />
+    <None Include="Resources\icons\AdminPointOfSale.png" />
+    <None Include="Resources\icons\AdminPointOfSale.svg" />
+    <None Include="Resources\icons\AdminProfile.png" />
+    <None Include="Resources\icons\AdminProfile.svg" />
+    <None Include="Resources\icons\AdminReports.png" />
+    <None Include="Resources\icons\AdminReports.svg" />
+    <None Include="Resources\icons\AdminSuppliers.png" />
+    <None Include="Resources\icons\AdminSuppliers.svg" />
+    <None Include="Resources\icons\AdminTransactions.png" />
+    <None Include="Resources\icons\AdminTransactions.svg" />
+    <None Include="Resources\icons\AdminUsers.png" />
+    <None Include="Resources\icons\AdminUsers.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="UserControls\Admin\ucAdminPointOfSale.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\ucAdminPointOfSale.Designer.cs">
+      <DependentUpon>ucAdminPointOfSale.cs</DependentUpon>
+    </Compile>
+    <None Include="Resources\icons\PosArrowIcon.png" />
+    <None Include="Resources\icons\PosArrowIcon.svg" />
+    <None Include="Resources\icons\PosBagIcon.png" />
+    <None Include="Resources\icons\PosBagIcon.svg" />
+    <None Include="Resources\icons\PosBreadIcon.png" />
+    <None Include="Resources\icons\PosBreadIcon.svg" />
+    <None Include="Resources\icons\PosCupIcon.png" />
+    <None Include="Resources\icons\PosCupIcon.svg" />
+    <None Include="Resources\icons\PosDashboardIcon.png" />
+    <None Include="Resources\icons\PosDashboardIcon.svg" />
+    <None Include="Resources\icons\PosMilkIcon.png" />
+    <None Include="Resources\icons\PosMilkIcon.svg" />
+    <None Include="Resources\icons\PosMinusIcon.png" />
+    <None Include="Resources\icons\PosMinusIcon.svg" />
+    <None Include="Resources\icons\PosPlusIcon.png" />
+    <None Include="Resources\icons\PosPlusIcon.svg" />
+    <None Include="Resources\icons\PosPlusIcon1.png" />
+    <None Include="Resources\icons\PosPlusIcon1.svg" />
+    <None Include="Resources\icons\PosPointOfSaleIcon.png" />
+    <None Include="Resources\icons\PosPointOfSaleIcon.svg" />
+    <None Include="Resources\icons\PosSearchIcon.png" />
+    <None Include="Resources\icons\PosSearchIcon.svg" />
+    <None Include="Resources\icons\PosTrashIcon.png" />
+    <None Include="Resources\icons\PosTrashIcon.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="UserControls\Admin\PosPaymentPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\PosPaymentPanel.Designer.cs">
+      <DependentUpon>PosPaymentPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Admin\PosReceiptPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\PosReceiptPanel.Designer.cs">
+      <DependentUpon>PosReceiptPanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="User\AdminForms\PosVoidDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\AdminForms\PosVoidDialog.Designer.cs">
+      <DependentUpon>PosVoidDialog.cs</DependentUpon>
+    </Compile>
+    <None Include="Resources\icons\ReceiptBrand.png" />
+    <None Include="Resources\icons\ReceiptCheck.png" />
+    <None Include="Resources\icons\ReceiptCheck.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Utilities\InventoryInputHint.cs">
+    </Compile>
+    <Compile Include="User\AdminForms\AddSupplierDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\AdminForms\AddSupplierDialog.Designer.cs">
+      <DependentUpon>AddSupplierDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Admin\EndOfDayReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\EndOfDayReport.Designer.cs">
+      <DependentUpon>EndOfDayReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Admin\PurchaseOrderEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\PurchaseOrderEditor.Designer.cs">
+      <DependentUpon>PurchaseOrderEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Admin\InventoryOverview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\InventoryOverview.Designer.cs">
+      <DependentUpon>InventoryOverview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Admin\InventoryProductEditor.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\InventoryProductEditor.Designer.cs">
+      <DependentUpon>InventoryProductEditor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Admin\InventoryStockOperations.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Admin\InventoryStockOperations.Designer.cs">
+      <DependentUpon>InventoryStockOperations.cs</DependentUpon>
+    </Compile>
+    <None Include="Resources\icons\InventoryEdit.svg" />
+    <None Include="Resources\icons\InventoryEdit.png" />
+    <None Include="Resources\icons\InventorySelected.svg" />
+    <None Include="Resources\icons\InventorySelected.png" />
+  </ItemGroup>
 </Project>

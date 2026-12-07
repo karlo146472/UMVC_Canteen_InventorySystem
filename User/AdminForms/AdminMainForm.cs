@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -22,6 +22,31 @@ namespace UMVC_Canteen_InventorySystem.Forms
         }
         private void LoadUserControl(UserControl uc)
         {
+            bool inventoryActive = uc is InventoryOverview || uc is InventoryProductEditor || uc is InventoryStockOperations;
+            btnInventoryManagement.BackColor = inventoryActive ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
+            btnInventoryManagement.ForeColor = inventoryActive ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
+            btnInventoryManagement.Image = inventoryActive ? Properties.Resources.InventorySelected : Properties.Resources.AdminInventory;
+            bool suppliersActive = uc is ucSupplier;
+            btnSupplier.BackColor = suppliersActive ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
+            btnSupplier.ForeColor = suppliersActive ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
+            bool transactionsActive = uc is ucTransactionHistory;
+            btnSalesManagement.BackColor = transactionsActive ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
+            btnSalesManagement.ForeColor = transactionsActive ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
+            bool reportsActive = uc is ucReportsAnalytics;
+            btnReportAnalysis.BackColor = reportsActive ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
+            btnReportAnalysis.ForeColor = reportsActive ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
+            bool usersActive = uc is ucUserManagement;
+            btnAdministration.BackColor = usersActive ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
+            btnAdministration.ForeColor = usersActive ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
+            bool showRegister = uc is ucAdminPointOfSale;
+            bool showDashboard = uc is ucAdminDashboard;
+            btnPointOfSale.BackColor = showRegister ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
+            btnPointOfSale.ForeColor = showRegister ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
+            btnPointOfSale.Image = showRegister ? Properties.Resources.PosPointOfSaleIcon : Properties.Resources.AdminPointOfSale;
+            btnDashboard.BackColor = showDashboard ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
+            btnDashboard.ForeColor = showDashboard ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
+            btnDashboard.Image = showDashboard ? Properties.Resources.AdminDashboard : Properties.Resources.PosDashboardIcon;
+
             pnlContent.Controls.Clear();
 
             uc.Dock = DockStyle.Fill;
@@ -34,15 +59,29 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         }
 
-        private void btnInventoryManagement_Click(object sender, EventArgs e)
+        internal void OpenInventory()
         {
-            pnlInventorySubmenu.Visible =
-             !pnlInventorySubmenu.Visible;
+            LoadUserControl(new InventoryOverview());
         }
 
-        private void btnProducts_Click(object sender, EventArgs e)
+        internal void OpenInventoryEditor(bool edit)
         {
-            LoadUserControl(new ucProducts());
+            var editor = new InventoryProductEditor();
+            if (edit) editor.ShowEditMode();
+            LoadUserControl(editor);
+        }
+
+        internal void OpenInventoryStock() => LoadUserControl(new InventoryStockOperations());
+
+
+        private void btnInventoryManagement_Click(object sender, EventArgs e)
+        {
+            if (!(pnlContent.Controls.Count > 0 && pnlContent.Controls[0] is InventoryOverview)) OpenInventory();
+        }
+
+        private void btnPointOfSale_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new ucAdminPointOfSale());
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -52,44 +91,22 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void btnSalesManagement_Click(object sender, EventArgs e)
         {
-            pnlSalesSubmenu.Visible =
-            !pnlSalesSubmenu.Visible;
+            LoadUserControl(new ucTransactionHistory());
         }
 
         private void btnAdministration_Click(object sender, EventArgs e)
         {
-            pnlAdministrationSubmenu.Visible =
-            !pnlAdministrationSubmenu.Visible;
+            LoadUserControl(new ucUserManagement());
         }
 
-        private void btnStocks_Click(object sender, EventArgs e)
+        private void OpenProfileMenu(object sender, EventArgs e)
         {
-            LoadUserControl(new ucStocks());
-        }
-
-        private void btnCategories_Click(object sender, EventArgs e)
-        {
-            LoadUserControl(new ucCategory());
+            profileMenu.Show(profileButton, Point.Empty, ToolStripDropDownDirection.AboveRight);
         }
 
         private void btnSupplier_Click(object sender, EventArgs e)
         {
             LoadUserControl(new ucSupplier());
-        }
-
-        private void btnOrders_Click(object sender, EventArgs e)
-        {
-            LoadUserControl(new ucOrders());
-        }
-
-        private void btnTransactionHistory_Click(object sender, EventArgs e)
-        {
-            LoadUserControl(new ucTransactionHistory());
-        }
-
-        private void btnRefundVoid_Click(object sender, EventArgs e)
-        {
-            LoadUserControl(new ucRefundVoid());
         }
 
         private void btnReportAnalysis_Click(object sender, EventArgs e)
@@ -118,6 +135,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
                     this.Close();
                 }
             }
+        }
+
+        private void pnlContent_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
     }

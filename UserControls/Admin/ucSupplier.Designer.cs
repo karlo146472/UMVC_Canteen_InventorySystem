@@ -1,384 +1,417 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Utilities;
+
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class ucSupplier
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components;
+        private RoundedCorners roundedCorners;
+        private Panel viewport;
+        private Panel surface;
+        private Panel header;
+        private Label breadcrumb;
+        private Label heading;
+        private Label subtitle;
+        private Button addSupplier;
+        private Button createOrder;
+        private Panel searchBox;
+        private TextBox search;
+        private Panel supplierFilterBox;
+        private ComboBox supplierFilter;
+        private Panel suppliersCard;
+        private DataGridView suppliers;
+        private DataGridViewTextBoxColumn suppliersSupplier;
+        private DataGridViewTextBoxColumn suppliersContact;
+        private DataGridViewTextBoxColumn suppliersAddress;
+        private DataGridViewTextBoxColumn suppliersEmail;
+        private DataGridViewTextBoxColumn suppliersPhone;
+        private Label ordersHeading;
+        private Panel orderFilterBox;
+        private ComboBox orderFilter;
+        private Panel ordersCard;
+        private DataGridView orders;
+        private DataGridViewTextBoxColumn ordersOrder;
+        private DataGridViewTextBoxColumn ordersSupplier;
+        private DataGridViewTextBoxColumn ordersCreated;
+        private DataGridViewTextBoxColumn ordersExpected;
+        private DataGridViewTextBoxColumn ordersStatus;
+        private DataGridViewTextBoxColumn ordersTotal;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing)
+                components?.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.btnSearch = new System.Windows.Forms.Button();
-            this.txtSearch = new System.Windows.Forms.TextBox();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtSupplier = new System.Windows.Forms.TextBox();
-            this.txtContactPerson = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.txtContactNumber = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.txtAddress = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.txtEmailAddress = new System.Windows.Forms.TextBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnViewDetails = new System.Windows.Forms.Button();
-            this.btnEditSupplier = new System.Windows.Forms.Button();
-            this.panel3.SuspendLayout();
-            this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.panel2.SuspendLayout();
+            this.components = new Container();
+            this.roundedCorners = new RoundedCorners(this.components);
+            this.viewport = new Panel();
+            this.surface = new Panel();
+            this.header = new Panel();
+            this.breadcrumb = new Label();
+            this.heading = new Label();
+            this.subtitle = new Label();
+            this.addSupplier = new Button();
+            this.createOrder = new Button();
+            this.searchBox = new Panel();
+            this.search = new TextBox();
+            this.supplierFilterBox = new Panel();
+            this.supplierFilter = new ComboBox();
+            this.suppliersCard = new Panel();
+            this.suppliers = new DataGridView();
+            this.suppliersSupplier = new DataGridViewTextBoxColumn();
+            this.suppliersContact = new DataGridViewTextBoxColumn();
+            this.suppliersAddress = new DataGridViewTextBoxColumn();
+            this.suppliersEmail = new DataGridViewTextBoxColumn();
+            this.suppliersPhone = new DataGridViewTextBoxColumn();
+            this.ordersHeading = new Label();
+            this.orderFilterBox = new Panel();
+            this.orderFilter = new ComboBox();
+            this.ordersCard = new Panel();
+            this.orders = new DataGridView();
+            this.ordersOrder = new DataGridViewTextBoxColumn();
+            this.ordersSupplier = new DataGridViewTextBoxColumn();
+            this.ordersCreated = new DataGridViewTextBoxColumn();
+            this.ordersExpected = new DataGridViewTextBoxColumn();
+            this.ordersStatus = new DataGridViewTextBoxColumn();
+            this.ordersTotal = new DataGridViewTextBoxColumn();
+            ((ISupportInitialize)this.suppliers).BeginInit();
+            ((ISupportInitialize)this.orders).BeginInit();
             this.SuspendLayout();
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.White;
-            this.panel3.Controls.Add(this.label2);
-            this.panel3.Location = new System.Drawing.Point(0, 0);
-            this.panel3.Margin = new System.Windows.Forms.Padding(0);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(751, 55);
-            this.panel3.TabIndex = 17;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.White;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(183)))), ((int)(((byte)(105)))));
-            this.label2.Location = new System.Drawing.Point(14, 13);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(215, 24);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Supplier Management";
-            // 
-            // btnSearch
-            // 
-            this.btnSearch.BackColor = System.Drawing.Color.Chocolate;
-            this.btnSearch.FlatAppearance.BorderSize = 0;
-            this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.btnSearch.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnSearch.Location = new System.Drawing.Point(619, 85);
-            this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(108, 39);
-            this.btnSearch.TabIndex = 22;
-            this.btnSearch.Text = "Search";
-            this.btnSearch.UseVisualStyleBackColor = false;
-            // 
-            // txtSearch
-            // 
-            this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.txtSearch.Location = new System.Drawing.Point(18, 84);
-            this.txtSearch.Multiline = true;
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(585, 40);
-            this.txtSearch.TabIndex = 21;
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.dataGridView1);
-            this.panel1.Location = new System.Drawing.Point(18, 185);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(484, 575);
-            this.panel1.TabIndex = 23;
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dataGridView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.dataGridView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dataGridViewTextBoxColumn1,
-            this.dgvPrice,
-            this.dataGridViewTextBoxColumn2,
-            this.dgvStatus});
-            this.dataGridView1.GridColor = System.Drawing.Color.White;
-            this.dataGridView1.Location = new System.Drawing.Point(20, 13);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dataGridView1.RowHeadersVisible = false;
-            this.dataGridView1.Size = new System.Drawing.Size(453, 550);
-            this.dataGridView1.TabIndex = 4;
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            this.dataGridViewTextBoxColumn1.DataPropertyName = "ProductName";
-            this.dataGridViewTextBoxColumn1.HeaderText = "ID";
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            // 
-            // dgvPrice
-            // 
-            this.dgvPrice.DataPropertyName = "SellingPrice";
-            this.dgvPrice.HeaderText = "Name";
-            this.dgvPrice.Name = "dgvPrice";
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            this.dataGridViewTextBoxColumn2.DataPropertyName = "StockQuantity";
-            this.dataGridViewTextBoxColumn2.HeaderText = "Contact";
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            // 
-            // dgvStatus
-            // 
-            this.dgvStatus.HeaderText = "Status";
-            this.dgvStatus.Name = "dgvStatus";
-            // 
-            // panel2
-            // 
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.btnSave);
-            this.panel2.Controls.Add(this.txtEmailAddress);
-            this.panel2.Controls.Add(this.label7);
-            this.panel2.Controls.Add(this.txtAddress);
-            this.panel2.Controls.Add(this.label6);
-            this.panel2.Controls.Add(this.txtContactNumber);
-            this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.txtContactPerson);
-            this.panel2.Controls.Add(this.label4);
-            this.panel2.Controls.Add(this.txtSupplier);
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.label1);
-            this.panel2.Location = new System.Drawing.Point(515, 185);
-            this.panel2.Margin = new System.Windows.Forms.Padding(0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(212, 575);
-            this.panel2.TabIndex = 18;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label1.Location = new System.Drawing.Point(17, 13);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(87, 17);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Add supplier";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label3.Location = new System.Drawing.Point(17, 54);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(88, 15);
-            this.label3.TabIndex = 1;
-            this.label3.Text = "Supplier name";
-            // 
-            // txtSupplier
-            // 
-            this.txtSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.txtSupplier.Location = new System.Drawing.Point(20, 72);
-            this.txtSupplier.Multiline = true;
-            this.txtSupplier.Name = "txtSupplier";
-            this.txtSupplier.Size = new System.Drawing.Size(174, 34);
-            this.txtSupplier.TabIndex = 2;
-            // 
-            // txtContactPerson
-            // 
-            this.txtContactPerson.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.txtContactPerson.Location = new System.Drawing.Point(20, 138);
-            this.txtContactPerson.Multiline = true;
-            this.txtContactPerson.Name = "txtContactPerson";
-            this.txtContactPerson.Size = new System.Drawing.Size(174, 34);
-            this.txtContactPerson.TabIndex = 4;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label4.Location = new System.Drawing.Point(17, 120);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(89, 15);
-            this.label4.TabIndex = 3;
-            this.label4.Text = "Contact person";
-            // 
-            // txtContactNumber
-            // 
-            this.txtContactNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.txtContactNumber.Location = new System.Drawing.Point(20, 201);
-            this.txtContactNumber.Multiline = true;
-            this.txtContactNumber.Name = "txtContactNumber";
-            this.txtContactNumber.Size = new System.Drawing.Size(174, 34);
-            this.txtContactNumber.TabIndex = 6;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label5.Location = new System.Drawing.Point(17, 183);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(94, 15);
-            this.label5.TabIndex = 5;
-            this.label5.Text = "Contact number";
-            // 
-            // txtAddress
-            // 
-            this.txtAddress.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.txtAddress.Location = new System.Drawing.Point(20, 261);
-            this.txtAddress.Multiline = true;
-            this.txtAddress.Name = "txtAddress";
-            this.txtAddress.Size = new System.Drawing.Size(174, 34);
-            this.txtAddress.TabIndex = 8;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label6.Location = new System.Drawing.Point(17, 243);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(51, 15);
-            this.label6.TabIndex = 7;
-            this.label6.Text = "Address";
-            // 
-            // txtEmailAddress
-            // 
-            this.txtEmailAddress.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.txtEmailAddress.Location = new System.Drawing.Point(20, 324);
-            this.txtEmailAddress.Multiline = true;
-            this.txtEmailAddress.Name = "txtEmailAddress";
-            this.txtEmailAddress.Size = new System.Drawing.Size(174, 34);
-            this.txtEmailAddress.TabIndex = 10;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label7.Location = new System.Drawing.Point(17, 306);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(86, 15);
-            this.label7.TabIndex = 9;
-            this.label7.Text = "Email address";
-            // 
-            // btnSave
-            // 
-            this.btnSave.BackColor = System.Drawing.Color.Chocolate;
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(99, 385);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(95, 30);
-            this.btnSave.TabIndex = 24;
-            this.btnSave.Text = "Save";
-            this.btnSave.UseVisualStyleBackColor = false;
-            // 
-            // btnViewDetails
-            // 
-            this.btnViewDetails.BackColor = System.Drawing.Color.White;
-            this.btnViewDetails.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnViewDetails.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnViewDetails.ForeColor = System.Drawing.Color.Chocolate;
-            this.btnViewDetails.Location = new System.Drawing.Point(18, 145);
-            this.btnViewDetails.Name = "btnViewDetails";
-            this.btnViewDetails.Size = new System.Drawing.Size(144, 34);
-            this.btnViewDetails.TabIndex = 24;
-            this.btnViewDetails.Text = "View Details";
-            this.btnViewDetails.UseVisualStyleBackColor = false;
-            // 
-            // btnEditSupplier
-            // 
-            this.btnEditSupplier.BackColor = System.Drawing.Color.White;
-            this.btnEditSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEditSupplier.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnEditSupplier.ForeColor = System.Drawing.Color.Chocolate;
-            this.btnEditSupplier.Location = new System.Drawing.Point(168, 145);
-            this.btnEditSupplier.Name = "btnEditSupplier";
-            this.btnEditSupplier.Size = new System.Drawing.Size(144, 34);
-            this.btnEditSupplier.TabIndex = 25;
-            this.btnEditSupplier.Text = "Edit Supplier";
-            this.btnEditSupplier.UseVisualStyleBackColor = false;
-            this.btnEditSupplier.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // ucSupplier
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(223)))));
-            this.Controls.Add(this.btnEditSupplier);
-            this.Controls.Add(this.btnViewDetails);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.btnSearch);
-            this.Controls.Add(this.txtSearch);
-            this.Controls.Add(this.panel3);
+            this.viewport.SuspendLayout();
+            this.surface.SuspendLayout();
+            this.header.SuspendLayout();
+            this.searchBox.SuspendLayout();
+            this.supplierFilterBox.SuspendLayout();
+            this.suppliersCard.SuspendLayout();
+            this.orderFilterBox.SuspendLayout();
+            this.ordersCard.SuspendLayout();
+            this.viewport.TabIndex = 0;
+            this.viewport.Location = new Point(0, 0);
+            this.viewport.Size = new Size(1214, 850);
+            this.viewport.BackColor = UiTheme.MainBackground;
+            this.viewport.Name = "viewport";
+            this.viewport.Dock = DockStyle.Fill;
+            this.viewport.AutoScroll = true;
+            this.viewport.ClientSizeChanged += new System.EventHandler(this.ResizeSurface);
+            this.surface.TabIndex = 0;
+            this.surface.Location = new Point(0, 0);
+            this.surface.Size = new Size(1214, 680);
+            this.surface.BackColor = UiTheme.MainBackground;
+            this.surface.Name = "surface";
+            this.header.TabIndex = 0;
+            this.header.Location = new Point(0, 0);
+            this.header.Size = new Size(1214, 72);
+            this.header.BackColor = Color.White;
+            this.header.Name = "header";
+            this.header.Dock = DockStyle.Top;
+            this.breadcrumb.TabIndex = 0;
+            this.breadcrumb.Location = new Point(28, 0);
+            this.breadcrumb.Size = new Size(400, 72);
+            this.breadcrumb.Text = "UMVC Canteen  /  Suppliers";
+            this.breadcrumb.Font = new Font("Segoe UI", 10F);
+            this.breadcrumb.ForeColor = UiTheme.PrimaryDark;
+            this.breadcrumb.Name = "breadcrumb";
+            this.breadcrumb.TextAlign = ContentAlignment.MiddleLeft;
+            this.heading.TabIndex = 1;
+            this.heading.Location = new Point(28, 100);
+            this.heading.Size = new Size(600, 49);
+            this.heading.Text = "Suppliers and purchase orders";
+            this.heading.Font = new Font("Segoe UI", 27F, FontStyle.Bold);
+            this.heading.ForeColor = UiTheme.PrimaryDark;
+            this.heading.Name = "heading";
+            this.subtitle.TabIndex = 2;
+            this.subtitle.Location = new Point(28, 149);
+            this.subtitle.Size = new Size(590, 26);
+            this.subtitle.Text = "Manage supplier contacts and track orders awaiting delivery.";
+            this.subtitle.Font = new Font("Segoe UI", 10.5F);
+            this.subtitle.ForeColor = UiTheme.MutedBrown;
+            this.subtitle.Name = "subtitle";
+            this.addSupplier.TabIndex = 3;
+            this.addSupplier.Location = new Point(870, 115);
+            this.addSupplier.Size = new Size(132, 42);
+            this.addSupplier.Text = "+ Add supplier";
+            this.addSupplier.Font = new Font("Segoe UI", 10F);
+            this.addSupplier.FlatStyle = FlatStyle.Flat;
+            this.addSupplier.ForeColor = UiTheme.PrimaryDark;
+            this.addSupplier.BackColor = Color.White;
+            this.addSupplier.UseVisualStyleBackColor = false;
+            this.addSupplier.Cursor = Cursors.Hand;
+            this.addSupplier.Name = "addSupplier";
+            this.addSupplier.FlatAppearance.BorderSize = 1;
+            this.addSupplier.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.roundedCorners.SetCornerRadius(this.addSupplier, 8);
+            this.addSupplier.Click += new System.EventHandler(this.OpenAddSupplier);
+            this.addSupplier.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.createOrder.TabIndex = 4;
+            this.createOrder.Location = new Point(1012, 115);
+            this.createOrder.Size = new Size(174, 42);
+            this.createOrder.Text = "+ Create purchase order";
+            this.createOrder.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            this.createOrder.FlatStyle = FlatStyle.Flat;
+            this.createOrder.ForeColor = UiTheme.PrimaryDark;
+            this.createOrder.BackColor = UiTheme.PrimaryYellow;
+            this.createOrder.UseVisualStyleBackColor = false;
+            this.createOrder.UseCompatibleTextRendering = true;
+            this.createOrder.Cursor = Cursors.Hand;
+            this.createOrder.Name = "createOrder";
+            this.createOrder.FlatAppearance.BorderSize = 0;
+            this.createOrder.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.roundedCorners.SetCornerRadius(this.createOrder, 8);
+            this.createOrder.Click += new System.EventHandler(this.OpenPurchaseOrder);
+            this.createOrder.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.searchBox.TabIndex = 5;
+            this.searchBox.Location = new Point(28, 191);
+            this.searchBox.Size = new Size(380, 42);
+            this.searchBox.BackColor = Color.White;
+            this.searchBox.Name = "searchBox";
+            this.roundedCorners.SetCornerRadius(this.searchBox, 8);
+            this.search.TabIndex = 0;
+            this.search.Location = new Point(12, 10);
+            this.search.Size = new Size(356, 22);
+            this.search.AccessibleName = "Search suppliers by name or email";
+            this.search.BorderStyle = BorderStyle.None;
+            this.search.Font = new Font("Segoe UI", 11F);
+            this.search.BackColor = Color.White;
+            this.search.ForeColor = UiTheme.PrimaryDark;
+            this.search.Multiline = false;
+            this.search.Name = "search";
+            this.search.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.supplierFilterBox.TabIndex = 6;
+            this.supplierFilterBox.Location = new Point(1062, 191);
+            this.supplierFilterBox.Size = new Size(124, 42);
+            this.supplierFilterBox.BackColor = Color.White;
+            this.supplierFilterBox.Name = "supplierFilterBox";
+            this.roundedCorners.SetCornerRadius(this.supplierFilterBox, 8);
+            this.supplierFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.supplierFilter.TabIndex = 0;
+            this.supplierFilter.Location = new Point(8, 8);
+            this.supplierFilter.Size = new Size(108, 30);
+            this.supplierFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.supplierFilter.FlatStyle = FlatStyle.Flat;
+            this.supplierFilter.Font = new Font("Segoe UI", 10F);
+            this.supplierFilter.ForeColor = UiTheme.PrimaryDark;
+            this.supplierFilter.BackColor = Color.White;
+            this.supplierFilter.AccessibleName = "Supplier filter";
+            this.supplierFilter.Name = "supplierFilter";
+            this.supplierFilter.Items.AddRange(new object[] { "All suppliers" });
+            this.suppliersCard.TabIndex = 7;
+            this.suppliersCard.Location = new Point(28, 251);
+            this.suppliersCard.Size = new Size(1158, 162);
+            this.suppliersCard.BackColor = UiTheme.MainBackground;
+            this.suppliersCard.Name = "suppliersCard";
+            this.roundedCorners.SetCornerRadius(this.suppliersCard, 12);
+            this.suppliersCard.Padding = new Padding(1);
+            this.suppliers.TabIndex = 0;
+            this.suppliers.Dock = DockStyle.Fill;
+            this.suppliers.BorderStyle = BorderStyle.None;
+            this.suppliers.BackgroundColor = Color.White;
+            this.suppliers.AllowUserToAddRows = false;
+            this.suppliers.AllowUserToDeleteRows = false;
+            this.suppliers.AllowUserToResizeRows = false;
+            this.suppliers.AllowUserToResizeColumns = false;
+            this.suppliers.AutoGenerateColumns = false;
+            this.suppliers.ReadOnly = true;
+            this.suppliers.MultiSelect = false;
+            this.suppliers.RowHeadersVisible = false;
+            this.suppliers.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            this.suppliers.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            this.suppliers.EnableHeadersVisualStyles = false;
+            this.suppliers.GridColor = UiTheme.InputBorder;
+            this.suppliers.ColumnHeadersHeight = 36;
+            this.suppliers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.suppliers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.suppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.suppliers.Name = "suppliers";
+            DataGridViewCellStyle suppliersHeaderStyle = new DataGridViewCellStyle();
+            suppliersHeaderStyle.BackColor = Color.FromArgb(239, 235, 228);
+            suppliersHeaderStyle.ForeColor = UiTheme.MutedBrown;
+            suppliersHeaderStyle.Font = new Font("Segoe UI", 9F);
+            suppliersHeaderStyle.Padding = new Padding(12, 0, 0, 0);
+            this.suppliers.ColumnHeadersDefaultCellStyle = suppliersHeaderStyle;
+            DataGridViewCellStyle suppliersCellStyle = new DataGridViewCellStyle();
+            suppliersCellStyle.BackColor = Color.White;
+            suppliersCellStyle.ForeColor = UiTheme.PrimaryDark;
+            suppliersCellStyle.Font = new Font("Segoe UI", 10F);
+            suppliersCellStyle.Padding = new Padding(12, 0, 0, 0);
+            suppliersCellStyle.SelectionBackColor = Color.FromArgb(255, 244, 208);
+            suppliersCellStyle.SelectionForeColor = UiTheme.PrimaryDark;
+            this.suppliers.DefaultCellStyle = suppliersCellStyle;
+            this.suppliers.RowTemplate.Height = 42;
+            this.roundedCorners.SetCornerRadius(this.suppliers, 12);
+            this.suppliersSupplier.HeaderText = "Supplier";
+            this.suppliersSupplier.FillWeight = 18F;
+            this.suppliersSupplier.MinimumWidth = 48;
+            this.suppliersSupplier.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.suppliersSupplier.Name = "suppliersSupplier";
+            this.suppliersContact.HeaderText = "Contact";
+            this.suppliersContact.FillWeight = 14F;
+            this.suppliersContact.MinimumWidth = 48;
+            this.suppliersContact.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.suppliersContact.Name = "suppliersContact";
+            this.suppliersAddress.HeaderText = "Address";
+            this.suppliersAddress.FillWeight = 22F;
+            this.suppliersAddress.MinimumWidth = 48;
+            this.suppliersAddress.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.suppliersAddress.Name = "suppliersAddress";
+            this.suppliersEmail.HeaderText = "Email";
+            this.suppliersEmail.FillWeight = 25F;
+            this.suppliersEmail.MinimumWidth = 48;
+            this.suppliersEmail.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.suppliersEmail.Name = "suppliersEmail";
+            this.suppliersPhone.HeaderText = "Phone";
+            this.suppliersPhone.FillWeight = 21F;
+            this.suppliersPhone.MinimumWidth = 48;
+            this.suppliersPhone.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.suppliersPhone.Name = "suppliersPhone";
+            this.suppliers.Columns.AddRange(new DataGridViewColumn[] { this.suppliersSupplier, this.suppliersContact, this.suppliersAddress, this.suppliersEmail, this.suppliersPhone });
+            this.suppliersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.ordersHeading.TabIndex = 8;
+            this.ordersHeading.Location = new Point(28, 430);
+            this.ordersHeading.Size = new Size(340, 40);
+            this.ordersHeading.Text = "Purchase orders";
+            this.ordersHeading.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+            this.ordersHeading.ForeColor = UiTheme.PrimaryDark;
+            this.ordersHeading.Name = "ordersHeading";
+            this.ordersHeading.TextAlign = ContentAlignment.MiddleLeft;
+            this.orderFilterBox.TabIndex = 9;
+            this.orderFilterBox.Location = new Point(1062, 432);
+            this.orderFilterBox.Size = new Size(124, 42);
+            this.orderFilterBox.BackColor = Color.White;
+            this.orderFilterBox.Name = "orderFilterBox";
+            this.roundedCorners.SetCornerRadius(this.orderFilterBox, 8);
+            this.orderFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.orderFilter.TabIndex = 0;
+            this.orderFilter.Location = new Point(8, 8);
+            this.orderFilter.Size = new Size(108, 30);
+            this.orderFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.orderFilter.FlatStyle = FlatStyle.Flat;
+            this.orderFilter.Font = new Font("Segoe UI", 10F);
+            this.orderFilter.ForeColor = UiTheme.PrimaryDark;
+            this.orderFilter.BackColor = Color.White;
+            this.orderFilter.AccessibleName = "Purchase order status filter";
+            this.orderFilter.Name = "orderFilter";
+            this.orderFilter.Items.AddRange(new object[] { "All statuses", "Awaiting confirmation", "Ordered", "Received" });
+            this.orderFilter.DropDownWidth = 190;
+            this.ordersCard.TabIndex = 10;
+            this.ordersCard.Location = new Point(28, 492);
+            this.ordersCard.Size = new Size(1158, 162);
+            this.ordersCard.BackColor = UiTheme.MainBackground;
+            this.ordersCard.Name = "ordersCard";
+            this.roundedCorners.SetCornerRadius(this.ordersCard, 12);
+            this.ordersCard.Padding = new Padding(1);
+            this.orders.TabIndex = 0;
+            this.orders.Dock = DockStyle.Fill;
+            this.orders.BorderStyle = BorderStyle.None;
+            this.orders.BackgroundColor = Color.White;
+            this.orders.AllowUserToAddRows = false;
+            this.orders.AllowUserToDeleteRows = false;
+            this.orders.AllowUserToResizeRows = false;
+            this.orders.AllowUserToResizeColumns = false;
+            this.orders.AutoGenerateColumns = false;
+            this.orders.ReadOnly = true;
+            this.orders.MultiSelect = false;
+            this.orders.RowHeadersVisible = false;
+            this.orders.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            this.orders.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            this.orders.EnableHeadersVisualStyles = false;
+            this.orders.GridColor = UiTheme.InputBorder;
+            this.orders.ColumnHeadersHeight = 36;
+            this.orders.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.orders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.orders.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.orders.Name = "orders";
+            DataGridViewCellStyle ordersHeaderStyle = new DataGridViewCellStyle();
+            ordersHeaderStyle.BackColor = Color.FromArgb(239, 235, 228);
+            ordersHeaderStyle.ForeColor = UiTheme.MutedBrown;
+            ordersHeaderStyle.Font = new Font("Segoe UI", 9F);
+            ordersHeaderStyle.Padding = new Padding(12, 0, 0, 0);
+            this.orders.ColumnHeadersDefaultCellStyle = ordersHeaderStyle;
+            DataGridViewCellStyle ordersCellStyle = new DataGridViewCellStyle();
+            ordersCellStyle.BackColor = Color.White;
+            ordersCellStyle.ForeColor = UiTheme.PrimaryDark;
+            ordersCellStyle.Font = new Font("Segoe UI", 10F);
+            ordersCellStyle.Padding = new Padding(12, 0, 0, 0);
+            ordersCellStyle.SelectionBackColor = Color.FromArgb(255, 244, 208);
+            ordersCellStyle.SelectionForeColor = UiTheme.PrimaryDark;
+            this.orders.DefaultCellStyle = ordersCellStyle;
+            this.orders.RowTemplate.Height = 42;
+            this.roundedCorners.SetCornerRadius(this.orders, 12);
+            this.ordersOrder.HeaderText = "Order";
+            this.ordersOrder.FillWeight = 12F;
+            this.ordersOrder.MinimumWidth = 48;
+            this.ordersOrder.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.ordersOrder.Name = "ordersOrder";
+            this.ordersSupplier.HeaderText = "Supplier";
+            this.ordersSupplier.FillWeight = 20F;
+            this.ordersSupplier.MinimumWidth = 48;
+            this.ordersSupplier.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.ordersSupplier.Name = "ordersSupplier";
+            this.ordersCreated.HeaderText = "Created";
+            this.ordersCreated.FillWeight = 17F;
+            this.ordersCreated.MinimumWidth = 48;
+            this.ordersCreated.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.ordersCreated.Name = "ordersCreated";
+            this.ordersExpected.HeaderText = "Expected";
+            this.ordersExpected.FillWeight = 13F;
+            this.ordersExpected.MinimumWidth = 48;
+            this.ordersExpected.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.ordersExpected.Name = "ordersExpected";
+            this.ordersStatus.HeaderText = "Status";
+            this.ordersStatus.FillWeight = 22F;
+            this.ordersStatus.MinimumWidth = 48;
+            this.ordersStatus.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.ordersStatus.Name = "ordersStatus";
+            this.ordersTotal.HeaderText = "Total";
+            this.ordersTotal.FillWeight = 16F;
+            this.ordersTotal.MinimumWidth = 48;
+            this.ordersTotal.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.ordersTotal.Name = "ordersTotal";
+            this.orders.Columns.AddRange(new DataGridViewColumn[] { this.ordersOrder, this.ordersSupplier, this.ordersCreated, this.ordersExpected, this.ordersStatus, this.ordersTotal });
+            this.ordersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.Controls.Add(this.viewport);
+            this.viewport.Controls.Add(this.surface);
+            this.surface.Controls.Add(this.header);
+            this.surface.Controls.Add(this.heading);
+            this.surface.Controls.Add(this.subtitle);
+            this.surface.Controls.Add(this.addSupplier);
+            this.surface.Controls.Add(this.createOrder);
+            this.surface.Controls.Add(this.searchBox);
+            this.surface.Controls.Add(this.supplierFilterBox);
+            this.surface.Controls.Add(this.suppliersCard);
+            this.surface.Controls.Add(this.ordersHeading);
+            this.surface.Controls.Add(this.orderFilterBox);
+            this.surface.Controls.Add(this.ordersCard);
+            this.header.Controls.Add(this.breadcrumb);
+            this.searchBox.Controls.Add(this.search);
+            this.supplierFilterBox.Controls.Add(this.supplierFilter);
+            this.suppliersCard.Controls.Add(this.suppliers);
+            this.orderFilterBox.Controls.Add(this.orderFilter);
+            this.ordersCard.Controls.Add(this.orders);
+            this.AutoScaleDimensions = new SizeF(96F, 96F);
+            this.AutoScaleMode = AutoScaleMode.Dpi;
+            this.BackColor = UiTheme.MainBackground;
+            this.ForeColor = UiTheme.PrimaryDark;
+            this.Font = new Font("Segoe UI", 10F);
             this.Name = "ucSupplier";
-            this.Size = new System.Drawing.Size(749, 789);
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.Size = new Size(1214, 890);
+            ((ISupportInitialize)this.suppliers).EndInit();
+            ((ISupportInitialize)this.orders).EndInit();
+            this.ordersCard.ResumeLayout(false);
+            this.orderFilterBox.ResumeLayout(false);
+            this.suppliersCard.ResumeLayout(false);
+            this.supplierFilterBox.ResumeLayout(false);
+            this.searchBox.ResumeLayout(false);
+            this.header.ResumeLayout(false);
+            this.surface.ResumeLayout(false);
+            this.viewport.ResumeLayout(false);
             this.ResumeLayout(false);
-            this.PerformLayout();
-
         }
-
-        #endregion
-
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Button btnSearch;
-        private System.Windows.Forms.TextBox txtSearch;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvPrice;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvStatus;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.TextBox txtEmailAddress;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox txtAddress;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.TextBox txtContactNumber;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox txtContactPerson;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtSupplier;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button btnViewDetails;
-        private System.Windows.Forms.Button btnEditSupplier;
     }
 }

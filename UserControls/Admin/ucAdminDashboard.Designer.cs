@@ -1,528 +1,599 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class ucAdminDashboard
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
+        private UMVC_Canteen_InventorySystem.Utilities.RoundedCorners roundedCorners;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
+            if (disposing && components != null)
                 components.Dispose();
-            }
             base.Dispose(disposing);
         }
 
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.panel4 = new System.Windows.Forms.Panel();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.label10 = new System.Windows.Forms.Label();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.label11 = new System.Windows.Forms.Label();
-            this.dgvProducts = new System.Windows.Forms.DataGridView();
-            this.dgvProduct = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.panel8 = new System.Windows.Forms.Panel();
-            this.label12 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.panel9 = new System.Windows.Forms.Panel();
-            this.label13 = new System.Windows.Forms.Label();
+            this.components = new System.ComponentModel.Container();
+            this.roundedCorners = new UMVC_Canteen_InventorySystem.Utilities.RoundedCorners(this.components);
+            this.btnCreateUser = new System.Windows.Forms.Button();
+            this.netSalesCard = new System.Windows.Forms.Panel();
+            this.netSalesTitle = new System.Windows.Forms.Label();
+            this.netSalesValue = new System.Windows.Forms.Label();
+            this.completedSalesCard = new System.Windows.Forms.Panel();
+            this.completedSalesTitle = new System.Windows.Forms.Label();
+            this.completedSalesValue = new System.Windows.Forms.Label();
+            this.productStockCard = new System.Windows.Forms.Panel();
+            this.productStockTitle = new System.Windows.Forms.Label();
+            this.productStockValue = new System.Windows.Forms.Label();
+            this.pendingPurchasesCard = new System.Windows.Forms.Panel();
+            this.pendingPurchasesTitle = new System.Windows.Forms.Label();
+            this.pendingPurchasesValue = new System.Windows.Forms.Label();
             this.btnAddProduct = new System.Windows.Forms.Button();
-            this.btnStockin = new System.Windows.Forms.Button();
-            this.btnPurchaseOrder = new System.Windows.Forms.Button();
-            this.btnReviewStatus = new System.Windows.Forms.Button();
-            this.panel3.SuspendLayout();
-            this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
-            this.panel4.SuspendLayout();
-            this.panel5.SuspendLayout();
-            this.panel6.SuspendLayout();
-            this.panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
-            this.panel8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.panel9.SuspendLayout();
+            this.btnStockIn = new System.Windows.Forms.Button();
+            this.btnNewOrder = new System.Windows.Forms.Button();
+            this.btnReports = new System.Windows.Forms.Button();
+            this.hourlySalesPanel = new System.Windows.Forms.Panel();
+            this.hourlySalesHeading = new System.Windows.Forms.Label();
+            this.chartMeasure = new System.Windows.Forms.Label();
+            this.pendingOrdersPanel = new System.Windows.Forms.Panel();
+            this.pendingOrdersHeading = new System.Windows.Forms.Label();
+            this.orderDivider = new System.Windows.Forms.Panel();
+            this.btnViewOrders = new System.Windows.Forms.Button();
+            this.lowStockPanel = new System.Windows.Forms.Panel();
+            this.lowStockTitle = new System.Windows.Forms.Label();
+            this.btnCreateOrder = new System.Windows.Forms.Button();
+            this.header = new System.Windows.Forms.Panel();
+            this.breadcrumb = new System.Windows.Forms.Label();
+            this.heading = new System.Windows.Forms.Label();
+            this.subtitle = new System.Windows.Forms.Label();
+            this.metrics = new System.Windows.Forms.TableLayoutPanel();
+            this.quickAccess = new System.Windows.Forms.FlowLayoutPanel();
+            this.quickTitle = new System.Windows.Forms.Label();
+            this.detailRow = new System.Windows.Forms.TableLayoutPanel();
+            this.netSalesCard.SuspendLayout();
+            this.completedSalesCard.SuspendLayout();
+            this.productStockCard.SuspendLayout();
+            this.pendingPurchasesCard.SuspendLayout();
+            this.hourlySalesPanel.SuspendLayout();
+            this.pendingOrdersPanel.SuspendLayout();
+            this.lowStockPanel.SuspendLayout();
+            this.header.SuspendLayout();
+            this.metrics.SuspendLayout();
+            this.quickAccess.SuspendLayout();
+            this.detailRow.SuspendLayout();
             this.SuspendLayout();
             // 
-            // panel3
+            // btnCreateUser
             // 
-            this.panel3.BackColor = System.Drawing.Color.White;
-            this.panel3.Controls.Add(this.label2);
-            this.panel3.Location = new System.Drawing.Point(0, 0);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(751, 55);
-            this.panel3.TabIndex = 14;
+            this.btnCreateUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCreateUser.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(216)))), ((int)(((byte)(95)))));
+            this.roundedCorners.SetCornerRadius(this.btnCreateUser, 9);
+            this.btnCreateUser.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
+            this.btnCreateUser.FlatAppearance.BorderSize = 0;
+            this.btnCreateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCreateUser.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnCreateUser.Location = new System.Drawing.Point(1076, 113);
+            this.btnCreateUser.Name = "btnCreateUser";
+            this.btnCreateUser.Size = new System.Drawing.Size(110, 42);
+            this.btnCreateUser.TabIndex = 3;
+            this.btnCreateUser.Text = "+ Create user";
+            this.btnCreateUser.UseVisualStyleBackColor = false;
             // 
-            // label2
+            // netSalesCard
             // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.White;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(183)))), ((int)(((byte)(105)))));
-            this.label2.Location = new System.Drawing.Point(14, 13);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(111, 24);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Dashboard";
+            this.netSalesCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(244)))), ((int)(((byte)(206)))));
+            this.netSalesCard.Controls.Add(this.netSalesTitle);
+            this.netSalesCard.Controls.Add(this.netSalesValue);
+            this.roundedCorners.SetCornerRadius(this.netSalesCard, 14);
+            this.netSalesCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.netSalesCard.Location = new System.Drawing.Point(0, 0);
+            this.netSalesCard.Margin = new System.Windows.Forms.Padding(0, 0, 7, 0);
+            this.netSalesCard.Name = "netSalesCard";
+            this.netSalesCard.Size = new System.Drawing.Size(282, 96);
+            this.netSalesCard.TabIndex = 0;
             // 
-            // panel1
+            // netSalesTitle
             // 
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(18, 86);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(166, 95);
-            this.panel1.TabIndex = 15;
+            this.netSalesTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.netSalesTitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.netSalesTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
+            this.netSalesTitle.Location = new System.Drawing.Point(16, 12);
+            this.netSalesTitle.Name = "netSalesTitle";
+            this.netSalesTitle.Size = new System.Drawing.Size(250, 28);
+            this.netSalesTitle.TabIndex = 0;
+            this.netSalesTitle.Text = "Net sales";
+            this.netSalesTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label1
+            // netSalesValue
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(155)))), ((int)(((byte)(155)))));
-            this.label1.Location = new System.Drawing.Point(13, 16);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(112, 17);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Today\'s net sale";
+            this.netSalesValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.netSalesValue.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.netSalesValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.netSalesValue.Location = new System.Drawing.Point(16, 40);
+            this.netSalesValue.Name = "netSalesValue";
+            this.netSalesValue.Size = new System.Drawing.Size(250, 43);
+            this.netSalesValue.TabIndex = 1;
+            this.netSalesValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label3
+            // completedSalesCard
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(155)))), ((int)(((byte)(155)))));
-            this.label3.Location = new System.Drawing.Point(13, 62);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(118, 17);
-            this.label3.TabIndex = 1;
-            this.label3.Text = "100 Transactions";
+            this.completedSalesCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.completedSalesCard.Controls.Add(this.completedSalesTitle);
+            this.completedSalesCard.Controls.Add(this.completedSalesValue);
+            this.roundedCorners.SetCornerRadius(this.completedSalesCard, 14);
+            this.completedSalesCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.completedSalesCard.Location = new System.Drawing.Point(296, 0);
+            this.completedSalesCard.Margin = new System.Windows.Forms.Padding(7, 0, 7, 0);
+            this.completedSalesCard.Name = "completedSalesCard";
+            this.completedSalesCard.Size = new System.Drawing.Size(275, 96);
+            this.completedSalesCard.TabIndex = 1;
             // 
-            // panel2
+            // completedSalesTitle
             // 
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.label4);
-            this.panel2.Controls.Add(this.label5);
-            this.panel2.Location = new System.Drawing.Point(201, 86);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(166, 95);
-            this.panel2.TabIndex = 16;
+            this.completedSalesTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.completedSalesTitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.completedSalesTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
+            this.completedSalesTitle.Location = new System.Drawing.Point(16, 12);
+            this.completedSalesTitle.Name = "completedSalesTitle";
+            this.completedSalesTitle.Size = new System.Drawing.Size(243, 28);
+            this.completedSalesTitle.TabIndex = 0;
+            this.completedSalesTitle.Text = "Completed sales";
+            this.completedSalesTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label4
+            // completedSalesValue
             // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(155)))), ((int)(((byte)(155)))));
-            this.label4.Location = new System.Drawing.Point(13, 62);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(96, 17);
-            this.label4.TabIndex = 1;
-            this.label4.Text = "12 Categories";
+            this.completedSalesValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.completedSalesValue.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.completedSalesValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.completedSalesValue.Location = new System.Drawing.Point(16, 40);
+            this.completedSalesValue.Name = "completedSalesValue";
+            this.completedSalesValue.Size = new System.Drawing.Size(243, 43);
+            this.completedSalesValue.TabIndex = 1;
+            this.completedSalesValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label5
+            // productStockCard
             // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(155)))), ((int)(((byte)(155)))));
-            this.label5.Location = new System.Drawing.Point(13, 16);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(100, 17);
-            this.label5.TabIndex = 0;
-            this.label5.Text = "Total Products";
+            this.productStockCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.productStockCard.Controls.Add(this.productStockTitle);
+            this.productStockCard.Controls.Add(this.productStockValue);
+            this.roundedCorners.SetCornerRadius(this.productStockCard, 14);
+            this.productStockCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.productStockCard.Location = new System.Drawing.Point(585, 0);
+            this.productStockCard.Margin = new System.Windows.Forms.Padding(7, 0, 7, 0);
+            this.productStockCard.Name = "productStockCard";
+            this.productStockCard.Size = new System.Drawing.Size(275, 96);
+            this.productStockCard.TabIndex = 2;
             // 
-            // panel4
+            // productStockTitle
             // 
-            this.panel4.BackColor = System.Drawing.Color.White;
-            this.panel4.Controls.Add(this.label6);
-            this.panel4.Controls.Add(this.label7);
-            this.panel4.Location = new System.Drawing.Point(381, 86);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(166, 95);
-            this.panel4.TabIndex = 16;
+            this.productStockTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.productStockTitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.productStockTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
+            this.productStockTitle.Location = new System.Drawing.Point(16, 12);
+            this.productStockTitle.Name = "productStockTitle";
+            this.productStockTitle.Size = new System.Drawing.Size(243, 28);
+            this.productStockTitle.TabIndex = 0;
+            this.productStockTitle.Text = "Products in stock";
+            this.productStockTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label6
+            // productStockValue
             // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(155)))), ((int)(((byte)(155)))));
-            this.label6.Location = new System.Drawing.Point(13, 62);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(93, 17);
-            this.label6.TabIndex = 1;
-            this.label6.Text = "3 out of stock";
+            this.productStockValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.productStockValue.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.productStockValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.productStockValue.Location = new System.Drawing.Point(16, 40);
+            this.productStockValue.Name = "productStockValue";
+            this.productStockValue.Size = new System.Drawing.Size(243, 43);
+            this.productStockValue.TabIndex = 1;
+            this.productStockValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label7
+            // pendingPurchasesCard
             // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(155)))), ((int)(((byte)(155)))));
-            this.label7.Location = new System.Drawing.Point(13, 16);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(129, 17);
-            this.label7.TabIndex = 0;
-            this.label7.Text = "Low stock products";
+            this.pendingPurchasesCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.pendingPurchasesCard.Controls.Add(this.pendingPurchasesTitle);
+            this.pendingPurchasesCard.Controls.Add(this.pendingPurchasesValue);
+            this.roundedCorners.SetCornerRadius(this.pendingPurchasesCard, 14);
+            this.pendingPurchasesCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pendingPurchasesCard.Location = new System.Drawing.Point(874, 0);
+            this.pendingPurchasesCard.Margin = new System.Windows.Forms.Padding(7, 0, 0, 0);
+            this.pendingPurchasesCard.Name = "pendingPurchasesCard";
+            this.pendingPurchasesCard.Size = new System.Drawing.Size(284, 96);
+            this.pendingPurchasesCard.TabIndex = 3;
             // 
-            // panel5
+            // pendingPurchasesTitle
             // 
-            this.panel5.BackColor = System.Drawing.Color.White;
-            this.panel5.Controls.Add(this.label8);
-            this.panel5.Controls.Add(this.label9);
-            this.panel5.Location = new System.Drawing.Point(562, 86);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(166, 95);
-            this.panel5.TabIndex = 16;
+            this.pendingPurchasesTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pendingPurchasesTitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.pendingPurchasesTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
+            this.pendingPurchasesTitle.Location = new System.Drawing.Point(16, 12);
+            this.pendingPurchasesTitle.Name = "pendingPurchasesTitle";
+            this.pendingPurchasesTitle.Size = new System.Drawing.Size(252, 28);
+            this.pendingPurchasesTitle.TabIndex = 0;
+            this.pendingPurchasesTitle.Text = "Pending purchase orders";
+            this.pendingPurchasesTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label8
+            // pendingPurchasesValue
             // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(155)))), ((int)(((byte)(155)))));
-            this.label8.Location = new System.Drawing.Point(13, 62);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(105, 17);
-            this.label8.TabIndex = 1;
-            this.label8.Text = "purchase order";
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(155)))), ((int)(((byte)(155)))), ((int)(((byte)(155)))));
-            this.label9.Location = new System.Drawing.Point(13, 16);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(105, 17);
-            this.label9.TabIndex = 0;
-            this.label9.Text = "Pending orders";
-            // 
-            // panel6
-            // 
-            this.panel6.BackColor = System.Drawing.Color.White;
-            this.panel6.Controls.Add(this.label10);
-            this.panel6.Location = new System.Drawing.Point(18, 208);
-            this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(440, 317);
-            this.panel6.TabIndex = 15;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.label10.ForeColor = System.Drawing.Color.Black;
-            this.label10.Location = new System.Drawing.Point(15, 18);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(116, 20);
-            this.label10.TabIndex = 2;
-            this.label10.Text = "Sales Overview";
-            // 
-            // panel7
-            // 
-            this.panel7.BackColor = System.Drawing.Color.White;
-            this.panel7.Controls.Add(this.dgvProducts);
-            this.panel7.Controls.Add(this.label11);
-            this.panel7.Location = new System.Drawing.Point(477, 208);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(251, 317);
-            this.panel7.TabIndex = 16;
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.label11.ForeColor = System.Drawing.Color.Black;
-            this.label11.Location = new System.Drawing.Point(15, 18);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(115, 20);
-            this.label11.TabIndex = 2;
-            this.label11.Text = "Low stock alert";
-            // 
-            // dgvProducts
-            // 
-            this.dgvProducts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvProducts.BackgroundColor = System.Drawing.Color.White;
-            this.dgvProducts.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvProducts.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.dgvProducts.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dgvProducts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvProducts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dgvProduct,
-            this.dgvStock,
-            this.dgvStatus});
-            this.dgvProducts.GridColor = System.Drawing.Color.White;
-            this.dgvProducts.Location = new System.Drawing.Point(19, 51);
-            this.dgvProducts.Name = "dgvProducts";
-            this.dgvProducts.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dgvProducts.RowHeadersVisible = false;
-            this.dgvProducts.Size = new System.Drawing.Size(214, 263);
-            this.dgvProducts.TabIndex = 3;
-            // 
-            // dgvProduct
-            // 
-            this.dgvProduct.DataPropertyName = "ProductName";
-            this.dgvProduct.HeaderText = "Product";
-            this.dgvProduct.Name = "dgvProduct";
-            // 
-            // dgvStock
-            // 
-            this.dgvStock.DataPropertyName = "StockQuantity";
-            this.dgvStock.HeaderText = "Stock";
-            this.dgvStock.Name = "dgvStock";
-            // 
-            // dgvStatus
-            // 
-            this.dgvStatus.DataPropertyName = "StockStatus";
-            this.dgvStatus.HeaderText = "Status";
-            this.dgvStatus.Name = "dgvStatus";
-            // 
-            // panel8
-            // 
-            this.panel8.BackColor = System.Drawing.Color.White;
-            this.panel8.Controls.Add(this.dataGridView1);
-            this.panel8.Controls.Add(this.label12);
-            this.panel8.Location = new System.Drawing.Point(18, 545);
-            this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(440, 223);
-            this.panel8.TabIndex = 16;
-            // 
-            // label12
-            // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.label12.ForeColor = System.Drawing.Color.Black;
-            this.label12.Location = new System.Drawing.Point(15, 18);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(116, 20);
-            this.label12.TabIndex = 2;
-            this.label12.Text = "Pending orders";
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dataGridView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.dataGridView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dataGridViewTextBoxColumn1,
-            this.dgvPrice,
-            this.dataGridViewTextBoxColumn2,
-            this.dataGridViewTextBoxColumn3});
-            this.dataGridView1.GridColor = System.Drawing.Color.White;
-            this.dataGridView1.Location = new System.Drawing.Point(16, 55);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dataGridView1.RowHeadersVisible = false;
-            this.dataGridView1.Size = new System.Drawing.Size(409, 165);
-            this.dataGridView1.TabIndex = 3;
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            this.dataGridViewTextBoxColumn1.DataPropertyName = "ProductName";
-            this.dataGridViewTextBoxColumn1.HeaderText = "Order ID";
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            // 
-            // dgvPrice
-            // 
-            this.dgvPrice.DataPropertyName = "SellingPrice";
-            this.dgvPrice.HeaderText = "Supplier";
-            this.dgvPrice.Name = "dgvPrice";
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            this.dataGridViewTextBoxColumn2.DataPropertyName = "StockQuantity";
-            this.dataGridViewTextBoxColumn2.HeaderText = "Amount";
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            this.dataGridViewTextBoxColumn3.DataPropertyName = "StockStatus";
-            this.dataGridViewTextBoxColumn3.HeaderText = "Status";
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            // 
-            // panel9
-            // 
-            this.panel9.BackColor = System.Drawing.Color.White;
-            this.panel9.Controls.Add(this.btnReviewStatus);
-            this.panel9.Controls.Add(this.btnPurchaseOrder);
-            this.panel9.Controls.Add(this.btnStockin);
-            this.panel9.Controls.Add(this.btnAddProduct);
-            this.panel9.Controls.Add(this.label13);
-            this.panel9.Location = new System.Drawing.Point(477, 545);
-            this.panel9.Name = "panel9";
-            this.panel9.Size = new System.Drawing.Size(251, 223);
-            this.panel9.TabIndex = 16;
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.label13.ForeColor = System.Drawing.Color.Black;
-            this.label13.Location = new System.Drawing.Point(15, 18);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(104, 20);
-            this.label13.TabIndex = 2;
-            this.label13.Text = "Quick actions";
+            this.pendingPurchasesValue.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pendingPurchasesValue.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.pendingPurchasesValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.pendingPurchasesValue.Location = new System.Drawing.Point(16, 40);
+            this.pendingPurchasesValue.Name = "pendingPurchasesValue";
+            this.pendingPurchasesValue.Size = new System.Drawing.Size(252, 43);
+            this.pendingPurchasesValue.TabIndex = 1;
+            this.pendingPurchasesValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnAddProduct
             // 
-            this.btnAddProduct.BackColor = System.Drawing.Color.Chocolate;
-            this.btnAddProduct.FlatAppearance.BorderSize = 0;
+            this.btnAddProduct.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.roundedCorners.SetCornerRadius(this.btnAddProduct, 9);
+            this.btnAddProduct.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.btnAddProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddProduct.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.btnAddProduct.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnAddProduct.Location = new System.Drawing.Point(19, 55);
+            this.btnAddProduct.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnAddProduct.Location = new System.Drawing.Point(129, 0);
+            this.btnAddProduct.Margin = new System.Windows.Forms.Padding(0, 0, 9, 0);
             this.btnAddProduct.Name = "btnAddProduct";
-            this.btnAddProduct.Size = new System.Drawing.Size(108, 44);
-            this.btnAddProduct.TabIndex = 17;
-            this.btnAddProduct.Text = "+ Add Product";
+            this.btnAddProduct.Size = new System.Drawing.Size(120, 43);
+            this.btnAddProduct.TabIndex = 1;
+            this.btnAddProduct.Text = "＋ Add product";
             this.btnAddProduct.UseVisualStyleBackColor = false;
             // 
-            // btnStockin
+            // btnStockIn
             // 
-            this.btnStockin.BackColor = System.Drawing.Color.White;
-            this.btnStockin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnStockin.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.btnStockin.ForeColor = System.Drawing.Color.Chocolate;
-            this.btnStockin.Location = new System.Drawing.Point(133, 55);
-            this.btnStockin.Name = "btnStockin";
-            this.btnStockin.Size = new System.Drawing.Size(100, 44);
-            this.btnStockin.TabIndex = 18;
-            this.btnStockin.Text = "+ Stock in";
-            this.btnStockin.UseVisualStyleBackColor = false;
+            this.btnStockIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.roundedCorners.SetCornerRadius(this.btnStockIn, 9);
+            this.btnStockIn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
+            this.btnStockIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStockIn.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnStockIn.Location = new System.Drawing.Point(258, 0);
+            this.btnStockIn.Margin = new System.Windows.Forms.Padding(0, 0, 9, 0);
+            this.btnStockIn.Name = "btnStockIn";
+            this.btnStockIn.Size = new System.Drawing.Size(140, 43);
+            this.btnStockIn.TabIndex = 2;
+            this.btnStockIn.Text = "↓ Record stock in";
+            this.btnStockIn.UseVisualStyleBackColor = false;
             // 
-            // btnPurchaseOrder
+            // btnNewOrder
             // 
-            this.btnPurchaseOrder.BackColor = System.Drawing.Color.White;
-            this.btnPurchaseOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPurchaseOrder.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.btnPurchaseOrder.ForeColor = System.Drawing.Color.Chocolate;
-            this.btnPurchaseOrder.Location = new System.Drawing.Point(19, 105);
-            this.btnPurchaseOrder.Name = "btnPurchaseOrder";
-            this.btnPurchaseOrder.Size = new System.Drawing.Size(214, 44);
-            this.btnPurchaseOrder.TabIndex = 19;
-            this.btnPurchaseOrder.Text = "+ Purchase order";
-            this.btnPurchaseOrder.UseVisualStyleBackColor = false;
+            this.btnNewOrder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.roundedCorners.SetCornerRadius(this.btnNewOrder, 9);
+            this.btnNewOrder.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
+            this.btnNewOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNewOrder.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnNewOrder.Location = new System.Drawing.Point(407, 0);
+            this.btnNewOrder.Margin = new System.Windows.Forms.Padding(0, 0, 9, 0);
+            this.btnNewOrder.Name = "btnNewOrder";
+            this.btnNewOrder.Size = new System.Drawing.Size(184, 43);
+            this.btnNewOrder.TabIndex = 3;
+            this.btnNewOrder.Text = "＋ Create purchase order";
+            this.btnNewOrder.UseVisualStyleBackColor = false;
             // 
-            // btnReviewStatus
+            // btnReports
             // 
-            this.btnReviewStatus.BackColor = System.Drawing.Color.White;
-            this.btnReviewStatus.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReviewStatus.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.btnReviewStatus.ForeColor = System.Drawing.Color.Chocolate;
-            this.btnReviewStatus.Location = new System.Drawing.Point(19, 155);
-            this.btnReviewStatus.Name = "btnReviewStatus";
-            this.btnReviewStatus.Size = new System.Drawing.Size(214, 44);
-            this.btnReviewStatus.TabIndex = 20;
-            this.btnReviewStatus.Text = "Review Status";
-            this.btnReviewStatus.UseVisualStyleBackColor = false;
+            this.btnReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.roundedCorners.SetCornerRadius(this.btnReports, 9);
+            this.btnReports.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
+            this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReports.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnReports.Location = new System.Drawing.Point(600, 0);
+            this.btnReports.Margin = new System.Windows.Forms.Padding(0, 0, 9, 0);
+            this.btnReports.Name = "btnReports";
+            this.btnReports.Size = new System.Drawing.Size(124, 43);
+            this.btnReports.TabIndex = 4;
+            this.btnReports.Text = "↗ View reports";
+            this.btnReports.UseVisualStyleBackColor = false;
+            // 
+            // hourlySalesPanel
+            // 
+            this.hourlySalesPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.hourlySalesPanel.Controls.Add(this.hourlySalesHeading);
+            this.hourlySalesPanel.Controls.Add(this.chartMeasure);
+            this.roundedCorners.SetCornerRadius(this.hourlySalesPanel, 14);
+            this.hourlySalesPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.hourlySalesPanel.Location = new System.Drawing.Point(0, 0);
+            this.hourlySalesPanel.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.hourlySalesPanel.Name = "hourlySalesPanel";
+            this.hourlySalesPanel.Size = new System.Drawing.Size(686, 246);
+            this.hourlySalesPanel.TabIndex = 0;
+            // 
+            // hourlySalesHeading
+            // 
+            this.hourlySalesHeading.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            this.hourlySalesHeading.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.hourlySalesHeading.Location = new System.Drawing.Point(18, 14);
+            this.hourlySalesHeading.Name = "hourlySalesHeading";
+            this.hourlySalesHeading.Size = new System.Drawing.Size(240, 34);
+            this.hourlySalesHeading.TabIndex = 0;
+            this.hourlySalesHeading.Text = "Sales by hour";
+            this.hourlySalesHeading.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // chartMeasure
+            // 
+            this.chartMeasure.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.chartMeasure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(240)))));
+            this.roundedCorners.SetCornerRadius(this.chartMeasure, 7);
+            this.chartMeasure.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.chartMeasure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
+            this.chartMeasure.Location = new System.Drawing.Point(594, 20);
+            this.chartMeasure.Name = "chartMeasure";
+            this.chartMeasure.Size = new System.Drawing.Size(74, 22);
+            this.chartMeasure.TabIndex = 1;
+            this.chartMeasure.Text = "NET SALES";
+            this.chartMeasure.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // pendingOrdersPanel
+            // 
+            this.pendingOrdersPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.pendingOrdersPanel.Controls.Add(this.pendingOrdersHeading);
+            this.pendingOrdersPanel.Controls.Add(this.orderDivider);
+            this.pendingOrdersPanel.Controls.Add(this.btnViewOrders);
+            this.roundedCorners.SetCornerRadius(this.pendingOrdersPanel, 14);
+            this.pendingOrdersPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pendingOrdersPanel.Location = new System.Drawing.Point(702, 0);
+            this.pendingOrdersPanel.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.pendingOrdersPanel.Name = "pendingOrdersPanel";
+            this.pendingOrdersPanel.Size = new System.Drawing.Size(456, 246);
+            this.pendingOrdersPanel.TabIndex = 1;
+            // 
+            // pendingOrdersHeading
+            // 
+            this.pendingOrdersHeading.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            this.pendingOrdersHeading.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.pendingOrdersHeading.Location = new System.Drawing.Point(18, 14);
+            this.pendingOrdersHeading.Name = "pendingOrdersHeading";
+            this.pendingOrdersHeading.Size = new System.Drawing.Size(240, 34);
+            this.pendingOrdersHeading.TabIndex = 0;
+            this.pendingOrdersHeading.Text = "Pending orders";
+            this.pendingOrdersHeading.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // orderDivider
+            // 
+            this.orderDivider.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.orderDivider.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
+            this.orderDivider.Location = new System.Drawing.Point(18, 56);
+            this.orderDivider.Name = "orderDivider";
+            this.orderDivider.Size = new System.Drawing.Size(420, 1);
+            this.orderDivider.TabIndex = 1;
+            // 
+            // btnViewOrders
+            // 
+            this.btnViewOrders.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.roundedCorners.SetCornerRadius(this.btnViewOrders, 9);
+            this.btnViewOrders.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
+            this.btnViewOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnViewOrders.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnViewOrders.Location = new System.Drawing.Point(18, 184);
+            this.btnViewOrders.Name = "btnViewOrders";
+            this.btnViewOrders.Size = new System.Drawing.Size(166, 43);
+            this.btnViewOrders.TabIndex = 2;
+            this.btnViewOrders.Text = "View purchase orders";
+            this.btnViewOrders.UseVisualStyleBackColor = false;
+            // 
+            // lowStockPanel
+            // 
+            this.lowStockPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lowStockPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(244)))), ((int)(((byte)(206)))));
+            this.lowStockPanel.Controls.Add(this.lowStockTitle);
+            this.lowStockPanel.Controls.Add(this.btnCreateOrder);
+            this.roundedCorners.SetCornerRadius(this.lowStockPanel, 14);
+            this.lowStockPanel.Location = new System.Drawing.Point(28, 630);
+            this.lowStockPanel.Name = "lowStockPanel";
+            this.lowStockPanel.Size = new System.Drawing.Size(1158, 110);
+            this.lowStockPanel.TabIndex = 7;
+            // 
+            // lowStockTitle
+            // 
+            this.lowStockTitle.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            this.lowStockTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.lowStockTitle.Location = new System.Drawing.Point(16, 12);
+            this.lowStockTitle.Name = "lowStockTitle";
+            this.lowStockTitle.Size = new System.Drawing.Size(330, 34);
+            this.lowStockTitle.TabIndex = 0;
+            this.lowStockTitle.Text = "Low stock alert";
+            this.lowStockTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // btnCreateOrder
+            // 
+            this.btnCreateOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCreateOrder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(216)))), ((int)(((byte)(95)))));
+            this.roundedCorners.SetCornerRadius(this.btnCreateOrder, 9);
+            this.btnCreateOrder.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
+            this.btnCreateOrder.FlatAppearance.BorderSize = 0;
+            this.btnCreateOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCreateOrder.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnCreateOrder.Location = new System.Drawing.Point(976, 52);
+            this.btnCreateOrder.Name = "btnCreateOrder";
+            this.btnCreateOrder.Size = new System.Drawing.Size(166, 42);
+            this.btnCreateOrder.TabIndex = 1;
+            this.btnCreateOrder.Text = "Create purchase order";
+            this.btnCreateOrder.UseVisualStyleBackColor = false;
+            // 
+            // header
+            // 
+            this.header.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.header.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.header.Controls.Add(this.breadcrumb);
+            this.header.Location = new System.Drawing.Point(0, 0);
+            this.header.Name = "header";
+            this.header.Size = new System.Drawing.Size(1214, 72);
+            this.header.TabIndex = 0;
+            // 
+            // breadcrumb
+            // 
+            this.breadcrumb.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.breadcrumb.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.breadcrumb.Location = new System.Drawing.Point(28, 0);
+            this.breadcrumb.Name = "breadcrumb";
+            this.breadcrumb.Size = new System.Drawing.Size(300, 72);
+            this.breadcrumb.TabIndex = 0;
+            this.breadcrumb.Text = "UMVC Canteen   /   Dashboard";
+            this.breadcrumb.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // heading
+            // 
+            this.heading.Font = new System.Drawing.Font("Microsoft Sans Serif", 27F, System.Drawing.FontStyle.Bold);
+            this.heading.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.heading.Location = new System.Drawing.Point(28, 96);
+            this.heading.Name = "heading";
+            this.heading.Size = new System.Drawing.Size(490, 52);
+            this.heading.TabIndex = 1;
+            this.heading.Text = "Admin dashboard";
+            this.heading.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // subtitle
+            // 
+            this.subtitle.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.subtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
+            this.subtitle.Location = new System.Drawing.Point(28, 147);
+            this.subtitle.Name = "subtitle";
+            this.subtitle.Size = new System.Drawing.Size(450, 28);
+            this.subtitle.TabIndex = 2;
+            this.subtitle.Text = "Today’s activity across the store";
+            this.subtitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // metrics
+            // 
+            this.metrics.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.metrics.ColumnCount = 4;
+            this.metrics.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.metrics.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.metrics.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.metrics.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.metrics.Controls.Add(this.netSalesCard, 0, 0);
+            this.metrics.Controls.Add(this.completedSalesCard, 1, 0);
+            this.metrics.Controls.Add(this.productStockCard, 2, 0);
+            this.metrics.Controls.Add(this.pendingPurchasesCard, 3, 0);
+            this.metrics.Location = new System.Drawing.Point(28, 188);
+            this.metrics.Margin = new System.Windows.Forms.Padding(0);
+            this.metrics.Name = "metrics";
+            this.metrics.RowCount = 1;
+            this.metrics.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.metrics.Size = new System.Drawing.Size(1158, 96);
+            this.metrics.TabIndex = 4;
+            // 
+            // quickAccess
+            // 
+            this.quickAccess.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.quickAccess.Controls.Add(this.quickTitle);
+            this.quickAccess.Controls.Add(this.btnAddProduct);
+            this.quickAccess.Controls.Add(this.btnStockIn);
+            this.quickAccess.Controls.Add(this.btnNewOrder);
+            this.quickAccess.Controls.Add(this.btnReports);
+            this.quickAccess.Location = new System.Drawing.Point(28, 302);
+            this.quickAccess.Name = "quickAccess";
+            this.quickAccess.Size = new System.Drawing.Size(1158, 48);
+            this.quickAccess.TabIndex = 5;
+            this.quickAccess.WrapContents = false;
+            // 
+            // quickTitle
+            // 
+            this.quickTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.quickTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
+            this.quickTitle.Location = new System.Drawing.Point(0, 0);
+            this.quickTitle.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.quickTitle.Name = "quickTitle";
+            this.quickTitle.Size = new System.Drawing.Size(125, 42);
+            this.quickTitle.TabIndex = 0;
+            this.quickTitle.Text = "Quick access";
+            this.quickTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // detailRow
+            // 
+            this.detailRow.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.detailRow.ColumnCount = 2;
+            this.detailRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
+            this.detailRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.detailRow.Controls.Add(this.hourlySalesPanel, 0, 0);
+            this.detailRow.Controls.Add(this.pendingOrdersPanel, 1, 0);
+            this.detailRow.Location = new System.Drawing.Point(28, 365);
+            this.detailRow.Margin = new System.Windows.Forms.Padding(0);
+            this.detailRow.Name = "detailRow";
+            this.detailRow.RowCount = 1;
+            this.detailRow.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.detailRow.Size = new System.Drawing.Size(1158, 246);
+            this.detailRow.TabIndex = 6;
             // 
             // ucAdminDashboard
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(223)))));
-            this.Controls.Add(this.panel9);
-            this.Controls.Add(this.panel8);
-            this.Controls.Add(this.panel7);
-            this.Controls.Add(this.panel6);
-            this.Controls.Add(this.panel5);
-            this.Controls.Add(this.panel4);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.panel3);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
+            this.AutoScroll = true;
+            this.AutoScrollMinSize = new System.Drawing.Size(760, 760);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(240)))));
+            this.Controls.Add(this.header);
+            this.Controls.Add(this.heading);
+            this.Controls.Add(this.subtitle);
+            this.Controls.Add(this.btnCreateUser);
+            this.Controls.Add(this.metrics);
+            this.Controls.Add(this.quickAccess);
+            this.Controls.Add(this.detailRow);
+            this.Controls.Add(this.lowStockPanel);
+            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
             this.Name = "ucAdminDashboard";
-            this.Size = new System.Drawing.Size(749, 789);
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
-            this.panel4.ResumeLayout(false);
-            this.panel4.PerformLayout();
-            this.panel5.ResumeLayout(false);
-            this.panel5.PerformLayout();
-            this.panel6.ResumeLayout(false);
-            this.panel6.PerformLayout();
-            this.panel7.ResumeLayout(false);
-            this.panel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).EndInit();
-            this.panel8.ResumeLayout(false);
-            this.panel8.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.panel9.ResumeLayout(false);
-            this.panel9.PerformLayout();
+            this.Size = new System.Drawing.Size(1214, 960);
+            this.netSalesCard.ResumeLayout(false);
+            this.completedSalesCard.ResumeLayout(false);
+            this.productStockCard.ResumeLayout(false);
+            this.pendingPurchasesCard.ResumeLayout(false);
+            this.hourlySalesPanel.ResumeLayout(false);
+            this.pendingOrdersPanel.ResumeLayout(false);
+            this.lowStockPanel.ResumeLayout(false);
+            this.header.ResumeLayout(false);
+            this.metrics.ResumeLayout(false);
+            this.quickAccess.ResumeLayout(false);
+            this.detailRow.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
-        #endregion
-
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Panel panel4;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.DataGridView dgvProducts;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvProduct;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvStock;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvStatus;
-        private System.Windows.Forms.Panel panel8;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvPrice;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
-        private System.Windows.Forms.Panel panel9;
+        private System.Windows.Forms.Panel header;
+        private System.Windows.Forms.Label breadcrumb;
+        private System.Windows.Forms.Label heading;
+        private System.Windows.Forms.Label subtitle;
+        private System.Windows.Forms.Button btnCreateUser;
+        private System.Windows.Forms.TableLayoutPanel metrics;
+        private System.Windows.Forms.Panel netSalesCard;
+        private System.Windows.Forms.Label netSalesTitle;
+        private System.Windows.Forms.Label netSalesValue;
+        private System.Windows.Forms.Panel completedSalesCard;
+        private System.Windows.Forms.Label completedSalesTitle;
+        private System.Windows.Forms.Label completedSalesValue;
+        private System.Windows.Forms.Panel productStockCard;
+        private System.Windows.Forms.Label productStockTitle;
+        private System.Windows.Forms.Label productStockValue;
+        private System.Windows.Forms.Panel pendingPurchasesCard;
+        private System.Windows.Forms.Label pendingPurchasesTitle;
+        private System.Windows.Forms.Label pendingPurchasesValue;
+        private System.Windows.Forms.FlowLayoutPanel quickAccess;
+        private System.Windows.Forms.Label quickTitle;
         private System.Windows.Forms.Button btnAddProduct;
-        private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.Button btnPurchaseOrder;
-        private System.Windows.Forms.Button btnStockin;
-        private System.Windows.Forms.Button btnReviewStatus;
+        private System.Windows.Forms.Button btnStockIn;
+        private System.Windows.Forms.Button btnNewOrder;
+        private System.Windows.Forms.Button btnReports;
+        private System.Windows.Forms.TableLayoutPanel detailRow;
+        private System.Windows.Forms.Panel hourlySalesPanel;
+        private System.Windows.Forms.Label hourlySalesHeading;
+        private System.Windows.Forms.Label chartMeasure;
+        private System.Windows.Forms.Panel pendingOrdersPanel;
+        private System.Windows.Forms.Label pendingOrdersHeading;
+        private System.Windows.Forms.Panel orderDivider;
+        private System.Windows.Forms.Button btnViewOrders;
+        private System.Windows.Forms.Panel lowStockPanel;
+        private System.Windows.Forms.Label lowStockTitle;
+        private System.Windows.Forms.Button btnCreateOrder;
     }
 }

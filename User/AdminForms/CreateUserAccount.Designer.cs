@@ -1,277 +1,334 @@
-﻿namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Utilities;
+
+namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     partial class CreateUserAccount
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components;
+        private RoundedCorners roundedCorners;
+        private Label heading;
+        private Label subtitle;
+        private Button close;
+        private Label fullNameLabel;
+        private Panel fullNameOutline;
+        private Panel fullNameBox;
+        private TextBox fullName;
+        private Label workEmailLabel;
+        private Panel workEmailOutline;
+        private Panel workEmailBox;
+        private TextBox workEmail;
+        private Label passwordLabel;
+        private Panel passwordOutline;
+        private Panel passwordBox;
+        private TextBox password;
+        private Label roleLabel;
+        private Panel roleOutline;
+        private Panel roleBox;
+        private ComboBox role;
+        private Label roleHint;
+        private Panel footer;
+        private Panel footerRule;
+        private Button cancel;
+        private Button submit;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing)
+                components?.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.btnCreateAccount = new System.Windows.Forms.Button();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtFullname = new System.Windows.Forms.TextBox();
-            this.txtUsername = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtPassword = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.txtConfirmPassword = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.cmbRole = new System.Windows.Forms.ComboBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.cmbStatus = new System.Windows.Forms.ComboBox();
-            this.panel3.SuspendLayout();
+            this.components = new Container();
+            this.roundedCorners = new RoundedCorners(this.components);
+            this.heading = new Label();
+            this.subtitle = new Label();
+            this.close = new Button();
+            this.fullNameLabel = new Label();
+            this.fullNameOutline = new Panel();
+            this.fullNameBox = new Panel();
+            this.fullName = new TextBox();
+            this.workEmailLabel = new Label();
+            this.workEmailOutline = new Panel();
+            this.workEmailBox = new Panel();
+            this.workEmail = new TextBox();
+            this.passwordLabel = new Label();
+            this.passwordOutline = new Panel();
+            this.passwordBox = new Panel();
+            this.password = new TextBox();
+            this.roleLabel = new Label();
+            this.roleOutline = new Panel();
+            this.roleBox = new Panel();
+            this.role = new ComboBox();
+            this.roleHint = new Label();
+            this.footer = new Panel();
+            this.footerRule = new Panel();
+            this.cancel = new Button();
+            this.submit = new Button();
             this.SuspendLayout();
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(183)))), ((int)(((byte)(105)))));
-            this.panel3.Controls.Add(this.label2);
-            this.panel3.Location = new System.Drawing.Point(0, 0);
-            this.panel3.Margin = new System.Windows.Forms.Padding(0);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(499, 72);
-            this.panel3.TabIndex = 39;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(183)))), ((int)(((byte)(105)))));
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(152, 23);
-            this.label2.Margin = new System.Windows.Forms.Padding(0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(203, 24);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Create User Account";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btnCreateAccount
-            // 
-            this.btnCreateAccount.BackColor = System.Drawing.Color.Chocolate;
-            this.btnCreateAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCreateAccount.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnCreateAccount.ForeColor = System.Drawing.Color.White;
-            this.btnCreateAccount.Location = new System.Drawing.Point(366, 369);
-            this.btnCreateAccount.Name = "btnCreateAccount";
-            this.btnCreateAccount.Size = new System.Drawing.Size(110, 37);
-            this.btnCreateAccount.TabIndex = 104;
-            this.btnCreateAccount.Text = "Create Account";
-            this.btnCreateAccount.UseVisualStyleBackColor = false;
-            // 
-            // btnCancel
-            // 
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnCancel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(85)))), ((int)(((byte)(89)))), ((int)(((byte)(84)))));
-            this.btnCancel.Location = new System.Drawing.Point(263, 369);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(92, 37);
-            this.btnCancel.TabIndex = 103;
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = true;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label1.Location = new System.Drawing.Point(22, 108);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(65, 17);
-            this.label1.TabIndex = 95;
-            this.label1.Text = "Fullname";
-            // 
-            // txtFullname
-            // 
-            this.txtFullname.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtFullname.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.txtFullname.Location = new System.Drawing.Point(183, 95);
-            this.txtFullname.Multiline = true;
-            this.txtFullname.Name = "txtFullname";
-            this.txtFullname.Size = new System.Drawing.Size(293, 30);
-            this.txtFullname.TabIndex = 107;
-            // 
-            // txtUsername
-            // 
-            this.txtUsername.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.txtUsername.Location = new System.Drawing.Point(183, 143);
-            this.txtUsername.Multiline = true;
-            this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(293, 30);
-            this.txtUsername.TabIndex = 109;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label3.Location = new System.Drawing.Point(22, 156);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(73, 17);
-            this.label3.TabIndex = 108;
-            this.label3.Text = "Username";
-            // 
-            // txtPassword
-            // 
-            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.txtPassword.Location = new System.Drawing.Point(183, 189);
-            this.txtPassword.Multiline = true;
-            this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(293, 30);
-            this.txtPassword.TabIndex = 111;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label4.Location = new System.Drawing.Point(22, 202);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(69, 17);
-            this.label4.TabIndex = 110;
-            this.label4.Text = "Password";
-            // 
-            // txtConfirmPassword
-            // 
-            this.txtConfirmPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtConfirmPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.txtConfirmPassword.Location = new System.Drawing.Point(183, 235);
-            this.txtConfirmPassword.Multiline = true;
-            this.txtConfirmPassword.Name = "txtConfirmPassword";
-            this.txtConfirmPassword.Size = new System.Drawing.Size(293, 30);
-            this.txtConfirmPassword.TabIndex = 113;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label5.Location = new System.Drawing.Point(22, 248);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(121, 17);
-            this.label5.TabIndex = 112;
-            this.label5.Text = "Confirm Password";
-            // 
-            // cmbRole
-            // 
-            this.cmbRole.FormattingEnabled = true;
-            this.cmbRole.Items.AddRange(new object[] {
-            "Cashier",
-            "Clerk",
-            "Admin"});
-            this.cmbRole.Location = new System.Drawing.Point(183, 282);
-            this.cmbRole.Name = "cmbRole";
-            this.cmbRole.Size = new System.Drawing.Size(293, 21);
-            this.cmbRole.TabIndex = 114;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label6.Location = new System.Drawing.Point(22, 286);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(37, 17);
-            this.label6.TabIndex = 115;
-            this.label6.Text = "Role";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(113)))), ((int)(((byte)(104)))));
-            this.label7.Location = new System.Drawing.Point(22, 323);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(48, 17);
-            this.label7.TabIndex = 117;
-            this.label7.Text = "Status";
-            // 
-            // cmbStatus
-            // 
-            this.cmbStatus.FormattingEnabled = true;
-            this.cmbStatus.Items.AddRange(new object[] {
-            "Cashier",
-            "Clerk",
-            "Admin"});
-            this.cmbStatus.Location = new System.Drawing.Point(183, 319);
-            this.cmbStatus.Name = "cmbStatus";
-            this.cmbStatus.Size = new System.Drawing.Size(293, 21);
-            this.cmbStatus.TabIndex = 116;
-            // 
-            // CreateUserAccount
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(499, 430);
-            this.Controls.Add(this.label7);
-            this.Controls.Add(this.cmbStatus);
-            this.Controls.Add(this.label6);
-            this.Controls.Add(this.cmbRole);
-            this.Controls.Add(this.txtConfirmPassword);
-            this.Controls.Add(this.label5);
-            this.Controls.Add(this.txtPassword);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.txtUsername);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.txtFullname);
-            this.Controls.Add(this.btnCreateAccount);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.panel3);
+            this.fullNameOutline.SuspendLayout();
+            this.fullNameBox.SuspendLayout();
+            this.workEmailOutline.SuspendLayout();
+            this.workEmailBox.SuspendLayout();
+            this.passwordOutline.SuspendLayout();
+            this.passwordBox.SuspendLayout();
+            this.roleOutline.SuspendLayout();
+            this.roleBox.SuspendLayout();
+            this.footer.SuspendLayout();
+            this.heading.TabIndex = 0;
+            this.heading.Location = new Point(24, 23);
+            this.heading.Size = new Size(365, 36);
+            this.heading.Text = "Create user";
+            this.heading.Font = new Font("Segoe UI", 19F, FontStyle.Bold);
+            this.heading.ForeColor = UiTheme.PrimaryDark;
+            this.heading.Name = "heading";
+            this.subtitle.TabIndex = 1;
+            this.subtitle.Location = new Point(24, 59);
+            this.subtitle.Size = new Size(413, 25);
+            this.subtitle.Text = "Add a staff account to UMVC Canteen.";
+            this.subtitle.Font = new Font("Segoe UI", 11F);
+            this.subtitle.ForeColor = UiTheme.MutedBrown;
+            this.subtitle.Name = "subtitle";
+            this.subtitle.TextAlign = ContentAlignment.MiddleLeft;
+            this.close.TabIndex = 2;
+            this.close.Location = new Point(422, 24);
+            this.close.Size = new Size(32, 32);
+            this.close.Text = "×";
+            this.close.Font = new Font("Segoe UI", 10F);
+            this.close.FlatStyle = FlatStyle.Flat;
+            this.close.ForeColor = UiTheme.PrimaryDark;
+            this.close.BackColor = Color.White;
+            this.close.UseVisualStyleBackColor = false;
+            this.close.Cursor = Cursors.Hand;
+            this.close.Name = "close";
+            this.close.FlatAppearance.BorderSize = 1;
+            this.close.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.roundedCorners.SetCornerRadius(this.close, 8);
+            this.close.AccessibleName = "Close";
+            this.close.DialogResult = DialogResult.Cancel;
+            this.close.BackColor = UiTheme.MainBackground;
+            this.close.FlatAppearance.BorderSize = 0;
+            this.fullNameLabel.TabIndex = 3;
+            this.fullNameLabel.Location = new Point(24, 99);
+            this.fullNameLabel.Size = new Size(405, 24);
+            this.fullNameLabel.Text = "Full name";
+            this.fullNameLabel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            this.fullNameLabel.ForeColor = UiTheme.PrimaryDark;
+            this.fullNameLabel.Name = "fullNameLabel";
+            this.fullNameLabel.TextAlign = ContentAlignment.MiddleLeft;
+            this.fullNameOutline.TabIndex = 4;
+            this.fullNameOutline.Location = new Point(24, 128);
+            this.fullNameOutline.Size = new Size(430, 44);
+            this.fullNameOutline.BackColor = UiTheme.InputBorder;
+            this.fullNameOutline.Name = "fullNameOutline";
+            this.roundedCorners.SetCornerRadius(this.fullNameOutline, 8);
+            this.fullNameBox.TabIndex = 0;
+            this.fullNameBox.Location = new Point(1, 1);
+            this.fullNameBox.Size = new Size(428, 42);
+            this.fullNameBox.BackColor = Color.White;
+            this.fullNameBox.Name = "fullNameBox";
+            this.roundedCorners.SetCornerRadius(this.fullNameBox, 7);
+            this.fullName.TabIndex = 0;
+            this.fullName.Location = new Point(12, 10);
+            this.fullName.Size = new Size(404, 24);
+            this.fullName.AccessibleName = "Full name";
+            this.fullName.BorderStyle = BorderStyle.None;
+            this.fullName.Font = new Font("Segoe UI", 10.5F);
+            this.fullName.BackColor = Color.White;
+            this.fullName.ForeColor = UiTheme.PrimaryDark;
+            this.fullName.UseSystemPasswordChar = false;
+            this.fullName.Name = "fullName";
+            this.workEmailLabel.TabIndex = 5;
+            this.workEmailLabel.Location = new Point(24, 183);
+            this.workEmailLabel.Size = new Size(405, 24);
+            this.workEmailLabel.Text = "Work email";
+            this.workEmailLabel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            this.workEmailLabel.ForeColor = UiTheme.PrimaryDark;
+            this.workEmailLabel.Name = "workEmailLabel";
+            this.workEmailLabel.TextAlign = ContentAlignment.MiddleLeft;
+            this.workEmailOutline.TabIndex = 6;
+            this.workEmailOutline.Location = new Point(24, 212);
+            this.workEmailOutline.Size = new Size(430, 44);
+            this.workEmailOutline.BackColor = UiTheme.InputBorder;
+            this.workEmailOutline.Name = "workEmailOutline";
+            this.roundedCorners.SetCornerRadius(this.workEmailOutline, 8);
+            this.workEmailBox.TabIndex = 0;
+            this.workEmailBox.Location = new Point(1, 1);
+            this.workEmailBox.Size = new Size(428, 42);
+            this.workEmailBox.BackColor = Color.White;
+            this.workEmailBox.Name = "workEmailBox";
+            this.roundedCorners.SetCornerRadius(this.workEmailBox, 7);
+            this.workEmail.TabIndex = 0;
+            this.workEmail.Location = new Point(12, 10);
+            this.workEmail.Size = new Size(404, 24);
+            this.workEmail.AccessibleName = "Work email";
+            this.workEmail.BorderStyle = BorderStyle.None;
+            this.workEmail.Font = new Font("Segoe UI", 10.5F);
+            this.workEmail.BackColor = Color.White;
+            this.workEmail.ForeColor = UiTheme.PrimaryDark;
+            this.workEmail.UseSystemPasswordChar = false;
+            this.workEmail.Name = "workEmail";
+            this.passwordLabel.TabIndex = 7;
+            this.passwordLabel.Location = new Point(24, 267);
+            this.passwordLabel.Size = new Size(405, 24);
+            this.passwordLabel.Text = "Password";
+            this.passwordLabel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            this.passwordLabel.ForeColor = UiTheme.PrimaryDark;
+            this.passwordLabel.Name = "passwordLabel";
+            this.passwordLabel.TextAlign = ContentAlignment.MiddleLeft;
+            this.passwordOutline.TabIndex = 8;
+            this.passwordOutline.Location = new Point(24, 296);
+            this.passwordOutline.Size = new Size(430, 44);
+            this.passwordOutline.BackColor = UiTheme.InputBorder;
+            this.passwordOutline.Name = "passwordOutline";
+            this.roundedCorners.SetCornerRadius(this.passwordOutline, 8);
+            this.passwordBox.TabIndex = 0;
+            this.passwordBox.Location = new Point(1, 1);
+            this.passwordBox.Size = new Size(428, 42);
+            this.passwordBox.BackColor = Color.White;
+            this.passwordBox.Name = "passwordBox";
+            this.roundedCorners.SetCornerRadius(this.passwordBox, 7);
+            this.password.TabIndex = 0;
+            this.password.Location = new Point(12, 10);
+            this.password.Size = new Size(404, 24);
+            this.password.AccessibleName = "Password";
+            this.password.BorderStyle = BorderStyle.None;
+            this.password.Font = new Font("Segoe UI", 10.5F);
+            this.password.BackColor = Color.White;
+            this.password.ForeColor = UiTheme.PrimaryDark;
+            this.password.UseSystemPasswordChar = true;
+            this.password.Name = "password";
+            this.roleLabel.TabIndex = 9;
+            this.roleLabel.Location = new Point(24, 351);
+            this.roleLabel.Size = new Size(405, 24);
+            this.roleLabel.Text = "Role *";
+            this.roleLabel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            this.roleLabel.ForeColor = UiTheme.PrimaryDark;
+            this.roleLabel.Name = "roleLabel";
+            this.roleLabel.TextAlign = ContentAlignment.MiddleLeft;
+            this.roleOutline.TabIndex = 10;
+            this.roleOutline.Location = new Point(24, 380);
+            this.roleOutline.Size = new Size(430, 44);
+            this.roleOutline.BackColor = UiTheme.InputBorder;
+            this.roleOutline.Name = "roleOutline";
+            this.roundedCorners.SetCornerRadius(this.roleOutline, 8);
+            this.roleBox.TabIndex = 0;
+            this.roleBox.Location = new Point(1, 1);
+            this.roleBox.Size = new Size(428, 42);
+            this.roleBox.BackColor = Color.White;
+            this.roleBox.Name = "roleBox";
+            this.roundedCorners.SetCornerRadius(this.roleBox, 7);
+            this.role.TabIndex = 0;
+            this.role.Location = new Point(10, 8);
+            this.role.Size = new Size(407, 28);
+            this.role.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.role.FlatStyle = FlatStyle.Flat;
+            this.role.Font = new Font("Segoe UI", 10F);
+            this.role.ForeColor = UiTheme.PrimaryDark;
+            this.role.BackColor = Color.White;
+            this.role.AccessibleName = "Role (required)";
+            this.role.Name = "role";
+            this.role.Items.AddRange(new object[] { "Select a role", "Admin / Manager", "Cashier", "Inventory Clerk" });
+            this.roleHint.TabIndex = 11;
+            this.roleHint.Location = new Point(24, 428);
+            this.roleHint.Size = new Size(430, 25);
+            this.roleHint.Text = "The role determines what this user can access.";
+            this.roleHint.Font = new Font("Segoe UI", 10F);
+            this.roleHint.ForeColor = UiTheme.MutedBrown;
+            this.roleHint.Name = "roleHint";
+            this.roleHint.TextAlign = ContentAlignment.MiddleLeft;
+            this.footer.TabIndex = 12;
+            this.footer.Location = new Point(0, 471);
+            this.footer.Size = new Size(478, 78);
+            this.footer.BackColor = UiTheme.MainBackground;
+            this.footer.Name = "footer";
+            this.footerRule.TabIndex = 0;
+            this.footerRule.Location = new Point(0, 0);
+            this.footerRule.Size = new Size(478, 1);
+            this.footerRule.BackColor = UiTheme.InputBorder;
+            this.footerRule.Name = "footerRule";
+            this.cancel.TabIndex = 1;
+            this.cancel.Location = new Point(262, 17);
+            this.cancel.Size = new Size(78, 43);
+            this.cancel.Text = "Cancel";
+            this.cancel.Font = new Font("Segoe UI", 10F);
+            this.cancel.FlatStyle = FlatStyle.Flat;
+            this.cancel.ForeColor = UiTheme.PrimaryDark;
+            this.cancel.BackColor = Color.White;
+            this.cancel.UseVisualStyleBackColor = false;
+            this.cancel.Cursor = Cursors.Hand;
+            this.cancel.Name = "cancel";
+            this.cancel.FlatAppearance.BorderSize = 1;
+            this.cancel.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.roundedCorners.SetCornerRadius(this.cancel, 8);
+            this.cancel.DialogResult = DialogResult.Cancel;
+            this.submit.TabIndex = 2;
+            this.submit.Location = new Point(348, 17);
+            this.submit.Size = new Size(106, 43);
+            this.submit.Text = "Create user";
+            this.submit.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            this.submit.FlatStyle = FlatStyle.Flat;
+            this.submit.ForeColor = UiTheme.PrimaryDark;
+            this.submit.BackColor = UiTheme.PrimaryYellow;
+            this.submit.UseVisualStyleBackColor = false;
+            this.submit.Cursor = Cursors.Hand;
+            this.submit.Name = "submit";
+            this.submit.FlatAppearance.BorderSize = 0;
+            this.submit.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.roundedCorners.SetCornerRadius(this.submit, 8);
+            this.submit.UseCompatibleTextRendering = true;
+            this.submit.Enabled = false;
+            this.Controls.Add(this.heading);
+            this.Controls.Add(this.subtitle);
+            this.Controls.Add(this.close);
+            this.Controls.Add(this.fullNameLabel);
+            this.Controls.Add(this.fullNameOutline);
+            this.Controls.Add(this.workEmailLabel);
+            this.Controls.Add(this.workEmailOutline);
+            this.Controls.Add(this.passwordLabel);
+            this.Controls.Add(this.passwordOutline);
+            this.Controls.Add(this.roleLabel);
+            this.Controls.Add(this.roleOutline);
+            this.Controls.Add(this.roleHint);
+            this.Controls.Add(this.footer);
+            this.fullNameOutline.Controls.Add(this.fullNameBox);
+            this.fullNameBox.Controls.Add(this.fullName);
+            this.workEmailOutline.Controls.Add(this.workEmailBox);
+            this.workEmailBox.Controls.Add(this.workEmail);
+            this.passwordOutline.Controls.Add(this.passwordBox);
+            this.passwordBox.Controls.Add(this.password);
+            this.roleOutline.Controls.Add(this.roleBox);
+            this.roleBox.Controls.Add(this.role);
+            this.footer.Controls.Add(this.footerRule);
+            this.footer.Controls.Add(this.cancel);
+            this.footer.Controls.Add(this.submit);
+            this.AutoScaleDimensions = new SizeF(96F, 96F);
+            this.AutoScaleMode = AutoScaleMode.Dpi;
+            this.BackColor = Color.White;
+            this.ForeColor = UiTheme.PrimaryDark;
+            this.Font = new Font("Segoe UI", 10F);
             this.Name = "CreateUserAccount";
-            this.Text = "CreateUserAccount";
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
+            this.ClientSize = new Size(478, 549);
+            this.CancelButton = this.cancel;
+            this.FormBorderStyle = FormBorderStyle.None;
+            this.ShowInTaskbar = false;
+            this.StartPosition = FormStartPosition.CenterParent;
+            this.Text = "Create user";
+            this.roundedCorners.SetCornerRadius(this, 15);
+            this.footer.ResumeLayout(false);
+            this.roleBox.ResumeLayout(false);
+            this.roleOutline.ResumeLayout(false);
+            this.passwordBox.ResumeLayout(false);
+            this.passwordOutline.ResumeLayout(false);
+            this.workEmailBox.ResumeLayout(false);
+            this.workEmailOutline.ResumeLayout(false);
+            this.fullNameBox.ResumeLayout(false);
+            this.fullNameOutline.ResumeLayout(false);
             this.ResumeLayout(false);
-            this.PerformLayout();
-
         }
-
-        #endregion
-
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Button btnCreateAccount;
-        private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox txtFullname;
-        private System.Windows.Forms.TextBox txtUsername;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox txtPassword;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtConfirmPassword;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.ComboBox cmbRole;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.ComboBox cmbStatus;
     }
 }

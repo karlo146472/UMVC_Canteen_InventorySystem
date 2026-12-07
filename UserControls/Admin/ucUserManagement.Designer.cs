@@ -1,184 +1,380 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Utilities;
+
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class ucUserManagement
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components;
+        private RoundedCorners roundedCorners;
+        private Panel viewport;
+        private Panel surface;
+        private Panel header;
+        private Label breadcrumb;
+        private Label heading;
+        private Label subtitle;
+        private Button createUser;
+        private Panel searchBox;
+        private TextBox search;
+        private Panel roleFilterBox;
+        private ComboBox roleFilter;
+        private Panel statusFilterBox;
+        private ComboBox statusFilter;
+        private Panel usersCard;
+        private DataGridView users;
+        private DataGridViewTextBoxColumn usersName;
+        private DataGridViewTextBoxColumn usersWorkemail;
+        private DataGridViewTextBoxColumn usersRole;
+        private DataGridViewTextBoxColumn usersStatus;
+        private Label permissionsHeading;
+        private Panel permissionsCard;
+        private DataGridView permissions;
+        private DataGridViewTextBoxColumn permissionsPermission;
+        private DataGridViewTextBoxColumn permissionsAdminManager;
+        private DataGridViewTextBoxColumn permissionsCashier;
+        private DataGridViewTextBoxColumn permissionsInventoryClerk;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing)
+                components?.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.pnlChart = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
-            this.btnFinancialReport = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.btnSalesReport = new System.Windows.Forms.Button();
-            this.btnAddUser = new System.Windows.Forms.Button();
-            this.txtSearch = new System.Windows.Forms.TextBox();
-            this.panel3.SuspendLayout();
-            this.pnlChart.SuspendLayout();
+            this.components = new Container();
+            this.roundedCorners = new RoundedCorners(this.components);
+            this.viewport = new Panel();
+            this.surface = new Panel();
+            this.header = new Panel();
+            this.breadcrumb = new Label();
+            this.heading = new Label();
+            this.subtitle = new Label();
+            this.createUser = new Button();
+            this.searchBox = new Panel();
+            this.search = new TextBox();
+            this.roleFilterBox = new Panel();
+            this.roleFilter = new ComboBox();
+            this.statusFilterBox = new Panel();
+            this.statusFilter = new ComboBox();
+            this.usersCard = new Panel();
+            this.users = new DataGridView();
+            this.usersName = new DataGridViewTextBoxColumn();
+            this.usersWorkemail = new DataGridViewTextBoxColumn();
+            this.usersRole = new DataGridViewTextBoxColumn();
+            this.usersStatus = new DataGridViewTextBoxColumn();
+            this.permissionsHeading = new Label();
+            this.permissionsCard = new Panel();
+            this.permissions = new DataGridView();
+            this.permissionsPermission = new DataGridViewTextBoxColumn();
+            this.permissionsAdminManager = new DataGridViewTextBoxColumn();
+            this.permissionsCashier = new DataGridViewTextBoxColumn();
+            this.permissionsInventoryClerk = new DataGridViewTextBoxColumn();
+            ((ISupportInitialize)this.users).BeginInit();
+            ((ISupportInitialize)this.permissions).BeginInit();
             this.SuspendLayout();
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.White;
-            this.panel3.Controls.Add(this.label2);
-            this.panel3.Location = new System.Drawing.Point(0, 0);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(751, 52);
-            this.panel3.TabIndex = 37;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.White;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(183)))), ((int)(((byte)(105)))));
-            this.label2.Location = new System.Drawing.Point(14, 13);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(180, 24);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "User Management";
-            // 
-            // pnlChart
-            // 
-            this.pnlChart.BackColor = System.Drawing.Color.White;
-            this.pnlChart.Controls.Add(this.label1);
-            this.pnlChart.Location = new System.Drawing.Point(18, 347);
-            this.pnlChart.Name = "pnlChart";
-            this.pnlChart.Size = new System.Drawing.Size(713, 295);
-            this.pnlChart.TabIndex = 38;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label1.Location = new System.Drawing.Point(12, 13);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(114, 17);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Sales by product";
-            // 
-            // btnFinancialReport
-            // 
-            this.btnFinancialReport.BackColor = System.Drawing.Color.Transparent;
-            this.btnFinancialReport.FlatAppearance.BorderColor = System.Drawing.Color.Gray;
-            this.btnFinancialReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFinancialReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnFinancialReport.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(87)))), ((int)(((byte)(93)))), ((int)(((byte)(87)))));
-            this.btnFinancialReport.Location = new System.Drawing.Point(326, 304);
-            this.btnFinancialReport.Name = "btnFinancialReport";
-            this.btnFinancialReport.Size = new System.Drawing.Size(139, 24);
-            this.btnFinancialReport.TabIndex = 42;
-            this.btnFinancialReport.Text = "Financial Report";
-            this.btnFinancialReport.UseVisualStyleBackColor = false;
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.Color.Transparent;
-            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.Gray;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(87)))), ((int)(((byte)(93)))), ((int)(((byte)(87)))));
-            this.button1.Location = new System.Drawing.Point(171, 304);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(139, 24);
-            this.button1.TabIndex = 41;
-            this.button1.Text = "Inventory Report";
-            this.button1.UseVisualStyleBackColor = false;
-            // 
-            // btnSalesReport
-            // 
-            this.btnSalesReport.BackColor = System.Drawing.Color.Chocolate;
-            this.btnSalesReport.FlatAppearance.BorderColor = System.Drawing.Color.Gray;
-            this.btnSalesReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSalesReport.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnSalesReport.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(223)))));
-            this.btnSalesReport.Location = new System.Drawing.Point(17, 304);
-            this.btnSalesReport.Name = "btnSalesReport";
-            this.btnSalesReport.Size = new System.Drawing.Size(139, 27);
-            this.btnSalesReport.TabIndex = 40;
-            this.btnSalesReport.Text = "Sales Report";
-            this.btnSalesReport.UseVisualStyleBackColor = false;
-            // 
-            // btnAddUser
-            // 
-            this.btnAddUser.BackColor = System.Drawing.Color.Chocolate;
-            this.btnAddUser.FlatAppearance.BorderSize = 0;
-            this.btnAddUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAddUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnAddUser.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnAddUser.Location = new System.Drawing.Point(618, 83);
-            this.btnAddUser.Name = "btnAddUser";
-            this.btnAddUser.Size = new System.Drawing.Size(108, 39);
-            this.btnAddUser.TabIndex = 44;
-            this.btnAddUser.Text = "+ Add User";
-            this.btnAddUser.UseVisualStyleBackColor = false;
-            // 
-            // txtSearch
-            // 
-            this.txtSearch.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.txtSearch.Location = new System.Drawing.Point(17, 82);
-            this.txtSearch.Multiline = true;
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(585, 40);
-            this.txtSearch.TabIndex = 43;
-            // 
-            // ucUserManagement
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(223)))));
-            this.Controls.Add(this.btnAddUser);
-            this.Controls.Add(this.txtSearch);
-            this.Controls.Add(this.panel3);
-            this.Controls.Add(this.pnlChart);
-            this.Controls.Add(this.btnFinancialReport);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.btnSalesReport);
+            this.viewport.SuspendLayout();
+            this.surface.SuspendLayout();
+            this.header.SuspendLayout();
+            this.searchBox.SuspendLayout();
+            this.roleFilterBox.SuspendLayout();
+            this.statusFilterBox.SuspendLayout();
+            this.usersCard.SuspendLayout();
+            this.permissionsCard.SuspendLayout();
+            this.viewport.TabIndex = 0;
+            this.viewport.Location = new Point(0, 0);
+            this.viewport.Size = new Size(1214, 890);
+            this.viewport.BackColor = UiTheme.MainBackground;
+            this.viewport.Name = "viewport";
+            this.viewport.Dock = DockStyle.Fill;
+            this.viewport.AutoScroll = true;
+            this.viewport.ClientSizeChanged += new System.EventHandler(this.ResizeSurface);
+            this.surface.TabIndex = 0;
+            this.surface.Location = new Point(0, 0);
+            this.surface.Size = new Size(1214, 880);
+            this.surface.BackColor = UiTheme.MainBackground;
+            this.surface.Name = "surface";
+            this.header.TabIndex = 0;
+            this.header.Location = new Point(0, 0);
+            this.header.Size = new Size(1214, 72);
+            this.header.BackColor = Color.White;
+            this.header.Name = "header";
+            this.header.Dock = DockStyle.Top;
+            this.breadcrumb.TabIndex = 0;
+            this.breadcrumb.Location = new Point(28, 0);
+            this.breadcrumb.Size = new Size(600, 72);
+            this.breadcrumb.Text = "UMVC Canteen  /  Users";
+            this.breadcrumb.Font = new Font("Segoe UI", 10F);
+            this.breadcrumb.ForeColor = UiTheme.PrimaryDark;
+            this.breadcrumb.Name = "breadcrumb";
+            this.breadcrumb.TextAlign = ContentAlignment.MiddleLeft;
+            this.heading.TabIndex = 1;
+            this.heading.Location = new Point(28, 99);
+            this.heading.Size = new Size(570, 50);
+            this.heading.Text = "User management";
+            this.heading.Font = new Font("Segoe UI", 27F, FontStyle.Bold);
+            this.heading.ForeColor = UiTheme.PrimaryDark;
+            this.heading.Name = "heading";
+            this.subtitle.TabIndex = 2;
+            this.subtitle.Location = new Point(28, 147);
+            this.subtitle.Size = new Size(660, 27);
+            this.subtitle.Text = "Manage staff accounts, roles, and access to store operations.";
+            this.subtitle.Font = new Font("Segoe UI", 10.5F);
+            this.subtitle.ForeColor = UiTheme.MutedBrown;
+            this.subtitle.Name = "subtitle";
+            this.subtitle.TextAlign = ContentAlignment.MiddleLeft;
+            this.createUser.TabIndex = 3;
+            this.createUser.Location = new Point(1064, 114);
+            this.createUser.Size = new Size(122, 42);
+            this.createUser.Text = "+ Create user";
+            this.createUser.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            this.createUser.FlatStyle = FlatStyle.Flat;
+            this.createUser.ForeColor = UiTheme.PrimaryDark;
+            this.createUser.BackColor = UiTheme.PrimaryYellow;
+            this.createUser.UseVisualStyleBackColor = false;
+            this.createUser.Cursor = Cursors.Hand;
+            this.createUser.Name = "createUser";
+            this.createUser.FlatAppearance.BorderSize = 0;
+            this.createUser.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.roundedCorners.SetCornerRadius(this.createUser, 8);
+            this.createUser.Click += new System.EventHandler(this.OpenCreateUser);
+            this.createUser.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.createUser.UseCompatibleTextRendering = true;
+            this.searchBox.TabIndex = 4;
+            this.searchBox.Location = new Point(28, 191);
+            this.searchBox.Size = new Size(386, 42);
+            this.searchBox.BackColor = Color.White;
+            this.searchBox.Name = "searchBox";
+            this.roundedCorners.SetCornerRadius(this.searchBox, 8);
+            this.search.TabIndex = 0;
+            this.search.Location = new Point(12, 10);
+            this.search.Size = new Size(362, 22);
+            this.search.AccessibleName = "Search by name or email";
+            this.search.BorderStyle = BorderStyle.None;
+            this.search.Font = new Font("Segoe UI", 11F);
+            this.search.BackColor = Color.White;
+            this.search.ForeColor = UiTheme.PrimaryDark;
+            this.search.Multiline = false;
+            this.search.Name = "search";
+            this.search.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.roleFilterBox.TabIndex = 5;
+            this.roleFilterBox.Location = new Point(940, 191);
+            this.roleFilterBox.Size = new Size(116, 42);
+            this.roleFilterBox.BackColor = Color.White;
+            this.roleFilterBox.Name = "roleFilterBox";
+            this.roundedCorners.SetCornerRadius(this.roleFilterBox, 8);
+            this.roleFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.roleFilter.TabIndex = 0;
+            this.roleFilter.Location = new Point(8, 8);
+            this.roleFilter.Size = new Size(100, 28);
+            this.roleFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.roleFilter.FlatStyle = FlatStyle.Flat;
+            this.roleFilter.Font = new Font("Segoe UI", 10F);
+            this.roleFilter.ForeColor = UiTheme.PrimaryDark;
+            this.roleFilter.BackColor = Color.White;
+            this.roleFilter.AccessibleName = "Role filter";
+            this.roleFilter.Name = "roleFilter";
+            this.roleFilter.Items.AddRange(new object[] { "All roles", "Admin / Manager", "Cashier", "Inventory Clerk" });
+            this.roleFilter.DropDownWidth = 152;
+            this.statusFilterBox.TabIndex = 6;
+            this.statusFilterBox.Location = new Point(1066, 191);
+            this.statusFilterBox.Size = new Size(120, 42);
+            this.statusFilterBox.BackColor = Color.White;
+            this.statusFilterBox.Name = "statusFilterBox";
+            this.roundedCorners.SetCornerRadius(this.statusFilterBox, 8);
+            this.statusFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.statusFilter.TabIndex = 0;
+            this.statusFilter.Location = new Point(8, 8);
+            this.statusFilter.Size = new Size(104, 28);
+            this.statusFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.statusFilter.FlatStyle = FlatStyle.Flat;
+            this.statusFilter.Font = new Font("Segoe UI", 10F);
+            this.statusFilter.ForeColor = UiTheme.PrimaryDark;
+            this.statusFilter.BackColor = Color.White;
+            this.statusFilter.AccessibleName = "Status filter";
+            this.statusFilter.Name = "statusFilter";
+            this.statusFilter.Items.AddRange(new object[] { "All statuses", "Active", "Invited" });
+            this.usersCard.TabIndex = 7;
+            this.usersCard.Location = new Point(28, 251);
+            this.usersCard.Size = new Size(1158, 220);
+            this.usersCard.Name = "usersCard";
+            this.usersCard.Padding = new Padding(1);
+            this.users.TabIndex = 0;
+            this.users.Dock = DockStyle.Fill;
+            this.users.BorderStyle = BorderStyle.None;
+            this.users.BackgroundColor = Color.White;
+            this.users.AllowUserToAddRows = false;
+            this.users.AllowUserToDeleteRows = false;
+            this.users.AllowUserToResizeRows = false;
+            this.users.AllowUserToResizeColumns = false;
+            this.users.AutoGenerateColumns = false;
+            this.users.ReadOnly = true;
+            this.users.MultiSelect = false;
+            this.users.RowHeadersVisible = false;
+            this.users.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            this.users.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            this.users.EnableHeadersVisualStyles = false;
+            this.users.GridColor = UiTheme.InputBorder;
+            this.users.ColumnHeadersHeight = 36;
+            this.users.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.users.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.users.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.users.Name = "users";
+            DataGridViewCellStyle usersHeaderStyle = new DataGridViewCellStyle();
+            usersHeaderStyle.BackColor = Color.FromArgb(239, 235, 228);
+            usersHeaderStyle.ForeColor = UiTheme.MutedBrown;
+            usersHeaderStyle.Font = new Font("Segoe UI", 9F);
+            usersHeaderStyle.Padding = new Padding(12, 0, 0, 0);
+            this.users.ColumnHeadersDefaultCellStyle = usersHeaderStyle;
+            DataGridViewCellStyle usersCellStyle = new DataGridViewCellStyle();
+            usersCellStyle.BackColor = Color.White;
+            usersCellStyle.ForeColor = UiTheme.PrimaryDark;
+            usersCellStyle.Font = new Font("Segoe UI", 10F);
+            usersCellStyle.Padding = new Padding(12, 0, 0, 0);
+            usersCellStyle.SelectionBackColor = Color.FromArgb(255, 244, 208);
+            usersCellStyle.SelectionForeColor = UiTheme.PrimaryDark;
+            this.users.DefaultCellStyle = usersCellStyle;
+            this.users.RowTemplate.Height = 42;
+            this.usersName.HeaderText = "Name";
+            this.usersName.FillWeight = 24F;
+            this.usersName.MinimumWidth = 48;
+            this.usersName.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.usersName.Name = "usersName";
+            this.usersWorkemail.HeaderText = "Work email";
+            this.usersWorkemail.FillWeight = 36F;
+            this.usersWorkemail.MinimumWidth = 48;
+            this.usersWorkemail.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.usersWorkemail.Name = "usersWorkemail";
+            this.usersRole.HeaderText = "Role";
+            this.usersRole.FillWeight = 25F;
+            this.usersRole.MinimumWidth = 48;
+            this.usersRole.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.usersRole.Name = "usersRole";
+            this.usersStatus.HeaderText = "Status";
+            this.usersStatus.FillWeight = 15F;
+            this.usersStatus.MinimumWidth = 48;
+            this.usersStatus.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.usersStatus.Name = "usersStatus";
+            this.users.Columns.AddRange(new DataGridViewColumn[] { this.usersName, this.usersWorkemail, this.usersRole, this.usersStatus });
+            this.usersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.usersCard.BackColor = UiTheme.MainBackground;
+            this.roundedCorners.SetCornerRadius(this.users, 12);
+            this.permissionsHeading.TabIndex = 8;
+            this.permissionsHeading.Location = new Point(28, 484);
+            this.permissionsHeading.Size = new Size(490, 39);
+            this.permissionsHeading.Text = "Role permissions";
+            this.permissionsHeading.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+            this.permissionsHeading.ForeColor = UiTheme.PrimaryDark;
+            this.permissionsHeading.Name = "permissionsHeading";
+            this.permissionsHeading.TextAlign = ContentAlignment.MiddleLeft;
+            this.permissionsCard.TabIndex = 9;
+            this.permissionsCard.Location = new Point(28, 532);
+            this.permissionsCard.Size = new Size(1158, 321);
+            this.permissionsCard.Name = "permissionsCard";
+            this.permissionsCard.Padding = new Padding(1);
+            this.permissions.TabIndex = 0;
+            this.permissions.Dock = DockStyle.Fill;
+            this.permissions.BorderStyle = BorderStyle.None;
+            this.permissions.BackgroundColor = Color.White;
+            this.permissions.AllowUserToAddRows = false;
+            this.permissions.AllowUserToDeleteRows = false;
+            this.permissions.AllowUserToResizeRows = false;
+            this.permissions.AllowUserToResizeColumns = false;
+            this.permissions.AutoGenerateColumns = false;
+            this.permissions.ReadOnly = true;
+            this.permissions.MultiSelect = false;
+            this.permissions.RowHeadersVisible = false;
+            this.permissions.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            this.permissions.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            this.permissions.EnableHeadersVisualStyles = false;
+            this.permissions.GridColor = UiTheme.InputBorder;
+            this.permissions.ColumnHeadersHeight = 36;
+            this.permissions.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.permissions.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.permissions.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.permissions.Name = "permissions";
+            DataGridViewCellStyle permissionsHeaderStyle = new DataGridViewCellStyle();
+            permissionsHeaderStyle.BackColor = Color.FromArgb(239, 235, 228);
+            permissionsHeaderStyle.ForeColor = UiTheme.MutedBrown;
+            permissionsHeaderStyle.Font = new Font("Segoe UI", 9F);
+            permissionsHeaderStyle.Padding = new Padding(12, 0, 0, 0);
+            this.permissions.ColumnHeadersDefaultCellStyle = permissionsHeaderStyle;
+            DataGridViewCellStyle permissionsCellStyle = new DataGridViewCellStyle();
+            permissionsCellStyle.BackColor = Color.White;
+            permissionsCellStyle.ForeColor = UiTheme.PrimaryDark;
+            permissionsCellStyle.Font = new Font("Segoe UI", 10F);
+            permissionsCellStyle.Padding = new Padding(12, 0, 0, 0);
+            permissionsCellStyle.SelectionBackColor = Color.White;
+            permissionsCellStyle.SelectionForeColor = UiTheme.PrimaryDark;
+            this.permissions.DefaultCellStyle = permissionsCellStyle;
+            DataGridViewCellStyle permissionTextStyle = new DataGridViewCellStyle();
+            permissionTextStyle.WrapMode = DataGridViewTriState.True;
+            this.permissionsPermission.DefaultCellStyle = permissionTextStyle;
+            this.permissionsPermission.HeaderText = "Permission";
+            this.permissionsPermission.FillWeight = 38F;
+            this.permissionsPermission.MinimumWidth = 48;
+            this.permissionsPermission.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.permissionsPermission.Name = "permissionsPermission";
+            this.permissionsAdminManager.HeaderText = "Admin / Manager";
+            this.permissionsAdminManager.FillWeight = 22F;
+            this.permissionsAdminManager.MinimumWidth = 48;
+            this.permissionsAdminManager.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.permissionsAdminManager.Name = "permissionsAdminManager";
+            this.permissionsCashier.HeaderText = "Cashier";
+            this.permissionsCashier.FillWeight = 20F;
+            this.permissionsCashier.MinimumWidth = 48;
+            this.permissionsCashier.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.permissionsCashier.Name = "permissionsCashier";
+            this.permissionsInventoryClerk.HeaderText = "Inventory Clerk";
+            this.permissionsInventoryClerk.FillWeight = 20F;
+            this.permissionsInventoryClerk.MinimumWidth = 48;
+            this.permissionsInventoryClerk.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.permissionsInventoryClerk.Name = "permissionsInventoryClerk";
+            this.permissions.Columns.AddRange(new DataGridViewColumn[] { this.permissionsPermission, this.permissionsAdminManager, this.permissionsCashier, this.permissionsInventoryClerk });
+            this.permissionsCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.permissionsCard.BackColor = UiTheme.MainBackground;
+            this.roundedCorners.SetCornerRadius(this.permissions, 12);
+            this.permissions.RowTemplate.Height = 40;
+            this.permissions.TabStop = false;
+            this.Controls.Add(this.viewport);
+            this.viewport.Controls.Add(this.surface);
+            this.surface.Controls.Add(this.header);
+            this.surface.Controls.Add(this.heading);
+            this.surface.Controls.Add(this.subtitle);
+            this.surface.Controls.Add(this.createUser);
+            this.surface.Controls.Add(this.searchBox);
+            this.surface.Controls.Add(this.roleFilterBox);
+            this.surface.Controls.Add(this.statusFilterBox);
+            this.surface.Controls.Add(this.usersCard);
+            this.surface.Controls.Add(this.permissionsHeading);
+            this.surface.Controls.Add(this.permissionsCard);
+            this.header.Controls.Add(this.breadcrumb);
+            this.searchBox.Controls.Add(this.search);
+            this.roleFilterBox.Controls.Add(this.roleFilter);
+            this.statusFilterBox.Controls.Add(this.statusFilter);
+            this.usersCard.Controls.Add(this.users);
+            this.permissionsCard.Controls.Add(this.permissions);
+            this.AutoScaleDimensions = new SizeF(96F, 96F);
+            this.AutoScaleMode = AutoScaleMode.Dpi;
+            this.BackColor = UiTheme.MainBackground;
+            this.ForeColor = UiTheme.PrimaryDark;
+            this.Font = new Font("Segoe UI", 10F);
             this.Name = "ucUserManagement";
-            this.Size = new System.Drawing.Size(749, 786);
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
-            this.pnlChart.ResumeLayout(false);
-            this.pnlChart.PerformLayout();
+            this.Size = new Size(1214, 890);
+            ((ISupportInitialize)this.users).EndInit();
+            ((ISupportInitialize)this.permissions).EndInit();
+            this.permissionsCard.ResumeLayout(false);
+            this.usersCard.ResumeLayout(false);
+            this.statusFilterBox.ResumeLayout(false);
+            this.roleFilterBox.ResumeLayout(false);
+            this.searchBox.ResumeLayout(false);
+            this.header.ResumeLayout(false);
+            this.surface.ResumeLayout(false);
+            this.viewport.ResumeLayout(false);
             this.ResumeLayout(false);
-            this.PerformLayout();
-
         }
-
-        #endregion
-
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Panel pnlChart;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnFinancialReport;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button btnSalesReport;
-        private System.Windows.Forms.Button btnAddUser;
-        private System.Windows.Forms.TextBox txtSearch;
     }
 }
