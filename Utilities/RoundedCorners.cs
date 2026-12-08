@@ -64,7 +64,7 @@ namespace UMVC_Canteen_InventorySystem.Utilities
             radii.Remove((Control)sender);
         }
 
-        private static GraphicsPath Outline(RectangleF bounds, float radius)
+        internal static GraphicsPath Outline(RectangleF bounds, float radius)
         {
             float diameter = Math.Min(2 * radius, Math.Min(bounds.Width, bounds.Height));
             var path = new GraphicsPath();
