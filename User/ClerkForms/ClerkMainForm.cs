@@ -176,7 +176,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
         private void btnReports_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucClerkReports());
+            LoadUserControl(new ucClerkReports(inventoryItems));
             SetActiveButton(btnReports);
         }
     }
