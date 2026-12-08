@@ -140,6 +140,28 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             poppinsFonts?.Dispose();
         }
 
+        // Share the background shade across Clerk dialogs. Disposing it restores the owner.
+        internal static DialogResult ShowDimmedDialog(Form owner, Form dialog)
+        {
+            if (owner == null)
+                return dialog.ShowDialog();
+
+            using (var shade = new Form
+            {
+                FormBorderStyle = FormBorderStyle.None,
+                ShowInTaskbar = false,
+                StartPosition = FormStartPosition.Manual,
+                Bounds = owner.RectangleToScreen(owner.ClientRectangle),
+                BackColor = Color.Black,
+                Opacity = 0.38
+            })
+            {
+                shade.Show(owner);
+                shade.Enabled = false;
+                return dialog.ShowDialog(owner);
+            }
+        }
+
         private void btnInventory_Click(object sender, EventArgs e)
         {
             LoadUserControl(new ucClerkInventory(inventoryItems));
@@ -148,7 +170,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
         private void btnStockLevels_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucClerkStockLevels());
+            LoadUserControl(new ucClerkStockLevels(inventoryItems));
             SetActiveButton(btnStockLevels);
         }
 

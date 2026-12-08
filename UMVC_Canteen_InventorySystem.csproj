@@ -124,6 +124,7 @@
     <Compile Include="UserControls\Clerk\ucClerkInventory.Designer.cs">
       <DependentUpon>ucClerkInventory.cs</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Clerk\ClerkGridBadges.cs" />
     <Compile Include="UserControls\Clerk\ucClerkStockLevels.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -147,6 +148,24 @@
     </Compile>
     <Compile Include="User\ClerkForms\ClerkEditProductDialog.Designer.cs">
       <DependentUpon>ClerkEditProductDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkAdjustStock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkAdjustStock.Designer.cs">
+      <DependentUpon>frmClerkAdjustStock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkStockOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkStockOut.Designer.cs">
+      <DependentUpon>frmClerkStockOut.cs</DependentUpon>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkStockIn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkStockIn.Designer.cs">
+      <DependentUpon>frmClerkStockIn.cs</DependentUpon>
     </Compile>
     <Compile Include="User\ClerkForms\ClerkMainForm.cs">
       <SubType>Form</SubType>
@@ -294,6 +313,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Clerk\ucClerkInventory.resx">
       <DependentUpon>ucClerkInventory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\Clerk\ucClerkStockLevels.resx">
+      <DependentUpon>ucClerkStockLevels.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="User\AdminForms\AdminMainForm.resx">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
