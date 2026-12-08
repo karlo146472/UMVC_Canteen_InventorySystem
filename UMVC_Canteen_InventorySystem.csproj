@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -118,6 +118,55 @@
     </Compile>
     <Compile Include="User\Signin\ChangePasswordForm.Designer.cs">
       <DependentUpon>ChangePasswordForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Clerk\ucClerkInventory.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Clerk\ucClerkInventory.Designer.cs">
+      <DependentUpon>ucClerkInventory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Clerk\ClerkGridBadges.cs" />
+    <Compile Include="UserControls\Clerk\ucClerkStockLevels.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Clerk\ucClerkStockLevels.Designer.cs">
+      <DependentUpon>ucClerkStockLevels.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Clerk\ucClerkReports.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Clerk\ucClerkReports.Designer.cs">
+      <DependentUpon>ucClerkReports.cs</DependentUpon>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkAddProduct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkAddProduct.Designer.cs">
+      <DependentUpon>frmClerkAddProduct.cs</DependentUpon>
+    </Compile>
+    <Compile Include="User\ClerkForms\ClerkEditProductDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\ClerkForms\ClerkEditProductDialog.Designer.cs">
+      <DependentUpon>ClerkEditProductDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkAdjustStock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkAdjustStock.Designer.cs">
+      <DependentUpon>frmClerkAdjustStock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkStockOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkStockOut.Designer.cs">
+      <DependentUpon>frmClerkStockOut.cs</DependentUpon>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkStockIn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\ClerkForms\frmClerkStockIn.Designer.cs">
+      <DependentUpon>frmClerkStockIn.cs</DependentUpon>
     </Compile>
     <Compile Include="User\ClerkForms\ClerkMainForm.cs">
       <SubType>Form</SubType>
@@ -269,6 +318,12 @@
     <EmbeddedResource Include="UserControls\Admin\PosReceiptPanel.resx">
       <DependentUpon>PosReceiptPanel.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\Clerk\ucClerkInventory.resx">
+      <DependentUpon>ucClerkInventory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControls\Clerk\ucClerkStockLevels.resx">
+      <DependentUpon>ucClerkStockLevels.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="User\AdminForms\AdminMainForm.resx">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -347,7 +402,6 @@
   <ItemGroup>
     <Folder Include="Data\" />
     <Folder Include="Documentation\" />
-    <Folder Include="UserControls\Clerk\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\fonts\Poppins-Bold.ttf">
@@ -364,6 +418,7 @@
     <None Include="Resources\icons\AdminDashboard.png" />
     <None Include="Resources\icons\AdminDashboard.svg" />
     <None Include="Resources\icons\AdminInventory.png" />
+    <None Include="Resources\icons\ClerkStockLevels.png" />
     <None Include="Resources\icons\AdminInventory.svg" />
     <None Include="Resources\icons\AdminPointOfSale.png" />
     <None Include="Resources\icons\AdminPointOfSale.svg" />

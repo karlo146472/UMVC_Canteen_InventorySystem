@@ -1,0 +1,168 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Globalization;
+using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.UserControls.Clerk;
+using UMVC_Canteen_InventorySystem.Utilities;
+
+namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
+{
+    public partial class frmClerkAdjustStock : Form
+    {
+        private List<ClerkInventoryItem> products;
+        private readonly ClerkInventoryItem initialProduct;
+        private bool previewLoaded;
+
+        public frmClerkAdjustStock()
+        {
+            InitializeComponent();
+        }
+
+        internal frmClerkAdjustStock(List<ClerkInventoryItem> products, ClerkInventoryItem initialProduct) : this()
+        {
+            this.products = products;
+            this.initialProduct = initialProduct;
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            if (!DesignMode && !previewLoaded)
+            {
+                InventoryInputHint.Set(txtCountReference, "Enter count reference", true);
+                if (Owner is ClerkMainForm clerk)
+                    ApplyClerkFonts(clerk);
+
+                LoadSampleProducts();
+                cmbReason.SelectedIndex = 1;
+                previewLoaded = true;
+                if (initialProduct != null)
+                {
+                    ResetCountToRecordedStock();
+                    txtCountReference.Clear();
+                    txtNotes.Clear();
+                }
+
+                UpdateStockImpact();
+            }
+
+            base.OnLoad(e);
+        }
+
+        private void LoadSampleProducts()
+        {
+            if (products == null)
+                products = ucClerkInventory.CreateSampleItems();
+
+            foreach (var item in products)
+                cmbProduct.Items.Add($"{item.Product.ProductName} · {item.Product.ProductCode}");
+
+            int sampleIndex = initialProduct != null
+                ? products.IndexOf(initialProduct)
+                : products.FindIndex(item => item.Product.ProductCode == "SNK-204");
+            if (products.Count > 0)
+                cmbProduct.SelectedIndex = sampleIndex >= 0 ? sampleIndex : 0;
+        }
+
+        private void cmbProduct_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (!previewLoaded)
+                return;
+
+            ResetCountToRecordedStock();
+            UpdateStockImpact();
+        }
+
+        private void nudCountedQuantity_ValueChanged(object sender, EventArgs e)
+        {
+            UpdateStockImpact();
+        }
+
+        private void AdjustmentInputChanged(object sender, EventArgs e)
+        {
+            UpdateStockImpact();
+        }
+
+        private int? GetRecordedQuantity()
+        {
+            int index = cmbProduct.SelectedIndex;
+            return index >= 0 && index < products.Count
+                ? (int?)products[index].Product.StockQuantity : null;
+        }
+
+        // A new product selection starts from its own recorded quantity.
+        private void ResetCountToRecordedStock()
+        {
+            int? current = GetRecordedQuantity();
+            nudCountedQuantity.Text = current?.ToString(CultureInfo.CurrentCulture) ?? string.Empty;
+        }
+
+        // Show the physical count and its signed difference without changing inventory.
+        private void UpdateStockImpact()
+        {
+            if (!previewLoaded)
+                return;
+
+            int? current = GetRecordedQuantity();
+            bool validCount = int.TryParse(nudCountedQuantity.Text, NumberStyles.None,
+                CultureInfo.CurrentCulture, out int counted) &&
+                counted >= nudCountedQuantity.Minimum && counted <= nudCountedQuantity.Maximum;
+
+            lblCurrentQuantityValue.Text = current.HasValue ? FormatUnits(current.Value) : "—";
+            lblQuantityVarianceValue.Text = "—";
+            lblNewQuantityValue.Text = "—";
+
+            if (!current.HasValue)
+                lblValidation.Text = "Select a product.";
+            else if (!validCount)
+                lblValidation.Text = "Enter a whole count from 0 to 100,000.";
+            else
+            {
+                long variance = (long)counted - current.Value;
+                lblQuantityVarianceValue.Text = (variance > 0 ? "+" : string.Empty) + FormatUnits(variance);
+                lblNewQuantityValue.Text = FormatUnits(counted);
+                lblValidation.Text = GetAdjustmentMessage(variance);
+            }
+
+            btnSaveAdjustment.Enabled = lblValidation.Text.Length == 0;
+        }
+
+        private string GetAdjustmentMessage(long variance)
+        {
+            if (variance == 0)
+                return "No stock discrepancy detected.";
+
+            if (cmbReason.SelectedIndex <= 0)
+                return "Select a reason.";
+
+            if (string.Equals(cmbReason.SelectedItem as string, "Other", StringComparison.Ordinal) &&
+                string.IsNullOrWhiteSpace(txtNotes.Text))
+                return "Explain the reason in Notes.";
+
+            return string.Empty;
+        }
+
+        private static string FormatUnits(long quantity)
+        {
+            return $"{quantity:N0} {(quantity == 1 || quantity == -1 ? "unit" : "units")}";
+        }
+
+        private void ApplyClerkFonts(ClerkMainForm clerk)
+        {
+            clerk.ApplyPoppins(lblModalTitle, "Poppins", FontStyle.Bold);
+
+            foreach (Control control in new Control[] { lblProduct, lblCountedQuantity, lblReason, lblCountReference, lblNotes })
+                clerk.ApplyPoppins(control, "Poppins Medium", FontStyle.Regular);
+
+            foreach (Control control in new Control[] { lblCurrentQuantity, lblQuantityVariance, lblNewQuantity })
+                clerk.ApplyPoppins(control, "Poppins", FontStyle.Regular);
+
+            foreach (Control control in new Control[]
+            {
+                lblStockImpact, lblCurrentQuantityValue, lblQuantityVarianceValue, lblNewQuantityValue,
+                btnCancel, btnSaveAdjustment
+            })
+                clerk.ApplyPoppins(control, "Poppins SemiBold", FontStyle.Bold);
+        }
+    }
+}

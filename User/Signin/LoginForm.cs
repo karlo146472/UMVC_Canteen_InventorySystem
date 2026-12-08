@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms
@@ -127,6 +128,13 @@ namespace UMVC_Canteen_InventorySystem.Forms
                 AdminMainForm cashierForm = new AdminMainForm();
                 cashierForm.Show();
                 this.Hide();
+            }
+            else if (txtEmail.Text == "clerk" && txtPassword.Text == "clerk")
+            {
+                var clerkForm = new ClerkMainForm();
+                clerkForm.FormClosed += (closedForm, args) => Show();
+                clerkForm.Show();
+                Hide();
             }
             else
             {
