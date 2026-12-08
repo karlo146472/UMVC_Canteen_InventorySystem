@@ -281,7 +281,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.submit.FlatAppearance.BorderColor = UiTheme.InputBorder;
             this.roundedCorners.SetCornerRadius(this.submit, 8);
             this.submit.UseCompatibleTextRendering = true;
-            this.submit.Enabled = false;
+            this.submit.Enabled = true;
             this.Controls.Add(this.heading);
             this.Controls.Add(this.subtitle);
             this.Controls.Add(this.close);

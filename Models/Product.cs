@@ -12,7 +12,11 @@ namespace UMVC_Canteen_InventorySystem.Models
 
         public int CategoryID { get; set; }
 
+        public string CategoryName { get; set; }
+
         public string ProductCode { get; set; }
+
+        public string Barcode { get; set; }
 
         public string ProductName { get; set; }
 

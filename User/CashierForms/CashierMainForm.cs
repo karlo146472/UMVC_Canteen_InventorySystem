@@ -1,92 +1,69 @@
-﻿using MySql.Data.MySqlClient;
 using System;
-using System.Data;
+using System.ComponentModel;
 using System.Drawing;
-using System.Drawing.Text;
-using System.IO;
 using System.Windows.Forms;
-using UMVC_Canteen_InventorySystem.Interfaces;
-using UMVC_Canteen_InventorySystem.Repositories;
-using UMVC_Canteen_InventorySystem.Services;
 using UMVC_Canteen_InventorySystem.UserControls;
-
+using UMVC_Canteen_InventorySystem.UserControls.Admin;
 
 namespace UMVC_Canteen_InventorySystem.Forms
 {
     public partial class MainForm : Form
     {
-
-        private PrivateFontCollection fonts = new PrivateFontCollection();
+        private Utilities.RoundedCorners runtimeRoundedCorners;
 
         public MainForm()
         {
             InitializeComponent();
-
-
-         
-
-            fonts.AddFontFile(
-                Path.Combine(Application.StartupPath,
-                "Resources", "fonts", "Poppins-Bold.ttf")
-            );
-
-            Font navFont = new Font(fonts.Families[0], 10f, FontStyle.Bold);
-
-            btnDashboard.UseCompatibleTextRendering = true;
-            btnPOS.UseCompatibleTextRendering = true;
-            btnInventory.UseCompatibleTextRendering = true;
-            btnHistory.UseCompatibleTextRendering = true;
-
-            btnDashboard.Font = navFont;
-            btnPOS.Font = navFont;
-            btnInventory.Font = navFont;
-            btnHistory.Font = navFont;
-
-            LoadPOSUserControl(new ucDashboard());
-
-        }
-
-        // Method for loading UserControls
-        private void LoadPOSUserControl(UserControl uc)
-        {
-            pnlContent.Controls.Clear();
-
-            uc.Dock = DockStyle.Fill;
-
-            pnlContent.Controls.Add(uc);
-
-            uc.BringToFront();
-        }
-
-        private void picbLogo_Click(object sender, EventArgs e)
-        {
-
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+            Load += MainForm_Load;
         }
 
         private void MainForm_Load(object sender, EventArgs e)
         {
-
+            ApplyRoundedCorners();
+            LoadPOSUserControl(new ucAdminPointOfSale(true));
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void ApplyRoundedCorners()
         {
-            LoadPOSUserControl(
-                    new ucInventory());
+            runtimeRoundedCorners = new Utilities.RoundedCorners(components);
+            runtimeRoundedCorners.SetCornerRadius(brandTile, 21);
+            runtimeRoundedCorners.SetCornerRadius(btnPOS, 9);
+            runtimeRoundedCorners.SetCornerRadius(btnInventory, 9);
+            runtimeRoundedCorners.SetCornerRadius(btnHistory, 9);
+            runtimeRoundedCorners.SetCornerRadius(profileButton, 10);
         }
 
-        private void panel2_Paint(object sender, PaintEventArgs e)
+        private void LoadPOSUserControl(UserControl uc)
         {
+            SetNavigationState(btnPOS, uc is ucAdminPointOfSale);
+            SetNavigationState(btnInventory, uc is ucInventory);
+            SetNavigationState(btnHistory, uc is ucHistory);
 
+            pnlContent.Controls.Clear();
+            uc.Dock = DockStyle.Fill;
+            pnlContent.Controls.Add(uc);
+            uc.BringToFront();
+        }
+
+        private static void SetNavigationState(Button button, bool isActive)
+        {
+            button.BackColor = isActive
+                ? Utilities.UiTheme.PrimaryYellow
+                : Utilities.UiTheme.PrimaryDark;
+            button.ForeColor = isActive
+                ? Utilities.UiTheme.PrimaryDark
+                : Color.FromArgb(253, 249, 242);
+        }
+
+        private void btnInventory_Click(object sender, EventArgs e)
+        {
+            LoadPOSUserControl(new ucInventory());
         }
 
         private void btnPOS_Click(object sender, EventArgs e)
         {
-            LoadPOSUserControl(new ucPOS());
-        }
-
-        private void btnDashboard_Click(object sender, EventArgs e)
-        {
-            LoadPOSUserControl(new ucDashboard());
+            LoadPOSUserControl(new ucAdminPointOfSale(true));
         }
 
         private void btnHistory_Click(object sender, EventArgs e)
@@ -94,21 +71,22 @@ namespace UMVC_Canteen_InventorySystem.Forms
             LoadPOSUserControl(new ucHistory());
         }
 
-
+        private void OpenProfileMenu(object sender, EventArgs e)
+        {
+            profileMenu.Show(profileButton, Point.Empty, ToolStripDropDownDirection.AboveRight);
+        }
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
             using (Logout frmLogout = new Logout())
             {
                 frmLogout.StartPosition = FormStartPosition.CenterParent;
-
                 DialogResult result = frmLogout.ShowDialog(this);
 
                 if (result == DialogResult.Yes)
                 {
                     LoginForm login = new LoginForm();
                     login.Show();
-
                     this.Close();
                 }
             }

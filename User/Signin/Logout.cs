@@ -15,6 +15,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         public Logout()
         {
             InitializeComponent();
+            roundedCorners.SetCornerRadius(this, 18);
         }
 
         private void button1_Click(object sender, EventArgs e)

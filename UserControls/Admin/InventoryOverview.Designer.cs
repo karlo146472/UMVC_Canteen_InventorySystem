@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class InventoryOverview
     {
@@ -101,7 +101,6 @@
             this.subtitle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular);
             this.subtitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // addProduct
-            this.roundedCorners.SetCornerRadius(this.addProduct, 9);
             this.addProduct.Name = "addProduct";
             this.addProduct.Location = new System.Drawing.Point(1067, 113);
             this.addProduct.Size = new System.Drawing.Size(119, 43);
@@ -128,7 +127,6 @@
             this.metrics.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.metrics.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             // activeCard
-            this.roundedCorners.SetCornerRadius(this.activeCard, 14);
             this.activeCard.Name = "activeCard";
             this.activeCard.Location = new System.Drawing.Point(0, 0);
             this.activeCard.Size = new System.Drawing.Size(280, 92);
@@ -154,7 +152,6 @@
             this.activeValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.activeValue.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // unitsCard
-            this.roundedCorners.SetCornerRadius(this.unitsCard, 14);
             this.unitsCard.Name = "unitsCard";
             this.unitsCard.Location = new System.Drawing.Point(0, 0);
             this.unitsCard.Size = new System.Drawing.Size(280, 92);
@@ -180,7 +177,6 @@
             this.unitsValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.unitsValue.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // criticalCard
-            this.roundedCorners.SetCornerRadius(this.criticalCard, 14);
             this.criticalCard.Name = "criticalCard";
             this.criticalCard.Location = new System.Drawing.Point(0, 0);
             this.criticalCard.Size = new System.Drawing.Size(280, 92);
@@ -206,7 +202,6 @@
             this.criticalValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.criticalValue.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // emptyCard
-            this.roundedCorners.SetCornerRadius(this.emptyCard, 14);
             this.emptyCard.Name = "emptyCard";
             this.emptyCard.Location = new System.Drawing.Point(0, 0);
             this.emptyCard.Size = new System.Drawing.Size(280, 92);
@@ -237,7 +232,6 @@
             this.searchField.Size = new System.Drawing.Size(365, 45);
             this.searchField.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             // searchBox
-            this.roundedCorners.SetCornerRadius(this.searchBox, 8);
             this.searchBox.Name = "searchBox";
             this.searchBox.Location = new System.Drawing.Point(0, 0);
             this.searchBox.Size = new System.Drawing.Size(365, 45);
@@ -259,7 +253,6 @@
             this.categoryFilterHolder.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             this.categoryFilterHolder.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             // categoryFilterBox
-            this.roundedCorners.SetCornerRadius(this.categoryFilterBox, 8);
             this.categoryFilterBox.Name = "categoryFilterBox";
             this.categoryFilterBox.Location = new System.Drawing.Point(0, 0);
             this.categoryFilterBox.Size = new System.Drawing.Size(128, 45);
@@ -282,7 +275,6 @@
             this.stockFilterHolder.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             this.stockFilterHolder.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             // stockFilterBox
-            this.roundedCorners.SetCornerRadius(this.stockFilterBox, 8);
             this.stockFilterBox.Name = "stockFilterBox";
             this.stockFilterBox.Location = new System.Drawing.Point(0, 0);
             this.stockFilterBox.Size = new System.Drawing.Size(128, 45);
@@ -299,12 +291,11 @@
             this.stockFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.stockFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             // productsFrame
-            this.roundedCorners.SetCornerRadius(this.productsFrame, 13);
             this.productsFrame.Name = "productsFrame";
             this.productsFrame.Location = new System.Drawing.Point(28, 359);
             this.productsFrame.Size = new System.Drawing.Size(1158, 322);
             this.productsFrame.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.productsFrame.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.productsFrame.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // products
             this.productsProduct = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.productsProduct.Name = "productsProduct";
@@ -373,7 +364,6 @@
             this.products.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Regular);
             this.products.ColumnHeadersDefaultCellStyle.Padding = new System.Windows.Forms.Padding(6, 0, 0, 0);
             // editProduct
-            this.roundedCorners.SetCornerRadius(this.editProduct, 9);
             this.editProduct.Name = "editProduct";
             this.editProduct.Location = new System.Drawing.Point(890, 700);
             this.editProduct.Size = new System.Drawing.Size(146, 44);
@@ -384,12 +374,11 @@
             this.editProduct.UseVisualStyleBackColor = false;
             this.editProduct.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.editProduct.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.editProduct.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.editProduct.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             this.editProduct.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.InventoryEdit;
             this.editProduct.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.editProduct.Click += new System.EventHandler(this.OpenEdit);
             // stockOperations
-            this.roundedCorners.SetCornerRadius(this.stockOperations, 9);
             this.stockOperations.Name = "stockOperations";
             this.stockOperations.Location = new System.Drawing.Point(1050, 700);
             this.stockOperations.Size = new System.Drawing.Size(136, 44);
@@ -400,7 +389,7 @@
             this.stockOperations.UseVisualStyleBackColor = false;
             this.stockOperations.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.stockOperations.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.stockOperations.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.stockOperations.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             this.stockOperations.Click += new System.EventHandler(this.OpenStock);
             this.Controls.Add(this.header);
             this.header.Controls.Add(this.breadcrumb);
@@ -488,4 +477,5 @@
         private System.Windows.Forms.Button editProduct;
         private System.Windows.Forms.Button stockOperations;
     }
+
 }

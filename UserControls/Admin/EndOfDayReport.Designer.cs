@@ -226,7 +226,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.back.Name = "back";
             this.back.FlatAppearance.BorderSize = 1;
             this.back.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.back, 8);
             this.back.Click += new System.EventHandler(this.GoBack);
             this.back.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.exportCsv.TabIndex = 4;
@@ -242,7 +241,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.exportCsv.Name = "exportCsv";
             this.exportCsv.FlatAppearance.BorderSize = 0;
             this.exportCsv.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.exportCsv, 8);
             this.exportCsv.UseCompatibleTextRendering = true;
             this.exportCsv.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.exportCsv.Enabled = false;
@@ -251,7 +249,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.dateBox.Size = new Size(143, 42);
             this.dateBox.BackColor = Color.White;
             this.dateBox.Name = "dateBox";
-            this.roundedCorners.SetCornerRadius(this.dateBox, 8);
             this.businessDate.TabIndex = 0;
             this.businessDate.Location = new Point(8, 8);
             this.businessDate.Size = new Size(127, 28);
@@ -265,7 +262,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.registerBox.Size = new Size(124, 42);
             this.registerBox.BackColor = Color.White;
             this.registerBox.Name = "registerBox";
-            this.roundedCorners.SetCornerRadius(this.registerBox, 8);
             this.registerFilter.TabIndex = 0;
             this.registerFilter.Location = new Point(8, 8);
             this.registerFilter.Size = new Size(108, 28);
@@ -303,7 +299,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.netSalesCard.Size = new Size(275, 80);
             this.netSalesCard.BackColor = Color.FromArgb(255, 244, 208);
             this.netSalesCard.Name = "netSalesCard";
-            this.roundedCorners.SetCornerRadius(this.netSalesCard, 14);
             this.netSalesCard.Dock = DockStyle.Fill;
             this.netSalesCard.Margin = new Padding(0, 0, 12, 0);
             this.netSalesLabel.TabIndex = 0;
@@ -325,7 +320,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.completedSalesCard.Size = new Size(275, 80);
             this.completedSalesCard.BackColor = Color.White;
             this.completedSalesCard.Name = "completedSalesCard";
-            this.roundedCorners.SetCornerRadius(this.completedSalesCard, 14);
             this.completedSalesCard.Dock = DockStyle.Fill;
             this.completedSalesCard.Margin = new Padding(0, 0, 12, 0);
             this.completedSalesLabel.TabIndex = 0;
@@ -347,7 +341,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.refundCountCard.Size = new Size(275, 80);
             this.refundCountCard.BackColor = Color.White;
             this.refundCountCard.Name = "refundCountCard";
-            this.roundedCorners.SetCornerRadius(this.refundCountCard, 14);
             this.refundCountCard.Dock = DockStyle.Fill;
             this.refundCountCard.Margin = new Padding(0, 0, 12, 0);
             this.refundCountLabel.TabIndex = 0;
@@ -369,7 +362,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.voidCountCard.Size = new Size(275, 80);
             this.voidCountCard.BackColor = Color.White;
             this.voidCountCard.Name = "voidCountCard";
-            this.roundedCorners.SetCornerRadius(this.voidCountCard, 14);
             this.voidCountCard.Dock = DockStyle.Fill;
             this.voidCountCard.Margin = new Padding(0);
             this.voidCountLabel.TabIndex = 0;
@@ -402,7 +394,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.salesBreakdown.Size = new Size(573, 234);
             this.salesBreakdown.BackColor = Color.White;
             this.salesBreakdown.Name = "salesBreakdown";
-            this.roundedCorners.SetCornerRadius(this.salesBreakdown, 14);
             this.salesBreakdown.Dock = DockStyle.Fill;
             this.salesBreakdown.Margin = new Padding(0, 0, 8, 0);
             this.payments.TabIndex = 1;
@@ -410,7 +401,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.payments.Size = new Size(573, 234);
             this.payments.BackColor = Color.White;
             this.payments.Name = "payments";
-            this.roundedCorners.SetCornerRadius(this.payments, 14);
             this.payments.Dock = DockStyle.Fill;
             this.payments.Margin = new Padding(8, 0, 0, 0);
             this.salesBreakdownTitle.TabIndex = 0;
@@ -489,7 +479,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.netBreakdownBand.Size = new Size(541, 33);
             this.netBreakdownBand.BackColor = Color.FromArgb(239, 235, 228);
             this.netBreakdownBand.Name = "netBreakdownBand";
-            this.roundedCorners.SetCornerRadius(this.netBreakdownBand, 6);
             this.netBreakdownBand.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.netBreakdownLabel.TabIndex = 0;
             this.netBreakdownLabel.Location = new Point(9, 1);
@@ -527,20 +516,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.paymentsTrack.Size = new Size(541, 10);
             this.paymentsTrack.BackColor = Color.FromArgb(239, 235, 228);
             this.paymentsTrack.Name = "paymentsTrack";
-            this.roundedCorners.SetCornerRadius(this.paymentsTrack, 5);
             this.paymentsTrack.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.cardSwatch.TabIndex = 3;
             this.cardSwatch.Location = new Point(16, 115);
             this.cardSwatch.Size = new Size(10, 10);
             this.cardSwatch.BackColor = UiTheme.PrimaryYellow;
             this.cardSwatch.Name = "cardSwatch";
-            this.roundedCorners.SetCornerRadius(this.cardSwatch, 5);
             this.cashSwatch.TabIndex = 4;
             this.cashSwatch.Location = new Point(16, 150);
             this.cashSwatch.Size = new Size(10, 10);
             this.cashSwatch.BackColor = Color.FromArgb(213, 204, 193);
             this.cashSwatch.Name = "cashSwatch";
-            this.roundedCorners.SetCornerRadius(this.cashSwatch, 5);
             this.cardLabel.TabIndex = 5;
             this.cardLabel.Location = new Point(34, 103);
             this.cardLabel.Size = new Size(140, 32);
@@ -596,7 +582,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.totalPaymentsBand.Size = new Size(541, 33);
             this.totalPaymentsBand.BackColor = Color.FromArgb(239, 235, 228);
             this.totalPaymentsBand.Name = "totalPaymentsBand";
-            this.roundedCorners.SetCornerRadius(this.totalPaymentsBand, 6);
             this.totalPaymentsBand.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.totalPaymentsLabel.TabIndex = 0;
             this.totalPaymentsLabel.Location = new Point(9, 1);
@@ -620,7 +605,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.closeout.Size = new Size(1158, 269);
             this.closeout.BackColor = Color.White;
             this.closeout.Name = "closeout";
-            this.roundedCorners.SetCornerRadius(this.closeout, 14);
             this.closeout.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.closeoutTitle.TabIndex = 0;
             this.closeoutTitle.Location = new Point(16, 13);
@@ -710,7 +694,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.registers.Columns.AddRange(new DataGridViewColumn[] { this.registersRegister, this.registersNetsales, this.registersOpeningfloat, this.registersExpectedcash, this.registersCountedcash, this.registersVariance });
             this.registersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.registersCard.BackColor = Color.White;
-            this.roundedCorners.SetCornerRadius(this.registers, 10);
             this.Controls.Add(this.viewport);
             this.viewport.Controls.Add(this.surface);
             this.surface.Controls.Add(this.header);
@@ -799,4 +782,5 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.ResumeLayout(false);
         }
     }
+
 }

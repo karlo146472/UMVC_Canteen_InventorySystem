@@ -94,6 +94,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Database\Database.cs" />
+    <Compile Include="Database\ProductCatalogInitializer.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -158,6 +159,7 @@
     <Compile Include="Interfaces\IInventoryRepository.cs" />
     <Compile Include="Interfaces\IProductRepository.cs" />
     <Compile Include="Interfaces\IProductService.cs" />
+    <Compile Include="Interfaces\ICategoryRepository.cs" />
     <Compile Include="Interfaces\IReportManager.cs" />
     <Compile Include="Interfaces\ISupplierRepository.cs" />
     <Compile Include="Interfaces\ITransactionRepository.cs" />
@@ -173,6 +175,8 @@
     <Compile Include="Models\Cashier.cs" />
     <Compile Include="Models\InventoryClerk.cs" />
     <Compile Include="Models\Product.cs" />
+    <Compile Include="Models\PosCartLine.cs" />
+    <Compile Include="Models\PosSaleReceipt.cs" />
     <Compile Include="Models\ProductCategory.cs" />
     <Compile Include="Models\PurchaseOrder.cs" />
     <Compile Include="Models\StockMovement.cs" />
@@ -232,12 +236,6 @@
     <Compile Include="UserControls\Admin\ucUserManagement.Designer.cs">
       <DependentUpon>ucUserManagement.cs</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Cashier\ucDashboard.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\Cashier\ucDashboard.Designer.cs">
-      <DependentUpon>ucDashboard.cs</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\Cashier\ucHistory.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -256,9 +254,18 @@
     <Compile Include="UserControls\Cashier\ucPOS.Designer.cs">
       <DependentUpon>ucPOS.cs</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Cashier\ucPOSReceipt.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Cashier\ucPOSReceipt.Designer.cs">
+      <DependentUpon>ucPOSReceipt.cs</DependentUpon>
+    </Compile>
     <Compile Include="Utilities\BarcodeHelper.cs" />
     <Compile Include="Utilities\Logger.cs" />
     <Compile Include="Utilities\PasswordHelper.cs" />
+    <EmbeddedResource Include="UserControls\Admin\PosPaymentPanel.resx">
+      <DependentUpon>PosPaymentPanel.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\PosReceiptPanel.resx">
       <DependentUpon>PosReceiptPanel.cs</DependentUpon>
     </EmbeddedResource>
@@ -291,9 +298,6 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\Admin\ucActivityLogs.resx">
-      <DependentUpon>ucActivityLogs.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\ucAdminDashboard.resx">
       <DependentUpon>ucAdminDashboard.cs</DependentUpon>
     </EmbeddedResource>
@@ -308,9 +312,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\ucUserManagement.resx">
       <DependentUpon>ucUserManagement.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\Cashier\ucDashboard.resx">
-      <DependentUpon>ucDashboard.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Cashier\ucHistory.resx">
       <DependentUpon>ucHistory.cs</DependentUpon>

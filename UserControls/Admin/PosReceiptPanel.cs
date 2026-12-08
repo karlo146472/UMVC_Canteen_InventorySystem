@@ -1,5 +1,9 @@
 using System;
+using System.Drawing;
 using System.Windows.Forms;
+using System.Drawing;
+using System.Globalization;
+using UMVC_Canteen_InventorySystem.Models;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
@@ -10,8 +14,75 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public PosReceiptPanel()
         {
             InitializeComponent();
+            ApplyCornerRadiusSettings();
+        }
+
+        public PosReceiptPanel(PosSaleReceipt receipt) : this()
+        {
+            if (receipt == null) throw new ArgumentNullException(nameof(receipt));
+            string money = "C2";
+            CultureInfo culture = CultureInfo.GetCultureInfo("en-US");
+            receiptId.Text = "Receipt                         " + receipt.ReceiptNumber;
+            registerId.Text = "Register                                      01";
+            cashier.Text = "Cashier                         " + receipt.CashierName;
+            receiptTitle.Text = "SALES RECEIPT  ·  " + receipt.PaidAt.ToString("dd MMM yyyy  ·  h:mm tt", culture);
+            paid.Text = "Total paid";
+            received.Text = receipt.PaymentMethod == "Cash" ? "Cash received" : "Card payment";
+            change.Text = "Change to give";
+            sub.Text = "Subtotal";
+            tax.Text = "Sales tax (8%)";
+            total.Text = "TOTAL";
+            cash.Text = receipt.PaymentMethod == "Cash" ? "Cash received" : "Card payment";
+            changeLine.Text = "Change";
+
+            AddValue(confirmation, "paidAmount", receipt.Total.ToString(money, culture), 330, 104, 268, 32, 11F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
+            AddValue(confirmation, "receivedAmount", receipt.AmountTendered.ToString(money, culture), 330, 139, 268, 32, 11F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
+            AddValue(confirmation, "changeAmount", receipt.Change.ToString(money, culture), 330, 181, 268, 32, 15F, FontStyle.Bold, Color.FromArgb(36, 101, 72));
+            AddValue(paper, "subtotalAmount", receipt.Subtotal.ToString(money, culture), 272, 409, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "taxAmount", receipt.Tax.ToString(money, culture), 272, 442, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "totalAmount", receipt.Total.ToString(money, culture), 272, 475, 212, 28, 9.5F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "cashAmount", receipt.AmountTendered.ToString(money, culture), 272, 508, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "changeAmount", receipt.Change.ToString(money, culture), 272, 541, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+
+            int y = 360;
+            foreach (PosCartLine item in receipt.Items)
+            {
+                if (y > 486) break;
+                var itemLabel = new Label
+                {
+                    Text = item.Quantity + " × " + item.Product.ProductName + "     " + item.LineTotal.ToString(money, culture),
+                    Location = new Point(34, y), Size = new Size(570, 34), Font = new Font("Consolas", 9.5F),
+                    ForeColor = Color.FromArgb(41, 37, 34), TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true
+                };
+                paper.Controls.Add(itemLabel); itemLabel.BringToFront(); y += 36;
+            }
         }
 
         private void NextClick(object sender, EventArgs e) => NextSaleRequested?.Invoke(this, e);
+
+        private static void AddValue(Control parent, string name, string value, int x, int y, int width, int height,
+            float fontSize, FontStyle style, Color color)
+        {
+            parent.Controls.Add(new Label
+            {
+                Name = name,
+                Text = value,
+                Location = new Point(x, y),
+                Size = new Size(width, height),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                TextAlign = ContentAlignment.MiddleRight,
+                Font = new Font("Segoe UI", fontSize, style),
+                ForeColor = color,
+                BackColor = Color.Transparent
+            });
+        }
+        private void ApplyCornerRadiusSettings()
+        {
+            roundedCorners.SetCornerRadius(confirmation, 16);
+            roundedCorners.SetCornerRadius(successTile, 10);
+            roundedCorners.SetCornerRadius(print, 9);
+            roundedCorners.SetCornerRadius(next, 9);
+            roundedCorners.SetCornerRadius(paper, 16);
+        }
     }
 }

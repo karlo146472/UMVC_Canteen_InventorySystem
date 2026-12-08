@@ -219,7 +219,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.showReport.Name = "showReport";
             this.showReport.FlatAppearance.BorderSize = 0;
             this.showReport.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.showReport, 8);
             this.showReport.Click += new System.EventHandler(this.OpenReport);
             this.showReport.UseCompatibleTextRendering = true;
             this.showReport.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -241,7 +240,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.netSalesCard.Size = new Size(275, 80);
             this.netSalesCard.BackColor = Color.FromArgb(255, 244, 208);
             this.netSalesCard.Name = "netSalesCard";
-            this.roundedCorners.SetCornerRadius(this.netSalesCard, 14);
             this.netSalesCard.Dock = DockStyle.Fill;
             this.netSalesCard.Margin = new Padding(0, 0, 12, 0);
             this.netSalesLabel.TabIndex = 0;
@@ -263,7 +261,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.completedSalesCard.Size = new Size(275, 80);
             this.completedSalesCard.BackColor = Color.White;
             this.completedSalesCard.Name = "completedSalesCard";
-            this.roundedCorners.SetCornerRadius(this.completedSalesCard, 14);
             this.completedSalesCard.Dock = DockStyle.Fill;
             this.completedSalesCard.Margin = new Padding(0, 0, 12, 0);
             this.completedSalesLabel.TabIndex = 0;
@@ -285,7 +282,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.refundCountCard.Size = new Size(275, 80);
             this.refundCountCard.BackColor = Color.White;
             this.refundCountCard.Name = "refundCountCard";
-            this.roundedCorners.SetCornerRadius(this.refundCountCard, 14);
             this.refundCountCard.Dock = DockStyle.Fill;
             this.refundCountCard.Margin = new Padding(0, 0, 12, 0);
             this.refundCountLabel.TabIndex = 0;
@@ -307,7 +303,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.voidCountCard.Size = new Size(275, 80);
             this.voidCountCard.BackColor = Color.White;
             this.voidCountCard.Name = "voidCountCard";
-            this.roundedCorners.SetCornerRadius(this.voidCountCard, 14);
             this.voidCountCard.Dock = DockStyle.Fill;
             this.voidCountCard.Margin = new Padding(0);
             this.voidCountLabel.TabIndex = 0;
@@ -329,7 +324,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchBox.Size = new Size(350, 42);
             this.searchBox.BackColor = Color.White;
             this.searchBox.Name = "searchBox";
-            this.roundedCorners.SetCornerRadius(this.searchBox, 8);
             this.search.TabIndex = 0;
             this.search.Location = new Point(12, 10);
             this.search.Size = new Size(326, 22);
@@ -346,7 +340,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.dateBox.Size = new Size(143, 42);
             this.dateBox.BackColor = Color.White;
             this.dateBox.Name = "dateBox";
-            this.roundedCorners.SetCornerRadius(this.dateBox, 8);
             this.businessDate.TabIndex = 0;
             this.businessDate.Location = new Point(8, 8);
             this.businessDate.Size = new Size(127, 28);
@@ -360,7 +353,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.registerBox.Size = new Size(124, 42);
             this.registerBox.BackColor = Color.White;
             this.registerBox.Name = "registerBox";
-            this.roundedCorners.SetCornerRadius(this.registerBox, 8);
             this.registerFilter.TabIndex = 0;
             this.registerFilter.Location = new Point(8, 8);
             this.registerFilter.Size = new Size(108, 28);
@@ -379,7 +371,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.statusBox.Size = new Size(114, 42);
             this.statusBox.BackColor = Color.White;
             this.statusBox.Name = "statusBox";
-            this.roundedCorners.SetCornerRadius(this.statusBox, 8);
             this.statusBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.statusFilter.TabIndex = 0;
             this.statusFilter.Location = new Point(8, 8);
@@ -466,7 +457,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.sales.Columns.AddRange(new DataGridViewColumn[] { this.salesSale, this.salesTime, this.salesRegister, this.salesTender, this.salesStatus, this.salesTotal });
             this.salesCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.salesCard.BackColor = UiTheme.MainBackground;
-            this.roundedCorners.SetCornerRadius(this.sales, 10);
             this.records.TabIndex = 10;
             this.records.Location = new Point(28, 628);
             this.records.Size = new Size(375, 40);
@@ -488,7 +478,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.nextPage.Name = "nextPage";
             this.nextPage.FlatAppearance.BorderSize = 1;
             this.nextPage.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.nextPage, 8);
             this.nextPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.nextPage.Enabled = false;
             this.details.TabIndex = 12;
@@ -496,7 +485,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.details.Size = new Size(482, 338);
             this.details.BackColor = Color.White;
             this.details.Name = "details";
-            this.roundedCorners.SetCornerRadius(this.details, 14);
             this.details.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.detailsHeading.TabIndex = 0;
             this.detailsHeading.Location = new Point(16, 14);
@@ -566,7 +554,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.saleItems.Columns.AddRange(new DataGridViewColumn[] { this.saleItemsDescription, this.saleItemsAmount });
             this.saleItemsCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.saleItemsCard.BackColor = Color.White;
-            this.roundedCorners.SetCornerRadius(this.saleItems, 10);
             this.totalsRule.TabIndex = 3;
             this.totalsRule.Location = new Point(16, 230);
             this.totalsRule.Size = new Size(450, 1);
@@ -619,7 +606,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.viewReceipt.Name = "viewReceipt";
             this.viewReceipt.FlatAppearance.BorderSize = 1;
             this.viewReceipt.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.viewReceipt, 8);
             this.viewReceipt.Enabled = false;
             this.requestRefund.TabIndex = 9;
             this.requestRefund.Location = new Point(334, 290);
@@ -634,7 +620,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.requestRefund.Name = "requestRefund";
             this.requestRefund.FlatAppearance.BorderSize = 1;
             this.requestRefund.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.requestRefund, 8);
             this.requestRefund.Enabled = false;
             this.logHeading.TabIndex = 13;
             this.logHeading.Location = new Point(28, 689);
@@ -727,7 +712,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.audit.Columns.AddRange(new DataGridViewColumn[] { this.auditSale, this.auditAction, this.auditTime, this.auditReason, this.auditApprovedby, this.auditRefundamount });
             this.auditCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.auditCard.BackColor = UiTheme.MainBackground;
-            this.roundedCorners.SetCornerRadius(this.audit, 10);
             this.Controls.Add(this.viewport);
             this.viewport.Controls.Add(this.surface);
             this.surface.Controls.Add(this.header);
@@ -805,4 +789,5 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.ResumeLayout(false);
         }
     }
+
 }

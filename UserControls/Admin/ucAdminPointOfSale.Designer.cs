@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class ucAdminPointOfSale
     {
@@ -94,7 +94,6 @@
             this.catalog.Dock = System.Windows.Forms.DockStyle.Fill;
             this.catalog.Margin = new System.Windows.Forms.Padding(0, 0, 12, 0);
             // sale
-            this.roundedCorners.SetCornerRadius(this.sale, 16);
             this.sale.Name = "sale";
             this.sale.Location = new System.Drawing.Point(0, 0);
             this.sale.Size = new System.Drawing.Size(432, 832);
@@ -118,7 +117,6 @@
             this.instruction.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular);
             this.instruction.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // search
-            this.roundedCorners.SetCornerRadius(this.search, 10);
             this.search.Name = "search";
             this.search.Location = new System.Drawing.Point(0, 86);
             this.search.Size = new System.Drawing.Size(702, 51);
@@ -140,7 +138,6 @@
             this.searchInput.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
             this.searchInput.AccessibleName = "Search by product name or code";
             // searchKey
-            this.roundedCorners.SetCornerRadius(this.searchKey, 8);
             this.searchKey.Name = "searchKey";
             this.searchKey.Location = new System.Drawing.Point(660, 14);
             this.searchKey.Size = new System.Drawing.Size(27, 23);
@@ -151,7 +148,6 @@
             this.searchKey.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.searchKey.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             // btnAll
-            this.roundedCorners.SetCornerRadius(this.btnAll, 8);
             this.btnAll.Name = "btnAll";
             this.btnAll.Location = new System.Drawing.Point(0, 154);
             this.btnAll.Size = new System.Drawing.Size(91, 32);
@@ -164,7 +160,6 @@
             this.btnAll.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
             this.btnAll.ForeColor = System.Drawing.Color.FromArgb(253, 249, 242);
             // btnDrinks
-            this.roundedCorners.SetCornerRadius(this.btnDrinks, 8);
             this.btnDrinks.Name = "btnDrinks";
             this.btnDrinks.Location = new System.Drawing.Point(98, 154);
             this.btnDrinks.Size = new System.Drawing.Size(60, 32);
@@ -177,7 +172,6 @@
             this.btnDrinks.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
             this.btnDrinks.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // btnSnacks
-            this.roundedCorners.SetCornerRadius(this.btnSnacks, 8);
             this.btnSnacks.Name = "btnSnacks";
             this.btnSnacks.Location = new System.Drawing.Point(165, 154);
             this.btnSnacks.Size = new System.Drawing.Size(63, 32);
@@ -190,7 +184,6 @@
             this.btnSnacks.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
             this.btnSnacks.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // btnBakery
-            this.roundedCorners.SetCornerRadius(this.btnBakery, 8);
             this.btnBakery.Name = "btnBakery";
             this.btnBakery.Location = new System.Drawing.Point(235, 154);
             this.btnBakery.Size = new System.Drawing.Size(63, 32);
@@ -203,7 +196,6 @@
             this.btnBakery.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
             this.btnBakery.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // btnEssentials
-            this.roundedCorners.SetCornerRadius(this.btnEssentials, 8);
             this.btnEssentials.Name = "btnEssentials";
             this.btnEssentials.Location = new System.Drawing.Point(305, 154);
             this.btnEssentials.Size = new System.Drawing.Size(81, 32);
@@ -224,14 +216,12 @@
             this.catalogHeading.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.catalogHeading.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // results
-            this.roundedCorners.SetCornerRadius(this.results, 13);
             this.results.Name = "results";
             this.results.Location = new System.Drawing.Point(0, 243);
             this.results.Size = new System.Drawing.Size(702, 375);
             this.results.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.results.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // columnHeadings
-            this.roundedCorners.SetCornerRadius(this.columnHeadings, 9);
             this.columnHeadings.Name = "columnHeadings";
             this.columnHeadings.Location = new System.Drawing.Point(0, 0);
             this.columnHeadings.Size = new System.Drawing.Size(702, 34);
@@ -318,7 +308,6 @@
             this.saleHeading.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.saleHeading.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // openBadge
-            this.roundedCorners.SetCornerRadius(this.openBadge, 8);
             this.openBadge.Name = "openBadge";
             this.openBadge.Location = new System.Drawing.Point(364, 26);
             this.openBadge.Size = new System.Drawing.Size(46, 23);
@@ -368,7 +357,6 @@
             this.totalDue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.totalDue.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             // btnPayment
-            this.roundedCorners.SetCornerRadius(this.btnPayment, 9);
             this.btnPayment.Name = "btnPayment";
             this.btnPayment.Location = new System.Drawing.Point(22, 707);
             this.btnPayment.Size = new System.Drawing.Size(388, 48);
@@ -383,7 +371,6 @@
             this.btnPayment.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.PosArrowIcon;
             this.btnPayment.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             // btnVoid
-            this.roundedCorners.SetCornerRadius(this.btnVoid, 9);
             this.btnVoid.Name = "btnVoid";
             this.btnVoid.Location = new System.Drawing.Point(19, 769);
             this.btnVoid.Size = new System.Drawing.Size(100, 40);
@@ -397,7 +384,6 @@
             this.btnVoid.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnVoid.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             // voidKey
-            this.roundedCorners.SetCornerRadius(this.voidKey, 8);
             this.voidKey.Name = "voidKey";
             this.voidKey.Location = new System.Drawing.Point(383, 777);
             this.voidKey.Size = new System.Drawing.Size(27, 23);
@@ -498,4 +484,5 @@
         private System.Windows.Forms.Button btnVoid;
         private System.Windows.Forms.Label voidKey;
     }
+
 }

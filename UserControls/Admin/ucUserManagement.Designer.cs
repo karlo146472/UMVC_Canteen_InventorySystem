@@ -139,7 +139,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.createUser.Name = "createUser";
             this.createUser.FlatAppearance.BorderSize = 0;
             this.createUser.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.createUser, 8);
             this.createUser.Click += new System.EventHandler(this.OpenCreateUser);
             this.createUser.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.createUser.UseCompatibleTextRendering = true;
@@ -148,7 +147,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchBox.Size = new Size(386, 42);
             this.searchBox.BackColor = Color.White;
             this.searchBox.Name = "searchBox";
-            this.roundedCorners.SetCornerRadius(this.searchBox, 8);
             this.search.TabIndex = 0;
             this.search.Location = new Point(12, 10);
             this.search.Size = new Size(362, 22);
@@ -165,7 +163,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.roleFilterBox.Size = new Size(116, 42);
             this.roleFilterBox.BackColor = Color.White;
             this.roleFilterBox.Name = "roleFilterBox";
-            this.roundedCorners.SetCornerRadius(this.roleFilterBox, 8);
             this.roleFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.roleFilter.TabIndex = 0;
             this.roleFilter.Location = new Point(8, 8);
@@ -184,7 +181,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.statusFilterBox.Size = new Size(120, 42);
             this.statusFilterBox.BackColor = Color.White;
             this.statusFilterBox.Name = "statusFilterBox";
-            this.roundedCorners.SetCornerRadius(this.statusFilterBox, 8);
             this.statusFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.statusFilter.TabIndex = 0;
             this.statusFilter.Location = new Point(8, 8);
@@ -261,7 +257,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.users.Columns.AddRange(new DataGridViewColumn[] { this.usersName, this.usersWorkemail, this.usersRole, this.usersStatus });
             this.usersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.usersCard.BackColor = UiTheme.MainBackground;
-            this.roundedCorners.SetCornerRadius(this.users, 12);
             this.permissionsHeading.TabIndex = 8;
             this.permissionsHeading.Location = new Point(28, 484);
             this.permissionsHeading.Size = new Size(490, 39);
@@ -336,7 +331,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.permissions.Columns.AddRange(new DataGridViewColumn[] { this.permissionsPermission, this.permissionsAdminManager, this.permissionsCashier, this.permissionsInventoryClerk });
             this.permissionsCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.permissionsCard.BackColor = UiTheme.MainBackground;
-            this.roundedCorners.SetCornerRadius(this.permissions, 12);
             this.permissions.RowTemplate.Height = 40;
             this.permissions.TabStop = false;
             this.Controls.Add(this.viewport);
@@ -377,4 +371,5 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.ResumeLayout(false);
         }
     }
+
 }

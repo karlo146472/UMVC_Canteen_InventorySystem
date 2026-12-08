@@ -68,7 +68,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // 
             this.btnCreateUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCreateUser.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(216)))), ((int)(((byte)(95)))));
-            this.roundedCorners.SetCornerRadius(this.btnCreateUser, 9);
             this.btnCreateUser.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.btnCreateUser.FlatAppearance.BorderSize = 0;
             this.btnCreateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -85,7 +84,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.netSalesCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(244)))), ((int)(((byte)(206)))));
             this.netSalesCard.Controls.Add(this.netSalesTitle);
             this.netSalesCard.Controls.Add(this.netSalesValue);
-            this.roundedCorners.SetCornerRadius(this.netSalesCard, 14);
             this.netSalesCard.Dock = System.Windows.Forms.DockStyle.Fill;
             this.netSalesCard.Location = new System.Drawing.Point(0, 0);
             this.netSalesCard.Margin = new System.Windows.Forms.Padding(0, 0, 7, 0);
@@ -123,7 +121,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.completedSalesCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.completedSalesCard.Controls.Add(this.completedSalesTitle);
             this.completedSalesCard.Controls.Add(this.completedSalesValue);
-            this.roundedCorners.SetCornerRadius(this.completedSalesCard, 14);
             this.completedSalesCard.Dock = System.Windows.Forms.DockStyle.Fill;
             this.completedSalesCard.Location = new System.Drawing.Point(296, 0);
             this.completedSalesCard.Margin = new System.Windows.Forms.Padding(7, 0, 7, 0);
@@ -161,7 +158,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.productStockCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.productStockCard.Controls.Add(this.productStockTitle);
             this.productStockCard.Controls.Add(this.productStockValue);
-            this.roundedCorners.SetCornerRadius(this.productStockCard, 14);
             this.productStockCard.Dock = System.Windows.Forms.DockStyle.Fill;
             this.productStockCard.Location = new System.Drawing.Point(585, 0);
             this.productStockCard.Margin = new System.Windows.Forms.Padding(7, 0, 7, 0);
@@ -199,7 +195,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.pendingPurchasesCard.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.pendingPurchasesCard.Controls.Add(this.pendingPurchasesTitle);
             this.pendingPurchasesCard.Controls.Add(this.pendingPurchasesValue);
-            this.roundedCorners.SetCornerRadius(this.pendingPurchasesCard, 14);
             this.pendingPurchasesCard.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pendingPurchasesCard.Location = new System.Drawing.Point(874, 0);
             this.pendingPurchasesCard.Margin = new System.Windows.Forms.Padding(7, 0, 0, 0);
@@ -235,7 +230,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // btnAddProduct
             // 
             this.btnAddProduct.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.roundedCorners.SetCornerRadius(this.btnAddProduct, 9);
             this.btnAddProduct.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.btnAddProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddProduct.Font = new System.Drawing.Font("Segoe UI", 10F);
@@ -250,7 +244,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // btnStockIn
             // 
             this.btnStockIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.roundedCorners.SetCornerRadius(this.btnStockIn, 9);
             this.btnStockIn.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.btnStockIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnStockIn.Font = new System.Drawing.Font("Segoe UI", 10F);
@@ -265,7 +258,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // btnNewOrder
             // 
             this.btnNewOrder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.roundedCorners.SetCornerRadius(this.btnNewOrder, 9);
             this.btnNewOrder.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.btnNewOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNewOrder.Font = new System.Drawing.Font("Segoe UI", 10F);
@@ -280,7 +272,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // btnReports
             // 
             this.btnReports.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.roundedCorners.SetCornerRadius(this.btnReports, 9);
             this.btnReports.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReports.Font = new System.Drawing.Font("Segoe UI", 10F);
@@ -297,7 +288,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.hourlySalesPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.hourlySalesPanel.Controls.Add(this.hourlySalesHeading);
             this.hourlySalesPanel.Controls.Add(this.chartMeasure);
-            this.roundedCorners.SetCornerRadius(this.hourlySalesPanel, 14);
             this.hourlySalesPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.hourlySalesPanel.Location = new System.Drawing.Point(0, 0);
             this.hourlySalesPanel.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
@@ -320,7 +310,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // 
             this.chartMeasure.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.chartMeasure.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(240)))));
-            this.roundedCorners.SetCornerRadius(this.chartMeasure, 7);
             this.chartMeasure.Font = new System.Drawing.Font("Segoe UI", 8F);
             this.chartMeasure.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
             this.chartMeasure.Location = new System.Drawing.Point(594, 20);
@@ -336,7 +325,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.pendingOrdersPanel.Controls.Add(this.pendingOrdersHeading);
             this.pendingOrdersPanel.Controls.Add(this.orderDivider);
             this.pendingOrdersPanel.Controls.Add(this.btnViewOrders);
-            this.roundedCorners.SetCornerRadius(this.pendingOrdersPanel, 14);
             this.pendingOrdersPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pendingOrdersPanel.Location = new System.Drawing.Point(702, 0);
             this.pendingOrdersPanel.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
@@ -368,7 +356,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // btnViewOrders
             // 
             this.btnViewOrders.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
-            this.roundedCorners.SetCornerRadius(this.btnViewOrders, 9);
             this.btnViewOrders.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.btnViewOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnViewOrders.Font = new System.Drawing.Font("Segoe UI", 10F);
@@ -386,7 +373,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.lowStockPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(244)))), ((int)(((byte)(206)))));
             this.lowStockPanel.Controls.Add(this.lowStockTitle);
             this.lowStockPanel.Controls.Add(this.btnCreateOrder);
-            this.roundedCorners.SetCornerRadius(this.lowStockPanel, 14);
             this.lowStockPanel.Location = new System.Drawing.Point(28, 630);
             this.lowStockPanel.Name = "lowStockPanel";
             this.lowStockPanel.Size = new System.Drawing.Size(1158, 110);
@@ -407,7 +393,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // 
             this.btnCreateOrder.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCreateOrder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(216)))), ((int)(((byte)(95)))));
-            this.roundedCorners.SetCornerRadius(this.btnCreateOrder, 9);
             this.btnCreateOrder.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.btnCreateOrder.FlatAppearance.BorderSize = 0;
             this.btnCreateOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -596,4 +581,5 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.Label lowStockTitle;
         private System.Windows.Forms.Button btnCreateOrder;
     }
+
 }

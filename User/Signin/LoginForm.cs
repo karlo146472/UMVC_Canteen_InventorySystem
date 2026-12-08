@@ -116,21 +116,24 @@ namespace UMVC_Canteen_InventorySystem.Forms
                 return;
             }
 
-            MessageBox.Show("Authentication will be connected in a future version.", "Sign in",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            if(txtEmail.Text == "cashier" && txtPassword.Text == "cashier")
+            if (txtEmail.Text == "cashier" && txtPassword.Text == "cashier")
             {
                 MainForm cashierForm = new MainForm();
                 cashierForm.Show();
                 this.Hide();
             }
-
             else if (txtEmail.Text == "admin" && txtPassword.Text == "admin")
             {
                 AdminMainForm cashierForm = new AdminMainForm();
                 cashierForm.Show();
                 this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("The email or password is incorrect.", "Sign in",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPassword.Focus();
+                txtPassword.SelectAll();
             }
         }
 

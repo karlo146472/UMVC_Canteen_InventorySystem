@@ -146,7 +146,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.addSupplier.Name = "addSupplier";
             this.addSupplier.FlatAppearance.BorderSize = 1;
             this.addSupplier.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.addSupplier, 8);
             this.addSupplier.Click += new System.EventHandler(this.OpenAddSupplier);
             this.addSupplier.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.createOrder.TabIndex = 4;
@@ -163,7 +162,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.createOrder.Name = "createOrder";
             this.createOrder.FlatAppearance.BorderSize = 0;
             this.createOrder.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.createOrder, 8);
             this.createOrder.Click += new System.EventHandler(this.OpenPurchaseOrder);
             this.createOrder.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.searchBox.TabIndex = 5;
@@ -171,7 +169,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchBox.Size = new Size(380, 42);
             this.searchBox.BackColor = Color.White;
             this.searchBox.Name = "searchBox";
-            this.roundedCorners.SetCornerRadius(this.searchBox, 8);
             this.search.TabIndex = 0;
             this.search.Location = new Point(12, 10);
             this.search.Size = new Size(356, 22);
@@ -188,7 +185,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.supplierFilterBox.Size = new Size(124, 42);
             this.supplierFilterBox.BackColor = Color.White;
             this.supplierFilterBox.Name = "supplierFilterBox";
-            this.roundedCorners.SetCornerRadius(this.supplierFilterBox, 8);
             this.supplierFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.supplierFilter.TabIndex = 0;
             this.supplierFilter.Location = new Point(8, 8);
@@ -206,7 +202,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.suppliersCard.Size = new Size(1158, 162);
             this.suppliersCard.BackColor = UiTheme.MainBackground;
             this.suppliersCard.Name = "suppliersCard";
-            this.roundedCorners.SetCornerRadius(this.suppliersCard, 12);
             this.suppliersCard.Padding = new Padding(1);
             this.suppliers.TabIndex = 0;
             this.suppliers.Dock = DockStyle.Fill;
@@ -244,7 +239,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             suppliersCellStyle.SelectionForeColor = UiTheme.PrimaryDark;
             this.suppliers.DefaultCellStyle = suppliersCellStyle;
             this.suppliers.RowTemplate.Height = 42;
-            this.roundedCorners.SetCornerRadius(this.suppliers, 12);
             this.suppliersSupplier.HeaderText = "Supplier";
             this.suppliersSupplier.FillWeight = 18F;
             this.suppliersSupplier.MinimumWidth = 48;
@@ -285,7 +279,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.orderFilterBox.Size = new Size(124, 42);
             this.orderFilterBox.BackColor = Color.White;
             this.orderFilterBox.Name = "orderFilterBox";
-            this.roundedCorners.SetCornerRadius(this.orderFilterBox, 8);
             this.orderFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.orderFilter.TabIndex = 0;
             this.orderFilter.Location = new Point(8, 8);
@@ -304,7 +297,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.ordersCard.Size = new Size(1158, 162);
             this.ordersCard.BackColor = UiTheme.MainBackground;
             this.ordersCard.Name = "ordersCard";
-            this.roundedCorners.SetCornerRadius(this.ordersCard, 12);
             this.ordersCard.Padding = new Padding(1);
             this.orders.TabIndex = 0;
             this.orders.Dock = DockStyle.Fill;
@@ -342,7 +334,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             ordersCellStyle.SelectionForeColor = UiTheme.PrimaryDark;
             this.orders.DefaultCellStyle = ordersCellStyle;
             this.orders.RowTemplate.Height = 42;
-            this.roundedCorners.SetCornerRadius(this.orders, 12);
             this.ordersOrder.HeaderText = "Order";
             this.ordersOrder.FillWeight = 12F;
             this.ordersOrder.MinimumWidth = 48;
@@ -414,4 +405,5 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.ResumeLayout(false);
         }
     }
+
 }

@@ -49,14 +49,14 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             // description
             this.description.Name = "description";
             this.description.Location = new System.Drawing.Point(26, 84);
-            this.description.Size = new System.Drawing.Size(448, 49);
+            this.description.Size = new System.Drawing.Size(448, 62);
             this.description.Text = "Voiding this open sale removes its items and records the action in the audit trail.";
             this.description.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.description.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular);
             this.description.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // reasonLabel
             this.reasonLabel.Name = "reasonLabel";
-            this.reasonLabel.Location = new System.Drawing.Point(26, 139);
+            this.reasonLabel.Location = new System.Drawing.Point(26, 151);
             this.reasonLabel.Size = new System.Drawing.Size(200, 24);
             this.reasonLabel.Text = "Reason";
             this.reasonLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -65,7 +65,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             // reasonBox
             this.roundedCorners.SetCornerRadius(this.reasonBox, 8);
             this.reasonBox.Name = "reasonBox";
-            this.reasonBox.Location = new System.Drawing.Point(26, 165);
+            this.reasonBox.Location = new System.Drawing.Point(26, 177);
             this.reasonBox.Size = new System.Drawing.Size(448, 45);
             this.reasonBox.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             this.reasonBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
@@ -80,7 +80,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.reason.AccessibleName = "Reason";
             // pinLabel
             this.pinLabel.Name = "pinLabel";
-            this.pinLabel.Location = new System.Drawing.Point(26, 226);
+            this.pinLabel.Location = new System.Drawing.Point(26, 238);
             this.pinLabel.Size = new System.Drawing.Size(190, 23);
             this.pinLabel.Text = "Manager PIN";
             this.pinLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -89,7 +89,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             // pinBox
             this.roundedCorners.SetCornerRadius(this.pinBox, 8);
             this.pinBox.Name = "pinBox";
-            this.pinBox.Location = new System.Drawing.Point(26, 251);
+            this.pinBox.Location = new System.Drawing.Point(26, 263);
             this.pinBox.Size = new System.Drawing.Size(448, 45);
             this.pinBox.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             this.pinBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
@@ -105,7 +105,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             // keepSale
             this.roundedCorners.SetCornerRadius(this.keepSale, 9);
             this.keepSale.Name = "keepSale";
-            this.keepSale.Location = new System.Drawing.Point(271, 313);
+            this.keepSale.Location = new System.Drawing.Point(271, 325);
             this.keepSale.Size = new System.Drawing.Size(87, 44);
             this.keepSale.Text = "Keep sale";
             this.keepSale.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -118,7 +118,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             // approve
             this.roundedCorners.SetCornerRadius(this.approve, 9);
             this.approve.Name = "approve";
-            this.approve.Location = new System.Drawing.Point(366, 314);
+            this.approve.Location = new System.Drawing.Point(366, 326);
             this.approve.Size = new System.Drawing.Size(108, 42);
             this.approve.Text = "Approve void";
             this.approve.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -143,7 +143,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.Name = "PosVoidDialog";
-            this.ClientSize = new System.Drawing.Size(500, 383);
+            this.ClientSize = new System.Drawing.Size(500, 395);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.ShowInTaskbar = false;

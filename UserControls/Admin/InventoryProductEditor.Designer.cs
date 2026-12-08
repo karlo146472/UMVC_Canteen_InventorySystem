@@ -136,7 +136,6 @@
             this.subtitle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular);
             this.subtitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // cancel
-            this.roundedCorners.SetCornerRadius(this.cancel, 9);
             this.cancel.Name = "cancel";
             this.cancel.Location = new System.Drawing.Point(982, 113);
             this.cancel.Size = new System.Drawing.Size(72, 43);
@@ -150,7 +149,6 @@
             this.cancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.cancel.Click += new System.EventHandler(this.ReturnToInventory);
             // save
-            this.roundedCorners.SetCornerRadius(this.save, 9);
             this.save.Name = "save";
             this.save.Location = new System.Drawing.Point(1064, 113);
             this.save.Size = new System.Drawing.Size(122, 43);
@@ -188,7 +186,6 @@
             this.rightColumn.Dock = System.Windows.Forms.DockStyle.Fill;
             this.rightColumn.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
             // info
-            this.roundedCorners.SetCornerRadius(this.info, 15);
             this.info.Name = "info";
             this.info.Location = new System.Drawing.Point(0, 0);
             this.info.Size = new System.Drawing.Size(710, 305);
@@ -236,7 +233,6 @@
             this.codeLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.codeLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // codeBox
-            this.roundedCorners.SetCornerRadius(this.codeBox, 8);
             this.codeBox.Name = "codeBox";
             this.codeBox.Location = new System.Drawing.Point(0, 25);
             this.codeBox.Size = new System.Drawing.Size(329, 45);
@@ -260,7 +256,6 @@
             this.productNameLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.productNameLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // productNameBox
-            this.roundedCorners.SetCornerRadius(this.productNameBox, 8);
             this.productNameBox.Name = "productNameBox";
             this.productNameBox.Location = new System.Drawing.Point(0, 25);
             this.productNameBox.Size = new System.Drawing.Size(329, 45);
@@ -309,7 +304,6 @@
             this.categoryLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.categoryLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // categoryBox
-            this.roundedCorners.SetCornerRadius(this.categoryBox, 8);
             this.categoryBox.Name = "categoryBox";
             this.categoryBox.Location = new System.Drawing.Point(0, 25);
             this.categoryBox.Size = new System.Drawing.Size(329, 45);
@@ -334,7 +328,6 @@
             this.supplierLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.supplierLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // supplierBox
-            this.roundedCorners.SetCornerRadius(this.supplierBox, 8);
             this.supplierBox.Name = "supplierBox";
             this.supplierBox.Location = new System.Drawing.Point(0, 25);
             this.supplierBox.Size = new System.Drawing.Size(329, 45);
@@ -365,7 +358,6 @@
             this.descriptionLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.descriptionLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // descriptionBox
-            this.roundedCorners.SetCornerRadius(this.descriptionBox, 8);
             this.descriptionBox.Name = "descriptionBox";
             this.descriptionBox.Location = new System.Drawing.Point(0, 25);
             this.descriptionBox.Size = new System.Drawing.Size(670, 45);
@@ -381,7 +373,6 @@
             this.description.AccessibleName = "Description";
             this.description.BorderStyle = System.Windows.Forms.BorderStyle.None;
             // imageCard
-            this.roundedCorners.SetCornerRadius(this.imageCard, 15);
             this.imageCard.Name = "imageCard";
             this.imageCard.Location = new System.Drawing.Point(0, 320);
             this.imageCard.Size = new System.Drawing.Size(710, 118);
@@ -404,7 +395,6 @@
             this.imageNote.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.imageNote.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // upload
-            this.roundedCorners.SetCornerRadius(this.upload, 9);
             this.upload.Name = "upload";
             this.upload.Location = new System.Drawing.Point(575, 53);
             this.upload.Size = new System.Drawing.Size(115, 44);
@@ -417,7 +407,6 @@
             this.upload.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.upload.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             // pricing
-            this.roundedCorners.SetCornerRadius(this.pricing, 15);
             this.pricing.Name = "pricing";
             this.pricing.Location = new System.Drawing.Point(0, 0);
             this.pricing.Size = new System.Drawing.Size(432, 148);
@@ -432,7 +421,6 @@
             this.pricingTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.pricingTitle.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // managerBadge
-            this.roundedCorners.SetCornerRadius(this.managerBadge, 8);
             this.managerBadge.Name = "managerBadge";
             this.managerBadge.Location = new System.Drawing.Point(274, 22);
             this.managerBadge.Size = new System.Drawing.Size(138, 23);
@@ -477,7 +465,6 @@
             this.unitPriceLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.unitPriceLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // unitPriceBox
-            this.roundedCorners.SetCornerRadius(this.unitPriceBox, 8);
             this.unitPriceBox.Name = "unitPriceBox";
             this.unitPriceBox.Location = new System.Drawing.Point(0, 25);
             this.unitPriceBox.Size = new System.Drawing.Size(190, 45);
@@ -501,7 +488,6 @@
             this.costPriceLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.costPriceLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // costPriceBox
-            this.roundedCorners.SetCornerRadius(this.costPriceBox, 8);
             this.costPriceBox.Name = "costPriceBox";
             this.costPriceBox.Location = new System.Drawing.Point(0, 25);
             this.costPriceBox.Size = new System.Drawing.Size(190, 45);
@@ -517,7 +503,6 @@
             this.costPrice.AccessibleName = "Cost price";
             this.costPrice.BorderStyle = System.Windows.Forms.BorderStyle.None;
             // settings
-            this.roundedCorners.SetCornerRadius(this.settings, 15);
             this.settings.Name = "settings";
             this.settings.Location = new System.Drawing.Point(0, 163);
             this.settings.Size = new System.Drawing.Size(432, 177);
@@ -554,7 +539,6 @@
             this.thresholdLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.thresholdLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // thresholdBox
-            this.roundedCorners.SetCornerRadius(this.thresholdBox, 8);
             this.thresholdBox.Name = "thresholdBox";
             this.thresholdBox.Location = new System.Drawing.Point(0, 25);
             this.thresholdBox.Size = new System.Drawing.Size(392, 45);
@@ -570,7 +554,6 @@
             this.threshold.AccessibleName = "Critical stock level";
             this.threshold.BorderStyle = System.Windows.Forms.BorderStyle.None;
             // afterCreation
-            this.roundedCorners.SetCornerRadius(this.afterCreation, 15);
             this.afterCreation.Name = "afterCreation";
             this.afterCreation.Location = new System.Drawing.Point(0, 355);
             this.afterCreation.Size = new System.Drawing.Size(432, 155);
@@ -594,7 +577,6 @@
             this.afterText.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             this.afterText.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // viewStock
-            this.roundedCorners.SetCornerRadius(this.viewStock, 9);
             this.viewStock.Name = "viewStock";
             this.viewStock.Location = new System.Drawing.Point(20, 96);
             this.viewStock.Size = new System.Drawing.Size(168, 44);

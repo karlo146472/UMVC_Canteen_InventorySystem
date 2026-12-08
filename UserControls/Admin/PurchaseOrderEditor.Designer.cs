@@ -192,7 +192,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.cancel.Name = "cancel";
             this.cancel.FlatAppearance.BorderSize = 1;
             this.cancel.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.cancel, 8);
             this.cancel.Click += new System.EventHandler(this.GoBack);
             this.cancel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.send.TabIndex = 4;
@@ -209,14 +208,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.send.Name = "send";
             this.send.FlatAppearance.BorderSize = 0;
             this.send.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.send, 8);
             this.send.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.orderInformation.TabIndex = 5;
             this.orderInformation.Location = new Point(28, 188);
             this.orderInformation.Size = new Size(745, 225);
             this.orderInformation.BackColor = Color.White;
             this.orderInformation.Name = "orderInformation";
-            this.roundedCorners.SetCornerRadius(this.orderInformation, 14);
             this.orderInformation.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.orderInformationTitle.TabIndex = 0;
             this.orderInformationTitle.Location = new Point(20, 16);
@@ -262,7 +259,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.supplierBox.Size = new Size(340, 45);
             this.supplierBox.BackColor = UiTheme.MainBackground;
             this.supplierBox.Name = "supplierBox";
-            this.roundedCorners.SetCornerRadius(this.supplierBox, 8);
             this.supplierBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.supplier.TabIndex = 0;
             this.supplier.Location = new Point(9, 8);
@@ -288,7 +284,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.expectedDeliveryBox.Size = new Size(340, 45);
             this.expectedDeliveryBox.BackColor = UiTheme.MainBackground;
             this.expectedDeliveryBox.Name = "expectedDeliveryBox";
-            this.roundedCorners.SetCornerRadius(this.expectedDeliveryBox, 8);
             this.expectedDeliveryBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.expectedDelivery.TabIndex = 0;
             this.expectedDelivery.Location = new Point(9, 8);
@@ -313,7 +308,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.draftNumberBox.Size = new Size(340, 45);
             this.draftNumberBox.BackColor = UiTheme.MainBackground;
             this.draftNumberBox.Name = "draftNumberBox";
-            this.roundedCorners.SetCornerRadius(this.draftNumberBox, 8);
             this.draftNumber.TabIndex = 0;
             this.draftNumber.Location = new Point(12, 11);
             this.draftNumber.Size = new Size(316, 22);
@@ -338,7 +332,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.sendToBox.Size = new Size(340, 45);
             this.sendToBox.BackColor = UiTheme.MainBackground;
             this.sendToBox.Name = "sendToBox";
-            this.roundedCorners.SetCornerRadius(this.sendToBox, 8);
             this.sendTo.TabIndex = 0;
             this.sendTo.Location = new Point(12, 11);
             this.sendTo.Size = new Size(316, 22);
@@ -356,7 +349,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.summary.Size = new Size(393, 222);
             this.summary.BackColor = Color.White;
             this.summary.Name = "summary";
-            this.roundedCorners.SetCornerRadius(this.summary, 14);
             this.summary.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.summaryTitle.TabIndex = 0;
             this.summaryTitle.Location = new Point(20, 16);
@@ -374,7 +366,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.draftBadge.Name = "draftBadge";
             this.draftBadge.TextAlign = ContentAlignment.MiddleCenter;
             this.draftBadge.BackColor = UiTheme.MainBackground;
-            this.roundedCorners.SetCornerRadius(this.draftBadge, 10);
             this.items.TabIndex = 2;
             this.items.Location = new Point(20, 60);
             this.items.Size = new Size(232, 25);
@@ -445,7 +436,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.saveDraft.Name = "saveDraft";
             this.saveDraft.FlatAppearance.BorderSize = 1;
             this.saveDraft.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.saveDraft, 8);
             this.saveDraft.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.lineItemsHeading.TabIndex = 8;
             this.lineItemsHeading.Location = new Point(28, 424);
@@ -468,7 +458,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.addItem.Name = "addItem";
             this.addItem.FlatAppearance.BorderSize = 1;
             this.addItem.FlatAppearance.BorderColor = UiTheme.InputBorder;
-            this.roundedCorners.SetCornerRadius(this.addItem, 8);
             this.addItem.Click += new System.EventHandler(this.AddLineItem);
             this.addItem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.lineItemsCard.TabIndex = 10;
@@ -476,7 +465,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.lineItemsCard.Size = new Size(745, 92);
             this.lineItemsCard.BackColor = UiTheme.MainBackground;
             this.lineItemsCard.Name = "lineItemsCard";
-            this.roundedCorners.SetCornerRadius(this.lineItemsCard, 12);
             this.lineItemsCard.Padding = new Padding(1);
             this.lineItems.TabIndex = 0;
             this.lineItems.Dock = DockStyle.Fill;
@@ -514,7 +502,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             lineItemsCellStyle.SelectionForeColor = UiTheme.PrimaryDark;
             this.lineItems.DefaultCellStyle = lineItemsCellStyle;
             this.lineItems.RowTemplate.Height = 42;
-            this.roundedCorners.SetCornerRadius(this.lineItems, 12);
             this.lineItemsProduct.HeaderText = "Product";
             this.lineItemsProduct.FillWeight = 30F;
             this.lineItemsProduct.MinimumWidth = 48;
@@ -549,7 +536,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.notesCard.Size = new Size(745, 107);
             this.notesCard.BackColor = Color.White;
             this.notesCard.Name = "notesCard";
-            this.roundedCorners.SetCornerRadius(this.notesCard, 14);
             this.notesCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.notesLabel.TabIndex = 0;
             this.notesLabel.Location = new Point(18, 13);
@@ -563,7 +549,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.notesBox.Size = new Size(709, 51);
             this.notesBox.BackColor = UiTheme.MainBackground;
             this.notesBox.Name = "notesBox";
-            this.roundedCorners.SetCornerRadius(this.notesBox, 8);
             this.notes.TabIndex = 0;
             this.notes.Location = new Point(12, 9);
             this.notes.Size = new Size(685, 33);
@@ -647,4 +632,5 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.ResumeLayout(false);
         }
     }
+
 }

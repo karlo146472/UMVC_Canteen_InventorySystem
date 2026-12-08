@@ -12,6 +12,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public ucReportsAnalytics()
         {
             InitializeComponent();
+            ApplyCornerRadiusSettings();
             SelectPeriod(daily, EventArgs.Empty);
             ResizeSurface(this, EventArgs.Empty);
         }
@@ -46,6 +47,35 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             period.FlatAppearance.BorderColor = UiTheme.PrimaryDark;
             period.AccessibleDescription = "Selected period";
             selectedPeriod = period;
+        }
+        private void ApplyCornerRadiusSettings()
+        {
+            roundedCorners.SetCornerRadius(inventory, 12);
+            roundedCorners.SetCornerRadius(daily, 8);
+            roundedCorners.SetCornerRadius(weekly, 8);
+            roundedCorners.SetCornerRadius(monthly, 8);
+            roundedCorners.SetCornerRadius(yearly, 8);
+            roundedCorners.SetCornerRadius(dateBox, 8);
+            roundedCorners.SetCornerRadius(netCard, 12);
+            roundedCorners.SetCornerRadius(grossCard, 12);
+            roundedCorners.SetCornerRadius(refundCard, 12);
+            roundedCorners.SetCornerRadius(productSales, 10);
+            roundedCorners.SetCornerRadius(productTotal, 10);
+            roundedCorners.SetCornerRadius(topProducts, 12);
+            roundedCorners.SetCornerRadius(firstRank, 12);
+            roundedCorners.SetCornerRadius(firstTrack, 4);
+            roundedCorners.SetCornerRadius(secondRank, 12);
+            roundedCorners.SetCornerRadius(secondTrack, 4);
+            roundedCorners.SetCornerRadius(thirdRank, 12);
+            roundedCorners.SetCornerRadius(thirdTrack, 4);
+            roundedCorners.SetCornerRadius(unitsCard, 12);
+            roundedCorners.SetCornerRadius(stockLevels, 10);
+            roundedCorners.SetCornerRadius(profit, 12);
+            roundedCorners.SetCornerRadius(revenue, 12);
+            roundedCorners.SetCornerRadius(cost, 12);
+            roundedCorners.SetCornerRadius(exportPdf, 8);
+            roundedCorners.SetCornerRadius(exportExcel, 8);
+            roundedCorners.SetCornerRadius(printReport, 8);
         }
     }
 }

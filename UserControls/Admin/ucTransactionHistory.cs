@@ -11,6 +11,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public ucTransactionHistory()
         {
             InitializeComponent();
+            ApplyCornerRadiusSettings();
             InventoryInputHint.Set(search, "Search by sale number or receipt");
             registerFilter.SelectedIndex = 0;
             statusFilter.SelectedIndex = 0;
@@ -43,6 +44,25 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             report = null;
             viewport.Show();
             showReport.Focus();
+        }
+        private void ApplyCornerRadiusSettings()
+        {
+            roundedCorners.SetCornerRadius(showReport, 8);
+            roundedCorners.SetCornerRadius(netSalesCard, 14);
+            roundedCorners.SetCornerRadius(completedSalesCard, 14);
+            roundedCorners.SetCornerRadius(refundCountCard, 14);
+            roundedCorners.SetCornerRadius(voidCountCard, 14);
+            roundedCorners.SetCornerRadius(searchBox, 8);
+            roundedCorners.SetCornerRadius(dateBox, 8);
+            roundedCorners.SetCornerRadius(registerBox, 8);
+            roundedCorners.SetCornerRadius(statusBox, 8);
+            roundedCorners.SetCornerRadius(sales, 10);
+            roundedCorners.SetCornerRadius(nextPage, 8);
+            roundedCorners.SetCornerRadius(details, 14);
+            roundedCorners.SetCornerRadius(saleItems, 10);
+            roundedCorners.SetCornerRadius(viewReceipt, 8);
+            roundedCorners.SetCornerRadius(requestRefund, 8);
+            roundedCorners.SetCornerRadius(audit, 10);
         }
     }
 }

@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.UserControls;
 using UMVC_Canteen_InventorySystem.UserControls.Admin;
+using UMVC_Canteen_InventorySystem.Interfaces;
+using UMVC_Canteen_InventorySystem.Models;
 
 namespace UMVC_Canteen_InventorySystem.Forms
 {
@@ -17,7 +19,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         public AdminMainForm()
         {
             InitializeComponent();
-            LoadUserControl(new ucAdminDashboard());
+            ShowDashboard();
 
         }
         private void LoadUserControl(UserControl uc)
@@ -64,14 +66,32 @@ namespace UMVC_Canteen_InventorySystem.Forms
             LoadUserControl(new InventoryOverview());
         }
 
-        internal void OpenInventoryEditor(bool edit)
+        internal void OpenInventoryEditor(Product product, IDatabaseConnection database, IProductService productService)
         {
-            var editor = new InventoryProductEditor();
-            if (edit) editor.ShowEditMode();
+            var editor = new InventoryProductEditor(database, productService, product);
             LoadUserControl(editor);
         }
 
         internal void OpenInventoryStock() => LoadUserControl(new InventoryStockOperations());
+
+        private void ShowDashboard()
+        {
+            var dashboard = new ucAdminDashboard();
+            dashboard.CreateUserRequested += (s, e) => LoadUserControl(new ucUserManagement());
+            dashboard.AddProductRequested += (s, e) => LoadUserControl(new InventoryProductEditor());
+            dashboard.StockInRequested += (s, e) => OpenInventoryStock();
+            dashboard.CreatePurchaseOrderRequested += (s, e) => OpenPurchaseOrderEditor();
+            dashboard.ViewPurchaseOrdersRequested += (s, e) => LoadUserControl(new ucSupplier());
+            dashboard.ReportsRequested += (s, e) => LoadUserControl(new ucReportsAnalytics());
+            LoadUserControl(dashboard);
+        }
+
+        private void OpenPurchaseOrderEditor()
+        {
+            var editor = new PurchaseOrderEditor();
+            editor.CancelRequested += (s, e) => LoadUserControl(new ucSupplier());
+            LoadUserControl(editor);
+        }
 
 
         private void btnInventoryManagement_Click(object sender, EventArgs e)
@@ -86,7 +106,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucAdminDashboard());
+            ShowDashboard();
         }
 
         private void btnSalesManagement_Click(object sender, EventArgs e)

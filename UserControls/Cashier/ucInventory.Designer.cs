@@ -1,176 +1,489 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls
+namespace UMVC_Canteen_InventorySystem.UserControls
 {
     partial class ucInventory
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Panel header;
+        private System.Windows.Forms.Label breadcrumb;
+        private System.Windows.Forms.Label heading;
+        private System.Windows.Forms.Label subtitle;
+        private System.Windows.Forms.TableLayoutPanel metrics;
+        private System.Windows.Forms.Panel activeCard;
+        private System.Windows.Forms.Label activeTitle;
+        private System.Windows.Forms.Label activeValue;
+        private System.Windows.Forms.Label activeDetail;
+        private System.Windows.Forms.Panel unitsCard;
+        private System.Windows.Forms.Label unitsTitle;
+        private System.Windows.Forms.Label unitsValue;
+        private System.Windows.Forms.Label unitsDetail;
+        private System.Windows.Forms.Panel criticalCard;
+        private System.Windows.Forms.Label criticalTitle;
+        private System.Windows.Forms.Label criticalValue;
+        private System.Windows.Forms.Label criticalDetail;
+        private System.Windows.Forms.Panel emptyCard;
+        private System.Windows.Forms.Label emptyTitle;
+        private System.Windows.Forms.Label emptyValue;
+        private System.Windows.Forms.Label emptyDetail;
+        private System.Windows.Forms.Panel alertBanner;
+        private System.Windows.Forms.Label alertTitle;
+        private System.Windows.Forms.Label alertDetail;
+        private System.Windows.Forms.Panel searchBox;
+        private System.Windows.Forms.TextBox search;
+        private System.Windows.Forms.Panel categoryBox;
+        private System.Windows.Forms.ComboBox categoryFilter;
+        private System.Windows.Forms.Panel stockBox;
+        private System.Windows.Forms.ComboBox stockFilter;
+        private System.Windows.Forms.Panel productsFrame;
+        private System.Windows.Forms.DataGridView products;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsProduct;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsCategory;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsUnitPrice;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsCostPrice;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsOnHand;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsCritical;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsStatus;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && components != null) components.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.txtGetBarcode = new System.Windows.Forms.TextBox();
-            this.cmbCategory = new System.Windows.Forms.ComboBox();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.dgvProducts = new System.Windows.Forms.DataGridView();
-            this.dgvProduct = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.panel3.SuspendLayout();
-            this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).BeginInit();
+            System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle rowStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            this.components = new System.ComponentModel.Container();
+            this.header = new System.Windows.Forms.Panel();
+            this.breadcrumb = new System.Windows.Forms.Label();
+            this.heading = new System.Windows.Forms.Label();
+            this.subtitle = new System.Windows.Forms.Label();
+            this.metrics = new System.Windows.Forms.TableLayoutPanel();
+            this.activeCard = new System.Windows.Forms.Panel();
+            this.activeTitle = new System.Windows.Forms.Label();
+            this.activeValue = new System.Windows.Forms.Label();
+            this.activeDetail = new System.Windows.Forms.Label();
+            this.unitsCard = new System.Windows.Forms.Panel();
+            this.unitsTitle = new System.Windows.Forms.Label();
+            this.unitsValue = new System.Windows.Forms.Label();
+            this.unitsDetail = new System.Windows.Forms.Label();
+            this.criticalCard = new System.Windows.Forms.Panel();
+            this.criticalTitle = new System.Windows.Forms.Label();
+            this.criticalValue = new System.Windows.Forms.Label();
+            this.criticalDetail = new System.Windows.Forms.Label();
+            this.emptyCard = new System.Windows.Forms.Panel();
+            this.emptyTitle = new System.Windows.Forms.Label();
+            this.emptyValue = new System.Windows.Forms.Label();
+            this.emptyDetail = new System.Windows.Forms.Label();
+            this.alertBanner = new System.Windows.Forms.Panel();
+            this.alertTitle = new System.Windows.Forms.Label();
+            this.alertDetail = new System.Windows.Forms.Label();
+            this.searchBox = new System.Windows.Forms.Panel();
+            this.search = new System.Windows.Forms.TextBox();
+            this.categoryBox = new System.Windows.Forms.Panel();
+            this.categoryFilter = new System.Windows.Forms.ComboBox();
+            this.stockBox = new System.Windows.Forms.Panel();
+            this.stockFilter = new System.Windows.Forms.ComboBox();
+            this.productsFrame = new System.Windows.Forms.Panel();
+            this.products = new System.Windows.Forms.DataGridView();
+            this.productsProduct = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsUnitPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsCostPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsOnHand = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsCritical = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.header.SuspendLayout();
+            this.metrics.SuspendLayout();
+            this.activeCard.SuspendLayout();
+            this.unitsCard.SuspendLayout();
+            this.criticalCard.SuspendLayout();
+            this.emptyCard.SuspendLayout();
+            this.alertBanner.SuspendLayout();
+            this.searchBox.SuspendLayout();
+            this.categoryBox.SuspendLayout();
+            this.stockBox.SuspendLayout();
+            this.productsFrame.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.products)).BeginInit();
             this.SuspendLayout();
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.White;
-            this.panel3.Controls.Add(this.label2);
-            this.panel3.Location = new System.Drawing.Point(0, 0);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(751, 55);
-            this.panel3.TabIndex = 16;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.White;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(183)))), ((int)(((byte)(105)))));
-            this.label2.Location = new System.Drawing.Point(14, 13);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(86, 24);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Inventory";
-            // 
-            // txtGetBarcode
-            // 
-            this.txtGetBarcode.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.txtGetBarcode.ForeColor = System.Drawing.SystemColors.WindowFrame;
-            this.txtGetBarcode.Location = new System.Drawing.Point(18, 16);
-            this.txtGetBarcode.Multiline = true;
-            this.txtGetBarcode.Name = "txtGetBarcode";
-            this.txtGetBarcode.Size = new System.Drawing.Size(507, 27);
-            this.txtGetBarcode.TabIndex = 0;
-            this.txtGetBarcode.Text = "Scan or enter barcode";
-            // 
-            // cmbCategory
-            // 
-            this.cmbCategory.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
-            this.cmbCategory.FormattingEnabled = true;
-            this.cmbCategory.ItemHeight = 20;
-            this.cmbCategory.Items.AddRange(new object[] {
-            "All Category"});
-            this.cmbCategory.Location = new System.Drawing.Point(531, 16);
-            this.cmbCategory.Name = "cmbCategory";
-            this.cmbCategory.Size = new System.Drawing.Size(168, 28);
-            this.cmbCategory.TabIndex = 1;
-            // 
-            // panel1
-            // 
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.dgvProducts);
-            this.panel1.Controls.Add(this.cmbCategory);
-            this.panel1.Controls.Add(this.txtGetBarcode);
-            this.panel1.Location = new System.Drawing.Point(17, 63);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(715, 508);
-            this.panel1.TabIndex = 15;
-            // 
-            // dgvProducts
-            // 
-            this.dgvProducts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvProducts.BackgroundColor = System.Drawing.Color.White;
-            this.dgvProducts.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvProducts.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.dgvProducts.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dgvProducts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvProducts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dgvProduct,
-            this.dgvPrice,
-            this.dgvStock,
-            this.dgvStatus});
-            this.dgvProducts.GridColor = System.Drawing.Color.White;
-            this.dgvProducts.Location = new System.Drawing.Point(18, 66);
-            this.dgvProducts.Name = "dgvProducts";
-            this.dgvProducts.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dgvProducts.RowHeadersVisible = false;
-            this.dgvProducts.Size = new System.Drawing.Size(681, 439);
-            this.dgvProducts.TabIndex = 2;
-            // 
-            // dgvProduct
-            // 
-            this.dgvProduct.DataPropertyName = "ProductName";
-            this.dgvProduct.HeaderText = "Product";
-            this.dgvProduct.Name = "dgvProduct";
-            // 
-            // dgvPrice
-            // 
-            this.dgvPrice.DataPropertyName = "SellingPrice";
-            this.dgvPrice.HeaderText = "Price";
-            this.dgvPrice.Name = "dgvPrice";
-            // 
-            // dgvStock
-            // 
-            this.dgvStock.DataPropertyName = "StockQuantity";
-            this.dgvStock.HeaderText = "Stock";
-            this.dgvStock.Name = "dgvStock";
-            // 
-            // dgvStatus
-            // 
-            this.dgvStatus.DataPropertyName = "StockStatus";
-            this.dgvStatus.HeaderText = "Status";
-            this.dgvStatus.Name = "dgvStatus";
-            // 
+            // header
+            this.header.BackColor = System.Drawing.Color.White;
+            this.header.Controls.Add(this.breadcrumb);
+            this.header.Dock = System.Windows.Forms.DockStyle.Top;
+            this.header.Location = new System.Drawing.Point(0, 0);
+            this.header.Name = "header";
+            this.header.Size = new System.Drawing.Size(1214, 72);
+            this.header.TabIndex = 0;
+            // breadcrumb
+            this.breadcrumb.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.breadcrumb.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.breadcrumb.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.breadcrumb.Location = new System.Drawing.Point(0, 0);
+            this.breadcrumb.Name = "breadcrumb";
+            this.breadcrumb.Padding = new System.Windows.Forms.Padding(28, 0, 0, 0);
+            this.breadcrumb.Size = new System.Drawing.Size(1214, 72);
+            this.breadcrumb.TabIndex = 0;
+            this.breadcrumb.Text = "UMVC Store   /   Inventory";
+            this.breadcrumb.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // heading
+            this.heading.AutoSize = true;
+            this.heading.Font = new System.Drawing.Font("Segoe UI", 27F, System.Drawing.FontStyle.Bold);
+            this.heading.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.heading.Location = new System.Drawing.Point(28, 96);
+            this.heading.Name = "heading";
+            this.heading.Size = new System.Drawing.Size(373, 48);
+            this.heading.TabIndex = 1;
+            this.heading.Text = "Product inventory";
+            // subtitle
+            this.subtitle.AutoSize = true;
+            this.subtitle.Font = new System.Drawing.Font("Segoe UI", 10.5F);
+            this.subtitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.subtitle.Location = new System.Drawing.Point(28, 147);
+            this.subtitle.Name = "subtitle";
+            this.subtitle.Size = new System.Drawing.Size(533, 19);
+            this.subtitle.TabIndex = 2;
+            this.subtitle.Text = "Monitor stock levels, product details, and reorder thresholds.";
+            // metrics
+            this.metrics.ColumnCount = 4;
+            this.metrics.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.metrics.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.metrics.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.metrics.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            this.metrics.Controls.Add(this.activeCard, 0, 0);
+            this.metrics.Controls.Add(this.unitsCard, 1, 0);
+            this.metrics.Controls.Add(this.criticalCard, 2, 0);
+            this.metrics.Controls.Add(this.emptyCard, 3, 0);
+            this.metrics.Location = new System.Drawing.Point(28, 187);
+            this.metrics.Margin = System.Windows.Forms.Padding.Empty;
+            this.metrics.Name = "metrics";
+            this.metrics.RowCount = 1;
+            this.metrics.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.metrics.Size = new System.Drawing.Size(1158, 92);
+            this.metrics.TabIndex = 3;
+            this.metrics.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            // activeCard
+            this.activeCard.BackColor = System.Drawing.Color.White;
+            this.activeCard.Controls.Add(this.activeTitle);
+            this.activeCard.Controls.Add(this.activeValue);
+            this.activeCard.Controls.Add(this.activeDetail);
+            this.activeCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.activeCard.Margin = new System.Windows.Forms.Padding(0, 0, 7, 0);
+            this.activeCard.Name = "activeCard";
+            this.activeCard.TabIndex = 0;
+            this.activeTitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.activeTitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.activeTitle.Location = new System.Drawing.Point(17, 8);
+            this.activeTitle.Name = "activeTitle";
+            this.activeTitle.Size = new System.Drawing.Size(250, 25);
+            this.activeTitle.Text = "Active products";
+            this.activeTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.activeTitle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.activeValue.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
+            this.activeValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.activeValue.Location = new System.Drawing.Point(17, 31);
+            this.activeValue.Name = "activeValue";
+            this.activeValue.Size = new System.Drawing.Size(250, 36);
+            this.activeValue.Text = "6";
+            this.activeValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.activeValue.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.activeDetail.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.activeDetail.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.activeDetail.Location = new System.Drawing.Point(17, 66);
+            this.activeDetail.Name = "activeDetail";
+            this.activeDetail.Size = new System.Drawing.Size(250, 20);
+            this.activeDetail.Text = "Across 4 categories";
+            this.activeDetail.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.activeDetail.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            // unitsCard
+            this.unitsCard.BackColor = System.Drawing.Color.White;
+            this.unitsCard.Controls.Add(this.unitsTitle);
+            this.unitsCard.Controls.Add(this.unitsValue);
+            this.unitsCard.Controls.Add(this.unitsDetail);
+            this.unitsCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.unitsCard.Margin = new System.Windows.Forms.Padding(7, 0, 7, 0);
+            this.unitsCard.Name = "unitsCard";
+            this.unitsCard.TabIndex = 1;
+            this.unitsTitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.unitsTitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.unitsTitle.Location = new System.Drawing.Point(17, 8);
+            this.unitsTitle.Name = "unitsTitle";
+            this.unitsTitle.Size = new System.Drawing.Size(250, 25);
+            this.unitsTitle.Text = "Units on hand";
+            this.unitsTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.unitsTitle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.unitsValue.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
+            this.unitsValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.unitsValue.Location = new System.Drawing.Point(17, 31);
+            this.unitsValue.Name = "unitsValue";
+            this.unitsValue.Size = new System.Drawing.Size(250, 36);
+            this.unitsValue.Text = "125";
+            this.unitsValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.unitsValue.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.unitsDetail.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.unitsDetail.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.unitsDetail.Location = new System.Drawing.Point(17, 66);
+            this.unitsDetail.Name = "unitsDetail";
+            this.unitsDetail.Size = new System.Drawing.Size(250, 20);
+            this.unitsDetail.Text = "Across the catalog";
+            this.unitsDetail.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.unitsDetail.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            // criticalCard
+            this.criticalCard.BackColor = System.Drawing.Color.FromArgb(255, 244, 206);
+            this.criticalCard.Controls.Add(this.criticalTitle);
+            this.criticalCard.Controls.Add(this.criticalValue);
+            this.criticalCard.Controls.Add(this.criticalDetail);
+            this.criticalCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.criticalCard.Margin = new System.Windows.Forms.Padding(7, 0, 7, 0);
+            this.criticalCard.Name = "criticalCard";
+            this.criticalCard.TabIndex = 2;
+            this.criticalTitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.criticalTitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.criticalTitle.Location = new System.Drawing.Point(17, 8);
+            this.criticalTitle.Name = "criticalTitle";
+            this.criticalTitle.Size = new System.Drawing.Size(250, 25);
+            this.criticalTitle.Text = "At or below critical";
+            this.criticalTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.criticalTitle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.criticalValue.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
+            this.criticalValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.criticalValue.Location = new System.Drawing.Point(17, 31);
+            this.criticalValue.Name = "criticalValue";
+            this.criticalValue.Size = new System.Drawing.Size(250, 36);
+            this.criticalValue.Text = "1";
+            this.criticalValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.criticalValue.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.criticalDetail.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.criticalDetail.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.criticalDetail.Location = new System.Drawing.Point(17, 66);
+            this.criticalDetail.Name = "criticalDetail";
+            this.criticalDetail.Size = new System.Drawing.Size(250, 20);
+            this.criticalDetail.Text = "Automatic low stock alert";
+            this.criticalDetail.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.criticalDetail.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            // emptyCard
+            this.emptyCard.BackColor = System.Drawing.Color.White;
+            this.emptyCard.Controls.Add(this.emptyTitle);
+            this.emptyCard.Controls.Add(this.emptyValue);
+            this.emptyCard.Controls.Add(this.emptyDetail);
+            this.emptyCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.emptyCard.Margin = new System.Windows.Forms.Padding(7, 0, 0, 0);
+            this.emptyCard.Name = "emptyCard";
+            this.emptyCard.TabIndex = 3;
+            this.emptyTitle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.emptyTitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.emptyTitle.Location = new System.Drawing.Point(17, 8);
+            this.emptyTitle.Name = "emptyTitle";
+            this.emptyTitle.Size = new System.Drawing.Size(250, 25);
+            this.emptyTitle.Text = "Out of stock";
+            this.emptyTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.emptyTitle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.emptyValue.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
+            this.emptyValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.emptyValue.Location = new System.Drawing.Point(17, 31);
+            this.emptyValue.Name = "emptyValue";
+            this.emptyValue.Size = new System.Drawing.Size(250, 36);
+            this.emptyValue.Text = "0";
+            this.emptyValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.emptyValue.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.emptyDetail.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.emptyDetail.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.emptyDetail.Location = new System.Drawing.Point(17, 66);
+            this.emptyDetail.Name = "emptyDetail";
+            this.emptyDetail.Size = new System.Drawing.Size(250, 20);
+            this.emptyDetail.Text = "All products available";
+            this.emptyDetail.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.emptyDetail.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            // alertBanner
+            this.alertBanner.BackColor = System.Drawing.Color.FromArgb(255, 244, 206);
+            this.alertBanner.Controls.Add(this.alertTitle);
+            this.alertBanner.Controls.Add(this.alertDetail);
+            this.alertBanner.Location = new System.Drawing.Point(28, 295);
+            this.alertBanner.Name = "alertBanner";
+            this.alertBanner.Size = new System.Drawing.Size(1158, 70);
+            this.alertBanner.TabIndex = 4;
+            this.alertBanner.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.alertTitle.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.alertTitle.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.alertTitle.Location = new System.Drawing.Point(16, 10);
+            this.alertTitle.Name = "alertTitle";
+            this.alertTitle.Size = new System.Drawing.Size(1126, 25);
+            this.alertTitle.TabIndex = 0;
+            this.alertTitle.Text = "Oat Cookies reached the critical stock level";
+            this.alertTitle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.alertDetail.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.alertDetail.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.alertDetail.Location = new System.Drawing.Point(16, 38);
+            this.alertDetail.Name = "alertDetail";
+            this.alertDetail.Size = new System.Drawing.Size(1126, 24);
+            this.alertDetail.TabIndex = 1;
+            this.alertDetail.Text = "5 units on hand  ·  threshold 5  ·  Northline Foods";
+            this.alertDetail.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            // searchBox
+            this.searchBox.BackColor = System.Drawing.Color.White;
+            this.searchBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.searchBox.Controls.Add(this.search);
+            this.searchBox.Location = new System.Drawing.Point(28, 389);
+            this.searchBox.Name = "searchBox";
+            this.searchBox.Size = new System.Drawing.Size(500, 45);
+            this.searchBox.TabIndex = 5;
+            this.searchBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.search.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.search.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.search.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.search.Location = new System.Drawing.Point(12, 11);
+            this.search.Name = "search";
+            this.search.Size = new System.Drawing.Size(474, 18);
+            this.search.TabIndex = 0;
+            // categoryBox
+            this.categoryBox.BackColor = System.Drawing.Color.White;
+            this.categoryBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.categoryBox.Controls.Add(this.categoryFilter);
+            this.categoryBox.Location = new System.Drawing.Point(920, 389);
+            this.categoryBox.Name = "categoryBox";
+            this.categoryBox.Size = new System.Drawing.Size(132, 45);
+            this.categoryBox.TabIndex = 6;
+            this.categoryBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.categoryFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.categoryFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.categoryFilter.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.categoryFilter.Location = new System.Drawing.Point(8, 10);
+            this.categoryFilter.Name = "categoryFilter";
+            this.categoryFilter.Size = new System.Drawing.Size(114, 23);
+            this.categoryFilter.TabIndex = 0;
+            // stockBox
+            this.stockBox.BackColor = System.Drawing.Color.White;
+            this.stockBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.stockBox.Controls.Add(this.stockFilter);
+            this.stockBox.Location = new System.Drawing.Point(1052, 389);
+            this.stockBox.Name = "stockBox";
+            this.stockBox.Size = new System.Drawing.Size(134, 45);
+            this.stockBox.TabIndex = 7;
+            this.stockBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.stockFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.stockFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.stockFilter.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.stockFilter.Location = new System.Drawing.Point(7, 10);
+            this.stockFilter.Name = "stockFilter";
+            this.stockFilter.Size = new System.Drawing.Size(118, 23);
+            this.stockFilter.TabIndex = 0;
+            // productsFrame
+            this.productsFrame.BackColor = System.Drawing.Color.White;
+            this.productsFrame.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.productsFrame.Controls.Add(this.products);
+            this.productsFrame.Location = new System.Drawing.Point(28, 446);
+            this.productsFrame.Name = "productsFrame";
+            this.productsFrame.Size = new System.Drawing.Size(1158, 370);
+            this.productsFrame.TabIndex = 8;
+            this.productsFrame.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            // products
+            this.products.AllowUserToAddRows = false;
+            this.products.AllowUserToDeleteRows = false;
+            this.products.AllowUserToResizeRows = false;
+            this.products.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.products.BackgroundColor = System.Drawing.Color.White;
+            this.products.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.products.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.products.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            headerStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            headerStyle.BackColor = System.Drawing.Color.FromArgb(240, 237, 230);
+            headerStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            headerStyle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            headerStyle.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(240, 237, 230);
+            headerStyle.SelectionForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.products.ColumnHeadersDefaultCellStyle = headerStyle;
+            this.products.ColumnHeadersHeight = 38;
+            this.products.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+                this.productsProduct, this.productsCode, this.productsCategory, this.productsUnitPrice,
+                this.productsCostPrice, this.productsOnHand, this.productsCritical, this.productsStatus });
+            rowStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            rowStyle.BackColor = System.Drawing.Color.White;
+            rowStyle.Font = new System.Drawing.Font("Segoe UI", 10F);
+            rowStyle.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            rowStyle.Padding = new System.Windows.Forms.Padding(8, 0, 6, 0);
+            rowStyle.SelectionBackColor = System.Drawing.Color.FromArgb(255, 247, 219);
+            rowStyle.SelectionForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.products.DefaultCellStyle = rowStyle;
+            this.products.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.products.EnableHeadersVisualStyles = false;
+            this.products.GridColor = System.Drawing.Color.FromArgb(230, 224, 214);
+            this.products.Location = new System.Drawing.Point(0, 0);
+            this.products.MultiSelect = false;
+            this.products.Name = "products";
+            this.products.ReadOnly = true;
+            this.products.RowHeadersVisible = false;
+            this.products.RowTemplate.Height = 54;
+            this.products.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.products.Size = new System.Drawing.Size(1156, 368);
+            this.products.TabIndex = 0;
+            // product columns
+            this.productsProduct.HeaderText = "Product";
+            this.productsProduct.Name = "productsProduct";
+            this.productsProduct.FillWeight = 20F;
+            this.productsProduct.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.productsCode.HeaderText = "Code";
+            this.productsCode.Name = "productsCode";
+            this.productsCode.FillWeight = 10F;
+            this.productsCode.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.productsCategory.HeaderText = "Category";
+            this.productsCategory.Name = "productsCategory";
+            this.productsCategory.FillWeight = 12F;
+            this.productsCategory.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.productsUnitPrice.HeaderText = "Unit price";
+            this.productsUnitPrice.Name = "productsUnitPrice";
+            this.productsUnitPrice.FillWeight = 10F;
+            this.productsUnitPrice.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.productsCostPrice.HeaderText = "Cost price";
+            this.productsCostPrice.Name = "productsCostPrice";
+            this.productsCostPrice.FillWeight = 10F;
+            this.productsCostPrice.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.productsOnHand.HeaderText = "On hand";
+            this.productsOnHand.Name = "productsOnHand";
+            this.productsOnHand.FillWeight = 9F;
+            this.productsOnHand.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.productsCritical.HeaderText = "Critical";
+            this.productsCritical.Name = "productsCritical";
+            this.productsCritical.FillWeight = 9F;
+            this.productsCritical.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.productsStatus.HeaderText = "Status";
+            this.productsStatus.Name = "productsStatus";
+            this.productsStatus.FillWeight = 13F;
+            this.productsStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // ucInventory
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(223)))));
-            this.Controls.Add(this.panel3);
-            this.Controls.Add(this.panel1);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.AutoScroll = true;
+            this.AutoScrollMinSize = new System.Drawing.Size(760, 816);
+            this.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
+            this.Controls.Add(this.header);
+            this.Controls.Add(this.heading);
+            this.Controls.Add(this.subtitle);
+            this.Controls.Add(this.metrics);
+            this.Controls.Add(this.alertBanner);
+            this.Controls.Add(this.searchBox);
+            this.Controls.Add(this.categoryBox);
+            this.Controls.Add(this.stockBox);
+            this.Controls.Add(this.productsFrame);
             this.Name = "ucInventory";
-            this.Size = new System.Drawing.Size(749, 634);
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvProducts)).EndInit();
+            this.Size = new System.Drawing.Size(1214, 844);
+            this.header.ResumeLayout(false);
+            this.metrics.ResumeLayout(false);
+            this.activeCard.ResumeLayout(false);
+            this.unitsCard.ResumeLayout(false);
+            this.criticalCard.ResumeLayout(false);
+            this.emptyCard.ResumeLayout(false);
+            this.alertBanner.ResumeLayout(false);
+            this.searchBox.ResumeLayout(false);
+            this.searchBox.PerformLayout();
+            this.categoryBox.ResumeLayout(false);
+            this.stockBox.ResumeLayout(false);
+            this.productsFrame.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.products)).EndInit();
             this.ResumeLayout(false);
-
+            this.PerformLayout();
         }
 
-        #endregion
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox txtGetBarcode;
-        private System.Windows.Forms.ComboBox cmbCategory;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.DataGridView dgvProducts;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvProduct;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvPrice;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvStock;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvStatus;
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class InventoryStockOperations
     {
@@ -123,7 +123,6 @@
             this.subtitle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular);
             this.subtitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // stockIn
-            this.roundedCorners.SetCornerRadius(this.stockIn, 9);
             this.stockIn.Name = "stockIn";
             this.stockIn.Location = new System.Drawing.Point(28, 187);
             this.stockIn.Size = new System.Drawing.Size(80, 43);
@@ -137,7 +136,6 @@
             this.stockIn.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.stockIn.Click += new System.EventHandler(this.SelectIn);
             // stockOut
-            this.roundedCorners.SetCornerRadius(this.stockOut, 9);
             this.stockOut.Name = "stockOut";
             this.stockOut.Location = new System.Drawing.Point(116, 187);
             this.stockOut.Size = new System.Drawing.Size(86, 43);
@@ -151,7 +149,6 @@
             this.stockOut.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.stockOut.Click += new System.EventHandler(this.SelectOut);
             // adjust
-            this.roundedCorners.SetCornerRadius(this.adjust, 9);
             this.adjust.Name = "adjust";
             this.adjust.Location = new System.Drawing.Point(210, 187);
             this.adjust.Size = new System.Drawing.Size(102, 43);
@@ -190,7 +187,6 @@
             this.impactColumn.Dock = System.Windows.Forms.DockStyle.Fill;
             this.impactColumn.Margin = new System.Windows.Forms.Padding(9, 0, 0, 0);
             // entry
-            this.roundedCorners.SetCornerRadius(this.entry, 15);
             this.entry.Name = "entry";
             this.entry.Location = new System.Drawing.Point(0, 0);
             this.entry.Size = new System.Drawing.Size(704, 362);
@@ -238,7 +234,6 @@
             this.productLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.productLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // productBox
-            this.roundedCorners.SetCornerRadius(this.productBox, 8);
             this.productBox.Name = "productBox";
             this.productBox.Location = new System.Drawing.Point(0, 25);
             this.productBox.Size = new System.Drawing.Size(326, 45);
@@ -263,7 +258,6 @@
             this.quantityLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.quantityLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // quantityBox
-            this.roundedCorners.SetCornerRadius(this.quantityBox, 8);
             this.quantityBox.Name = "quantityBox";
             this.quantityBox.Location = new System.Drawing.Point(0, 25);
             this.quantityBox.Size = new System.Drawing.Size(326, 45);
@@ -312,7 +306,6 @@
             this.sourceLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.sourceLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // sourceBox
-            this.roundedCorners.SetCornerRadius(this.sourceBox, 8);
             this.sourceBox.Name = "sourceBox";
             this.sourceBox.Location = new System.Drawing.Point(0, 25);
             this.sourceBox.Size = new System.Drawing.Size(326, 45);
@@ -337,7 +330,6 @@
             this.referenceLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.referenceLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // referenceBox
-            this.roundedCorners.SetCornerRadius(this.referenceBox, 8);
             this.referenceBox.Name = "referenceBox";
             this.referenceBox.Location = new System.Drawing.Point(0, 25);
             this.referenceBox.Size = new System.Drawing.Size(326, 45);
@@ -367,7 +359,6 @@
             this.notesLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.notesLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // notesBox
-            this.roundedCorners.SetCornerRadius(this.notesBox, 8);
             this.notesBox.Name = "notesBox";
             this.notesBox.Location = new System.Drawing.Point(0, 25);
             this.notesBox.Size = new System.Drawing.Size(664, 45);
@@ -383,7 +374,6 @@
             this.notes.AccessibleName = "Notes";
             this.notes.BorderStyle = System.Windows.Forms.BorderStyle.None;
             // cancel
-            this.roundedCorners.SetCornerRadius(this.cancel, 9);
             this.cancel.Name = "cancel";
             this.cancel.Location = new System.Drawing.Point(20, 299);
             this.cancel.Size = new System.Drawing.Size(77, 43);
@@ -396,7 +386,6 @@
             this.cancel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.cancel.Click += new System.EventHandler(this.ReturnToInventory);
             // record
-            this.roundedCorners.SetCornerRadius(this.record, 9);
             this.record.Name = "record";
             this.record.Location = new System.Drawing.Point(534, 299);
             this.record.Size = new System.Drawing.Size(150, 43);
@@ -409,7 +398,6 @@
             this.record.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.record.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             // impact
-            this.roundedCorners.SetCornerRadius(this.impact, 15);
             this.impact.Name = "impact";
             this.impact.Location = new System.Drawing.Point(0, 0);
             this.impact.Size = new System.Drawing.Size(437, 171);
@@ -454,7 +442,6 @@
             this.result.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.result.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // guidance
-            this.roundedCorners.SetCornerRadius(this.guidance, 15);
             this.guidance.Name = "guidance";
             this.guidance.Location = new System.Drawing.Point(0, 186);
             this.guidance.Size = new System.Drawing.Size(437, 143);
@@ -487,7 +474,6 @@
             this.historyTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.historyTitle.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // historyFrame
-            this.roundedCorners.SetCornerRadius(this.historyFrame, 13);
             this.historyFrame.Name = "historyFrame";
             this.historyFrame.Location = new System.Drawing.Point(28, 674);
             this.historyFrame.Size = new System.Drawing.Size(1158, 179);
@@ -673,4 +659,5 @@
         private System.Windows.Forms.Panel historyFrame;
         private System.Windows.Forms.DataGridView history;
     }
+
 }

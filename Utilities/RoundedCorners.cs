@@ -14,7 +14,7 @@ namespace UMVC_Canteen_InventorySystem.Utilities
 
         public RoundedCorners(IContainer container)
         {
-            container.Add(this);
+            container?.Add(this);
         }
 
         public bool CanExtend(object target)
@@ -33,6 +33,9 @@ namespace UMVC_Canteen_InventorySystem.Utilities
 
         public void SetCornerRadius(Control control, int radius)
         {
+            if (control == null)
+                return;
+
             if (radius < 0)
                 throw new ArgumentOutOfRangeException(nameof(radius));
 
