@@ -106,56 +106,11 @@
     <Compile Include="User\AdminForms\AdminMainForm.Designer.cs">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="User\AdminForms\Approval.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="User\AdminForms\Approval.Designer.cs">
-      <DependentUpon>Approval.cs</DependentUpon>
-    </Compile>
     <Compile Include="User\AdminForms\CreateUserAccount.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="User\AdminForms\CreateUserAccount.Designer.cs">
       <DependentUpon>CreateUserAccount.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User\AdminForms\EditProduct.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="User\AdminForms\EditProduct.Designer.cs">
-      <DependentUpon>EditProduct.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User\AdminForms\NewOrder.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="User\AdminForms\NewOrder.Designer.cs">
-      <DependentUpon>NewOrder.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User\AdminForms\NewProduct.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="User\AdminForms\NewProduct.Designer.cs">
-      <DependentUpon>NewProduct.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User\AdminForms\SalesChart.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="User\AdminForms\StockAdjustment.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="User\AdminForms\StockAdjustment.Designer.cs">
-      <DependentUpon>StockAdjustment.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User\AdminForms\StockIn.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="User\AdminForms\StockIn.Designer.cs">
-      <DependentUpon>StockIn.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User\AdminForms\StockOut.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="User\AdminForms\StockOut.Designer.cs">
-      <DependentUpon>StockOut.cs</DependentUpon>
     </Compile>
     <Compile Include="User\Signin\ChangePasswordForm.cs">
       <SubType>Form</SubType>
@@ -253,47 +208,11 @@
     <Compile Include="UserControls\Admin\ucAdminDashboard.Designer.cs">
       <DependentUpon>ucAdminDashboard.cs</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Admin\ucCategory.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucCategory.Designer.cs">
-      <DependentUpon>ucCategory.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucDatabaseBackup.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucDatabaseBackup.Designer.cs">
-      <DependentUpon>ucDatabaseBackup.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucOrders.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucOrders.Designer.cs">
-      <DependentUpon>ucOrders.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucProducts.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucProducts.Designer.cs">
-      <DependentUpon>ucProducts.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucRefundVoid.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucRefundVoid.Designer.cs">
-      <DependentUpon>ucRefundVoid.cs</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\Admin\ucReportsAnalytics.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="UserControls\Admin\ucReportsAnalytics.Designer.cs">
       <DependentUpon>ucReportsAnalytics.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucStocks.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\Admin\ucStocks.Designer.cs">
-      <DependentUpon>ucStocks.cs</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Admin\ucSupplier.cs">
       <SubType>UserControl</SubType>
@@ -346,29 +265,8 @@
     <EmbeddedResource Include="User\AdminForms\AdminMainForm.resx">
       <DependentUpon>AdminMainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="User\AdminForms\Approval.resx">
-      <DependentUpon>Approval.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="User\AdminForms\CreateUserAccount.resx">
       <DependentUpon>CreateUserAccount.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User\AdminForms\EditProduct.resx">
-      <DependentUpon>EditProduct.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User\AdminForms\NewOrder.resx">
-      <DependentUpon>NewOrder.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User\AdminForms\NewProduct.resx">
-      <DependentUpon>NewProduct.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User\AdminForms\StockAdjustment.resx">
-      <DependentUpon>StockAdjustment.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User\AdminForms\StockIn.resx">
-      <DependentUpon>StockIn.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User\AdminForms\StockOut.resx">
-      <DependentUpon>StockOut.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="User\ClerkForms\ClerkMainForm.resx">
       <DependentUpon>ClerkMainForm.cs</DependentUpon>
@@ -399,26 +297,8 @@
     <EmbeddedResource Include="UserControls\Admin\ucAdminDashboard.resx">
       <DependentUpon>ucAdminDashboard.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\Admin\ucCategory.resx">
-      <DependentUpon>ucCategory.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\Admin\ucDatabaseBackup.resx">
-      <DependentUpon>ucDatabaseBackup.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\Admin\ucOrders.resx">
-      <DependentUpon>ucOrders.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\Admin\ucProducts.resx">
-      <DependentUpon>ucProducts.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\Admin\ucRefundVoid.resx">
-      <DependentUpon>ucRefundVoid.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\ucReportsAnalytics.resx">
       <DependentUpon>ucReportsAnalytics.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\Admin\ucStocks.resx">
-      <DependentUpon>ucStocks.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UserControls\Admin\ucSupplier.resx">
       <DependentUpon>ucSupplier.cs</DependentUpon>
