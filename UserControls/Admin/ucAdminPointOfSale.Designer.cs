@@ -136,7 +136,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchInput.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.searchInput.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.searchInput.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
-            this.searchInput.AccessibleName = "Search by product name or code";
+            this.searchInput.AccessibleName = "Scan a barcode or search by product name or code";
             // searchKey
             this.searchKey.Name = "searchKey";
             this.searchKey.Location = new System.Drawing.Point(660, 14);

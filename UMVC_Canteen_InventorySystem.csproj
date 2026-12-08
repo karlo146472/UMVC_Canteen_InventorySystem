@@ -338,6 +338,7 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Utilities\UiTheme.cs" />
+    <Compile Include="Utilities\PosSearchStyle.cs" />
     <Compile Include="Utilities\ValidationHelper.cs" />
   </ItemGroup>
   <ItemGroup>

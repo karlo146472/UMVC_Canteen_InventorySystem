@@ -18,8 +18,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             InitializeComponent();
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
 
+            pageBody.ClientSizeChanged += ResizeHistoryContent;
+            ResizeHistoryContent(pageBody, EventArgs.Empty);
+
             roundedCorners = new RoundedCorners(components);
-            roundedCorners.SetCornerRadius(searchBox, 9);
             roundedCorners.SetCornerRadius(transactionTableCard, 13);
             roundedCorners.SetCornerRadius(summaryCard, 13);
             roundedCorners.SetCornerRadius(authorizationCard, 13);
@@ -32,8 +34,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
 
             reasonComboBox.Items.AddRange(new object[] { "Customer return", "Incorrect item", "Duplicate charge", "Other" });
             reasonComboBox.SelectedIndex = 0;
-            InventoryInputHint.Set(searchBox, "Search by receipt or sale number");
-            searchBox.Text = string.Empty;
+            PosSearchStyle.Apply(searchBar, searchBox, roundedCorners, "Search by receipt or sale number");
             searchBox.TextChanged += SearchBox_TextChanged;
             dgvTransactionHistory.SelectionChanged += DgvTransactionHistory_SelectionChanged;
             reasonComboBox.SelectedIndexChanged += AuthorizationFields_Changed;
@@ -45,6 +46,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls
                 reasonComboBox.SelectedIndex = 0;
             };
             RenderTransactions();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData != Keys.F2)
+                return base.ProcessCmdKey(ref msg, keyData);
+
+            searchBox.Focus();
+            searchBox.SelectAll();
+            return true;
+        }
+
+        private void ResizeHistoryContent(object sender, EventArgs e)
+        {
+            historyContent.Width = Math.Max(historyContent.MinimumSize.Width, pageBody.ClientSize.Width);
         }
 
         private void SearchBox_TextChanged(object sender, EventArgs e) => RenderTransactions();

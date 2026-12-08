@@ -25,12 +25,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             roundedCorners.SetCornerRadius(criticalCard, 14);
             roundedCorners.SetCornerRadius(emptyCard, 14);
             roundedCorners.SetCornerRadius(alertBanner, 12);
-            roundedCorners.SetCornerRadius(searchBox, 8);
             roundedCorners.SetCornerRadius(categoryBox, 8);
             roundedCorners.SetCornerRadius(stockBox, 8);
             roundedCorners.SetCornerRadius(productsFrame, 13);
 
-            InventoryInputHint.Set(search, "Search by product name or code");
+            PosSearchStyle.Apply(searchBox, search, roundedCorners, "Search by product name or code");
             categoryFilter.Items.AddRange(new object[] { "All categories", "Beverages", "Snacks", "Bakery", "Essentials" });
             categoryFilter.SelectedIndex = 0;
             stockFilter.Items.AddRange(new object[] { "All stock levels", "In stock", "Low stock", "Out of stock" });
@@ -40,6 +39,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             categoryFilter.SelectedIndexChanged += (sender, args) => RefreshProducts();
             stockFilter.SelectedIndexChanged += (sender, args) => RefreshProducts();
             RefreshProducts();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData != Keys.F2)
+                return base.ProcessCmdKey(ref msg, keyData);
+
+            search.Focus();
+            search.SelectAll();
+            return true;
         }
 
         private void UpdateOverviewStats()

@@ -15,8 +15,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.pageHeader = new System.Windows.Forms.Panel();
             this.breadcrumbLabel = new System.Windows.Forms.Label();
             this.pageBody = new System.Windows.Forms.Panel();
+            this.historyContent = new System.Windows.Forms.Panel();
             this.titleLabel = new System.Windows.Forms.Label();
             this.subtitleLabel = new System.Windows.Forms.Label();
+            this.searchBar = new System.Windows.Forms.Panel();
             this.searchBox = new System.Windows.Forms.TextBox();
             this.transactionTableCard = new System.Windows.Forms.Panel();
             this.dgvTransactionHistory = new System.Windows.Forms.DataGridView();
@@ -49,6 +51,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.approveRefundButton = new System.Windows.Forms.Button();
             this.pageHeader.SuspendLayout();
             this.pageBody.SuspendLayout();
+            this.historyContent.SuspendLayout();
             this.transactionTableCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTransactionHistory)).BeginInit();
             this.summaryCard.SuspendLayout();
@@ -75,18 +78,22 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             // pageBody
             this.pageBody.AutoScroll = true;
             this.pageBody.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
-            this.pageBody.Controls.Add(this.titleLabel);
-            this.pageBody.Controls.Add(this.subtitleLabel);
-            this.pageBody.Controls.Add(this.searchBox);
-            this.pageBody.Controls.Add(this.transactionTableCard);
-            this.pageBody.Controls.Add(this.summaryCard);
-            this.pageBody.Controls.Add(this.authorizationCard);
+            this.pageBody.Controls.Add(this.historyContent);
             this.pageBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pageBody.Location = new System.Drawing.Point(0, 72);
             this.pageBody.Name = "pageBody";
-            this.pageBody.Padding = new System.Windows.Forms.Padding(28, 20, 28, 22);
             this.pageBody.Size = new System.Drawing.Size(1214, 772);
             this.pageBody.TabIndex = 1;
+            // historyContent
+            this.historyContent.Name = "historyContent";
+            this.historyContent.Size = new System.Drawing.Size(1214, 766);
+            this.historyContent.MinimumSize = new System.Drawing.Size(1214, 766);
+            this.historyContent.Controls.Add(this.titleLabel);
+            this.historyContent.Controls.Add(this.subtitleLabel);
+            this.historyContent.Controls.Add(this.searchBar);
+            this.historyContent.Controls.Add(this.transactionTableCard);
+            this.historyContent.Controls.Add(this.summaryCard);
+            this.historyContent.Controls.Add(this.authorizationCard);
             // titleLabel
             this.titleLabel.AutoSize = true;
             this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 27F, System.Drawing.FontStyle.Bold);
@@ -106,15 +113,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.subtitleLabel.TabIndex = 1;
             this.subtitleLabel.Text = "Look up a receipt, refund a paid sale, or void an open transaction.";
             // searchBox
-            this.searchBox.BackColor = System.Drawing.Color.White;
-            this.searchBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.searchBox.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.searchBox.ForeColor = System.Drawing.Color.FromArgb(108, 99, 90);
-            this.searchBox.Location = new System.Drawing.Point(28, 116);
+            this.searchBar.BackColor = System.Drawing.Color.White;
+            this.searchBar.Controls.Add(this.searchBox);
+            this.searchBar.Location = new System.Drawing.Point(28, 116);
+            this.searchBar.Name = "searchBar";
+            this.searchBar.Size = new System.Drawing.Size(702, 51);
+            this.searchBar.TabIndex = 2;
             this.searchBox.Name = "searchBox";
-            this.searchBox.Size = new System.Drawing.Size(702, 29);
-            this.searchBox.TabIndex = 2;
-            this.searchBox.Text = "Search by receipt or sale number";
+            this.searchBox.TabIndex = 0;
             // transactionTableCard
             this.transactionTableCard.BackColor = System.Drawing.Color.White;
             this.transactionTableCard.Controls.Add(this.dgvTransactionHistory);
@@ -200,11 +206,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             // ucHistory
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F); this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font; this.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             this.Controls.Add(this.pageBody); this.Controls.Add(this.pageHeader); this.Name = "ucHistory"; this.Size = new System.Drawing.Size(1214, 844);
+            this.searchBar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.transactionTableCard.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.summaryCard.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.authorizationCard.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.historyContent.ResumeLayout(false);
+            this.historyContent.PerformLayout();
             this.pageHeader.ResumeLayout(false); this.pageHeader.PerformLayout(); this.pageBody.ResumeLayout(false); this.pageBody.PerformLayout(); this.transactionTableCard.ResumeLayout(false); ((System.ComponentModel.ISupportInitialize)(this.dgvTransactionHistory)).EndInit(); this.summaryCard.ResumeLayout(false); this.summaryCard.PerformLayout(); this.authorizationCard.ResumeLayout(false); this.authorizationCard.PerformLayout(); this.approvalNotice.ResumeLayout(false); this.approvalNotice.PerformLayout(); this.ResumeLayout(false);
         }
         #endregion
 
-        private System.Windows.Forms.Panel pageHeader, pageBody, transactionTableCard, summaryCard, authorizationCard, summaryDivider, approvalNotice;
+        private System.Windows.Forms.Panel pageHeader, pageBody, historyContent, searchBar, transactionTableCard, summaryCard, authorizationCard, summaryDivider, approvalNotice;
         private System.Windows.Forms.Label breadcrumbLabel, titleLabel, subtitleLabel, summaryTitleLabel, paidBadge, tenderCaptionLabel, tenderValueLabel, refundCaptionLabel, refundValueLabel, actionCaptionLabel, actionValueLabel, authorizationTitleLabel, authorizationInfoLabel, reasonLabel, managerPinLabel, approvalNoticeTitle, approvalNoticeText;
         private System.Windows.Forms.TextBox searchBox, managerPinTextBox;
         private System.Windows.Forms.DataGridView dgvTransactionHistory;

@@ -326,7 +326,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.searchBox.Controls.Add(this.search);
             this.searchBox.Location = new System.Drawing.Point(28, 389);
             this.searchBox.Name = "searchBox";
-            this.searchBox.Size = new System.Drawing.Size(500, 45);
+            this.searchBox.Size = new System.Drawing.Size(500, 51);
             this.searchBox.TabIndex = 5;
             this.searchBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.search.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
