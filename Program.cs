@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms;
+using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 
 namespace UMVC_Canteen_InventorySystem
 {
@@ -13,7 +14,7 @@ namespace UMVC_Canteen_InventorySystem
 
             Application.SetCompatibleTextRenderingDefault(false);
 
-            Application.Run(new LoginForm());
+            Application.Run(new ClerkMainForm());
         }
     }
 }

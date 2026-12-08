@@ -48,17 +48,19 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.brandTile.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(227)))), ((int)(((byte)(125)))));
             this.brandTile.Controls.Add(this.brandLogo);
             this.roundedCorners.SetCornerRadius(this.brandTile, 21);
-            this.brandTile.Location = new System.Drawing.Point(16, 28);
+            this.brandTile.Location = new System.Drawing.Point(20, 35);
+            this.brandTile.Margin = new System.Windows.Forms.Padding(4);
             this.brandTile.Name = "brandTile";
-            this.brandTile.Size = new System.Drawing.Size(44, 51);
+            this.brandTile.Size = new System.Drawing.Size(55, 64);
             this.brandTile.TabIndex = 0;
             // 
             // brandLogo
             // 
             this.brandLogo.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminBrand;
-            this.brandLogo.Location = new System.Drawing.Point(10, 14);
+            this.brandLogo.Location = new System.Drawing.Point(12, 18);
+            this.brandLogo.Margin = new System.Windows.Forms.Padding(4);
             this.brandLogo.Name = "brandLogo";
-            this.brandLogo.Size = new System.Drawing.Size(24, 22);
+            this.brandLogo.Size = new System.Drawing.Size(30, 28);
             this.brandLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.brandLogo.TabIndex = 0;
             this.brandLogo.TabStop = false;
@@ -75,10 +77,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnDashboard.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminDashboard;
             this.btnDashboard.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDashboard.Location = new System.Drawing.Point(0, 0);
-            this.btnDashboard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btnDashboard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnDashboard.Name = "btnDashboard";
-            this.btnDashboard.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnDashboard.Size = new System.Drawing.Size(194, 42);
+            this.btnDashboard.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnDashboard.Size = new System.Drawing.Size(242, 52);
             this.btnDashboard.TabIndex = 0;
             this.btnDashboard.Text = "  Dashboard";
             this.btnDashboard.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -97,11 +99,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnPointOfSale.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(249)))), ((int)(((byte)(242)))));
             this.btnPointOfSale.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminPointOfSale;
             this.btnPointOfSale.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnPointOfSale.Location = new System.Drawing.Point(0, 47);
-            this.btnPointOfSale.Margin = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btnPointOfSale.Location = new System.Drawing.Point(0, 58);
+            this.btnPointOfSale.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnPointOfSale.Name = "btnPointOfSale";
-            this.btnPointOfSale.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnPointOfSale.Size = new System.Drawing.Size(194, 42);
+            this.btnPointOfSale.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnPointOfSale.Size = new System.Drawing.Size(242, 52);
             this.btnPointOfSale.TabIndex = 1;
             this.btnPointOfSale.Text = "  Point of Sale";
             this.btnPointOfSale.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -120,11 +122,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnInventoryManagement.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(249)))), ((int)(((byte)(242)))));
             this.btnInventoryManagement.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminInventory;
             this.btnInventoryManagement.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnInventoryManagement.Location = new System.Drawing.Point(0, 94);
-            this.btnInventoryManagement.Margin = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btnInventoryManagement.Location = new System.Drawing.Point(0, 116);
+            this.btnInventoryManagement.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnInventoryManagement.Name = "btnInventoryManagement";
-            this.btnInventoryManagement.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnInventoryManagement.Size = new System.Drawing.Size(194, 42);
+            this.btnInventoryManagement.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnInventoryManagement.Size = new System.Drawing.Size(242, 52);
             this.btnInventoryManagement.TabIndex = 2;
             this.btnInventoryManagement.Text = "  Inventory";
             this.btnInventoryManagement.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -143,11 +145,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnSupplier.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(249)))), ((int)(((byte)(242)))));
             this.btnSupplier.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminSuppliers;
             this.btnSupplier.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSupplier.Location = new System.Drawing.Point(0, 141);
-            this.btnSupplier.Margin = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btnSupplier.Location = new System.Drawing.Point(0, 174);
+            this.btnSupplier.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnSupplier.Name = "btnSupplier";
-            this.btnSupplier.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnSupplier.Size = new System.Drawing.Size(194, 42);
+            this.btnSupplier.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnSupplier.Size = new System.Drawing.Size(242, 52);
             this.btnSupplier.TabIndex = 4;
             this.btnSupplier.Text = "  Suppliers";
             this.btnSupplier.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -166,11 +168,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnSalesManagement.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(249)))), ((int)(((byte)(242)))));
             this.btnSalesManagement.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminTransactions;
             this.btnSalesManagement.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSalesManagement.Location = new System.Drawing.Point(0, 188);
-            this.btnSalesManagement.Margin = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btnSalesManagement.Location = new System.Drawing.Point(0, 232);
+            this.btnSalesManagement.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnSalesManagement.Name = "btnSalesManagement";
-            this.btnSalesManagement.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnSalesManagement.Size = new System.Drawing.Size(194, 42);
+            this.btnSalesManagement.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnSalesManagement.Size = new System.Drawing.Size(242, 52);
             this.btnSalesManagement.TabIndex = 5;
             this.btnSalesManagement.Text = "  Transactions";
             this.btnSalesManagement.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -189,11 +191,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnReportAnalysis.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(249)))), ((int)(((byte)(242)))));
             this.btnReportAnalysis.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminReports;
             this.btnReportAnalysis.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReportAnalysis.Location = new System.Drawing.Point(0, 235);
-            this.btnReportAnalysis.Margin = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btnReportAnalysis.Location = new System.Drawing.Point(0, 290);
+            this.btnReportAnalysis.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnReportAnalysis.Name = "btnReportAnalysis";
-            this.btnReportAnalysis.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnReportAnalysis.Size = new System.Drawing.Size(194, 42);
+            this.btnReportAnalysis.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnReportAnalysis.Size = new System.Drawing.Size(242, 52);
             this.btnReportAnalysis.TabIndex = 7;
             this.btnReportAnalysis.Text = "  Reports";
             this.btnReportAnalysis.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -212,11 +214,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnAdministration.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(249)))), ((int)(((byte)(242)))));
             this.btnAdministration.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminUsers;
             this.btnAdministration.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAdministration.Location = new System.Drawing.Point(0, 282);
-            this.btnAdministration.Margin = new System.Windows.Forms.Padding(0, 0, 0, 5);
+            this.btnAdministration.Location = new System.Drawing.Point(0, 348);
+            this.btnAdministration.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.btnAdministration.Name = "btnAdministration";
-            this.btnAdministration.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
-            this.btnAdministration.Size = new System.Drawing.Size(194, 42);
+            this.btnAdministration.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.btnAdministration.Size = new System.Drawing.Size(242, 52);
             this.btnAdministration.TabIndex = 8;
             this.btnAdministration.Text = "  Users";
             this.btnAdministration.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -238,10 +240,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.profileButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(191)))), ((int)(((byte)(180)))));
             this.profileButton.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminProfile;
             this.profileButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.profileButton.Location = new System.Drawing.Point(16, 764);
+            this.profileButton.Location = new System.Drawing.Point(20, 955);
+            this.profileButton.Margin = new System.Windows.Forms.Padding(4);
             this.profileButton.Name = "profileButton";
-            this.profileButton.Padding = new System.Windows.Forms.Padding(12, 0, 10, 0);
-            this.profileButton.Size = new System.Drawing.Size(194, 56);
+            this.profileButton.Padding = new System.Windows.Forms.Padding(15, 0, 12, 0);
+            this.profileButton.Size = new System.Drawing.Size(242, 70);
             this.profileButton.TabIndex = 5;
             this.profileButton.Text = "  Admin / Manager";
             this.profileButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -251,32 +254,33 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             // profileMenu
             // 
+            this.profileMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.profileMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.backupMenuItem,
             this.activityMenuItem,
             this.logoutMenuItem});
             this.profileMenu.Name = "profileMenu";
             this.profileMenu.ShowImageMargin = false;
-            this.profileMenu.Size = new System.Drawing.Size(140, 70);
+            this.profileMenu.Size = new System.Drawing.Size(169, 76);
             // 
             // backupMenuItem
             // 
             this.backupMenuItem.Enabled = false;
             this.backupMenuItem.Name = "backupMenuItem";
-            this.backupMenuItem.Size = new System.Drawing.Size(139, 22);
+            this.backupMenuItem.Size = new System.Drawing.Size(168, 24);
             this.backupMenuItem.Text = "Database backup";
             // 
             // activityMenuItem
             // 
             this.activityMenuItem.Name = "activityMenuItem";
-            this.activityMenuItem.Size = new System.Drawing.Size(139, 22);
+            this.activityMenuItem.Size = new System.Drawing.Size(168, 24);
             this.activityMenuItem.Text = "Activity logs";
             this.activityMenuItem.Click += new System.EventHandler(this.btnActivityLogs_Click);
             // 
             // logoutMenuItem
             // 
             this.logoutMenuItem.Name = "logoutMenuItem";
-            this.logoutMenuItem.Size = new System.Drawing.Size(139, 22);
+            this.logoutMenuItem.Size = new System.Drawing.Size(168, 24);
             this.logoutMenuItem.Text = "Logout";
             this.logoutMenuItem.Click += new System.EventHandler(this.btnLogout_Click);
             // 
@@ -284,9 +288,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             this.pnlContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(240)))));
             this.pnlContent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlContent.Location = new System.Drawing.Point(226, 0);
+            this.pnlContent.Location = new System.Drawing.Point(282, 0);
+            this.pnlContent.Margin = new System.Windows.Forms.Padding(4);
             this.pnlContent.Name = "pnlContent";
-            this.pnlContent.Size = new System.Drawing.Size(1214, 844);
+            this.pnlContent.Size = new System.Drawing.Size(1518, 1055);
             this.pnlContent.TabIndex = 0;
             this.pnlContent.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlContent_Paint);
             // 
@@ -301,17 +306,19 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.sidebar.Controls.Add(this.profileButton);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.sidebar.Location = new System.Drawing.Point(0, 0);
+            this.sidebar.Margin = new System.Windows.Forms.Padding(4);
             this.sidebar.Name = "sidebar";
-            this.sidebar.Size = new System.Drawing.Size(226, 844);
+            this.sidebar.Size = new System.Drawing.Size(282, 1055);
             this.sidebar.TabIndex = 1;
             // 
             // brandName
             // 
             this.brandName.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.brandName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(249)))), ((int)(((byte)(242)))));
-            this.brandName.Location = new System.Drawing.Point(70, 28);
+            this.brandName.Location = new System.Drawing.Point(88, 35);
+            this.brandName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.brandName.Name = "brandName";
-            this.brandName.Size = new System.Drawing.Size(144, 26);
+            this.brandName.Size = new System.Drawing.Size(180, 32);
             this.brandName.TabIndex = 1;
             this.brandName.Text = "UMVC";
             this.brandName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -320,9 +327,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             this.brandSubtitle.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             this.brandSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(191)))), ((int)(((byte)(180)))));
-            this.brandSubtitle.Location = new System.Drawing.Point(70, 54);
+            this.brandSubtitle.Location = new System.Drawing.Point(88, 68);
+            this.brandSubtitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.brandSubtitle.Name = "brandSubtitle";
-            this.brandSubtitle.Size = new System.Drawing.Size(150, 18);
+            this.brandSubtitle.Size = new System.Drawing.Size(188, 22);
             this.brandSubtitle.TabIndex = 2;
             this.brandSubtitle.Text = "Canteen Management";
             this.brandSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -331,9 +339,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             this.workspaceTitle.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
             this.workspaceTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(191)))), ((int)(((byte)(180)))));
-            this.workspaceTitle.Location = new System.Drawing.Point(26, 102);
+            this.workspaceTitle.Location = new System.Drawing.Point(32, 128);
+            this.workspaceTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.workspaceTitle.Name = "workspaceTitle";
-            this.workspaceTitle.Size = new System.Drawing.Size(160, 38);
+            this.workspaceTitle.Size = new System.Drawing.Size(200, 48);
             this.workspaceTitle.TabIndex = 3;
             this.workspaceTitle.Text = "WORKSPACE";
             this.workspaceTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -351,20 +360,22 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.navigation.Controls.Add(this.btnReportAnalysis);
             this.navigation.Controls.Add(this.btnAdministration);
             this.navigation.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.navigation.Location = new System.Drawing.Point(16, 145);
+            this.navigation.Location = new System.Drawing.Point(20, 181);
+            this.navigation.Margin = new System.Windows.Forms.Padding(4);
             this.navigation.Name = "navigation";
-            this.navigation.Size = new System.Drawing.Size(210, 590);
+            this.navigation.Size = new System.Drawing.Size(262, 738);
             this.navigation.TabIndex = 4;
             this.navigation.WrapContents = false;
             // 
             // AdminMainForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1440, 844);
+            this.ClientSize = new System.Drawing.Size(1800, 1055);
             this.Controls.Add(this.pnlContent);
             this.Controls.Add(this.sidebar);
-            this.MinimumSize = new System.Drawing.Size(810, 629);
+            this.Margin = new System.Windows.Forms.Padding(4);
+            this.MinimumSize = new System.Drawing.Size(1008, 775);
             this.Name = "AdminMainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "UMVC Canteen · Administration";

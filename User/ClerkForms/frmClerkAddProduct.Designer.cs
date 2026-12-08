@@ -1,0 +1,996 @@
+﻿namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
+{
+    partial class frmClerkAddProduct
+    {
+        private System.ComponentModel.IContainer components;
+        private UMVC_Canteen_InventorySystem.Utilities.RoundedCorners roundedCorners;
+        private System.Windows.Forms.Panel pnlHeader;
+        private System.Windows.Forms.Label lblModalTitle;
+        private System.Windows.Forms.Label lblModalDescription;
+        private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.TableLayoutPanel tlpModalContent;
+        private System.Windows.Forms.Panel pnlLeftColumn;
+        private System.Windows.Forms.Panel pnlRightColumn;
+        private System.Windows.Forms.Panel pnlProductInformation;
+        private System.Windows.Forms.Panel pnlProductInformationSurface;
+        private System.Windows.Forms.Label lblProductInformation;
+        private System.Windows.Forms.Panel pnlProductImage;
+        private System.Windows.Forms.Panel pnlProductImageSurface;
+        private System.Windows.Forms.Label lblProductImage;
+        private System.Windows.Forms.Panel pnlPricing;
+        private System.Windows.Forms.Panel pnlPricingSurface;
+        private System.Windows.Forms.Label lblPricing;
+        private System.Windows.Forms.Panel pnlStockSettings;
+        private System.Windows.Forms.Panel pnlStockSettingsSurface;
+        private System.Windows.Forms.Label lblStockSettings;
+        private System.Windows.Forms.Panel pnlLeftGap;
+        private System.Windows.Forms.Panel pnlRightGap;
+        private System.Windows.Forms.TableLayoutPanel tlpProductFields;
+        private System.Windows.Forms.TableLayoutPanel tlpPricingFields;
+        private System.Windows.Forms.Panel pnlProductCodeField;
+        private System.Windows.Forms.Panel pnlProductCodeBorder;
+        private System.Windows.Forms.Panel pnlProductCodeInput;
+        private System.Windows.Forms.Label lblProductCode;
+        private System.Windows.Forms.TextBox txtProductCode;
+        private System.Windows.Forms.Panel pnlProductNameField;
+        private System.Windows.Forms.Panel pnlProductNameBorder;
+        private System.Windows.Forms.Panel pnlProductNameInput;
+        private System.Windows.Forms.Label lblProductName;
+        private System.Windows.Forms.TextBox txtProductName;
+        private System.Windows.Forms.Panel pnlCategoryField;
+        private System.Windows.Forms.Panel pnlCategoryBorder;
+        private System.Windows.Forms.Panel pnlCategoryInput;
+        private System.Windows.Forms.Label lblCategory;
+        private System.Windows.Forms.ComboBox cmbCategory;
+        private System.Windows.Forms.Panel pnlPrimarySupplierField;
+        private System.Windows.Forms.Panel pnlPrimarySupplierBorder;
+        private System.Windows.Forms.Panel pnlPrimarySupplierInput;
+        private System.Windows.Forms.Label lblPrimarySupplier;
+        private System.Windows.Forms.ComboBox cmbPrimarySupplier;
+        private System.Windows.Forms.Panel pnlDescriptionField;
+        private System.Windows.Forms.Panel pnlDescriptionBorder;
+        private System.Windows.Forms.Panel pnlDescriptionInput;
+        private System.Windows.Forms.Label lblDescription;
+        private System.Windows.Forms.TextBox txtDescription;
+        private System.Windows.Forms.Panel pnlUnitPriceField;
+        private System.Windows.Forms.Panel pnlUnitPriceBorder;
+        private System.Windows.Forms.Panel pnlUnitPriceInput;
+        private System.Windows.Forms.Label lblUnitPrice;
+        private System.Windows.Forms.Label lblUnitPriceCurrency;
+        private System.Windows.Forms.NumericUpDown nudUnitPrice;
+        private System.Windows.Forms.Panel pnlCostPriceField;
+        private System.Windows.Forms.Panel pnlCostPriceBorder;
+        private System.Windows.Forms.Panel pnlCostPriceInput;
+        private System.Windows.Forms.Label lblCostPrice;
+        private System.Windows.Forms.Label lblCostPriceCurrency;
+        private System.Windows.Forms.NumericUpDown nudCostPrice;
+        private System.Windows.Forms.Panel pnlCriticalStockLevelField;
+        private System.Windows.Forms.Panel pnlCriticalStockLevelBorder;
+        private System.Windows.Forms.Panel pnlCriticalStockLevelInput;
+        private System.Windows.Forms.Label lblCriticalStockLevel;
+        private System.Windows.Forms.NumericUpDown nudCriticalStockLevel;
+        private System.Windows.Forms.Panel pnlOpeningStock;
+        private System.Windows.Forms.Label lblOpeningStock;
+        private System.Windows.Forms.Label lblOpeningStockValue;
+        private System.Windows.Forms.Panel pnlImageActions;
+        private System.Windows.Forms.Label lblImageStatus;
+        private System.Windows.Forms.Button btnUploadImage;
+        private System.Windows.Forms.Label lblValidation;
+        private System.Windows.Forms.Panel pnlFooter;
+        private System.Windows.Forms.FlowLayoutPanel flpFooterButtons;
+        private System.Windows.Forms.Button btnCreateProduct;
+        private System.Windows.Forms.Button btnCancel;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null)
+                components.Dispose();
+
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
+            this.roundedCorners = new UMVC_Canteen_InventorySystem.Utilities.RoundedCorners(this.components);
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.lblModalTitle = new System.Windows.Forms.Label();
+            this.lblModalDescription = new System.Windows.Forms.Label();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.tlpModalContent = new System.Windows.Forms.TableLayoutPanel();
+            this.pnlLeftColumn = new System.Windows.Forms.Panel();
+            this.pnlRightColumn = new System.Windows.Forms.Panel();
+            this.pnlProductInformation = new System.Windows.Forms.Panel();
+            this.pnlProductInformationSurface = new System.Windows.Forms.Panel();
+            this.lblProductInformation = new System.Windows.Forms.Label();
+            this.pnlProductImage = new System.Windows.Forms.Panel();
+            this.pnlProductImageSurface = new System.Windows.Forms.Panel();
+            this.lblProductImage = new System.Windows.Forms.Label();
+            this.pnlPricing = new System.Windows.Forms.Panel();
+            this.pnlPricingSurface = new System.Windows.Forms.Panel();
+            this.lblPricing = new System.Windows.Forms.Label();
+            this.pnlStockSettings = new System.Windows.Forms.Panel();
+            this.pnlStockSettingsSurface = new System.Windows.Forms.Panel();
+            this.lblStockSettings = new System.Windows.Forms.Label();
+            this.pnlLeftGap = new System.Windows.Forms.Panel();
+            this.pnlRightGap = new System.Windows.Forms.Panel();
+            this.tlpProductFields = new System.Windows.Forms.TableLayoutPanel();
+            this.tlpPricingFields = new System.Windows.Forms.TableLayoutPanel();
+            this.pnlProductCodeField = new System.Windows.Forms.Panel();
+            this.pnlProductCodeBorder = new System.Windows.Forms.Panel();
+            this.pnlProductCodeInput = new System.Windows.Forms.Panel();
+            this.lblProductCode = new System.Windows.Forms.Label();
+            this.txtProductCode = new System.Windows.Forms.TextBox();
+            this.pnlProductNameField = new System.Windows.Forms.Panel();
+            this.pnlProductNameBorder = new System.Windows.Forms.Panel();
+            this.pnlProductNameInput = new System.Windows.Forms.Panel();
+            this.lblProductName = new System.Windows.Forms.Label();
+            this.txtProductName = new System.Windows.Forms.TextBox();
+            this.pnlCategoryField = new System.Windows.Forms.Panel();
+            this.pnlCategoryBorder = new System.Windows.Forms.Panel();
+            this.pnlCategoryInput = new System.Windows.Forms.Panel();
+            this.lblCategory = new System.Windows.Forms.Label();
+            this.cmbCategory = new System.Windows.Forms.ComboBox();
+            this.pnlPrimarySupplierField = new System.Windows.Forms.Panel();
+            this.pnlPrimarySupplierBorder = new System.Windows.Forms.Panel();
+            this.pnlPrimarySupplierInput = new System.Windows.Forms.Panel();
+            this.lblPrimarySupplier = new System.Windows.Forms.Label();
+            this.cmbPrimarySupplier = new System.Windows.Forms.ComboBox();
+            this.pnlDescriptionField = new System.Windows.Forms.Panel();
+            this.pnlDescriptionBorder = new System.Windows.Forms.Panel();
+            this.pnlDescriptionInput = new System.Windows.Forms.Panel();
+            this.lblDescription = new System.Windows.Forms.Label();
+            this.txtDescription = new System.Windows.Forms.TextBox();
+            this.pnlUnitPriceField = new System.Windows.Forms.Panel();
+            this.pnlUnitPriceBorder = new System.Windows.Forms.Panel();
+            this.pnlUnitPriceInput = new System.Windows.Forms.Panel();
+            this.lblUnitPrice = new System.Windows.Forms.Label();
+            this.lblUnitPriceCurrency = new System.Windows.Forms.Label();
+            this.nudUnitPrice = new System.Windows.Forms.NumericUpDown();
+            this.pnlCostPriceField = new System.Windows.Forms.Panel();
+            this.pnlCostPriceBorder = new System.Windows.Forms.Panel();
+            this.pnlCostPriceInput = new System.Windows.Forms.Panel();
+            this.lblCostPrice = new System.Windows.Forms.Label();
+            this.lblCostPriceCurrency = new System.Windows.Forms.Label();
+            this.nudCostPrice = new System.Windows.Forms.NumericUpDown();
+            this.pnlCriticalStockLevelField = new System.Windows.Forms.Panel();
+            this.pnlCriticalStockLevelBorder = new System.Windows.Forms.Panel();
+            this.pnlCriticalStockLevelInput = new System.Windows.Forms.Panel();
+            this.lblCriticalStockLevel = new System.Windows.Forms.Label();
+            this.nudCriticalStockLevel = new System.Windows.Forms.NumericUpDown();
+            this.pnlOpeningStock = new System.Windows.Forms.Panel();
+            this.lblOpeningStock = new System.Windows.Forms.Label();
+            this.lblOpeningStockValue = new System.Windows.Forms.Label();
+            this.pnlImageActions = new System.Windows.Forms.Panel();
+            this.lblImageStatus = new System.Windows.Forms.Label();
+            this.btnUploadImage = new System.Windows.Forms.Button();
+            this.lblValidation = new System.Windows.Forms.Label();
+            this.pnlFooter = new System.Windows.Forms.Panel();
+            this.flpFooterButtons = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnCreateProduct = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.pnlHeader.SuspendLayout();
+            this.tlpModalContent.SuspendLayout();
+            this.pnlLeftColumn.SuspendLayout();
+            this.pnlRightColumn.SuspendLayout();
+            this.pnlProductInformation.SuspendLayout();
+            this.pnlProductInformationSurface.SuspendLayout();
+            this.pnlProductImage.SuspendLayout();
+            this.pnlProductImageSurface.SuspendLayout();
+            this.pnlPricing.SuspendLayout();
+            this.pnlPricingSurface.SuspendLayout();
+            this.pnlStockSettings.SuspendLayout();
+            this.pnlStockSettingsSurface.SuspendLayout();
+            this.pnlLeftGap.SuspendLayout();
+            this.pnlRightGap.SuspendLayout();
+            this.tlpProductFields.SuspendLayout();
+            this.tlpPricingFields.SuspendLayout();
+            this.pnlProductCodeField.SuspendLayout();
+            this.pnlProductCodeBorder.SuspendLayout();
+            this.pnlProductCodeInput.SuspendLayout();
+            this.pnlProductNameField.SuspendLayout();
+            this.pnlProductNameBorder.SuspendLayout();
+            this.pnlProductNameInput.SuspendLayout();
+            this.pnlCategoryField.SuspendLayout();
+            this.pnlCategoryBorder.SuspendLayout();
+            this.pnlCategoryInput.SuspendLayout();
+            this.pnlPrimarySupplierField.SuspendLayout();
+            this.pnlPrimarySupplierBorder.SuspendLayout();
+            this.pnlPrimarySupplierInput.SuspendLayout();
+            this.pnlDescriptionField.SuspendLayout();
+            this.pnlDescriptionBorder.SuspendLayout();
+            this.pnlDescriptionInput.SuspendLayout();
+            this.pnlUnitPriceField.SuspendLayout();
+            this.pnlUnitPriceBorder.SuspendLayout();
+            this.pnlUnitPriceInput.SuspendLayout();
+            this.pnlCostPriceField.SuspendLayout();
+            this.pnlCostPriceBorder.SuspendLayout();
+            this.pnlCostPriceInput.SuspendLayout();
+            this.pnlCriticalStockLevelField.SuspendLayout();
+            this.pnlCriticalStockLevelBorder.SuspendLayout();
+            this.pnlCriticalStockLevelInput.SuspendLayout();
+            this.pnlOpeningStock.SuspendLayout();
+            this.pnlImageActions.SuspendLayout();
+            this.pnlFooter.SuspendLayout();
+            this.flpFooterButtons.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudUnitPrice)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudCostPrice)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudCriticalStockLevel)).BeginInit();
+            this.SuspendLayout();
+            // pnlHeader
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Size = new System.Drawing.Size(912, 70);
+            this.pnlHeader.BackColor = System.Drawing.Color.White;
+            // lblModalTitle
+            this.lblModalTitle.Name = "lblModalTitle";
+            this.lblModalTitle.Text = "Add product";
+            this.lblModalTitle.UseCompatibleTextRendering = true;
+            this.lblModalTitle.AutoSize = true;
+            this.lblModalTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblModalTitle.Font = new System.Drawing.Font("Poppins", 20F, System.Drawing.FontStyle.Bold);
+            this.pnlHeader.Controls.Add(this.lblModalTitle);
+            // lblModalDescription
+            this.lblModalDescription.Name = "lblModalDescription";
+            this.lblModalDescription.Text = "Create a catalog item and set its prices and reorder threshold.";
+            this.lblModalDescription.UseCompatibleTextRendering = true;
+            this.lblModalDescription.AutoSize = true;
+            this.lblModalDescription.Location = new System.Drawing.Point(0, 40);
+            this.lblModalDescription.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.pnlHeader.Controls.Add(this.lblModalDescription);
+            // btnClose
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Text = "×";
+            this.btnClose.Size = new System.Drawing.Size(36, 36);
+            this.btnClose.BackColor = System.Drawing.Color.White;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.FlatAppearance.BorderSize = 1;
+            this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnClose.Font = new System.Drawing.Font("Poppins", 16F, System.Drawing.FontStyle.Bold);
+            this.btnClose.UseCompatibleTextRendering = true;
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Location = new System.Drawing.Point(876, 0);
+            this.btnClose.AccessibleName = "Close";
+            this.btnClose.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnClose.TabStop = false;
+            this.pnlHeader.Controls.Add(this.btnClose);
+            // tlpModalContent
+            this.tlpModalContent.Name = "tlpModalContent";
+            this.tlpModalContent.ColumnCount = 2;
+            this.tlpModalContent.RowCount = 1;
+            this.tlpModalContent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tlpModalContent.Margin = new System.Windows.Forms.Padding(0);
+            this.tlpModalContent.BackColor = System.Drawing.Color.White;
+            this.tlpModalContent.Size = new System.Drawing.Size(912, 422);
+            this.tlpModalContent.TabIndex = 1;
+            this.tlpModalContent.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 58F));
+            this.tlpModalContent.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 42F));
+            this.tlpModalContent.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            // pnlLeftColumn
+            this.pnlLeftColumn.Name = "pnlLeftColumn";
+            this.pnlLeftColumn.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlLeftColumn.Size = new System.Drawing.Size(521, 422);
+            this.pnlLeftColumn.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.pnlLeftColumn.TabIndex = 0;
+            // pnlRightColumn
+            this.pnlRightColumn.Name = "pnlRightColumn";
+            this.pnlRightColumn.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlRightColumn.Size = new System.Drawing.Size(375, 422);
+            this.pnlRightColumn.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.pnlRightColumn.TabIndex = 1;
+            this.tlpModalContent.Controls.Add(this.pnlLeftColumn, 0, 0);
+            this.tlpModalContent.Controls.Add(this.pnlRightColumn, 1, 0);
+            // pnlProductInformation
+            this.pnlProductInformation.Name = "pnlProductInformation";
+            this.pnlProductInformation.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlProductInformation.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlProductInformation.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlProductInformation.Size = new System.Drawing.Size(521, 294);
+            this.pnlProductInformation.Location = new System.Drawing.Point(0, 0);
+            this.pnlProductInformation.TabIndex = 0;
+            // pnlProductInformationSurface
+            this.pnlProductInformationSurface.Name = "pnlProductInformationSurface";
+            this.pnlProductInformationSurface.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlProductInformationSurface.BackColor = System.Drawing.Color.White;
+            this.pnlProductInformationSurface.Padding = new System.Windows.Forms.Padding(16);
+            this.pnlProductInformationSurface.Size = new System.Drawing.Size(519, 292);
+            this.pnlProductInformation.Controls.Add(this.pnlProductInformationSurface);
+            // lblProductInformation
+            this.lblProductInformation.Name = "lblProductInformation";
+            this.lblProductInformation.Text = "Product information";
+            this.lblProductInformation.UseCompatibleTextRendering = true;
+            this.lblProductInformation.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblProductInformation.Size = new System.Drawing.Size(487, 37);
+            this.lblProductInformation.Font = new System.Drawing.Font("Poppins SemiBold", 14F);
+            this.pnlProductInformationSurface.Controls.Add(this.lblProductInformation);
+            // pnlProductImage
+            this.pnlProductImage.Name = "pnlProductImage";
+            this.pnlProductImage.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlProductImage.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlProductImage.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlProductImage.Size = new System.Drawing.Size(521, 110);
+            this.pnlProductImage.Location = new System.Drawing.Point(0, 306);
+            this.pnlProductImage.TabIndex = 1;
+            // pnlProductImageSurface
+            this.pnlProductImageSurface.Name = "pnlProductImageSurface";
+            this.pnlProductImageSurface.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlProductImageSurface.BackColor = System.Drawing.Color.White;
+            this.pnlProductImageSurface.Padding = new System.Windows.Forms.Padding(16);
+            this.pnlProductImageSurface.Size = new System.Drawing.Size(519, 108);
+            this.pnlProductImage.Controls.Add(this.pnlProductImageSurface);
+            // lblProductImage
+            this.lblProductImage.Name = "lblProductImage";
+            this.lblProductImage.Text = "Product image";
+            this.lblProductImage.UseCompatibleTextRendering = true;
+            this.lblProductImage.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblProductImage.Size = new System.Drawing.Size(487, 37);
+            this.lblProductImage.Font = new System.Drawing.Font("Poppins SemiBold", 14F);
+            this.pnlProductImageSurface.Controls.Add(this.lblProductImage);
+            // pnlPricing
+            this.pnlPricing.Name = "pnlPricing";
+            this.pnlPricing.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlPricing.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlPricing.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlPricing.Size = new System.Drawing.Size(375, 138);
+            this.pnlPricing.Location = new System.Drawing.Point(0, 0);
+            this.pnlPricing.TabIndex = 0;
+            // pnlPricingSurface
+            this.pnlPricingSurface.Name = "pnlPricingSurface";
+            this.pnlPricingSurface.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlPricingSurface.BackColor = System.Drawing.Color.White;
+            this.pnlPricingSurface.Padding = new System.Windows.Forms.Padding(16);
+            this.pnlPricingSurface.Size = new System.Drawing.Size(373, 136);
+            this.pnlPricing.Controls.Add(this.pnlPricingSurface);
+            // lblPricing
+            this.lblPricing.Name = "lblPricing";
+            this.lblPricing.Text = "Pricing";
+            this.lblPricing.UseCompatibleTextRendering = true;
+            this.lblPricing.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblPricing.Size = new System.Drawing.Size(341, 37);
+            this.lblPricing.Font = new System.Drawing.Font("Poppins SemiBold", 14F);
+            this.pnlPricingSurface.Controls.Add(this.lblPricing);
+            // pnlStockSettings
+            this.pnlStockSettings.Name = "pnlStockSettings";
+            this.pnlStockSettings.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlStockSettings.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlStockSettings.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlStockSettings.Size = new System.Drawing.Size(375, 168);
+            this.pnlStockSettings.Location = new System.Drawing.Point(0, 150);
+            this.pnlStockSettings.TabIndex = 1;
+            // pnlStockSettingsSurface
+            this.pnlStockSettingsSurface.Name = "pnlStockSettingsSurface";
+            this.pnlStockSettingsSurface.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlStockSettingsSurface.BackColor = System.Drawing.Color.White;
+            this.pnlStockSettingsSurface.Padding = new System.Windows.Forms.Padding(16);
+            this.pnlStockSettingsSurface.Size = new System.Drawing.Size(373, 166);
+            this.pnlStockSettings.Controls.Add(this.pnlStockSettingsSurface);
+            // lblStockSettings
+            this.lblStockSettings.Name = "lblStockSettings";
+            this.lblStockSettings.Text = "Stock settings";
+            this.lblStockSettings.UseCompatibleTextRendering = true;
+            this.lblStockSettings.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblStockSettings.Size = new System.Drawing.Size(341, 37);
+            this.lblStockSettings.Font = new System.Drawing.Font("Poppins SemiBold", 14F);
+            this.pnlStockSettingsSurface.Controls.Add(this.lblStockSettings);
+            // pnlLeftGap
+            this.pnlLeftGap.Name = "pnlLeftGap";
+            this.pnlLeftGap.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlLeftGap.Size = new System.Drawing.Size(521, 12);
+            this.pnlLeftColumn.Controls.Add(this.pnlProductImage);
+            this.pnlLeftColumn.Controls.Add(this.pnlLeftGap);
+            this.pnlLeftColumn.Controls.Add(this.pnlProductInformation);
+            // pnlRightGap
+            this.pnlRightGap.Name = "pnlRightGap";
+            this.pnlRightGap.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlRightGap.Size = new System.Drawing.Size(375, 12);
+            this.pnlRightColumn.Controls.Add(this.pnlStockSettings);
+            this.pnlRightColumn.Controls.Add(this.pnlRightGap);
+            this.pnlRightColumn.Controls.Add(this.pnlPricing);
+            // tlpProductFields
+            this.tlpProductFields.Name = "tlpProductFields";
+            this.tlpProductFields.ColumnCount = 2;
+            this.tlpProductFields.RowCount = 3;
+            this.tlpProductFields.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tlpProductFields.Margin = new System.Windows.Forms.Padding(0);
+            this.tlpProductFields.Size = new System.Drawing.Size(487, 223);
+            this.tlpProductFields.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tlpProductFields.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tlpProductFields.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 68F));
+            this.tlpProductFields.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 68F));
+            this.tlpProductFields.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            // tlpPricingFields
+            this.tlpPricingFields.Name = "tlpPricingFields";
+            this.tlpPricingFields.ColumnCount = 2;
+            this.tlpPricingFields.RowCount = 1;
+            this.tlpPricingFields.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tlpPricingFields.Margin = new System.Windows.Forms.Padding(0);
+            this.tlpPricingFields.Size = new System.Drawing.Size(341, 67);
+            this.tlpPricingFields.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tlpPricingFields.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tlpPricingFields.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            // pnlProductCodeField
+            this.pnlProductCodeField.Name = "pnlProductCodeField";
+            this.pnlProductCodeField.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlProductCodeField.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+            this.pnlProductCodeField.Size = new System.Drawing.Size(230, 67);
+            this.pnlProductCodeField.TabIndex = 0;
+            // pnlProductCodeBorder
+            this.pnlProductCodeBorder.Name = "pnlProductCodeBorder";
+            this.pnlProductCodeBorder.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlProductCodeBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlProductCodeBorder.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlProductCodeBorder.Size = new System.Drawing.Size(230, 42);
+            this.pnlProductCodeBorder.TabIndex = 1;
+            // pnlProductCodeInput
+            this.pnlProductCodeInput.Name = "pnlProductCodeInput";
+            this.pnlProductCodeInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlProductCodeInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.pnlProductCodeInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
+            this.pnlProductCodeInput.Size = new System.Drawing.Size(228, 40);
+            this.pnlProductCodeBorder.Controls.Add(this.pnlProductCodeInput);
+            // lblProductCode
+            this.lblProductCode.Name = "lblProductCode";
+            this.lblProductCode.Text = "Product code";
+            this.lblProductCode.UseCompatibleTextRendering = true;
+            this.lblProductCode.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblProductCode.Size = new System.Drawing.Size(230, 22);
+            this.lblProductCode.Font = new System.Drawing.Font("Poppins Medium", 9F);
+            this.lblProductCode.TabIndex = 0;
+            // txtProductCode
+            this.txtProductCode.Name = "txtProductCode";
+            this.txtProductCode.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtProductCode.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtProductCode.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtProductCode.AccessibleName = "Product code";
+            this.txtProductCode.Font = new System.Drawing.Font("Poppins", 10F);
+            this.txtProductCode.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtProductCode.MaxLength = 50;
+            this.pnlProductCodeInput.Controls.Add(this.txtProductCode);
+            this.pnlProductCodeField.Controls.Add(this.pnlProductCodeBorder);
+            this.pnlProductCodeField.Controls.Add(this.lblProductCode);
+            this.tlpProductFields.Controls.Add(this.pnlProductCodeField, 0, 0);
+            // pnlProductNameField
+            this.pnlProductNameField.Name = "pnlProductNameField";
+            this.pnlProductNameField.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlProductNameField.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
+            this.pnlProductNameField.Size = new System.Drawing.Size(230, 67);
+            this.pnlProductNameField.TabIndex = 1;
+            // pnlProductNameBorder
+            this.pnlProductNameBorder.Name = "pnlProductNameBorder";
+            this.pnlProductNameBorder.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlProductNameBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlProductNameBorder.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlProductNameBorder.Size = new System.Drawing.Size(230, 42);
+            this.pnlProductNameBorder.TabIndex = 1;
+            // pnlProductNameInput
+            this.pnlProductNameInput.Name = "pnlProductNameInput";
+            this.pnlProductNameInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlProductNameInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.pnlProductNameInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
+            this.pnlProductNameInput.Size = new System.Drawing.Size(228, 40);
+            this.pnlProductNameBorder.Controls.Add(this.pnlProductNameInput);
+            // lblProductName
+            this.lblProductName.Name = "lblProductName";
+            this.lblProductName.Text = "Product name";
+            this.lblProductName.UseCompatibleTextRendering = true;
+            this.lblProductName.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblProductName.Size = new System.Drawing.Size(230, 22);
+            this.lblProductName.Font = new System.Drawing.Font("Poppins Medium", 9F);
+            this.lblProductName.TabIndex = 0;
+            // txtProductName
+            this.txtProductName.Name = "txtProductName";
+            this.txtProductName.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtProductName.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtProductName.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtProductName.AccessibleName = "Product name";
+            this.txtProductName.Font = new System.Drawing.Font("Poppins", 10F);
+            this.txtProductName.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtProductName.MaxLength = 150;
+            this.pnlProductNameInput.Controls.Add(this.txtProductName);
+            this.pnlProductNameField.Controls.Add(this.pnlProductNameBorder);
+            this.pnlProductNameField.Controls.Add(this.lblProductName);
+            this.tlpProductFields.Controls.Add(this.pnlProductNameField, 1, 0);
+            // pnlCategoryField
+            this.pnlCategoryField.Name = "pnlCategoryField";
+            this.pnlCategoryField.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCategoryField.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+            this.pnlCategoryField.Size = new System.Drawing.Size(230, 67);
+            this.pnlCategoryField.TabIndex = 2;
+            // pnlCategoryBorder
+            this.pnlCategoryBorder.Name = "pnlCategoryBorder";
+            this.pnlCategoryBorder.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlCategoryBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlCategoryBorder.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlCategoryBorder.Size = new System.Drawing.Size(230, 42);
+            this.pnlCategoryBorder.TabIndex = 1;
+            // pnlCategoryInput
+            this.pnlCategoryInput.Name = "pnlCategoryInput";
+            this.pnlCategoryInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCategoryInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.pnlCategoryInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
+            this.pnlCategoryInput.Size = new System.Drawing.Size(228, 40);
+            this.pnlCategoryBorder.Controls.Add(this.pnlCategoryInput);
+            // lblCategory
+            this.lblCategory.Name = "lblCategory";
+            this.lblCategory.Text = "Category";
+            this.lblCategory.UseCompatibleTextRendering = true;
+            this.lblCategory.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblCategory.Size = new System.Drawing.Size(230, 22);
+            this.lblCategory.Font = new System.Drawing.Font("Poppins Medium", 9F);
+            this.lblCategory.TabIndex = 0;
+            // cmbCategory
+            this.cmbCategory.Name = "cmbCategory";
+            this.cmbCategory.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cmbCategory.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.cmbCategory.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.cmbCategory.AccessibleName = "Category";
+            this.cmbCategory.Font = new System.Drawing.Font("Poppins", 10F);
+            this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.pnlCategoryInput.Controls.Add(this.cmbCategory);
+            this.pnlCategoryField.Controls.Add(this.pnlCategoryBorder);
+            this.pnlCategoryField.Controls.Add(this.lblCategory);
+            this.tlpProductFields.Controls.Add(this.pnlCategoryField, 0, 1);
+            // pnlPrimarySupplierField
+            this.pnlPrimarySupplierField.Name = "pnlPrimarySupplierField";
+            this.pnlPrimarySupplierField.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlPrimarySupplierField.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
+            this.pnlPrimarySupplierField.Size = new System.Drawing.Size(230, 67);
+            this.pnlPrimarySupplierField.TabIndex = 3;
+            // pnlPrimarySupplierBorder
+            this.pnlPrimarySupplierBorder.Name = "pnlPrimarySupplierBorder";
+            this.pnlPrimarySupplierBorder.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlPrimarySupplierBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlPrimarySupplierBorder.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlPrimarySupplierBorder.Size = new System.Drawing.Size(230, 42);
+            this.pnlPrimarySupplierBorder.TabIndex = 1;
+            // pnlPrimarySupplierInput
+            this.pnlPrimarySupplierInput.Name = "pnlPrimarySupplierInput";
+            this.pnlPrimarySupplierInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlPrimarySupplierInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.pnlPrimarySupplierInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
+            this.pnlPrimarySupplierInput.Size = new System.Drawing.Size(228, 40);
+            this.pnlPrimarySupplierBorder.Controls.Add(this.pnlPrimarySupplierInput);
+            // lblPrimarySupplier
+            this.lblPrimarySupplier.Name = "lblPrimarySupplier";
+            this.lblPrimarySupplier.Text = "Primary supplier";
+            this.lblPrimarySupplier.UseCompatibleTextRendering = true;
+            this.lblPrimarySupplier.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblPrimarySupplier.Size = new System.Drawing.Size(230, 22);
+            this.lblPrimarySupplier.Font = new System.Drawing.Font("Poppins Medium", 9F);
+            this.lblPrimarySupplier.TabIndex = 0;
+            // cmbPrimarySupplier
+            this.cmbPrimarySupplier.Name = "cmbPrimarySupplier";
+            this.cmbPrimarySupplier.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cmbPrimarySupplier.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.cmbPrimarySupplier.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.cmbPrimarySupplier.AccessibleName = "Primary supplier";
+            this.cmbPrimarySupplier.Font = new System.Drawing.Font("Poppins", 10F);
+            this.cmbPrimarySupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbPrimarySupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.pnlPrimarySupplierInput.Controls.Add(this.cmbPrimarySupplier);
+            this.pnlPrimarySupplierField.Controls.Add(this.pnlPrimarySupplierBorder);
+            this.pnlPrimarySupplierField.Controls.Add(this.lblPrimarySupplier);
+            this.tlpProductFields.Controls.Add(this.pnlPrimarySupplierField, 1, 1);
+            // pnlDescriptionField
+            this.pnlDescriptionField.Name = "pnlDescriptionField";
+            this.pnlDescriptionField.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDescriptionField.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.pnlDescriptionField.Size = new System.Drawing.Size(487, 67);
+            this.pnlDescriptionField.TabIndex = 4;
+            // pnlDescriptionBorder
+            this.pnlDescriptionBorder.Name = "pnlDescriptionBorder";
+            this.pnlDescriptionBorder.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlDescriptionBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlDescriptionBorder.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlDescriptionBorder.Size = new System.Drawing.Size(487, 42);
+            this.pnlDescriptionBorder.TabIndex = 1;
+            // pnlDescriptionInput
+            this.pnlDescriptionInput.Name = "pnlDescriptionInput";
+            this.pnlDescriptionInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlDescriptionInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.pnlDescriptionInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
+            this.pnlDescriptionInput.Size = new System.Drawing.Size(485, 40);
+            this.pnlDescriptionBorder.Controls.Add(this.pnlDescriptionInput);
+            // lblDescription
+            this.lblDescription.Name = "lblDescription";
+            this.lblDescription.Text = "Description";
+            this.lblDescription.UseCompatibleTextRendering = true;
+            this.lblDescription.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblDescription.Size = new System.Drawing.Size(487, 22);
+            this.lblDescription.Font = new System.Drawing.Font("Poppins Medium", 9F);
+            this.lblDescription.TabIndex = 0;
+            // txtDescription
+            this.txtDescription.Name = "txtDescription";
+            this.txtDescription.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtDescription.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtDescription.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtDescription.AccessibleName = "Description";
+            this.txtDescription.Font = new System.Drawing.Font("Poppins", 10F);
+            this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtDescription.Multiline = true;
+            this.txtDescription.WordWrap = true;
+            this.txtDescription.MaxLength = 1000;
+            this.txtDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.pnlDescriptionInput.Controls.Add(this.txtDescription);
+            this.pnlDescriptionField.Controls.Add(this.pnlDescriptionBorder);
+            this.pnlDescriptionField.Controls.Add(this.lblDescription);
+            this.tlpProductFields.Controls.Add(this.pnlDescriptionField, 0, 2);
+            this.tlpProductFields.SetColumnSpan(this.pnlDescriptionField, 2);
+            // pnlUnitPriceField
+            this.pnlUnitPriceField.Name = "pnlUnitPriceField";
+            this.pnlUnitPriceField.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlUnitPriceField.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+            this.pnlUnitPriceField.Size = new System.Drawing.Size(160, 67);
+            this.pnlUnitPriceField.TabIndex = 0;
+            // pnlUnitPriceBorder
+            this.pnlUnitPriceBorder.Name = "pnlUnitPriceBorder";
+            this.pnlUnitPriceBorder.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlUnitPriceBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlUnitPriceBorder.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlUnitPriceBorder.Size = new System.Drawing.Size(160, 42);
+            this.pnlUnitPriceBorder.TabIndex = 1;
+            // pnlUnitPriceInput
+            this.pnlUnitPriceInput.Name = "pnlUnitPriceInput";
+            this.pnlUnitPriceInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlUnitPriceInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.pnlUnitPriceInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
+            this.pnlUnitPriceInput.Size = new System.Drawing.Size(158, 40);
+            this.pnlUnitPriceBorder.Controls.Add(this.pnlUnitPriceInput);
+            // lblUnitPrice
+            this.lblUnitPrice.Name = "lblUnitPrice";
+            this.lblUnitPrice.Text = "Unit price";
+            this.lblUnitPrice.UseCompatibleTextRendering = true;
+            this.lblUnitPrice.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblUnitPrice.Size = new System.Drawing.Size(160, 22);
+            this.lblUnitPrice.Font = new System.Drawing.Font("Poppins Medium", 9F);
+            this.lblUnitPrice.TabIndex = 0;
+            // lblUnitPriceCurrency
+            this.lblUnitPriceCurrency.Name = "lblUnitPriceCurrency";
+            this.lblUnitPriceCurrency.Text = "₱";
+            this.lblUnitPriceCurrency.UseCompatibleTextRendering = true;
+            this.lblUnitPriceCurrency.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblUnitPriceCurrency.Size = new System.Drawing.Size(18, 25);
+            this.lblUnitPriceCurrency.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // nudUnitPrice
+            this.nudUnitPrice.Name = "nudUnitPrice";
+            this.nudUnitPrice.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.nudUnitPrice.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.nudUnitPrice.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.nudUnitPrice.AccessibleName = "Unit price";
+            this.nudUnitPrice.Font = new System.Drawing.Font("Poppins", 10F);
+            this.nudUnitPrice.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.nudUnitPrice.DecimalPlaces = 2;
+            this.nudUnitPrice.Increment = new decimal(new int[] { 50, 0, 0, 131072 });
+            this.nudUnitPrice.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            this.nudUnitPrice.ThousandsSeparator = true;
+            this.nudUnitPrice.ReadOnly = true;
+            this.nudUnitPrice.Enabled = false;
+            this.nudUnitPrice.TabStop = false;
+            this.pnlUnitPriceInput.Controls.Add(this.nudUnitPrice);
+            this.pnlUnitPriceInput.Controls.Add(this.lblUnitPriceCurrency);
+            this.pnlUnitPriceField.Controls.Add(this.pnlUnitPriceBorder);
+            this.pnlUnitPriceField.Controls.Add(this.lblUnitPrice);
+            this.tlpPricingFields.Controls.Add(this.pnlUnitPriceField, 0, 0);
+            // pnlCostPriceField
+            this.pnlCostPriceField.Name = "pnlCostPriceField";
+            this.pnlCostPriceField.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCostPriceField.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
+            this.pnlCostPriceField.Size = new System.Drawing.Size(160, 67);
+            this.pnlCostPriceField.TabIndex = 1;
+            // pnlCostPriceBorder
+            this.pnlCostPriceBorder.Name = "pnlCostPriceBorder";
+            this.pnlCostPriceBorder.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlCostPriceBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlCostPriceBorder.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlCostPriceBorder.Size = new System.Drawing.Size(160, 42);
+            this.pnlCostPriceBorder.TabIndex = 1;
+            // pnlCostPriceInput
+            this.pnlCostPriceInput.Name = "pnlCostPriceInput";
+            this.pnlCostPriceInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCostPriceInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.pnlCostPriceInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
+            this.pnlCostPriceInput.Size = new System.Drawing.Size(158, 40);
+            this.pnlCostPriceBorder.Controls.Add(this.pnlCostPriceInput);
+            // lblCostPrice
+            this.lblCostPrice.Name = "lblCostPrice";
+            this.lblCostPrice.Text = "Cost price";
+            this.lblCostPrice.UseCompatibleTextRendering = true;
+            this.lblCostPrice.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblCostPrice.Size = new System.Drawing.Size(160, 22);
+            this.lblCostPrice.Font = new System.Drawing.Font("Poppins Medium", 9F);
+            this.lblCostPrice.TabIndex = 0;
+            // lblCostPriceCurrency
+            this.lblCostPriceCurrency.Name = "lblCostPriceCurrency";
+            this.lblCostPriceCurrency.Text = "₱";
+            this.lblCostPriceCurrency.UseCompatibleTextRendering = true;
+            this.lblCostPriceCurrency.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblCostPriceCurrency.Size = new System.Drawing.Size(18, 25);
+            this.lblCostPriceCurrency.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // nudCostPrice
+            this.nudCostPrice.Name = "nudCostPrice";
+            this.nudCostPrice.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.nudCostPrice.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.nudCostPrice.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.nudCostPrice.AccessibleName = "Cost price";
+            this.nudCostPrice.Font = new System.Drawing.Font("Poppins", 10F);
+            this.nudCostPrice.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.nudCostPrice.DecimalPlaces = 2;
+            this.nudCostPrice.Increment = new decimal(new int[] { 50, 0, 0, 131072 });
+            this.nudCostPrice.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            this.nudCostPrice.ThousandsSeparator = true;
+            this.nudCostPrice.ReadOnly = true;
+            this.nudCostPrice.Enabled = false;
+            this.nudCostPrice.TabStop = false;
+            this.pnlCostPriceInput.Controls.Add(this.nudCostPrice);
+            this.pnlCostPriceInput.Controls.Add(this.lblCostPriceCurrency);
+            this.pnlCostPriceField.Controls.Add(this.pnlCostPriceBorder);
+            this.pnlCostPriceField.Controls.Add(this.lblCostPrice);
+            this.tlpPricingFields.Controls.Add(this.pnlCostPriceField, 1, 0);
+            // pnlCriticalStockLevelField
+            this.pnlCriticalStockLevelField.Name = "pnlCriticalStockLevelField";
+            this.pnlCriticalStockLevelField.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCriticalStockLevelField.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.pnlCriticalStockLevelField.Size = new System.Drawing.Size(340, 67);
+            this.pnlCriticalStockLevelField.TabIndex = 1;
+            // pnlCriticalStockLevelBorder
+            this.pnlCriticalStockLevelBorder.Name = "pnlCriticalStockLevelBorder";
+            this.pnlCriticalStockLevelBorder.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlCriticalStockLevelBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlCriticalStockLevelBorder.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlCriticalStockLevelBorder.Size = new System.Drawing.Size(340, 42);
+            this.pnlCriticalStockLevelBorder.TabIndex = 1;
+            // pnlCriticalStockLevelInput
+            this.pnlCriticalStockLevelInput.Name = "pnlCriticalStockLevelInput";
+            this.pnlCriticalStockLevelInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlCriticalStockLevelInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.pnlCriticalStockLevelInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
+            this.pnlCriticalStockLevelInput.Size = new System.Drawing.Size(338, 40);
+            this.pnlCriticalStockLevelBorder.Controls.Add(this.pnlCriticalStockLevelInput);
+            // lblCriticalStockLevel
+            this.lblCriticalStockLevel.Name = "lblCriticalStockLevel";
+            this.lblCriticalStockLevel.Text = "Critical stock level";
+            this.lblCriticalStockLevel.UseCompatibleTextRendering = true;
+            this.lblCriticalStockLevel.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblCriticalStockLevel.Size = new System.Drawing.Size(340, 22);
+            this.lblCriticalStockLevel.Font = new System.Drawing.Font("Poppins Medium", 9F);
+            this.lblCriticalStockLevel.TabIndex = 0;
+            // nudCriticalStockLevel
+            this.nudCriticalStockLevel.Name = "nudCriticalStockLevel";
+            this.nudCriticalStockLevel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.nudCriticalStockLevel.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.nudCriticalStockLevel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.nudCriticalStockLevel.AccessibleName = "Critical stock level";
+            this.nudCriticalStockLevel.Font = new System.Drawing.Font("Poppins", 10F);
+            this.nudCriticalStockLevel.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.nudCriticalStockLevel.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
+            this.pnlCriticalStockLevelInput.Controls.Add(this.nudCriticalStockLevel);
+            this.pnlCriticalStockLevelField.Controls.Add(this.pnlCriticalStockLevelBorder);
+            this.pnlCriticalStockLevelField.Controls.Add(this.lblCriticalStockLevel);
+            // pnlOpeningStock
+            this.pnlOpeningStock.Name = "pnlOpeningStock";
+            this.pnlOpeningStock.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlOpeningStock.Size = new System.Drawing.Size(341, 33);
+            this.pnlOpeningStock.TabIndex = 0;
+            // lblOpeningStock
+            this.lblOpeningStock.Name = "lblOpeningStock";
+            this.lblOpeningStock.Text = "Opening stock";
+            this.lblOpeningStock.UseCompatibleTextRendering = true;
+            this.lblOpeningStock.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblOpeningStock.Size = new System.Drawing.Size(180, 33);
+            this.lblOpeningStock.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.pnlOpeningStock.Controls.Add(this.lblOpeningStock);
+            // lblOpeningStockValue
+            this.lblOpeningStockValue.Name = "lblOpeningStockValue";
+            this.lblOpeningStockValue.Text = "0 units";
+            this.lblOpeningStockValue.UseCompatibleTextRendering = true;
+            this.lblOpeningStockValue.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lblOpeningStockValue.Size = new System.Drawing.Size(100, 33);
+            this.lblOpeningStockValue.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            this.lblOpeningStockValue.Font = new System.Drawing.Font("Poppins SemiBold", 10F);
+            this.pnlOpeningStock.Controls.Add(this.lblOpeningStockValue);
+            // pnlImageActions
+            this.pnlImageActions.Name = "pnlImageActions";
+            this.pnlImageActions.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlImageActions.Size = new System.Drawing.Size(487, 40);
+            // lblImageStatus
+            this.lblImageStatus.Name = "lblImageStatus";
+            this.lblImageStatus.Text = "no image added";
+            this.lblImageStatus.UseCompatibleTextRendering = true;
+            this.lblImageStatus.Location = new System.Drawing.Point(0, 9);
+            this.lblImageStatus.AutoSize = true;
+            this.lblImageStatus.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.pnlImageActions.Controls.Add(this.lblImageStatus);
+            // btnUploadImage
+            this.btnUploadImage.Name = "btnUploadImage";
+            this.btnUploadImage.Text = "Upload image";
+            this.btnUploadImage.Size = new System.Drawing.Size(112, 38);
+            this.btnUploadImage.BackColor = System.Drawing.Color.White;
+            this.btnUploadImage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUploadImage.FlatAppearance.BorderSize = 1;
+            this.btnUploadImage.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.btnUploadImage.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUploadImage.Font = new System.Drawing.Font("Poppins SemiBold", 10F);
+            this.btnUploadImage.UseCompatibleTextRendering = true;
+            this.btnUploadImage.UseVisualStyleBackColor = false;
+            this.btnUploadImage.Location = new System.Drawing.Point(375, 0);
+            this.btnUploadImage.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlImageActions.Controls.Add(this.btnUploadImage);
+            this.pnlProductInformationSurface.Controls.SetChildIndex(this.lblProductInformation, 0);
+            this.pnlProductInformationSurface.Controls.Add(this.tlpProductFields);
+            this.pnlProductInformationSurface.Controls.SetChildIndex(this.lblProductInformation, 1);
+            this.pnlPricingSurface.Controls.SetChildIndex(this.lblPricing, 0);
+            this.pnlPricingSurface.Controls.Add(this.tlpPricingFields);
+            this.pnlPricingSurface.Controls.SetChildIndex(this.lblPricing, 1);
+            this.pnlStockSettingsSurface.Controls.SetChildIndex(this.lblStockSettings, 0);
+            this.pnlStockSettingsSurface.Controls.Add(this.pnlCriticalStockLevelField);
+            this.pnlStockSettingsSurface.Controls.Add(this.pnlOpeningStock);
+            this.pnlStockSettingsSurface.Controls.SetChildIndex(this.lblStockSettings, 2);
+            this.pnlProductImageSurface.Controls.SetChildIndex(this.lblProductImage, 0);
+            this.pnlProductImageSurface.Controls.Add(this.pnlImageActions);
+            this.pnlProductImageSurface.Controls.SetChildIndex(this.lblProductImage, 1);
+            // pnlFooter
+            this.pnlFooter.Name = "pnlFooter";
+            this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlFooter.BackColor = System.Drawing.Color.White;
+            this.pnlFooter.Size = new System.Drawing.Size(912, 60);
+            this.pnlFooter.TabIndex = 2;
+            // flpFooterButtons
+            this.flpFooterButtons.Name = "flpFooterButtons";
+            this.flpFooterButtons.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flpFooterButtons.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
+            this.flpFooterButtons.WrapContents = false;
+            this.flpFooterButtons.BackColor = System.Drawing.Color.White;
+            this.flpFooterButtons.Padding = new System.Windows.Forms.Padding(0, 12, 0, 0);
+            this.pnlFooter.Controls.Add(this.flpFooterButtons);
+            this.pnlFooter.Controls.Add(this.lblValidation);
+            //
+            // lblValidation
+            //
+            this.lblValidation.Name = "lblValidation";
+            this.lblValidation.Dock = System.Windows.Forms.DockStyle.Left;
+            this.lblValidation.Size = new System.Drawing.Size(600, 60);
+            this.lblValidation.ForeColor = System.Drawing.Color.FromArgb(180, 35, 24);
+            this.lblValidation.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblValidation.AccessibleName = "Validation message";
+            this.lblValidation.UseCompatibleTextRendering = true;
+            // btnCreateProduct
+            this.btnCreateProduct.Name = "btnCreateProduct";
+            this.btnCreateProduct.Text = "Create product";
+            this.btnCreateProduct.Size = new System.Drawing.Size(128, 42);
+            this.btnCreateProduct.BackColor = System.Drawing.Color.FromArgb(255, 216, 95);
+            this.btnCreateProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCreateProduct.FlatAppearance.BorderSize = 0;
+            this.btnCreateProduct.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.btnCreateProduct.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(242, 200, 75);
+            this.btnCreateProduct.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCreateProduct.Font = new System.Drawing.Font("Poppins SemiBold", 10F);
+            this.btnCreateProduct.UseCompatibleTextRendering = true;
+            this.btnCreateProduct.UseVisualStyleBackColor = false;
+            this.btnCreateProduct.Margin = new System.Windows.Forms.Padding(0);
+            this.btnCreateProduct.TabIndex = 1;
+            this.btnCreateProduct.Click += new System.EventHandler(this.btnCreateProduct_Click);
+            this.flpFooterButtons.Controls.Add(this.btnCreateProduct);
+            // btnCancel
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Text = "Cancel";
+            this.btnCancel.Size = new System.Drawing.Size(70, 42);
+            this.btnCancel.BackColor = System.Drawing.Color.White;
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancel.FlatAppearance.BorderSize = 1;
+            this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCancel.Font = new System.Drawing.Font("Poppins SemiBold", 10F);
+            this.btnCancel.UseCompatibleTextRendering = true;
+            this.btnCancel.UseVisualStyleBackColor = false;
+            this.btnCancel.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancel.TabIndex = 0;
+            this.flpFooterButtons.Controls.Add(this.btnCancel);
+            this.cmbCategory.Items.AddRange(new object[] { "Select category", "Beverages", "Snacks", "Bakery", "Essentials", "Meals" });
+            this.cmbPrimarySupplier.Items.AddRange(new object[] { "Select supplier", "Northline Foods" });
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.White;
+            this.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.AcceptButton = this.btnCreateProduct;
+            this.CancelButton = this.btnCancel;
+            this.ClientSize = new System.Drawing.Size(960, 600);
+            this.Font = new System.Drawing.Font("Poppins", 10F);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "frmClerkAddProduct";
+            this.Padding = new System.Windows.Forms.Padding(24);
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Add Product";
+            this.Controls.Add(this.tlpModalContent);
+            this.Controls.Add(this.pnlFooter);
+            this.Controls.Add(this.pnlHeader);
+            this.roundedCorners.SetCornerRadius(this.btnClose, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlProductInformation, 10);
+            this.roundedCorners.SetCornerRadius(this.pnlProductInformationSurface, 9);
+            this.roundedCorners.SetCornerRadius(this.pnlProductImage, 10);
+            this.roundedCorners.SetCornerRadius(this.pnlProductImageSurface, 9);
+            this.roundedCorners.SetCornerRadius(this.pnlPricing, 10);
+            this.roundedCorners.SetCornerRadius(this.pnlPricingSurface, 9);
+            this.roundedCorners.SetCornerRadius(this.pnlStockSettings, 10);
+            this.roundedCorners.SetCornerRadius(this.pnlStockSettingsSurface, 9);
+            this.roundedCorners.SetCornerRadius(this.pnlProductCodeBorder, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlProductCodeInput, 7);
+            this.roundedCorners.SetCornerRadius(this.pnlProductNameBorder, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlProductNameInput, 7);
+            this.roundedCorners.SetCornerRadius(this.pnlCategoryBorder, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlCategoryInput, 7);
+            this.roundedCorners.SetCornerRadius(this.pnlPrimarySupplierBorder, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlPrimarySupplierInput, 7);
+            this.roundedCorners.SetCornerRadius(this.pnlDescriptionBorder, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlDescriptionInput, 7);
+            this.roundedCorners.SetCornerRadius(this.pnlUnitPriceBorder, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlUnitPriceInput, 7);
+            this.roundedCorners.SetCornerRadius(this.pnlCostPriceBorder, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlCostPriceInput, 7);
+            this.roundedCorners.SetCornerRadius(this.pnlCriticalStockLevelBorder, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlCriticalStockLevelInput, 7);
+            this.roundedCorners.SetCornerRadius(this.btnUploadImage, 8);
+            this.roundedCorners.SetCornerRadius(this.btnCreateProduct, 8);
+            this.roundedCorners.SetCornerRadius(this.btnCancel, 8);
+            this.roundedCorners.SetCornerRadius(this, 14);
+            ((System.ComponentModel.ISupportInitialize)(this.nudUnitPrice)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudCostPrice)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudCriticalStockLevel)).EndInit();
+            this.flpFooterButtons.ResumeLayout(false);
+            this.pnlFooter.ResumeLayout(false);
+            this.pnlImageActions.ResumeLayout(false);
+            this.pnlOpeningStock.ResumeLayout(false);
+            this.pnlCriticalStockLevelInput.ResumeLayout(false);
+            this.pnlCriticalStockLevelBorder.ResumeLayout(false);
+            this.pnlCriticalStockLevelField.ResumeLayout(false);
+            this.pnlCostPriceInput.ResumeLayout(false);
+            this.pnlCostPriceBorder.ResumeLayout(false);
+            this.pnlCostPriceField.ResumeLayout(false);
+            this.pnlUnitPriceInput.ResumeLayout(false);
+            this.pnlUnitPriceBorder.ResumeLayout(false);
+            this.pnlUnitPriceField.ResumeLayout(false);
+            this.pnlDescriptionInput.ResumeLayout(false);
+            this.pnlDescriptionBorder.ResumeLayout(false);
+            this.pnlDescriptionField.ResumeLayout(false);
+            this.pnlPrimarySupplierInput.ResumeLayout(false);
+            this.pnlPrimarySupplierBorder.ResumeLayout(false);
+            this.pnlPrimarySupplierField.ResumeLayout(false);
+            this.pnlCategoryInput.ResumeLayout(false);
+            this.pnlCategoryBorder.ResumeLayout(false);
+            this.pnlCategoryField.ResumeLayout(false);
+            this.pnlProductNameInput.ResumeLayout(false);
+            this.pnlProductNameBorder.ResumeLayout(false);
+            this.pnlProductNameField.ResumeLayout(false);
+            this.pnlProductCodeInput.ResumeLayout(false);
+            this.pnlProductCodeBorder.ResumeLayout(false);
+            this.pnlProductCodeField.ResumeLayout(false);
+            this.tlpPricingFields.ResumeLayout(false);
+            this.tlpProductFields.ResumeLayout(false);
+            this.pnlRightGap.ResumeLayout(false);
+            this.pnlLeftGap.ResumeLayout(false);
+            this.pnlStockSettingsSurface.ResumeLayout(false);
+            this.pnlStockSettings.ResumeLayout(false);
+            this.pnlPricingSurface.ResumeLayout(false);
+            this.pnlPricing.ResumeLayout(false);
+            this.pnlProductImageSurface.ResumeLayout(false);
+            this.pnlProductImage.ResumeLayout(false);
+            this.pnlProductInformationSurface.ResumeLayout(false);
+            this.pnlProductInformation.ResumeLayout(false);
+            this.pnlRightColumn.ResumeLayout(false);
+            this.pnlLeftColumn.ResumeLayout(false);
+            this.tlpModalContent.ResumeLayout(false);
+            this.pnlHeader.ResumeLayout(false);
+            this.ResumeLayout(false);
+        }
+
+        #endregion
+    }
+}
