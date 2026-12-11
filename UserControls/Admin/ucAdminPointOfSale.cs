@@ -25,7 +25,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private readonly FlowLayoutPanel cartRows = new FlowLayoutPanel();
         private string categoryFilter = "All";
         private UserControl activeStep;
-        private string catalogError;
         private int saleSequence = 148;
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
@@ -76,16 +75,47 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void LoadCatalog()
         {
             catalogItems.Clear();
-            catalogError = null;
             try
             {
                 catalogItems.AddRange(productRepository.GetAll().Where(product => product.IsActive));
             }
             catch (System.Data.Common.DbException)
             {
-                catalogError = "Could not load inventory. Check the database connection and reopen POS.";
+                // The register can still be previewed while the database is unavailable.
             }
+
+            bool usingDemoCatalog = catalogItems.Count == 0;
+            if (usingDemoCatalog)
+                LoadDemoCatalog();
+
+            title.Text = usingDemoCatalog ? "Point of Sale (Demo)" : "Point of Sale";
             RenderProducts();
+        }
+
+        // Demo items are kept in memory and never written to the product repository.
+        private void LoadDemoCatalog()
+        {
+            AddDemoProduct(1, "Iced Coffee", "Beverages", 45m, 36);
+            AddDemoProduct(2, "Sea Salt Chips", "Snacks", 25m, 24);
+            AddDemoProduct(3, "Butter Croissant", "Bakery", 35m, 12);
+            AddDemoProduct(4, "Fresh Milk", "Essentials", 38m, 18);
+            AddDemoProduct(5, "Sparkling Water", "Beverages", 24m, 30);
+            AddDemoProduct(6, "Oat Cookies", "Snacks", 20m, 5);
+        }
+
+        private void AddDemoProduct(int id, string name, string category, decimal price, int quantity)
+        {
+            catalogItems.Add(new Product
+            {
+                ProductID = -id,
+                ProductCode = $"DEMO-{id:000}",
+                Barcode = $"200000000{id:0000}",
+                ProductName = name,
+                CategoryName = category,
+                SellingPrice = price,
+                StockQuantity = quantity,
+                IsActive = true
+            });
         }
 
         private void SearchInput_KeyDown(object sender, KeyEventArgs e)
@@ -94,7 +124,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 return;
 
             e.SuppressKeyPress = true;
-            if (activeStep != null || catalogError != null || string.IsNullOrWhiteSpace(searchInput.Text))
+            if (activeStep != null || string.IsNullOrWhiteSpace(searchInput.Text))
                 return;
 
             var matches = BarcodeHelper.FindMatches(catalogItems, searchInput.Text);
@@ -127,7 +157,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                  (p.Barcode ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0));
             foreach (Product product in filtered) productRows.Controls.Add(CreateProductRow(product, width));
             if (productRows.Controls.Count == 0)
-                productRows.Controls.Add(new Label { Text = catalogError ?? "No products match this search.", Width = width, Height = 58, Padding = new Padding(18), ForeColor = Color.FromArgb(109, 100, 91), Font = new Font("Segoe UI", 10F) });
+                productRows.Controls.Add(new Label { Text = "No products match this search.", Width = width, Height = 58, Padding = new Padding(18), ForeColor = Color.FromArgb(109, 100, 91), Font = new Font("Segoe UI", 10F) });
             productRows.ResumeLayout();
         }
 

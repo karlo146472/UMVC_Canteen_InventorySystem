@@ -162,6 +162,17 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             }
         }
 
+        private void ClerkProfile_Click(object sender, EventArgs e)
+        {
+            using (var dialog = new Logout { StartPosition = FormStartPosition.CenterParent })
+            {
+                if (ShowDimmedDialog(this, dialog) != DialogResult.Yes)
+                    return;
+            }
+
+            Close();
+        }
+
         private void btnInventory_Click(object sender, EventArgs e)
         {
             LoadUserControl(new ucClerkInventory(inventoryItems));

@@ -31,7 +31,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             runtimeRoundedCorners.SetCornerRadius(btnPOS, 9);
             runtimeRoundedCorners.SetCornerRadius(btnInventory, 9);
             runtimeRoundedCorners.SetCornerRadius(btnHistory, 9);
-            runtimeRoundedCorners.SetCornerRadius(profileButton, 10);
+            runtimeRoundedCorners.SetCornerRadius(pnlProfile, 10);
         }
 
         private void LoadPOSUserControl(UserControl uc)
@@ -73,7 +73,8 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void OpenProfileMenu(object sender, EventArgs e)
         {
-            profileMenu.Show(profileButton, Point.Empty, ToolStripDropDownDirection.AboveRight);
+            // Anchor the native menu above the arrow so clicking outside dismisses it.
+            profileMenu.Show(btnProfileDropdown, Point.Empty, ToolStripDropDownDirection.AboveRight);
         }
 
         private void btnLogout_Click(object sender, EventArgs e)

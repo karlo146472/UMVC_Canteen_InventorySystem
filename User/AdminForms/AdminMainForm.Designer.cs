@@ -24,7 +24,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnSalesManagement = new System.Windows.Forms.Button();
             this.btnReportAnalysis = new System.Windows.Forms.Button();
             this.btnAdministration = new System.Windows.Forms.Button();
-            this.profileButton = new System.Windows.Forms.Button();
+            this.pnlProfile = new System.Windows.Forms.Panel();
+            this.picProfileIcon = new System.Windows.Forms.PictureBox();
+            this.lblProfileName = new System.Windows.Forms.Label();
+            this.lblProfileRole = new System.Windows.Forms.Label();
+            this.btnProfileDropdown = new System.Windows.Forms.Button();
             this.profileMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.backupMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.activityMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -38,6 +42,8 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.roundedCorners = new UMVC_Canteen_InventorySystem.Utilities.RoundedCorners(this.components);
             this.brandTile.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.brandLogo)).BeginInit();
+            this.pnlProfile.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picProfileIcon)).BeginInit();
             this.profileMenu.SuspendLayout();
             this.sidebar.SuspendLayout();
             this.navigation.SuspendLayout();
@@ -226,32 +232,77 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnAdministration.UseVisualStyleBackColor = false;
             this.btnAdministration.Click += new System.EventHandler(this.btnAdministration_Click);
             // 
-            // profileButton
-            // 
-            this.profileButton.AccessibleDescription = "Opens the admin profile menu";
-            this.profileButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.profileButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(49)))), ((int)(((byte)(45)))));
-            this.profileButton.ContextMenuStrip = this.profileMenu;
-            this.roundedCorners.SetCornerRadius(this.profileButton, 10);
-            this.profileButton.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.profileButton.FlatAppearance.BorderSize = 0;
-            this.profileButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.profileButton.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.profileButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(201)))), ((int)(((byte)(191)))), ((int)(((byte)(180)))));
-            this.profileButton.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminProfile;
-            this.profileButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.profileButton.Location = new System.Drawing.Point(20, 955);
-            this.profileButton.Margin = new System.Windows.Forms.Padding(4);
-            this.profileButton.Name = "profileButton";
-            this.profileButton.Padding = new System.Windows.Forms.Padding(15, 0, 12, 0);
-            this.profileButton.Size = new System.Drawing.Size(242, 70);
-            this.profileButton.TabIndex = 5;
-            this.profileButton.Text = "  Admin / Manager";
-            this.profileButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.profileButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.profileButton.UseVisualStyleBackColor = false;
-            this.profileButton.Click += new System.EventHandler(this.OpenProfileMenu);
-            // 
+            //
+            // pnlProfile
+            //
+            this.pnlProfile.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlProfile.BackColor = System.Drawing.Color.FromArgb(57, 50, 45);
+            this.pnlProfile.ContextMenuStrip = this.profileMenu;
+            this.pnlProfile.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.pnlProfile.Location = new System.Drawing.Point(20, 966);
+            this.pnlProfile.Name = "pnlProfile";
+            this.pnlProfile.Size = new System.Drawing.Size(242, 69);
+            this.pnlProfile.Controls.Add(this.picProfileIcon);
+            this.pnlProfile.Controls.Add(this.lblProfileName);
+            this.pnlProfile.Controls.Add(this.lblProfileRole);
+            this.pnlProfile.Controls.Add(this.btnProfileDropdown);
+            this.pnlProfile.Click += new System.EventHandler(this.OpenProfileMenu);
+            this.roundedCorners.SetCornerRadius(this.pnlProfile, 10);
+            //
+            // picProfileIcon
+            //
+            this.picProfileIcon.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.AdminProfile;
+            this.picProfileIcon.Location = new System.Drawing.Point(12, 22);
+            this.picProfileIcon.Name = "picProfileIcon";
+            this.picProfileIcon.Size = new System.Drawing.Size(24, 24);
+            this.picProfileIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picProfileIcon.TabStop = false;
+            this.picProfileIcon.Click += new System.EventHandler(this.OpenProfileMenu);
+            //
+            // lblProfileName
+            //
+            this.lblProfileName.AutoEllipsis = true;
+            this.lblProfileName.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
+            this.lblProfileName.ForeColor = System.Drawing.Color.FromArgb(253, 249, 242);
+            this.lblProfileName.Location = new System.Drawing.Point(48, 12);
+            this.lblProfileName.Name = "lblProfileName";
+            this.lblProfileName.Size = new System.Drawing.Size(145, 24);
+            this.lblProfileName.Text = "admin";
+            this.lblProfileName.UseCompatibleTextRendering = true;
+            this.lblProfileName.Click += new System.EventHandler(this.OpenProfileMenu);
+            //
+            // lblProfileRole
+            //
+            this.lblProfileRole.AutoEllipsis = true;
+            this.lblProfileRole.Font = new System.Drawing.Font("Poppins", 8.5F);
+            this.lblProfileRole.ForeColor = System.Drawing.Color.FromArgb(201, 191, 179);
+            this.lblProfileRole.Location = new System.Drawing.Point(48, 39);
+            this.lblProfileRole.Name = "lblProfileRole";
+            this.lblProfileRole.Size = new System.Drawing.Size(145, 24);
+            this.lblProfileRole.Text = "Admin / Manager";
+            this.lblProfileRole.UseCompatibleTextRendering = true;
+            this.lblProfileRole.Click += new System.EventHandler(this.OpenProfileMenu);
+            //
+            // btnProfileDropdown
+            //
+            this.btnProfileDropdown.AccessibleName = "Admin / Manager account menu";
+            this.btnProfileDropdown.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnProfileDropdown.BackColor = System.Drawing.Color.Transparent;
+            this.btnProfileDropdown.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnProfileDropdown.FlatAppearance.BorderSize = 0;
+            this.btnProfileDropdown.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.btnProfileDropdown.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(75, 65, 57);
+            this.btnProfileDropdown.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnProfileDropdown.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
+            this.btnProfileDropdown.ForeColor = System.Drawing.Color.FromArgb(253, 249, 242);
+            this.btnProfileDropdown.Location = new System.Drawing.Point(196, 18);
+            this.btnProfileDropdown.Name = "btnProfileDropdown";
+            this.btnProfileDropdown.Size = new System.Drawing.Size(35, 32);
+            this.btnProfileDropdown.TabIndex = 5;
+            this.btnProfileDropdown.Text = "▾";
+            this.btnProfileDropdown.UseVisualStyleBackColor = false;
+            this.btnProfileDropdown.Click += new System.EventHandler(this.OpenProfileMenu);
+            //
             // profileMenu
             // 
             this.profileMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
@@ -259,6 +310,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.backupMenuItem,
             this.activityMenuItem,
             this.logoutMenuItem});
+            this.profileMenu.AutoClose = true;
+            this.profileMenu.BackColor = System.Drawing.Color.FromArgb(253, 249, 242);
+            this.profileMenu.Font = new System.Drawing.Font("Poppins", 9F);
+            this.profileMenu.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.profileMenu.Name = "profileMenu";
             this.profileMenu.ShowImageMargin = false;
             this.profileMenu.Size = new System.Drawing.Size(169, 76);
@@ -281,7 +336,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             this.logoutMenuItem.Name = "logoutMenuItem";
             this.logoutMenuItem.Size = new System.Drawing.Size(168, 24);
-            this.logoutMenuItem.Text = "Logout";
+            this.logoutMenuItem.Text = "Log out";
             this.logoutMenuItem.Click += new System.EventHandler(this.btnLogout_Click);
             // 
             // pnlContent
@@ -303,7 +358,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.sidebar.Controls.Add(this.brandSubtitle);
             this.sidebar.Controls.Add(this.workspaceTitle);
             this.sidebar.Controls.Add(this.navigation);
-            this.sidebar.Controls.Add(this.profileButton);
+            this.sidebar.Controls.Add(this.pnlProfile);
             this.sidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.sidebar.Location = new System.Drawing.Point(0, 0);
             this.sidebar.Margin = new System.Windows.Forms.Padding(4);
@@ -381,6 +436,8 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.Text = "UMVC Canteen · Administration";
             this.brandTile.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.brandLogo)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picProfileIcon)).EndInit();
+            this.pnlProfile.ResumeLayout(false);
             this.profileMenu.ResumeLayout(false);
             this.sidebar.ResumeLayout(false);
             this.navigation.ResumeLayout(false);
@@ -403,7 +460,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
         private System.Windows.Forms.Button btnSalesManagement;
         private System.Windows.Forms.Button btnReportAnalysis;
         private System.Windows.Forms.Button btnAdministration;
-        private System.Windows.Forms.Button profileButton;
+        private System.Windows.Forms.Panel pnlProfile;
+        private System.Windows.Forms.PictureBox picProfileIcon;
+        private System.Windows.Forms.Label lblProfileName;
+        private System.Windows.Forms.Label lblProfileRole;
+        private System.Windows.Forms.Button btnProfileDropdown;
         private System.Windows.Forms.ContextMenuStrip profileMenu;
         private System.Windows.Forms.ToolStripMenuItem backupMenuItem;
         private System.Windows.Forms.ToolStripMenuItem activityMenuItem;

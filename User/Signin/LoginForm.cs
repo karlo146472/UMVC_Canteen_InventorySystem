@@ -132,7 +132,12 @@ namespace UMVC_Canteen_InventorySystem.Forms
             else if (txtEmail.Text == "clerk" && txtPassword.Text == "clerk")
             {
                 var clerkForm = new ClerkMainForm();
-                clerkForm.FormClosed += (closedForm, args) => Show();
+                clerkForm.FormClosed += (closedForm, args) =>
+                {
+                    txtPassword.Clear();
+                    Show();
+                    txtPassword.Focus();
+                };
                 clerkForm.Show();
                 Hide();
             }

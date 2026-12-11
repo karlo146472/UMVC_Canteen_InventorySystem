@@ -209,6 +209,8 @@
             this.pnlClerkProfile.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlClerkProfile.Size = new System.Drawing.Size(193, 55);
             this.pnlClerkProfile.Name = "pnlClerkProfile";
+            this.pnlClerkProfile.Click += new System.EventHandler(this.ClerkProfile_Click);
+            this.pnlClerkProfile.Cursor = System.Windows.Forms.Cursors.Hand;
             //
             // picUserIcon
             //
@@ -218,6 +220,7 @@
             this.picUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.picUserIcon.TabStop = false;
             this.picUserIcon.Name = "picUserIcon";
+            this.picUserIcon.Click += new System.EventHandler(this.ClerkProfile_Click);
             //
             // lblClerkName
             //
@@ -228,6 +231,7 @@
             this.lblClerkName.Text = "Maya Santos";
             this.lblClerkName.UseCompatibleTextRendering = true;
             this.lblClerkName.Name = "lblClerkName";
+            this.lblClerkName.Click += new System.EventHandler(this.ClerkProfile_Click);
             //
             // lblClerkRole
             //
@@ -238,6 +242,7 @@
             this.lblClerkRole.Text = "Clerk";
             this.lblClerkRole.UseCompatibleTextRendering = true;
             this.lblClerkRole.Name = "lblClerkRole";
+            this.lblClerkRole.Click += new System.EventHandler(this.ClerkProfile_Click);
             //
             // pnlContent
             //

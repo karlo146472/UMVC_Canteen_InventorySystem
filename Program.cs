@@ -13,7 +13,7 @@ namespace UMVC_Canteen_InventorySystem
 
             Application.SetCompatibleTextRenderingDefault(false);
 
-            Application.Run(new LoginForm());
+            Application.Run(new LoginForm()); 
         }
     }
 }

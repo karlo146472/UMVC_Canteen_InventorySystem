@@ -121,7 +121,8 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void OpenProfileMenu(object sender, EventArgs e)
         {
-            profileMenu.Show(profileButton, Point.Empty, ToolStripDropDownDirection.AboveRight);
+            // Anchor the native menu above the arrow so clicking outside dismisses it.
+            profileMenu.Show(btnProfileDropdown, Point.Empty, ToolStripDropDownDirection.AboveRight);
         }
 
         private void btnSupplier_Click(object sender, EventArgs e)
