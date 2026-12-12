@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms;
@@ -27,14 +26,19 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public InventoryOverview(IDatabaseConnection database, IProductService productService)
         {
             InitializeComponent();
+            ProductCatalogStyle.Apply(products, productsFrame, productsProduct, productsCategory, productsUnitprice, productsOnhand);
             ApplyCornerRadiusSettings();
-            Resize += (sender, args) => { if (responsiveLayoutEnabled) ApplyMetricsLayout(); };
-            Load += (sender, args) => { responsiveLayoutEnabled = true; ApplyMetricsLayout(); };
+            viewport.SizeChanged += (sender, args) =>
+            {
+                if (responsiveLayoutEnabled && viewport.IsHandleCreated)
+                    viewport.BeginInvoke((MethodInvoker)ApplyOverviewLayout);
+            };
+            Load += (sender, args) => { responsiveLayoutEnabled = true; ApplyOverviewLayout(); };
             this.database = database ?? throw new ArgumentNullException(nameof(database));
             this.productService = productService ?? throw new ArgumentNullException(nameof(productService));
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
 
-            InventoryInputHint.Set(search, "Search by product name or code");
+            InventoryInputHint.Set(search, "Search by name, SKU, or barcode");
             categoryFilter.Items.Add("All categories");
             categoryFilter.SelectedIndex = 0;
             stockFilter.Items.AddRange(new object[] { "All stock levels", "In stock", "Low stock", "Out of stock" });
@@ -56,9 +60,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             }
         }
 
-        private void ApplyMetricsLayout()
+        private void ApplyOverviewLayout()
         {
-            bool useCompactMetrics = metrics.ClientSize.Width < 1000;
+            bool useCompactMetrics = viewport.Width < LogicalToDeviceUnits(1056);
             if (compactMetrics != useCompactMetrics)
             {
                 metrics.SuspendLayout();
@@ -77,15 +81,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
                     metrics.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
                     metrics.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-                    activeCard.Margin = new Padding(0, 0, 7, 5);
-                    unitsCard.Margin = new Padding(7, 0, 0, 5);
-                    criticalCard.Margin = new Padding(0, 5, 7, 0);
-                    emptyCard.Margin = new Padding(7, 5, 0, 0);
+                    int columnGap = LogicalToDeviceUnits(7);
+                    int rowGap = LogicalToDeviceUnits(5);
+                    activeCard.Margin = new Padding(0, 0, columnGap, rowGap);
+                    unitsCard.Margin = new Padding(columnGap, 0, 0, rowGap);
+                    criticalCard.Margin = new Padding(0, rowGap, columnGap, 0);
+                    emptyCard.Margin = new Padding(columnGap, rowGap, 0, 0);
                     metrics.Controls.Add(activeCard, 0, 0);
                     metrics.Controls.Add(unitsCard, 1, 0);
                     metrics.Controls.Add(criticalCard, 0, 1);
                     metrics.Controls.Add(emptyCard, 1, 1);
-                    metrics.Height = 196;
+                    metrics.Height = LogicalToDeviceUnits(196);
                 }
                 else
                 {
@@ -96,30 +102,49 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
                     metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
                     metrics.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-                    activeCard.Margin = new Padding(0, 0, 7, 0);
-                    unitsCard.Margin = new Padding(7, 0, 7, 0);
-                    criticalCard.Margin = new Padding(7, 0, 7, 0);
-                    emptyCard.Margin = new Padding(7, 0, 0, 0);
+                    int columnGap = LogicalToDeviceUnits(7);
+                    activeCard.Margin = new Padding(0, 0, columnGap, 0);
+                    unitsCard.Margin = new Padding(columnGap, 0, columnGap, 0);
+                    criticalCard.Margin = new Padding(columnGap, 0, columnGap, 0);
+                    emptyCard.Margin = new Padding(columnGap, 0, 0, 0);
                     metrics.Controls.Add(activeCard, 0, 0);
                     metrics.Controls.Add(unitsCard, 1, 0);
                     metrics.Controls.Add(criticalCard, 2, 0);
                     metrics.Controls.Add(emptyCard, 3, 0);
-                    metrics.Height = 92;
+                    metrics.Height = LogicalToDeviceUnits(92);
                 }
 
                 compactMetrics = useCompactMetrics;
                 metrics.ResumeLayout(true);
             }
 
-            int verticalShift = useCompactMetrics ? 104 : 0;
-            searchField.Top = 297 + verticalShift;
-            categoryFilterHolder.Top = 297 + verticalShift;
-            stockFilterHolder.Top = 297 + verticalShift;
-            productsFrame.Top = 359 + verticalShift;
-            editProduct.Top = 700 + verticalShift;
-            stockOperations.Top = 700 + verticalShift;
-            AutoScrollMinSize = new System.Drawing.Size(Math.Max(755, productsFrame.Right + 28),
-                Math.Max(765, Math.Max(productsFrame.Bottom, editProduct.Bottom) + 50));
+            int gap = LogicalToDeviceUnits(18);
+            int titleWidth = Math.Max(TextRenderer.MeasureText(heading.Text, heading.Font).Width,
+                TextRenderer.MeasureText(subtitle.Text, subtitle.Font).Width);
+            bool actionsBelowTitle = viewport.Width - SystemInformation.VerticalScrollBarWidth
+                < titleWidth + actions.Width + heading.Left * 2 + gap;
+            actions.Top = actionsBelowTitle ? subtitle.Bottom + LogicalToDeviceUnits(10) : heading.Top + LogicalToDeviceUnits(14);
+            metrics.Top = actionsBelowTitle ? actions.Bottom + gap : subtitle.Bottom + LogicalToDeviceUnits(9);
+            int filtersTop = metrics.Bottom + gap;
+            int tableTop = filtersTop + searchField.Height + gap;
+            int minimumWidth = LogicalToDeviceUnits(755);
+            int minimumHeight = tableTop + LogicalToDeviceUnits(TransactionTableStyle.CardHeight) + gap;
+            int availableHeight = viewport.Height;
+            if (viewport.Width < minimumWidth)
+                availableHeight -= SystemInformation.HorizontalScrollBarHeight;
+
+            int availableWidth = viewport.Width;
+            if (minimumHeight > availableHeight)
+                availableWidth -= SystemInformation.VerticalScrollBarWidth;
+
+            searchField.Top = categoryFilterHolder.Top = stockFilterHolder.Top = filtersTop;
+            productsFrame.Top = tableTop;
+            int surfaceHeight = Math.Max(minimumHeight, availableHeight);
+            surface.Size = new System.Drawing.Size(Math.Max(minimumWidth, availableWidth), surfaceHeight);
+            productsFrame.Height = surfaceHeight - tableTop - gap;
+            actions.Left = Math.Max(heading.Left, availableWidth - heading.Left - actions.Width);
+            int titleRight = actionsBelowTitle ? surface.Width - heading.Left : actions.Left - gap;
+            heading.Width = subtitle.Width = titleRight - heading.Left;
         }
 
         private static IDatabaseConnection CreateDatabase() => new global::UMVC_Canteen_InventorySystem.Database();
@@ -142,7 +167,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             IEnumerable<Product> filtered = loadedProducts;
             string query = search.Text.Trim();
             if (query.Length > 0 && !string.Equals(query, "Search by product name or code", StringComparison.OrdinalIgnoreCase))
-                filtered = filtered.Where(product => Contains(product.ProductName, query) || Contains(product.ProductCode, query));
+                filtered = filtered.Where(product => BarcodeHelper.MatchesSearch(product, query));
 
             string categoryName = categoryFilter.SelectedItem as string;
             if (!string.IsNullOrEmpty(categoryName) && categoryName != "All categories")
@@ -156,31 +181,31 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             products.Rows.Clear();
             foreach (Product product in rows)
             {
-                int rowIndex = products.Rows.Add(product.ProductName, product.ProductCode, product.CategoryName,
-                    product.SellingPrice.ToString("C2", CultureInfo.GetCultureInfo("en-US")),
-                    product.CostPrice.ToString("C2", CultureInfo.GetCultureInfo("en-US")),
+                int rowIndex = products.Rows.Add(product.ProductName, product.ProductCode, product.Barcode, product.CategoryName,
+                    product.SellingPrice.ToString("C2", Peso.Culture),
+                    product.CostPrice.ToString("C2", Peso.Culture),
                     product.StockQuantity, product.CriticalStockLevel, productService.GetStockStatus(product), "Adjust stock");
                 DataGridViewRow row = products.Rows[rowIndex];
                 row.Tag = product;
-                row.Cells[0].Style.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-                row.Cells[7].Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
-                row.Cells[7].Style.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+                row.Cells[productsStatus.Index].Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                row.Cells[productsStatus.Index].Style.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
                 string status = productService.GetStockStatus(product);
                 if (status == "In stock")
                 {
-                    row.Cells[7].Style.BackColor = System.Drawing.Color.FromArgb(232, 243, 235);
-                    row.Cells[7].Style.ForeColor = System.Drawing.Color.FromArgb(43, 107, 80);
+                    row.Cells[productsStatus.Index].Style.BackColor = System.Drawing.Color.FromArgb(232, 243, 235);
+                    row.Cells[productsStatus.Index].Style.ForeColor = System.Drawing.Color.FromArgb(43, 107, 80);
                 }
                 else if (status == "Low stock")
                 {
-                    row.Cells[7].Style.BackColor = System.Drawing.Color.FromArgb(255, 244, 206);
-                    row.Cells[7].Style.ForeColor = System.Drawing.Color.FromArgb(156, 69, 28);
+                    row.Cells[productsStatus.Index].Style.BackColor = System.Drawing.Color.FromArgb(255, 244, 206);
+                    row.Cells[productsStatus.Index].Style.ForeColor = System.Drawing.Color.FromArgb(156, 69, 28);
                 }
                 else
                 {
-                    row.Cells[7].Style.BackColor = System.Drawing.Color.FromArgb(250, 233, 230);
-                    row.Cells[7].Style.ForeColor = System.Drawing.Color.FromArgb(149, 52, 43);
+                    row.Cells[productsStatus.Index].Style.BackColor = System.Drawing.Color.FromArgb(250, 233, 230);
+                    row.Cells[productsStatus.Index].Style.ForeColor = System.Drawing.Color.FromArgb(149, 52, 43);
                 }
+                row.Cells[productsStatus.Index].Style.SelectionForeColor = row.Cells[productsStatus.Index].Style.ForeColor;
             }
 
             activeValue.Text = loadedProducts.Count.ToString();
@@ -192,9 +217,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             criticalTitle.Text = "At or below critical";
             emptyTitle.Text = "Out of stock";
         }
-
-        private static bool Contains(string value, string query) =>
-            !string.IsNullOrEmpty(value) && value.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
 
         private void OpenAdd(object sender, EventArgs e) => (FindForm() as AdminMainForm)?.OpenInventoryEditor(null, database, productService);
 

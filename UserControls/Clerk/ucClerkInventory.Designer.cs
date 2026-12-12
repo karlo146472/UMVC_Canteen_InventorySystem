@@ -2,6 +2,7 @@
 {
     partial class ucClerkInventory
     {
+        private const int ProductTableDesignHeight = Utilities.TransactionTableStyle.CardHeight * 120 / 96;
         private System.ComponentModel.IContainer components = null;
         private UMVC_Canteen_InventorySystem.Utilities.RoundedCorners roundedCorners;
         private System.Windows.Forms.Panel pnlHeader;
@@ -45,6 +46,7 @@
         private System.Windows.Forms.DataGridView dgvProducts;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductName;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colBarcode;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCategory;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSellingPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCostPrice;
@@ -79,9 +81,10 @@
             this.pnlStockContainer = new System.Windows.Forms.Panel();
             this.cmbStockLevelFilter = new System.Windows.Forms.ComboBox();
             this.pnlProductTable = new System.Windows.Forms.Panel();
-            this.dgvProducts = new System.Windows.Forms.DataGridView();
+            this.dgvProducts = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colProductCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colBarcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSellingPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCostPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -267,13 +270,13 @@
             // 
             this.pnlProductTable.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(221)))), ((int)(((byte)(214)))));
             this.pnlProductTable.Controls.Add(this.dgvProducts);
-            this.roundedCorners.SetCornerRadius(this.pnlProductTable, 12);
+            this.roundedCorners.SetCornerRadius(this.pnlProductTable, 13);
             this.pnlProductTable.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlProductTable.Location = new System.Drawing.Point(0, 323);
             this.pnlProductTable.Margin = new System.Windows.Forms.Padding(0);
             this.pnlProductTable.Name = "pnlProductTable";
             this.pnlProductTable.Padding = new System.Windows.Forms.Padding(1);
-            this.pnlProductTable.Size = new System.Drawing.Size(1055, 407);
+            this.pnlProductTable.Size = new System.Drawing.Size(1055, ProductTableDesignHeight);
             this.pnlProductTable.TabIndex = 3;
             // 
             // dgvProducts
@@ -296,11 +299,11 @@
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(236)))), ((int)(((byte)(230)))));
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
             this.dgvProducts.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            this.dgvProducts.ColumnHeadersHeight = 35;
+            this.dgvProducts.ColumnHeadersHeight = Utilities.TransactionTableStyle.HeaderHeight;
             this.dgvProducts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvProducts.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colProductName,
-            this.colProductCode,
+            this.colProductCode, this.colBarcode,
             this.colCategory,
             this.colSellingPrice,
             this.colCostPrice,
@@ -327,9 +330,9 @@
             this.dgvProducts.ReadOnly = true;
             this.dgvProducts.RowHeadersVisible = false;
             this.dgvProducts.RowHeadersWidth = 51;
-            this.dgvProducts.RowTemplate.Height = 48;
+            this.dgvProducts.RowTemplate.Height = Utilities.TransactionTableStyle.RowHeight;
             this.dgvProducts.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvProducts.Size = new System.Drawing.Size(1053, 405);
+            this.dgvProducts.Size = new System.Drawing.Size(1053, ProductTableDesignHeight - 2);
             this.dgvProducts.TabIndex = 0;
             this.dgvProducts.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProducts_CellContentClick);
             this.dgvProducts.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvProducts_CellFormatting);
@@ -349,7 +352,12 @@
             // colProductCode
             // 
             this.colProductCode.FillWeight = 10F;
-            this.colProductCode.HeaderText = "Code";
+            this.colProductCode.HeaderText = "SKU";
+            this.colBarcode.Name = "colBarcode";
+            this.colBarcode.HeaderText = "Barcode";
+            this.colBarcode.FillWeight = 14F;
+            this.colBarcode.MinimumWidth = 95;
+            this.colBarcode.ReadOnly = true;
             this.colProductCode.MinimumWidth = 65;
             this.colProductCode.Name = "colProductCode";
             this.colProductCode.ReadOnly = true;
@@ -366,8 +374,8 @@
             // 
             // colSellingPrice
             // 
-            dataGridViewCellStyle3.Format = "₱#,##0.00";
-            dataGridViewCellStyle3.FormatProvider = new System.Globalization.CultureInfo("en-PH");
+            dataGridViewCellStyle3.Format = "C2";
+            dataGridViewCellStyle3.FormatProvider = UMVC_Canteen_InventorySystem.Utilities.Peso.Culture;
             this.colSellingPrice.DefaultCellStyle = dataGridViewCellStyle3;
             this.colSellingPrice.FillWeight = 10F;
             this.colSellingPrice.HeaderText = "Unit price";
@@ -398,7 +406,7 @@
             // colCriticalStock
             // 
             this.colCriticalStock.FillWeight = 9F;
-            this.colCriticalStock.HeaderText = "Critical";
+            this.colCriticalStock.HeaderText = "Auto level";
             this.colCriticalStock.MinimumWidth = 56;
             this.colCriticalStock.Name = "colCriticalStock";
             this.colCriticalStock.ReadOnly = true;
@@ -749,8 +757,8 @@
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 55F));
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
-            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 406F));
-            this.tlpSections.Size = new System.Drawing.Size(1055, 730);
+            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, ProductTableDesignHeight));
+            this.tlpSections.Size = new System.Drawing.Size(1055, 323 + ProductTableDesignHeight);
             this.tlpSections.TabIndex = 0;
             // 
             // pnlPageHeading

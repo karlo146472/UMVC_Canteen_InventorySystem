@@ -1,0 +1,216 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using MySql.Data.MySqlClient;
+using UMVC_Canteen_InventorySystem.Models;
+
+namespace UMVC_Canteen_InventorySystem.Repositories
+{
+    internal static partial class CanteenStore
+    {
+        internal const decimal TaxRate = .08m;
+        internal static decimal SaleTax(decimal subtotal) => Math.Round(subtotal * TaxRate, 2, MidpointRounding.AwayFromZero);
+
+        internal static PosSaleReceipt FinishSale(string number, IList<PosCartLine> items, string method,
+            decimal tendered, string voidReason = null, string manager = null, string pin = null)
+        {
+            if (items.Count == 0 || items.Any(item => item.Quantity <= 0))
+                throw new InvalidOperationException("Add items to the sale first.");
+            bool isVoid = voidReason != null;
+            return Transaction((connection, transaction) =>
+            {
+                int actor = Actor(connection, transaction, Admin, Cashier);
+                int approver = isVoid ? VerifyManager(connection, transaction, manager, pin) : 0;
+                var existing = Read(connection, transaction, @"SELECT SaleID,Status FROM sales
+                    WHERE SaleNumber=@p0 AND CashierUserID=@p1 FOR UPDATE", number, actor);
+                string status = isVoid ? "Voided" : "Paid";
+                if (existing.Rows.Count > 0)
+                {
+                    if (!string.Equals(Convert.ToString(existing.Rows[0]["Status"]), status, StringComparison.Ordinal))
+                        throw new InvalidOperationException("This sale has already been recorded in a different state.");
+                    return ReadReceipt(connection, transaction, (int)existing.Rows[0]["SaleID"]);
+                }
+
+                decimal subtotal = items.Sum(item => item.LineTotal);
+                decimal total = subtotal + SaleTax(subtotal);
+                if (!isVoid && method != "Cash" && method != "Card") throw new ArgumentException("Select a tender type.");
+                if (!isVoid && method == "Cash" && tendered < total) throw new ArgumentException("Cash received is below the amount due.");
+
+                int saleId = Insert(connection, transaction, @"INSERT INTO sales
+                    (CashierUserID,SaleNumber,CashierNameSnapshot,Status,OpenedAt,PaidAt)
+                    VALUES (@p0,@p1,@p2,@p3,UTC_TIMESTAMP(6),IF(@p3='Paid',UTC_TIMESTAMP(6),NULL))",
+                    actor, number, CurrentUser.Name, status);
+                decimal allocatedSubtotal = 0m;
+                foreach (var item in items.OrderBy(line => line.Product.ProductID))
+                {
+                    int productId = item.Product.ProductID;
+                    DataRow product = LockProduct(connection, transaction, productId);
+                    if (!isVoid && (!Convert.ToBoolean(product["IsActive"]) ||
+                        (decimal)product["SellingPrice"] != item.Product.SellingPrice))
+                        throw new InvalidOperationException(item.Product.ProductName + " has changed. Refresh the register and try again.");
+
+                    decimal lineTax = SaleTax(allocatedSubtotal + item.LineTotal) - SaleTax(allocatedSubtotal);
+                    allocatedSubtotal += item.LineTotal;
+                    int lineId = Insert(connection, transaction, @"INSERT INTO sale_items
+                        (SaleID,ProductID,Quantity,UnitPrice,ProductNameSnapshot,ProductCodeSnapshot,TaxAmount)
+                        VALUES (@p0,@p1,@p2,@p3,@p4,@p5,@p6)", saleId, productId, item.Quantity,
+                        item.Product.SellingPrice, item.Product.ProductName, item.Product.ProductCode, lineTax);
+                    if (!isVoid)
+                        Move(connection, transaction, productId, actor, "Sale", (int)product["StockQuantity"],
+                            -item.Quantity, null, lineId, null, number, null);
+                }
+                if (isVoid)
+                    Execute(connection, transaction, @"INSERT INTO voids
+                        (RequestKey,SaleID,RequestedByUserID,DecidedByUserID,Reason,Status,RequestedAt,DecidedAt)
+                        VALUES (@p0,@p1,@p2,@p3,@p4,'Approved',UTC_TIMESTAMP(6),UTC_TIMESTAMP(6))",
+                        Guid.NewGuid().ToString(), saleId, actor, approver, voidReason);
+                else
+                    Execute(connection, transaction, @"INSERT INTO payments (SaleID,Method,Amount,CashTendered)
+                        VALUES (@p0,@p1,@p2,@p3)", saleId, method, total, method == "Cash" ? (decimal?)tendered : null);
+                Audit(connection, transaction, isVoid ? approver : actor, isVoid ? "Sale voided" : "Sale completed", number);
+                return ReadReceipt(connection, transaction, saleId);
+            });
+        }
+
+        private static PosSaleReceipt ReadReceipt(MySqlConnection connection, MySqlTransaction transaction, int saleId)
+        {
+            var rows = Read(connection, transaction, @"SELECT s.SaleNumber,s.CashierNameSnapshot,s.Status,
+                COALESCE(s.PaidAt,s.OpenedAt) AS RecordedAt,p.Method,p.Amount,p.CashTendered
+                FROM sales s LEFT JOIN payments p USING (SaleID) WHERE s.SaleID=@p0", saleId);
+            if (rows.Rows.Count == 0) throw new InvalidOperationException("This sale no longer exists.");
+            DataRow row = rows.Rows[0];
+            var lines = Read(connection, transaction, @"SELECT ProductID,Quantity,UnitPrice,TaxAmount,
+                ProductNameSnapshot,ProductCodeSnapshot FROM sale_items WHERE SaleID=@p0 ORDER BY SaleItemID", saleId)
+                .Rows.Cast<DataRow>().ToList();
+            var items = lines.Select(line => new PosCartLine { Quantity = (int)line["Quantity"],
+                Product = new Product { ProductID = (int)line["ProductID"], ProductName = (string)line["ProductNameSnapshot"],
+                    ProductCode = (string)line["ProductCodeSnapshot"], SellingPrice = (decimal)line["UnitPrice"] } }).ToList();
+            decimal total = row.IsNull("Amount") ? 0m : (decimal)row["Amount"];
+            decimal cash = row.IsNull("CashTendered") ? total : (decimal)row["CashTendered"];
+            return new PosSaleReceipt { SaleID = saleId, ReceiptNumber = (string)row["SaleNumber"],
+                CashierName = (string)row["CashierNameSnapshot"], PaidAt = LocalDate(row["RecordedAt"]),
+                PaymentMethod = Convert.ToString(row["Method"]), Total = total, Subtotal = items.Sum(line => line.LineTotal),
+                Tax = lines.Sum(line => (decimal)line["TaxAmount"]), AmountTendered = cash,
+                Change = Math.Max(0m, cash - total), Items = items };
+        }
+
+        internal static PosSaleReceipt Receipt(int saleId)
+        {
+            using (var connection = Open()) return ReadReceipt(connection, null, saleId);
+        }
+
+        internal static DataTable Sales(int? cashier = null) => Read(@"SELECT s.SaleID,s.SaleNumber AS ReceiptNumber,
+            COALESCE(s.PaidAt,s.OpenedAt) AS SaleDate,CASE
+                WHEN s.Status='Voided' THEN 'Voided'
+                WHEN COALESCE(r.Returned,0)=0 THEN 'Completed'
+                WHEN r.Returned=(SELECT SUM(si.Quantity) FROM sale_items si WHERE si.SaleID=s.SaleID) THEN 'Refunded'
+                ELSE 'PartiallyRefunded' END AS Status,
+            COALESCE(p.Amount,0) AS TotalAmount,s.CashierNameSnapshot AS FullName,p.Method AS Tender
+            FROM sales s LEFT JOIN payments p USING (SaleID)
+            LEFT JOIN (
+                SELECT f.SaleID,SUM(ri.Quantity) AS Returned FROM refunds f JOIN refund_items ri USING (RefundID)
+                WHERE f.Status='Completed' GROUP BY f.SaleID
+            ) r USING (SaleID)
+            WHERE s.Status IN ('Paid','Voided') AND (@p0 IS NULL OR s.CashierUserID=@p0)
+            ORDER BY s.SaleID DESC", cashier);
+
+        internal static void RequestRefund(string number, string reason)
+        {
+            if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("Enter a reason for the refund.");
+            Transaction((connection, transaction) =>
+            {
+                int actor = Actor(connection, transaction, Admin, Cashier);
+                var sales = Read(connection, transaction, @"SELECT SaleID,CashierUserID,Status FROM sales
+                    WHERE SaleNumber=@p0 FOR UPDATE", number);
+                VerifyRefundableSale(sales, actor);
+                int sale = (int)sales.Rows[0]["SaleID"];
+                var previous = ExistingRefunds(connection, transaction, sale);
+                if (previous.Rows.Count > 0)
+                    throw new InvalidOperationException("This sale already has a pending, approved, or completed refund.");
+                int refund = Insert(connection, transaction, @"INSERT INTO refunds
+                    (RequestKey,SaleID,RequestedByUserID,Reason) VALUES (@p0,@p1,@p2,@p3)",
+                    Guid.NewGuid().ToString(), sale, actor, reason);
+                SaveRefundLines(connection, transaction, refund, sale, restock: false);
+                Audit(connection, transaction, actor, "Refund requested", number);
+                return refund;
+            });
+        }
+
+        internal static void RefundSale(int sale, string reason, string manager, string pin, bool restock)
+        {
+            if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("Enter a reason for the refund.");
+            Transaction((connection, transaction) =>
+            {
+                int actor = Actor(connection, transaction, Admin, Cashier);
+                int approver = VerifyManager(connection, transaction, manager, pin);
+                var sales = Read(connection, transaction, @"SELECT Status,CashierUserID,SaleNumber
+                    FROM sales WHERE SaleID=@p0 FOR UPDATE", sale);
+                VerifyRefundableSale(sales, actor);
+                var existing = ExistingRefunds(connection, transaction, sale);
+                if (existing.Rows.Count > 1 || existing.Rows.Cast<DataRow>().Any(row => (string)row["Status"] == "Completed"))
+                    throw new InvalidOperationException("This sale already has refund activity that prevents a full refund.");
+
+                int refund;
+                if (existing.Rows.Count == 0)
+                {
+                    refund = Insert(connection, transaction, @"INSERT INTO refunds (RequestKey,SaleID,RequestedByUserID,Reason)
+                        VALUES (@p0,@p1,@p2,@p3)", Guid.NewGuid().ToString(), sale, actor, reason);
+                    SaveRefundLines(connection, transaction, refund, sale, restock);
+                }
+                else
+                    refund = (int)existing.Rows[0]["RefundID"];
+
+                var lines = Read(connection, transaction, @"SELECT si.ProductID,ri.RefundItemID,ri.Quantity,
+                    si.Quantity AS SoldQuantity,si.SaleID,ri.RefundSubtotal,si.UnitPrice,ri.RefundTax,si.TaxAmount
+                    FROM refund_items ri JOIN sale_items si USING (SaleItemID)
+                    WHERE ri.RefundID=@p0 ORDER BY si.ProductID,si.SaleItemID", refund);
+                int expectedLines = Convert.ToInt32(Read(connection, transaction,
+                    "SELECT COUNT(*) FROM sale_items WHERE SaleID=@p0", sale).Rows[0][0]);
+                if (expectedLines == 0 || lines.Rows.Count != expectedLines || lines.Rows.Cast<DataRow>().Any(line =>
+                    (int)line["SaleID"] != sale || (int)line["Quantity"] != (int)line["SoldQuantity"] ||
+                    (decimal)line["RefundSubtotal"] != (int)line["Quantity"] * (decimal)line["UnitPrice"] ||
+                    (decimal)line["RefundTax"] != (decimal)line["TaxAmount"]))
+                    throw new InvalidOperationException("This request is not a full refund for the selected sale.");
+
+                string number = (string)sales.Rows[0]["SaleNumber"];
+                foreach (DataRow line in lines.Rows)
+                {
+                    int product = (int)line["ProductID"];
+                    int refundItem = (int)line["RefundItemID"];
+                    int quantity = restock ? (int)line["Quantity"] : 0;
+                    Execute(connection, transaction, "UPDATE refund_items SET RestockQuantity=@p0 WHERE RefundItemID=@p1",
+                        quantity, refundItem);
+                    if (quantity > 0)
+                        Move(connection, transaction, product, actor, "RefundRestock", (int)LockProduct(connection, transaction, product)["StockQuantity"],
+                            quantity, null, null, refundItem, number, reason);
+                }
+                Execute(connection, transaction, @"UPDATE refunds SET DecidedByUserID=@p0,CompletedByUserID=@p1,
+                    Status='Completed',DecidedAt=UTC_TIMESTAMP(6),CompletedAt=UTC_TIMESTAMP(6) WHERE RefundID=@p2",
+                    approver, actor, refund);
+                Audit(connection, transaction, approver, "Refund processed", number);
+                return refund;
+            });
+        }
+
+        private static void VerifyRefundableSale(DataTable sales, int actor)
+        {
+            if (sales.Rows.Count != 1 || (string)sales.Rows[0]["Status"] != "Paid" ||
+                (CurrentUser.Role == Cashier && (int)sales.Rows[0]["CashierUserID"] != actor))
+                throw new InvalidOperationException("Only an eligible paid sale can receive a refund.");
+        }
+
+        private static DataTable ExistingRefunds(MySqlConnection connection, MySqlTransaction transaction, int sale) =>
+            Read(connection, transaction, @"SELECT RefundID,Status FROM refunds WHERE SaleID=@p0
+                AND Status IN ('Pending','Approved','Completed') FOR UPDATE", sale);
+
+        private static void SaveRefundLines(MySqlConnection connection, MySqlTransaction transaction, int refund, int sale, bool restock)
+        {
+            if (Execute(connection, transaction, @"INSERT INTO refund_items
+                (RefundID,SaleItemID,Quantity,RefundSubtotal,RefundTax,RestockQuantity)
+                SELECT @p0,SaleItemID,Quantity,Quantity*UnitPrice,TaxAmount,IF(@p2,Quantity,0)
+                FROM sale_items WHERE SaleID=@p1", refund, sale, restock) == 0)
+                throw new InvalidOperationException("The sale has no refundable items.");
+        }
+    }
+}

@@ -1,7 +1,7 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-using System.Drawing;
+using UMVC_Canteen_InventorySystem.Utilities;
 using System.Globalization;
 using UMVC_Canteen_InventorySystem.Models;
 
@@ -20,29 +20,28 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public PosReceiptPanel(PosSaleReceipt receipt) : this()
         {
             if (receipt == null) throw new ArgumentNullException(nameof(receipt));
-            string money = "C2";
-            CultureInfo culture = CultureInfo.GetCultureInfo("en-US");
+            print.Click += (sender, args) => ReceiptPrinter.PrintReceipt(this, receipt);
             receiptId.Text = "Receipt                         " + receipt.ReceiptNumber;
             registerId.Text = "Register                                      01";
             cashier.Text = "Cashier                         " + receipt.CashierName;
-            receiptTitle.Text = "SALES RECEIPT  ·  " + receipt.PaidAt.ToString("dd MMM yyyy  ·  h:mm tt", culture);
+            receiptTitle.Text = "SALES RECEIPT  ·  " + receipt.PaidAt.ToString("dd MMM yyyy  ·  h:mm tt", CultureInfo.GetCultureInfo("en-US"));
             paid.Text = "Total paid";
             received.Text = receipt.PaymentMethod == "Cash" ? "Cash received" : "Card payment";
             change.Text = "Change to give";
             sub.Text = "Subtotal";
-            tax.Text = "Sales tax (8%)";
+            tax.Text = "Sales tax";
             total.Text = "TOTAL";
             cash.Text = receipt.PaymentMethod == "Cash" ? "Cash received" : "Card payment";
             changeLine.Text = "Change";
 
-            AddValue(confirmation, "paidAmount", receipt.Total.ToString(money, culture), 330, 104, 268, 32, 11F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
-            AddValue(confirmation, "receivedAmount", receipt.AmountTendered.ToString(money, culture), 330, 139, 268, 32, 11F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
-            AddValue(confirmation, "changeAmount", receipt.Change.ToString(money, culture), 330, 181, 268, 32, 15F, FontStyle.Bold, Color.FromArgb(36, 101, 72));
-            AddValue(paper, "subtotalAmount", receipt.Subtotal.ToString(money, culture), 272, 409, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
-            AddValue(paper, "taxAmount", receipt.Tax.ToString(money, culture), 272, 442, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
-            AddValue(paper, "totalAmount", receipt.Total.ToString(money, culture), 272, 475, 212, 28, 9.5F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
-            AddValue(paper, "cashAmount", receipt.AmountTendered.ToString(money, culture), 272, 508, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
-            AddValue(paper, "changeAmount", receipt.Change.ToString(money, culture), 272, 541, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(confirmation, "paidAmount", receipt.Total.ToString("C2", Peso.Culture), 330, 104, 268, 32, 11F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
+            AddValue(confirmation, "receivedAmount", receipt.AmountTendered.ToString("C2", Peso.Culture), 330, 139, 268, 32, 11F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
+            AddValue(confirmation, "changeAmount", receipt.Change.ToString("C2", Peso.Culture), 330, 181, 268, 32, 15F, FontStyle.Bold, Color.FromArgb(36, 101, 72));
+            AddValue(paper, "subtotalAmount", receipt.Subtotal.ToString("C2", Peso.Culture), 272, 409, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "taxAmount", receipt.Tax.ToString("C2", Peso.Culture), 272, 442, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "totalAmount", receipt.Total.ToString("C2", Peso.Culture), 272, 475, 212, 28, 9.5F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "cashAmount", receipt.AmountTendered.ToString("C2", Peso.Culture), 272, 508, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "changeAmount", receipt.Change.ToString("C2", Peso.Culture), 272, 541, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
 
             int y = 360;
             foreach (PosCartLine item in receipt.Items)
@@ -50,7 +49,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 if (y > 486) break;
                 var itemLabel = new Label
                 {
-                    Text = item.Quantity + " × " + item.Product.ProductName + "     " + item.LineTotal.ToString(money, culture),
+                    Text = item.Quantity + " × " + item.Product.ProductName + "     " + item.LineTotal.ToString("C2", Peso.Culture),
                     Location = new Point(34, y), Size = new Size(570, 34), Font = new Font("Consolas", 9.5F),
                     ForeColor = Color.FromArgb(41, 37, 34), TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true
                 };

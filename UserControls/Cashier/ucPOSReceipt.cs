@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Drawing.Printing;
 using System.Globalization;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls
 {
@@ -154,7 +155,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
 
         private static string Money(decimal amount)
         {
-            return amount.ToString("C2", CultureInfo.GetCultureInfo("en-US"));
+            return amount.ToString("C2", Peso.Culture);
         }
 
         public sealed class ReceiptItem

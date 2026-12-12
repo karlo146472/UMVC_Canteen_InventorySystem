@@ -228,7 +228,7 @@
             this.lblClerkName.Font = new System.Drawing.Font("Poppins SemiBold", 10F);
             this.lblClerkName.ForeColor = System.Drawing.Color.FromArgb(253, 249, 242);
             this.lblClerkName.Location = new System.Drawing.Point(38, 10);
-            this.lblClerkName.Text = "Maya Santos";
+            this.lblClerkName.Text = "Inventory Clerk";
             this.lblClerkName.UseCompatibleTextRendering = true;
             this.lblClerkName.Name = "lblClerkName";
             this.lblClerkName.Click += new System.EventHandler(this.ClerkProfile_Click);

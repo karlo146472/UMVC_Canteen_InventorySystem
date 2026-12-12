@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.UserControls.Clerk;
 using UMVC_Canteen_InventorySystem.Utilities;
+using UMVC_Canteen_InventorySystem.Services;
 
 namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 {
@@ -16,10 +17,11 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         {
             InitializeComponent();
             cmbCategory.SelectedIndex = 0;
-            cmbPrimarySupplier.SelectedIndex = 0;
+            InventoryInputHint.SetBarcode(txtBarcode);
+            lblCriticalStockLevelValue.Text = StockThresholdPolicy.FallbackUnits + " units · default";
         }
 
-        internal frmClerkAddProduct(string[] categories, string[] suppliers, Func<string, bool> isDuplicateCode) : this()
+        internal frmClerkAddProduct(string[] categories, Func<string, bool> isDuplicateCode) : this()
         {
             this.isDuplicateCode = isDuplicateCode;
 
@@ -28,13 +30,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             cmbCategory.Items.AddRange(categories);
             cmbCategory.SelectedIndex = 0;
 
-            if (suppliers.Length > 0)
-            {
-                cmbPrimarySupplier.Items.Clear();
-                cmbPrimarySupplier.Items.Add("Select supplier");
-                cmbPrimarySupplier.Items.AddRange(suppliers);
-                cmbPrimarySupplier.SelectedIndex = 0;
-            }
         }
 
         protected override void OnLoad(EventArgs e)
@@ -79,12 +74,19 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return;
             }
 
+            string barcode;
+            try { barcode = BarcodeHelper.Normalize(txtBarcode.Text); }
+            catch (ArgumentException exception)
+            {
+                ShowValidation(txtBarcode, exception.Message);
+                return;
+            }
+
             // Opening stock and prices start at zero. Clerks cannot set them in this dialog.
             CreatedProduct = new ClerkInventoryItem(name, code, (string)cmbCategory.SelectedItem,
-                0m, 0m, 0, (int)nudCriticalStockLevel.Value)
+                0m, 0m, 0)
             {
-                Supplier = cmbPrimarySupplier.SelectedIndex > 0 ? (string)cmbPrimarySupplier.SelectedItem : null,
-                Product = { Description = txtDescription.Text.Trim() }
+                Product = { Barcode = barcode, Description = txtDescription.Text.Trim() }
             };
             DialogResult = DialogResult.OK;
         }
@@ -112,7 +114,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
             foreach (Control control in new Control[]
             {
-                lblProductCode, lblProductName, lblCategory, lblPrimarySupplier, lblDescription,
+                lblProductCode, lblProductName, lblCategory, lblBarcode, lblDescription,
                 lblUnitPrice, lblCostPrice, lblCriticalStockLevel
             })
                 clerk.ApplyPoppins(control, "Poppins Medium", FontStyle.Regular);

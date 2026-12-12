@@ -10,7 +10,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         {
             InitializeComponent();
             InventoryInputHint.Set(supplierName, "Enter supplier name");
-            InventoryInputHint.Set(supplierId, "Enter supplier ID");
+            supplierId.ReadOnly = true;
+            InventoryInputHint.Set(supplierId, "Assigned when saved");
             InventoryInputHint.Set(contactPerson, "Enter full name");
             InventoryInputHint.Set(email, "name@company.com");
             InventoryInputHint.Set(contactNumber, "Enter phone number");
@@ -22,7 +23,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         }
 
         public string SupplierName => supplierName.Text.Trim();
-        public string SupplierCode => supplierId.Text.Trim();
         public string ContactPerson => contactPerson.Text.Trim();
         public string EmailAddress => email.Text.Trim();
         public string PhoneNumber => contactNumber.Text.Trim();

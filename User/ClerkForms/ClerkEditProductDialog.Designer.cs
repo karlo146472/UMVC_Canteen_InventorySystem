@@ -15,8 +15,8 @@
         private System.Windows.Forms.TextBox txtProductName;
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.ComboBox cmbCategory;
-        private System.Windows.Forms.Label lblSupplier;
-        private System.Windows.Forms.ComboBox cmbSupplier;
+        private System.Windows.Forms.Label lblBarcode;
+        private System.Windows.Forms.TextBox txtBarcode;
         private System.Windows.Forms.Label lblDescription;
         private System.Windows.Forms.TextBox txtDescription;
         private System.Windows.Forms.Panel pnlImage;
@@ -37,7 +37,7 @@
         private System.Windows.Forms.Label lblOnHand;
         private System.Windows.Forms.Label lblOnHandValue;
         private System.Windows.Forms.Label lblCriticalStock;
-        private System.Windows.Forms.TextBox txtCriticalStock;
+        private System.Windows.Forms.Label lblCriticalStockValue;
         private System.Windows.Forms.Label lblError;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnSave;
@@ -67,8 +67,8 @@
             this.txtProductName = new System.Windows.Forms.TextBox();
             this.lblCategory = new System.Windows.Forms.Label();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
-            this.lblSupplier = new System.Windows.Forms.Label();
-            this.cmbSupplier = new System.Windows.Forms.ComboBox();
+            this.lblBarcode = new System.Windows.Forms.Label();
+            this.txtBarcode = new System.Windows.Forms.TextBox();
             this.lblDescription = new System.Windows.Forms.Label();
             this.txtDescription = new System.Windows.Forms.TextBox();
             this.pnlImage = new System.Windows.Forms.Panel();
@@ -89,7 +89,7 @@
             this.lblOnHand = new System.Windows.Forms.Label();
             this.lblOnHandValue = new System.Windows.Forms.Label();
             this.lblCriticalStock = new System.Windows.Forms.Label();
-            this.txtCriticalStock = new System.Windows.Forms.TextBox();
+            this.lblCriticalStockValue = new System.Windows.Forms.Label();
             this.lblError = new System.Windows.Forms.Label();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
@@ -144,7 +144,7 @@
             this.lblProductCode.Name = "lblProductCode";
             this.lblProductCode.Location = new System.Drawing.Point(16, 56);
             this.lblProductCode.Size = new System.Drawing.Size(225, 21);
-            this.lblProductCode.Text = "Product code";
+            this.lblProductCode.Text = "Product code (SKU)";
             this.lblProductCode.UseCompatibleTextRendering = true;
             this.lblProductCode.TabIndex = 0;
             // txtProductCode
@@ -194,26 +194,24 @@
             this.cmbCategory.TabIndex = 5;
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            // lblSupplier
-            this.pnlInformationSurface.Controls.Add(this.lblSupplier);
-            this.lblSupplier.Name = "lblSupplier";
-            this.lblSupplier.Location = new System.Drawing.Point(255, 119);
-            this.lblSupplier.Size = new System.Drawing.Size(227, 21);
-            this.lblSupplier.Text = "Primary supplier";
-            this.lblSupplier.UseCompatibleTextRendering = true;
-            this.lblSupplier.TabIndex = 6;
-            // cmbSupplier
-            this.pnlInformationSurface.Controls.Add(this.cmbSupplier);
-            this.cmbSupplier.Name = "cmbSupplier";
-            this.cmbSupplier.Location = new System.Drawing.Point(255, 142);
-            this.cmbSupplier.Size = new System.Drawing.Size(227, 29);
-            this.cmbSupplier.AccessibleName = "Primary supplier";
-            this.cmbSupplier.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.cmbSupplier.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.cmbSupplier.TabIndex = 7;
-            this.cmbSupplier.MaxLength = 150;
-            this.cmbSupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
-            this.cmbSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            // lblBarcode
+            this.pnlInformationSurface.Controls.Add(this.lblBarcode);
+            this.lblBarcode.Name = "lblBarcode";
+            this.lblBarcode.Location = new System.Drawing.Point(255, 119);
+            this.lblBarcode.Size = new System.Drawing.Size(227, 21);
+            this.lblBarcode.Text = "Barcode (optional)";
+            this.lblBarcode.UseCompatibleTextRendering = true;
+            this.lblBarcode.TabIndex = 6;
+            // txtBarcode
+            this.pnlInformationSurface.Controls.Add(this.txtBarcode);
+            this.txtBarcode.Name = "txtBarcode";
+            this.txtBarcode.Location = new System.Drawing.Point(255, 142);
+            this.txtBarcode.Size = new System.Drawing.Size(227, 29);
+            this.txtBarcode.AccessibleName = "Barcode (optional)";
+            this.txtBarcode.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtBarcode.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtBarcode.TabIndex = 7;
+            this.txtBarcode.MaxLength = 150;
             // lblDescription
             this.pnlInformationSurface.Controls.Add(this.lblDescription);
             this.lblDescription.Name = "lblDescription";
@@ -380,19 +378,20 @@
             this.lblCriticalStock.Name = "lblCriticalStock";
             this.lblCriticalStock.Location = new System.Drawing.Point(16, 86);
             this.lblCriticalStock.Size = new System.Drawing.Size(301, 21);
-            this.lblCriticalStock.Text = "Critical stock level";
+            this.lblCriticalStock.Text = "Critical stock level (automatic)";
             this.lblCriticalStock.UseCompatibleTextRendering = true;
             this.lblCriticalStock.TabIndex = 0;
-            // txtCriticalStock
-            this.pnlStockSurface.Controls.Add(this.txtCriticalStock);
-            this.txtCriticalStock.Name = "txtCriticalStock";
-            this.txtCriticalStock.Location = new System.Drawing.Point(16, 109);
-            this.txtCriticalStock.Size = new System.Drawing.Size(301, 29);
-            this.txtCriticalStock.AccessibleName = "Critical stock level";
-            this.txtCriticalStock.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.txtCriticalStock.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.txtCriticalStock.TabIndex = 1;
-            this.txtCriticalStock.MaxLength = 10;
+            // lblCriticalStockValue
+            this.pnlStockSurface.Controls.Add(this.lblCriticalStockValue);
+            this.lblCriticalStockValue.Name = "lblCriticalStockValue";
+            this.lblCriticalStockValue.Location = new System.Drawing.Point(16, 109);
+            this.lblCriticalStockValue.Size = new System.Drawing.Size(301, 29);
+            this.lblCriticalStockValue.AccessibleName = "Calculated critical stock level";
+            this.lblCriticalStockValue.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.lblCriticalStockValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.lblCriticalStockValue.TabIndex = 1;
+            this.lblCriticalStockValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblCriticalStockValue.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
             // lblError
             this.Controls.Add(this.lblError);
             this.lblError.Name = "lblError";

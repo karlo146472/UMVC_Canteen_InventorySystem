@@ -21,7 +21,7 @@ namespace UMVC_Canteen_InventorySystem.Repositories
             using (IDbConnection connection = database.GetConnection())
             using (IDbCommand command = connection.CreateCommand())
             {
-                command.CommandText = "SELECT CategoryID, CategoryName, Description FROM categories ORDER BY CategoryName;";
+                command.CommandText = "SELECT CategoryID, CategoryName, Description FROM categories WHERE IsActive=TRUE ORDER BY CategoryName;";
                 connection.Open();
                 using (IDataReader reader = command.ExecuteReader())
                 {

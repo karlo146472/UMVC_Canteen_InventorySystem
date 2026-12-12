@@ -1,5 +1,9 @@
 using System;
+using System.Data;
+using System.Linq;
+using UMVC_Canteen_InventorySystem.Utilities;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
@@ -11,11 +15,44 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             ApplyCornerRadiusSettings();
             registerFilter.SelectedIndex = 0;
             ResizeSurface(this, EventArgs.Empty);
+            if (!(System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)) return;
+            businessDate.Value = DateTime.Today;
+            businessDate.ValueChanged += (sender, args) => RefreshTotals();
+            exportCsv.Click += (sender, args) => ReceiptPrinter.ExportGrid(this, "register-closeout", registers);
+            RefreshTotals();
         }
 
         internal EndOfDayReport(DateTime date) : this()
         {
             businessDate.Value = date;
+        }
+
+        private void RefreshTotals()
+        {
+            DateTime date = businessDate.Value.Date;
+            var totals = CanteenStore.Totals(date, date.AddDays(1));
+            decimal gross = Convert.ToDecimal(totals["Gross"]);
+            decimal refunds = Convert.ToDecimal(totals["RefundAmount"]);
+            decimal net = gross - refunds;
+            netSalesValue.Text = netBreakdownValue.Text = net.ToString("C2", Peso.Culture);
+            grossSalesValue.Text = gross.ToString("C2", Peso.Culture);
+            refundsValue.Text = refunds.ToString("C2", Peso.Culture);
+            discountsValue.Text = "—";
+            completedSalesValue.Text = Convert.ToString(totals["Completed"]);
+            refundCountValue.Text = Convert.ToString(totals["RefundCount"]);
+            voidCountValue.Text = Convert.ToString(totals["Voids"]);
+            var tender = CanteenStore.PaymentTotals(date).Rows.Cast<DataRow>().ToList();
+            decimal cash = tender.Where(row => (string)row["Method"] == "Cash").Sum(row => Convert.ToDecimal(row["Total"]));
+            decimal other = tender.Where(row => (string)row["Method"] != "Cash").Sum(row => Convert.ToDecimal(row["Total"]));
+            decimal collected = cash + other;
+            cashAmount.Text = cash.ToString("C2", Peso.Culture);
+            cardLabel.Text = "Non-cash";
+            cardAmount.Text = other.ToString("C2", Peso.Culture);
+            cashShare.Text = (collected == 0 ? 0m : cash / collected).ToString("P0");
+            cardShare.Text = (collected == 0 ? 0m : other / collected).ToString("P0");
+            totalPaymentsValue.Text = collected.ToString("C2", Peso.Culture);
+            registers.Rows.Clear();
+            registers.Rows.Add("Canteen", net.ToString("C2", Peso.Culture), "—", cash.ToString("C2", Peso.Culture), "—", "—");
         }
 
         internal event EventHandler BackRequested;

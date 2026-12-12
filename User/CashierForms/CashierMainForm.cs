@@ -14,6 +14,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         public MainForm()
         {
             InitializeComponent();
+            if (Repositories.CanteenStore.CurrentUser != null) lblProfileName.Text = Repositories.CanteenStore.CurrentUser.Name;
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
             Load += MainForm_Load;
         }
@@ -86,9 +87,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
                 if (result == DialogResult.Yes)
                 {
-                    LoginForm login = new LoginForm();
-                    login.Show();
-                    this.Close();
+                    Close();
                 }
             }
         }

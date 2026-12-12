@@ -34,7 +34,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dataGridView1 = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.dgvTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvActivity = new System.Windows.Forms.DataGridViewTextBoxColumn();

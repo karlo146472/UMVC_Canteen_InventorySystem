@@ -1,5 +1,7 @@
 using System;
 using System.Drawing;
+using System.Data;
+using UMVC_Canteen_InventorySystem.Repositories;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -10,8 +12,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     public partial class ucSupplier : UserControl
     {
-        private static readonly List<SupplierSample> SupplierSamples = CreateSupplierSamples();
-        private static readonly List<OrderSample> OrderSamples = CreateOrderSamples();
+        private DataTable supplierList;
         private PurchaseOrderEditor editor;
         private bool rebuildingSupplierFilter;
 
@@ -20,6 +21,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             InitializeComponent();
             ApplyCornerRadiusSettings();
             InventoryInputHint.Set(search, "Search suppliers by name or email");
+            if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return;
+            supplierList = CanteenStore.Suppliers();
+            orderFilter.Items.Clear();
+            orderFilter.Items.AddRange(new object[] { "All statuses", "Draft", "Ordered", "Closed", "Cancelled" });
+            orders.CellDoubleClick += ReceiveOrder;
+            orders.AccessibleDescription = "Double-click an outstanding order to record its delivery.";
             supplierFilter.SelectedIndex = 0;
             orderFilter.SelectedIndex = 0;
             search.TextChanged += (sender, args) => RefreshSuppliers();
@@ -55,23 +62,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 shade.Show(owner);
                 if (dialog.ShowDialog(shade) == DialogResult.OK)
                 {
-                    string name = dialog.SupplierName;
-                    if (SupplierSamples.Any(item => item.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+                    try
                     {
-                        MessageBox.Show(owner, "A supplier with this name already exists.", "Supplier already exists", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    else
-                    {
-                        SupplierSamples.Add(new SupplierSample
-                        {
-                            Name = name,
-                            Code = string.IsNullOrWhiteSpace(dialog.SupplierCode) ? "SUP-" + (SupplierSamples.Count + 1).ToString("000") : dialog.SupplierCode,
-                            Contact = dialog.ContactPerson,
-                            Address = dialog.SupplierAddress,
-                            Email = dialog.EmailAddress,
-                            Phone = dialog.PhoneNumber
-                        });
+                        CanteenStore.CreateSupplier(dialog.SupplierName, dialog.ContactPerson,
+                            dialog.SupplierAddress, dialog.EmailAddress, dialog.PhoneNumber);
+                        supplierList = CanteenStore.Suppliers();
                         RefreshSuppliers();
+                    }
+                    catch (Exception exception)
+                    {
+                        MessageBox.Show(owner, exception.Message, "Save supplier", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 }
             }
@@ -85,7 +85,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             editor = new PurchaseOrderEditor { Dock = DockStyle.Fill };
             editor.CancelRequested += ClosePurchaseOrder;
             editor.OrderSaved += SaveOrder;
-            editor.LoadSuppliers(SupplierSamples.Select(item => item.Name));
             viewport.Visible = false;
             Controls.Add(editor);
             editor.Focus();
@@ -102,15 +101,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private void SaveOrder(object sender, PurchaseOrderSavedEventArgs e)
         {
-            OrderSamples.Insert(0, new OrderSample
-            {
-                Number = e.OrderNumber,
-                Supplier = e.Supplier,
-                Created = DateTime.Now.ToString("dd MMM yyyy"),
-                Expected = e.ExpectedDate.ToString("dd MMM yyyy"),
-                Status = e.IsDraft ? "Awaiting confirmation" : "Ordered",
-                Total = e.Total
-            });
             RefreshOrders();
             ClosePurchaseOrder(sender, EventArgs.Empty);
             MessageBox.Show(this, e.IsDraft ? "Purchase order draft saved." : "Purchase order created.",
@@ -123,18 +113,20 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             string query = search.Text.Trim();
             string filter = supplierFilter.SelectedItem as string;
             suppliers.Rows.Clear();
-            foreach (SupplierSample supplier in SupplierSamples.Where(item =>
-                (filter == null || filter == "All suppliers" || item.Name == filter) &&
-                (query.Length == 0 || item.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                 item.Email.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)))
-                suppliers.Rows.Add(supplier.Name, supplier.Contact, supplier.Address, supplier.Email, supplier.Phone);
+            foreach (DataRow row in supplierList.Rows)
+            {
+                string name = (string)row["SupplierName"];
+                if (filter != null && filter != "All suppliers" && filter != name) continue;
+                if (name.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0 && Convert.ToString(row["Email"]).IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                suppliers.Rows.Add(name, row["ContactPerson"], row["Address"], row["Email"], row["Phone"]);
+            }
 
             object selected = supplierFilter.SelectedItem;
             rebuildingSupplierFilter = true;
             supplierFilter.BeginUpdate();
             supplierFilter.Items.Clear();
             supplierFilter.Items.Add("All suppliers");
-            foreach (string name in SupplierSamples.Select(item => item.Name).Distinct()) supplierFilter.Items.Add(name);
+            foreach (string name in supplierList.Rows.Cast<DataRow>().Select(row => (string)row["SupplierName"]).Distinct()) supplierFilter.Items.Add(name);
             supplierFilter.SelectedItem = selected != null && supplierFilter.Items.Contains(selected) ? selected : "All suppliers";
             supplierFilter.EndUpdate();
             rebuildingSupplierFilter = false;
@@ -145,34 +137,34 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             if (orders == null) return;
             string filter = orderFilter.SelectedItem as string;
             orders.Rows.Clear();
-            foreach (OrderSample order in OrderSamples.Where(item => filter == null || filter == "All statuses" || item.Status == filter))
-                orders.Rows.Add(order.Number, order.Supplier, order.Created, order.Expected, order.Status,
-                    order.Total > 0 ? order.Total.ToString("C2") : "—");
+            foreach (DataRow order in CanteenStore.Orders().Rows)
+            {
+                if (filter != null && filter != "All statuses" && filter != (string)order["Status"]) continue;
+                int index = orders.Rows.Add(order["OrderNumber"], order["SupplierName"], CanteenStore.LocalDate(order["OrderDate"]).ToString("dd MMM yyyy"),
+                    order.IsNull("ExpectedDate") ? "—" : ((DateTime)order["ExpectedDate"]).ToString("dd MMM yyyy"),
+                    order["Status"], ((decimal)order["Total"]).ToString("C2", Peso.Culture));
+                orders.Rows[index].Tag = order;
+            }
         }
 
-        private static List<SupplierSample> CreateSupplierSamples() => new List<SupplierSample>
+        private void ReceiveOrder(object sender, DataGridViewCellEventArgs args)
         {
-            new SupplierSample { Name = "Northline Foods", Code = "SUP-001", Contact = "Jamie Cruz", Address = "Quezon City", Email = "orders@northline.example", Phone = "0917 555 0101" },
-            new SupplierSample { Name = "Daily Bakehouse", Code = "SUP-002", Contact = "Rina Lopez", Address = "Manila", Email = "hello@dailybakehouse.example", Phone = "0917 555 0102" }
-        };
-
-        private static List<OrderSample> CreateOrderSamples() => new List<OrderSample>
-        {
-            new OrderSample { Number = "PO-1048", Supplier = "Northline Foods", Created = "05 Dec 2026", Expected = "08 Dec 2026", Status = "Ordered", Total = 184.50m },
-            new OrderSample { Number = "PO-1047", Supplier = "Daily Bakehouse", Created = "04 Dec 2026", Expected = "07 Dec 2026", Status = "Awaiting confirmation", Total = 76.00m },
-            new OrderSample { Number = "PO-1046", Supplier = "Northline Foods", Created = "02 Dec 2026", Expected = "05 Dec 2026", Status = "Received", Total = 92.25m }
-        };
-
-        private sealed class SupplierSample
-        {
-            public string Name, Code, Contact, Address, Email, Phone;
+            if (args.RowIndex < 0 || !(orders.Rows[args.RowIndex].Tag is DataRow row)) return;
+            string status = (string)row["Status"];
+            if (status != "Ordered") return;
+            if (MessageBox.Show(this, "Record all outstanding items on " + row["OrderNumber"] + " as received?",
+                "Receive purchase order", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            try
+            {
+                CanteenStore.ReceiveOrder((int)row["PurchaseOrderID"]);
+                RefreshOrders();
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Receive purchase order", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
-        private sealed class OrderSample
-        {
-            public string Number, Supplier, Created, Expected, Status;
-            public decimal Total;
-        }
         private void ApplyCornerRadiusSettings()
         {
             roundedCorners.SetCornerRadius(addSupplier, 8);

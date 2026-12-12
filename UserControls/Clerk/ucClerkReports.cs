@@ -1,20 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.Models;
+using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
 {
     public partial class ucClerkReports : UserControl
     {
-        private const string PesoFormat = "₱#,##0.00";
-        private static readonly CultureInfo ReportCulture = CultureInfo.GetCultureInfo("en-PH");
-
-        private readonly IReadOnlyList<ClerkInventoryItem> products;
         private bool previewLoaded;
         private int headingHeight;
         private int generateButtonTop;
@@ -25,11 +21,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             InitializeComponent();
             cmbReportType.SelectedIndex = 0;
             cmbCategory.SelectedIndex = 0;
-        }
-
-        internal ucClerkReports(IReadOnlyList<ClerkInventoryItem> products) : this()
-        {
-            this.products = products;
+            dtpSnapshotDate.Enabled = false;
         }
 
         protected override void OnLoad(EventArgs e)
@@ -39,7 +31,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
                 dtpSnapshotDate.MaxDate = DateTime.Today;
                 dtpSnapshotDate.Value = DateTime.Today;
                 ApplyPageFonts();
-                LoadSampleReport();
+                cmbCategory.Items.Clear();
+                cmbCategory.Items.Add("All categories");
+                cmbCategory.Items.AddRange(Repositories.CanteenStore.Catalog.GetCategories()
+                    .Select(c => c.CategoryName).Cast<object>().ToArray());
+                cmbCategory.SelectedIndex = 0;
+                LoadReport();
                 headingHeight = (int)tlpSections.RowStyles[0].Height;
                 generateButtonTop = btnGenerateReport.Top;
                 descriptionTop = lblPageDescription.Top;
@@ -51,14 +48,18 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             base.OnLoad(e);
         }
 
-        // The preview reads the Clerk's current in-memory catalog.
-        private void LoadSampleReport()
+        // Read current stock when the report is generated.
+        private void LoadReport()
         {
-            var items = products ?? ucClerkInventory.CreateSampleItems();
+
+            dgvInventoryReport.Rows.Clear();
+            var items = ucClerkInventory.LoadItems().Where(item => cmbCategory.SelectedIndex <= 0 || item.Category == cmbCategory.Text)
+                .Where(item => cmbReportType.SelectedIndex == 1 ? item.StockStatus == "Low stock" :
+                    cmbReportType.SelectedIndex != 2 || item.Product.StockQuantity == 0).ToList();
             foreach (var item in items)
             {
                 Product product = item.Product;
-                dgvInventoryReport.Rows.Add(product.ProductName, product.ProductCode, item.Category,
+                dgvInventoryReport.Rows.Add(product.ProductName, product.ProductCode, product.Barcode, item.Category,
                     product.StockQuantity, product.CriticalStockLevel, product.CostPrice,
                     CalculateStockValue(product), item.StockStatus);
             }
@@ -72,9 +73,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             lblActiveProductsValue.Text = items.Count(item => item.Product.IsActive).ToString();
             lblUnitsOnHandValue.Text = items.Sum(item => (long)item.Product.StockQuantity).ToString();
             lblCriticalStockValue.Text = items.Count(item =>
-                item.Product.StockQuantity <= item.Product.CriticalStockLevel).ToString();
+                item.StockStatus == "Low stock").ToString();
             lblTotalStockValue.Text = items.Sum(item => CalculateStockValue(item.Product))
-                .ToString(PesoFormat, ReportCulture);
+                .ToString("C2", Peso.Culture);
         }
 
         private static decimal CalculateStockValue(Product product)
@@ -159,12 +160,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
 
         private void btnGenerateReport_Click(object sender, EventArgs e)
         {
-            // TODO: Generate a report using the selected settings when reporting is implemented.
+            LoadReport();
         }
 
         private void btnDownloadCSV_Click(object sender, EventArgs e)
         {
-            // TODO: Export the generated report when CSV downloads are implemented.
+            Utilities.ReceiptPrinter.ExportGrid(this, "inventory-report", dgvInventoryReport);
         }
     }
 }

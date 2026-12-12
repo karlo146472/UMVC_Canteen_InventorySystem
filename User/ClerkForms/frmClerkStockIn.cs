@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.UserControls.Clerk;
 using UMVC_Canteen_InventorySystem.Utilities;
 
@@ -17,6 +18,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         public frmClerkStockIn()
         {
             InitializeComponent();
+            btnRecordStockIn.Click += SaveMovement;
         }
 
         internal frmClerkStockIn(List<ClerkInventoryItem> products) : this()
@@ -32,8 +34,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 if (Owner is ClerkMainForm clerk)
                     ApplyClerkFonts(clerk);
 
-                LoadSampleProducts();
-                LoadSampleSuppliers();
+                LoadProducts();
+                LoadSuppliers();
                 previewLoaded = true;
                 UpdateStockImpact();
             }
@@ -41,28 +43,22 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             base.OnLoad(e);
         }
 
-        private void LoadSampleProducts()
+        private void LoadProducts()
         {
             if (products == null)
-                products = ucClerkInventory.CreateSampleItems();
+                products = ucClerkInventory.LoadItems();
 
             foreach (var item in products)
-                cmbProduct.Items.Add($"{item.Product.ProductName} · {item.Product.ProductCode}");
+                cmbProduct.Items.Add(BarcodeHelper.ProductChoice(item.Product));
 
-            int sampleIndex = products.FindIndex(item => item.Product.ProductCode == "BKY-301");
-            if (products.Count > 0)
-                cmbProduct.SelectedIndex = sampleIndex >= 0 ? sampleIndex : 0;
+            if (products.Count > 0) cmbProduct.SelectedIndex = 0;
         }
 
-        private void LoadSampleSuppliers()
+        private void LoadSuppliers()
         {
-            string[] sampleSuppliers = { "Harvest Bakery Co.", "Northline Foods" };
-            var suppliers = sampleSuppliers.Concat(products.Select(item => item.Supplier))
-                .Where(name => !string.IsNullOrWhiteSpace(name)).Distinct(StringComparer.OrdinalIgnoreCase);
-
-            cmbSupplier.Items.Add("Select supplier");
-            cmbSupplier.Items.AddRange(suppliers.ToArray());
-            cmbSupplier.SelectedItem = sampleSuppliers[0];
+            cmbSupplier.DisplayMember = "SupplierName";
+            cmbSupplier.ValueMember = "SupplierID";
+            cmbSupplier.DataSource = CanteenStore.Suppliers();
         }
 
         private void cmbProduct_SelectedIndexChanged(object sender, EventArgs e)
@@ -75,7 +71,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             UpdateStockImpact();
         }
 
-        // Read the current sample quantity and show the projection without changing stock.
         private void UpdateStockImpact()
         {
             if (!previewLoaded)
@@ -91,6 +86,22 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             lblIncomingQuantityValue.Text = validQuantity ? $"+{received:N0} units" : "—";
             lblNewQuantityValue.Text = current.HasValue && validQuantity
                 ? $"{(long)current.Value + received:N0} units" : "—";
+        }
+
+        private void SaveMovement(object sender, EventArgs args)
+        {
+            if (cmbProduct.SelectedIndex < 0) return;
+            try
+            {
+                var selectedProduct = products[cmbProduct.SelectedIndex].Product;
+                CanteenStore.PostStock(selectedProduct.ProductID, "StockIn", (int)nudQuantityReceived.Value,
+                    cmbSupplier.SelectedValue is int ? (int?)cmbSupplier.SelectedValue : null, txtSupplierReference.Text.Trim(), txtNotes.Text.Trim());
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Stock movement", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void ApplyClerkFonts(ClerkMainForm clerk)

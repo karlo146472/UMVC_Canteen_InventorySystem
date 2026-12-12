@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.UserControls.Clerk;
 using UMVC_Canteen_InventorySystem.Utilities;
 
@@ -17,6 +18,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         public frmClerkAdjustStock()
         {
             InitializeComponent();
+            btnSaveAdjustment.Click += SaveMovement;
         }
 
         internal frmClerkAdjustStock(List<ClerkInventoryItem> products, ClerkInventoryItem initialProduct) : this()
@@ -33,7 +35,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 if (Owner is ClerkMainForm clerk)
                     ApplyClerkFonts(clerk);
 
-                LoadSampleProducts();
+                LoadProducts();
                 cmbReason.SelectedIndex = 1;
                 previewLoaded = true;
                 if (initialProduct != null)
@@ -49,19 +51,15 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             base.OnLoad(e);
         }
 
-        private void LoadSampleProducts()
+        private void LoadProducts()
         {
             if (products == null)
-                products = ucClerkInventory.CreateSampleItems();
+                products = ucClerkInventory.LoadItems();
 
             foreach (var item in products)
-                cmbProduct.Items.Add($"{item.Product.ProductName} · {item.Product.ProductCode}");
+                cmbProduct.Items.Add(BarcodeHelper.ProductChoice(item.Product));
 
-            int sampleIndex = initialProduct != null
-                ? products.IndexOf(initialProduct)
-                : products.FindIndex(item => item.Product.ProductCode == "SNK-204");
-            if (products.Count > 0)
-                cmbProduct.SelectedIndex = sampleIndex >= 0 ? sampleIndex : 0;
+            if (products.Count > 0) cmbProduct.SelectedIndex = Math.Max(0, products.IndexOf(initialProduct));
         }
 
         private void cmbProduct_SelectedIndexChanged(object sender, EventArgs e)
@@ -145,6 +143,22 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private static string FormatUnits(long quantity)
         {
             return $"{quantity:N0} {(quantity == 1 || quantity == -1 ? "unit" : "units")}";
+        }
+
+        private void SaveMovement(object sender, EventArgs args)
+        {
+            if (cmbProduct.SelectedIndex < 0) return;
+            try
+            {
+                var selectedProduct = products[cmbProduct.SelectedIndex].Product;
+                CanteenStore.PostStock(selectedProduct.ProductID, "Adjustment", (int)nudCountedQuantity.Value,
+                    null, txtCountReference.Text.Trim(), string.Join(" · ", new[] { Convert.ToString(cmbReason.SelectedItem), txtNotes.Text.Trim() }).Trim());
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Stock movement", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void ApplyClerkFonts(ClerkMainForm clerk)

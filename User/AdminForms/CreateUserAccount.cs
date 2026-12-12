@@ -7,13 +7,21 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     public partial class CreateUserAccount : Form
     {
-        public CreateUserAccount()
+        public CreateUserAccount() : this(false) { }
+
+        internal CreateUserAccount(bool firstAdmin)
         {
             InitializeComponent();
             InventoryInputHint.Set(fullName, "Enter full name", showWhileFocused: true);
             InventoryInputHint.Set(workEmail, "name@umvc.example");
             InventoryInputHint.Set(password, "password");
             role.SelectedIndex = 0;
+            if (firstAdmin)
+            {
+                role.SelectedItem = "Admin / Manager";
+                role.Enabled = false;
+                Text = "Create the first administrator";
+            }
             ActiveControl = fullName;
             // The designer starts this button disabled; the click handler performs the
             // field validation and presents a message for any missing information.
@@ -27,6 +35,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         public string FullName => fullName.Text.Trim();
         public string WorkEmail => workEmail.Text.Trim();
         public string UserRole => Convert.ToString(role.SelectedItem);
+        internal string InitialPassword => password.Text;
 
         private void SubmitUser(object sender, EventArgs e)
         {
@@ -53,9 +62,9 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 role.Focus();
                 return;
             }
-            if (password.Text.Length < 8)
+            if (password.Text.Length < 12)
             {
-                MessageBox.Show(this, "Enter a password with at least eight characters.", "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "Enter a password with at least 12 characters.", "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 password.Focus();
                 return;
             }

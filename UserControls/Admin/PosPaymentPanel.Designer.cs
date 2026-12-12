@@ -214,7 +214,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.presetKey1.Name = "presetKey1";
             this.presetKey1.Size = new System.Drawing.Size(154, 42);
             this.presetKey1.TabIndex = 1;
-            this.presetKey1.Text = "$25.00";
+            this.presetKey1.Text = "₱25.00";
             this.presetKey1.UseVisualStyleBackColor = false;
             // 
             // presetKey2
@@ -229,7 +229,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.presetKey2.Name = "presetKey2";
             this.presetKey2.Size = new System.Drawing.Size(154, 42);
             this.presetKey2.TabIndex = 2;
-            this.presetKey2.Text = "$30.00";
+            this.presetKey2.Text = "₱30.00";
             this.presetKey2.UseVisualStyleBackColor = false;
             // 
             // presetKey3
@@ -244,7 +244,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.presetKey3.Name = "presetKey3";
             this.presetKey3.Size = new System.Drawing.Size(161, 42);
             this.presetKey3.TabIndex = 3;
-            this.presetKey3.Text = "$50.00";
+            this.presetKey3.Text = "₱50.00";
             this.presetKey3.UseVisualStyleBackColor = false;
             // 
             // first
@@ -591,7 +591,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.subtotalValue.Name = "subtotalValue";
             this.subtotalValue.Size = new System.Drawing.Size(172, 30);
             this.subtotalValue.TabIndex = 4;
-            this.subtotalValue.Text = "$19.00";
+            this.subtotalValue.Text = "₱19.00";
             this.subtotalValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // tax
@@ -614,7 +614,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.taxValue.Name = "taxValue";
             this.taxValue.Size = new System.Drawing.Size(172, 30);
             this.taxValue.TabIndex = 6;
-            this.taxValue.Text = "$1.52";
+            this.taxValue.Text = "₱1.52";
             this.taxValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // totalRule
@@ -647,7 +647,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.dueValue.Name = "dueValue";
             this.dueValue.Size = new System.Drawing.Size(202, 47);
             this.dueValue.TabIndex = 9;
-            this.dueValue.Text = "$20.52";
+            this.dueValue.Text = "₱20.52";
             this.dueValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // change
@@ -687,7 +687,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.receivedValue.Name = "receivedValue";
             this.receivedValue.Size = new System.Drawing.Size(188, 30);
             this.receivedValue.TabIndex = 1;
-            this.receivedValue.Text = "$25.00";
+            this.receivedValue.Text = "₱25.00";
             this.receivedValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // owed
@@ -710,7 +710,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.owedValue.Name = "owedValue";
             this.owedValue.Size = new System.Drawing.Size(188, 30);
             this.owedValue.TabIndex = 3;
-            this.owedValue.Text = "$20.52";
+            this.owedValue.Text = "₱20.52";
             this.owedValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // changeRule
@@ -743,7 +743,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.changeValue.Name = "changeValue";
             this.changeValue.Size = new System.Drawing.Size(208, 48);
             this.changeValue.TabIndex = 6;
-            this.changeValue.Text = "$4.48";
+            this.changeValue.Text = "₱4.48";
             this.changeValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // complete

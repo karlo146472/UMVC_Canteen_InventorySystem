@@ -50,6 +50,7 @@
         private System.Windows.Forms.DataGridView dgvStockLevels;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductName;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colBarcode;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCategory;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStockQuantity;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCriticalStock;
@@ -92,16 +93,17 @@
             this.pnlStockContainer = new System.Windows.Forms.Panel();
             this.cmbStockLevelFilter = new System.Windows.Forms.ComboBox();
             this.pnlStockTable = new System.Windows.Forms.Panel();
-            this.dgvStockLevels = new System.Windows.Forms.DataGridView();
+            this.dgvStockLevels = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colProductCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colBarcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStockQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCriticalStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAction = new System.Windows.Forms.DataGridViewButtonColumn();
             this.pnlStockMovementsTable = new System.Windows.Forms.Panel();
-            this.dgvStockMovements = new System.Windows.Forms.DataGridView();
+            this.dgvStockMovements = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.colMovementTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMovementProduct = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMovementType = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -347,7 +349,7 @@
             this.dgvStockLevels.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvStockLevels.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colProductName,
-            this.colProductCode,
+            this.colProductCode, this.colBarcode,
             this.colCategory,
             this.colStockQuantity,
             this.colCriticalStock,
@@ -394,7 +396,12 @@
             // colProductCode
             // 
             this.colProductCode.FillWeight = 12F;
-            this.colProductCode.HeaderText = "Code";
+            this.colProductCode.HeaderText = "SKU";
+            this.colBarcode.Name = "colBarcode";
+            this.colBarcode.HeaderText = "Barcode";
+            this.colBarcode.FillWeight = 14F;
+            this.colBarcode.MinimumWidth = 95;
+            this.colBarcode.ReadOnly = true;
             this.colProductCode.MinimumWidth = 65;
             this.colProductCode.Name = "colProductCode";
             this.colProductCode.ReadOnly = true;
@@ -421,7 +428,7 @@
             // colCriticalStock
             // 
             this.colCriticalStock.FillWeight = 14F;
-            this.colCriticalStock.HeaderText = "Critical level";
+            this.colCriticalStock.HeaderText = "Auto level";
             this.colCriticalStock.MinimumWidth = 81;
             this.colCriticalStock.Name = "colCriticalStock";
             this.colCriticalStock.ReadOnly = true;

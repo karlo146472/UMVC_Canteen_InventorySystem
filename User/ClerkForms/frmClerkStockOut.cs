@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.UserControls.Clerk;
 using UMVC_Canteen_InventorySystem.Utilities;
 
@@ -16,6 +17,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         public frmClerkStockOut()
         {
             InitializeComponent();
+            btnRecordStockOut.Click += SaveMovement;
         }
 
         internal frmClerkStockOut(List<ClerkInventoryItem> products) : this()
@@ -31,7 +33,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 if (Owner is ClerkMainForm clerk)
                     ApplyClerkFonts(clerk);
 
-                LoadSampleProducts();
+                LoadProducts();
                 cmbReason.SelectedIndex = 1;
                 previewLoaded = true;
                 UpdateStockImpact();
@@ -40,17 +42,15 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             base.OnLoad(e);
         }
 
-        private void LoadSampleProducts()
+        private void LoadProducts()
         {
             if (products == null)
-                products = ucClerkInventory.CreateSampleItems();
+                products = ucClerkInventory.LoadItems();
 
             foreach (var item in products)
-                cmbProduct.Items.Add($"{item.Product.ProductName} · {item.Product.ProductCode}");
+                cmbProduct.Items.Add(BarcodeHelper.ProductChoice(item.Product));
 
-            int sampleIndex = products.FindIndex(item => item.Product.ProductCode == "ESS-412");
-            if (products.Count > 0)
-                cmbProduct.SelectedIndex = sampleIndex >= 0 ? sampleIndex : 0;
+            if (products.Count > 0) cmbProduct.SelectedIndex = 0;
         }
 
         private void cmbProduct_SelectedIndexChanged(object sender, EventArgs e)
@@ -94,6 +94,22 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 bool hasReason = cmbReason.SelectedIndex > 0;
                 lblValidation.Text = hasReason ? string.Empty : "Select a reason.";
                 btnRecordStockOut.Enabled = hasReason;
+            }
+        }
+
+        private void SaveMovement(object sender, EventArgs args)
+        {
+            if (cmbProduct.SelectedIndex < 0) return;
+            try
+            {
+                var selectedProduct = products[cmbProduct.SelectedIndex].Product;
+                CanteenStore.PostStock(selectedProduct.ProductID, "StockOut", (int)nudQuantityRemoved.Value,
+                    null, txtBatchReference.Text.Trim(), string.Join(" · ", new[] { Convert.ToString(cmbReason.SelectedItem), txtNotes.Text.Trim() }).Trim());
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Stock movement", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

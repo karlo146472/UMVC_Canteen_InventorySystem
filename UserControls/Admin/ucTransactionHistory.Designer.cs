@@ -112,7 +112,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.statusBox = new Panel();
             this.statusFilter = new ComboBox();
             this.salesCard = new Panel();
-            this.sales = new DataGridView();
+            this.sales = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.salesSale = new DataGridViewTextBoxColumn();
             this.salesTime = new DataGridViewTextBoxColumn();
             this.salesRegister = new DataGridViewTextBoxColumn();
@@ -125,7 +125,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.detailsHeading = new Label();
             this.detailsHint = new Label();
             this.saleItemsCard = new Panel();
-            this.saleItems = new DataGridView();
+            this.saleItems = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.saleItemsDescription = new DataGridViewTextBoxColumn();
             this.saleItemsAmount = new DataGridViewTextBoxColumn();
             this.totalsRule = new Panel();
@@ -138,7 +138,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.logHeading = new Label();
             this.logSubtitle = new Label();
             this.auditCard = new Panel();
-            this.audit = new DataGridView();
+            this.audit = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.auditSale = new DataGridViewTextBoxColumn();
             this.auditAction = new DataGridViewTextBoxColumn();
             this.auditTime = new DataGridViewTextBoxColumn();
@@ -632,7 +632,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.logSubtitle.TabIndex = 14;
             this.logSubtitle.Location = new Point(962, 689);
             this.logSubtitle.Size = new Size(224, 37);
-            this.logSubtitle.Text = "Manager-approved actions";
+            this.logSubtitle.Text = "Requests on selected date";
             this.logSubtitle.Font = new Font("Segoe UI", 10F);
             this.logSubtitle.ForeColor = UiTheme.MutedBrown;
             this.logSubtitle.Name = "logSubtitle";

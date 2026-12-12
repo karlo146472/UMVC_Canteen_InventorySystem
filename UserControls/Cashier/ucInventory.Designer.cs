@@ -37,6 +37,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
         private System.Windows.Forms.DataGridView products;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsProduct;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsBarcode;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsCategory;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsUnitPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsCostPrice;
@@ -86,9 +87,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.stockBox = new System.Windows.Forms.Panel();
             this.stockFilter = new System.Windows.Forms.ComboBox();
             this.productsFrame = new System.Windows.Forms.Panel();
-            this.products = new System.Windows.Forms.DataGridView();
+            this.products = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.productsProduct = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.productsCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsBarcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.productsCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.productsUnitPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.productsCostPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -318,7 +320,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.alertDetail.Name = "alertDetail";
             this.alertDetail.Size = new System.Drawing.Size(1126, 24);
             this.alertDetail.TabIndex = 1;
-            this.alertDetail.Text = "5 units on hand  ·  threshold 5  ·  Northline Foods";
+            this.alertDetail.Text = "";
             this.alertDetail.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // searchBox
             this.searchBox.BackColor = System.Drawing.Color.White;
@@ -370,11 +372,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.stockFilter.TabIndex = 0;
             // productsFrame
             this.productsFrame.BackColor = System.Drawing.Color.White;
-            this.productsFrame.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.productsFrame.Padding = new System.Windows.Forms.Padding(1);
             this.productsFrame.Controls.Add(this.products);
             this.productsFrame.Location = new System.Drawing.Point(28, 446);
             this.productsFrame.Name = "productsFrame";
-            this.productsFrame.Size = new System.Drawing.Size(1158, 370);
+            this.productsFrame.Size = new System.Drawing.Size(1158, Utilities.TransactionTableStyle.CardHeight);
+            this.productsFrame.MinimumSize = new System.Drawing.Size(0, Utilities.TransactionTableStyle.CardHeight);
             this.productsFrame.TabIndex = 8;
             this.productsFrame.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // products
@@ -394,9 +397,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(240, 237, 230);
             headerStyle.SelectionForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             this.products.ColumnHeadersDefaultCellStyle = headerStyle;
-            this.products.ColumnHeadersHeight = 38;
+            this.products.ColumnHeadersHeight = Utilities.TransactionTableStyle.HeaderHeight;
             this.products.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-                this.productsProduct, this.productsCode, this.productsCategory, this.productsUnitPrice,
+                this.productsProduct, this.productsCode, this.productsBarcode, this.productsCategory, this.productsUnitPrice,
                 this.productsCostPrice, this.productsOnHand, this.productsCritical, this.productsStatus });
             rowStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             rowStyle.BackColor = System.Drawing.Color.White;
@@ -414,16 +417,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.products.Name = "products";
             this.products.ReadOnly = true;
             this.products.RowHeadersVisible = false;
-            this.products.RowTemplate.Height = 54;
+            this.products.RowTemplate.Height = Utilities.TransactionTableStyle.RowHeight;
             this.products.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.products.Size = new System.Drawing.Size(1156, 368);
+            this.products.Size = new System.Drawing.Size(1156, Utilities.TransactionTableStyle.CardHeight - 2);
             this.products.TabIndex = 0;
             // product columns
             this.productsProduct.HeaderText = "Product";
             this.productsProduct.Name = "productsProduct";
             this.productsProduct.FillWeight = 20F;
             this.productsProduct.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.productsCode.HeaderText = "Code";
+            this.productsCode.HeaderText = "SKU";
+            this.productsBarcode.Name = "productsBarcode";
+            this.productsBarcode.HeaderText = "Barcode";
+            this.productsBarcode.FillWeight = 14F;
+            this.productsBarcode.MinimumWidth = 95;
+            this.productsBarcode.ReadOnly = true;
             this.productsCode.Name = "productsCode";
             this.productsCode.FillWeight = 10F;
             this.productsCode.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -443,7 +451,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.productsOnHand.Name = "productsOnHand";
             this.productsOnHand.FillWeight = 9F;
             this.productsOnHand.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.productsCritical.HeaderText = "Critical";
+            this.productsCritical.HeaderText = "Auto level";
             this.productsCritical.Name = "productsCritical";
             this.productsCritical.FillWeight = 9F;
             this.productsCritical.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -455,7 +463,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
-            this.AutoScrollMinSize = new System.Drawing.Size(760, 816);
+            this.AutoScrollMinSize = new System.Drawing.Size(760, 446 + Utilities.TransactionTableStyle.CardHeight + 28);
             this.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             this.Controls.Add(this.header);
             this.Controls.Add(this.heading);
@@ -467,7 +475,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.Controls.Add(this.stockBox);
             this.Controls.Add(this.productsFrame);
             this.Name = "ucInventory";
-            this.Size = new System.Drawing.Size(1214, 844);
+            this.Size = new System.Drawing.Size(1214, 446 + Utilities.TransactionTableStyle.CardHeight + 28);
             this.header.ResumeLayout(false);
             this.metrics.ResumeLayout(false);
             this.activeCard.ResumeLayout(false);

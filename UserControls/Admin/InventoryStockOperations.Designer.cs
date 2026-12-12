@@ -69,7 +69,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.guideText = new System.Windows.Forms.Label();
             this.historyTitle = new System.Windows.Forms.Label();
             this.historyFrame = new System.Windows.Forms.Panel();
-            this.history = new System.Windows.Forms.DataGridView();
+            this.history = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.SuspendLayout();
             this.header.SuspendLayout();
             this.stockColumns.SuspendLayout();

@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
+using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms
 {
@@ -15,6 +17,18 @@ namespace UMVC_Canteen_InventorySystem.Forms
         public RequestRefund()
         {
             InitializeComponent();
+            Text = "Request full refund";
+            rdRefund.Checked = true;
+            rdVoid.Enabled = false;
+            txtAmount.ReadOnly = true;
+            txtTransactionNumber.Mask = string.Empty;
+        }
+
+        internal RequestRefund(string number, decimal amount) : this()
+        {
+            txtTransactionNumber.Text = number;
+            txtTransactionNumber.ReadOnly = true;
+            txtAmount.Text = amount.ToString("C2", Peso.Culture);
         }
 
         private void RequestRefund_Load(object sender, EventArgs e)
@@ -34,7 +48,15 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            try
+            {
+                CanteenStore.RequestRefund(txtTransactionNumber.Text.Trim(), txtRequestReason.Text.Trim());
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Request refund", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void txtRequestReason_TextChanged(object sender, EventArgs e)

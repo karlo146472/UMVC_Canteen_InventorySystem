@@ -1,16 +1,14 @@
 ﻿using System;
 using System.Drawing;
-using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Utilities;
 using UMVC_Canteen_InventorySystem.UserControls.Clerk;
 
 namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 {
     public partial class ClerkEditProductDialog : Form
     {
-        private static readonly CultureInfo PriceCulture = CultureInfo.GetCultureInfo("en-PH");
-
         private ClerkInventoryItem item;
         private Func<string, bool> isDuplicateCode;
         private string imagePath;
@@ -18,6 +16,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         public ClerkEditProductDialog()
         {
             InitializeComponent();
+            InventoryInputHint.SetBarcode(txtBarcode);
         }
 
         internal ClerkEditProductDialog(ClerkInventoryItem item, string[] categories, Func<string, bool> isDuplicateCode)
@@ -32,13 +31,13 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             txtProductName.Text = product.ProductName;
             cmbCategory.Items.AddRange(categories);
             cmbCategory.SelectedItem = item.Category;
-            cmbSupplier.Items.Add("Northline Foods");
-            cmbSupplier.Text = item.Supplier ?? string.Empty;
+            txtBarcode.Text = product.Barcode;
+            txtCostPrice.ReadOnly = true;
             txtDescription.Text = product.Description;
-            txtSellingPrice.Text = product.SellingPrice.ToString("₱#,##0.00", PriceCulture);
-            txtCostPrice.Text = product.CostPrice.ToString("0.00", PriceCulture);
+            txtSellingPrice.Text = product.SellingPrice.ToString("C2", Peso.Culture);
+            txtCostPrice.Text = product.CostPrice.ToString("0.00", Peso.Culture);
             lblOnHandValue.Text = $"{product.StockQuantity} units";
-            txtCriticalStock.Text = product.CriticalStockLevel.ToString(PriceCulture);
+            lblCriticalStockValue.Text = product.CriticalStockLevel.ToString(Peso.Culture) + " units";
             SetImagePath(product.ProductImage);
         }
 
@@ -71,29 +70,22 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return;
             }
 
-            if (!decimal.TryParse(txtCostPrice.Text.Trim(), NumberStyles.AllowDecimalPoint, PriceCulture, out decimal cost)
-                || decimal.Round(cost, 2) != cost)
+            string barcode;
+            try { barcode = BarcodeHelper.Normalize(txtBarcode.Text); }
+            catch (ArgumentException exception)
             {
-                ShowError(txtCostPrice, "Enter a non-negative cost with up to two decimal places.");
-                return;
-            }
-
-            if (!int.TryParse(txtCriticalStock.Text.Trim(), NumberStyles.None, PriceCulture, out int critical))
-            {
-                ShowError(txtCriticalStock, "Enter a non-negative whole number for critical stock.");
+                ShowError(txtBarcode, exception.Message);
                 return;
             }
 
             // Apply edits only after every field passes validation.
             var product = item.Product;
             product.ProductCode = code;
+            product.Barcode = barcode;
             product.ProductName = name;
             product.Description = txtDescription.Text.Trim();
-            product.CostPrice = cost;
-            product.CriticalStockLevel = critical;
             product.ProductImage = imagePath;
             item.Category = category;
-            item.Supplier = cmbSupplier.Text.Trim();
             DialogResult = DialogResult.OK;
         }
 

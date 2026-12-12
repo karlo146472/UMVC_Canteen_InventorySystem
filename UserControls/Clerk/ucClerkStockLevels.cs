@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.Utilities;
 
@@ -10,7 +11,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
     public partial class ucClerkStockLevels : UserControl
     {
         private List<ClerkInventoryItem> products;
-        private bool samplesLoaded;
+        private bool dataLoaded;
         private int headingRowHeight;
         private int actionTop;
 
@@ -21,24 +22,26 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             cmbStockLevelFilter.SelectedIndex = 0;
         }
 
-        internal ucClerkStockLevels(List<ClerkInventoryItem> products) : this()
-        {
-            this.products = products;
-        }
-
         protected override void OnLoad(EventArgs e)
         {
-            if (!DesignMode && !samplesLoaded)
+            if (!DesignMode && !dataLoaded)
             {
-                InventoryInputHint.Set(txtSearchProduct, "Search by product name or code", true);
+                InventoryInputHint.Set(txtSearchProduct, "Search by name, SKU, or barcode", true);
                 ApplyPageFonts();
                 headingRowHeight = (int)tlpSections.RowStyles[0].Height;
                 actionTop = flpStockActions.Top;
                 pnlPageHeading.SizeChanged += QueueHeadingResize;
                 ResizeHeading();
-                LoadSampleStockLevels();
-                LoadSampleStockMovements();
-                samplesLoaded = true;
+                cmbCategoryFilter.Items.Clear();
+                cmbCategoryFilter.Items.Add("All categories");
+                cmbCategoryFilter.Items.AddRange(CanteenStore.Catalog.GetCategories().Select(c => c.CategoryName).Cast<object>().ToArray());
+                cmbCategoryFilter.SelectedIndex = 0;
+                LoadStockLevels();
+                cmbCategoryFilter.SelectedIndexChanged += (sender, args) => LoadStockLevels();
+                cmbStockLevelFilter.SelectedIndexChanged += (sender, args) => LoadStockLevels();
+                txtSearchProduct.TextChanged += (sender, args) => LoadStockLevels();
+                LoadStockMovements();
+                dataLoaded = true;
             }
 
             base.OnLoad(e);
@@ -102,14 +105,20 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
         }
 
         // Read the same temporary catalog as Inventory so newly added products appear here too.
-        private void LoadSampleStockLevels()
+        private void LoadStockLevels()
         {
             if (products == null)
-                products = ucClerkInventory.CreateSampleItems();
+                products = ucClerkInventory.LoadItems();
+            dgvStockLevels.Rows.Clear();
             foreach (var item in products)
             {
                 var product = item.Product;
-                int rowIndex = dgvStockLevels.Rows.Add(product.ProductName, product.ProductCode, item.Category,
+                string query = txtSearchProduct.Text.Trim();
+                if (cmbCategoryFilter.SelectedIndex > 0 && cmbCategoryFilter.Text != item.Category) continue;
+                if (cmbStockLevelFilter.SelectedIndex > 0 && !string.Equals(cmbStockLevelFilter.Text, item.StockStatus,
+                    StringComparison.OrdinalIgnoreCase)) continue;
+                if (!BarcodeHelper.MatchesSearch(product, query)) continue;
+                int rowIndex = dgvStockLevels.Rows.Add(product.ProductName, product.ProductCode, product.Barcode, item.Category,
                     product.StockQuantity, product.CriticalStockLevel, item.StockStatus);
                 dgvStockLevels.Rows[rowIndex].Tag = item;
             }
@@ -117,18 +126,26 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             lblActiveProductsValue.Text = products.Count(item => item.Product.IsActive).ToString();
             lblUnitsOnHandValue.Text = products.Sum(item => item.Product.StockQuantity).ToString();
             lblCriticalStockValue.Text = products.Count(item =>
-                item.Product.StockQuantity <= item.Product.CriticalStockLevel).ToString();
+                item.StockStatus == "Low stock").ToString();
             lblOutOfStockValue.Text = products.Count(item => item.Product.StockQuantity == 0).ToString();
             dgvStockLevels.ClearSelection();
         }
 
-        // The history is display-only. These entries are never applied to stock quantities.
-        private void LoadSampleStockMovements()
+        private void LoadStockMovements()
         {
-            dgvStockMovements.Rows.Add("1:40 PM", "Fresh Milk", "Stock out", -2, "Expired items", "Jamie Cruz");
-            dgvStockMovements.Rows.Add("11:18 AM", "Sea Salt Chips", "Adjustment", 1, "Physical count correction", "Jamie Cruz");
-            dgvStockMovements.Rows.Add("9:05 AM", "Iced Coffee", "Stock in", 12, "Northline Foods · DN-00818", "Maya Santos");
+            dgvStockMovements.Rows.Clear();
+            foreach (System.Data.DataRow row in CanteenStore.Movements().Rows)
+                dgvStockMovements.Rows.Add(CanteenStore.LocalDate(row[0]).ToString("g"), row[1], row[2], row[3], row[4], row[5]);
             dgvStockMovements.ClearSelection();
+        }
+
+        private void Reload()
+        {
+            var updated = ucClerkInventory.LoadItems();
+            products.Clear();
+            products.AddRange(updated);
+            LoadStockLevels();
+            LoadStockMovements();
         }
 
         private void dgvStockLevels_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -158,13 +175,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
         private void btnStockIn_Click(object sender, EventArgs e)
         {
             using (var dialog = new frmClerkStockIn(products))
-                ClerkMainForm.ShowDimmedDialog(FindForm(), dialog);
+                if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK) Reload();
         }
 
         private void btnStockOut_Click(object sender, EventArgs e)
         {
             using (var dialog = new frmClerkStockOut(products))
-                ClerkMainForm.ShowDimmedDialog(FindForm(), dialog);
+                if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK) Reload();
         }
 
         private void dgvStockLevels_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -176,7 +193,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
                 return;
 
             using (var dialog = new frmClerkAdjustStock(products, item))
-                ClerkMainForm.ShowDimmedDialog(FindForm(), dialog);
+                if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK) Reload();
         }
 
         private void dgvStockMovements_CellContentClick(object sender, DataGridViewCellEventArgs e)

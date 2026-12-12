@@ -43,7 +43,7 @@
             this.label11 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dataGridView1 = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.dgvItem = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -103,7 +103,7 @@
             this.lblChange.Name = "lblChange";
             this.lblChange.Size = new System.Drawing.Size(23, 16);
             this.lblChange.TabIndex = 50;
-            this.lblChange.Text = "10";
+            this.lblChange.Text = "₱10.00";
             // 
             // lblCashReceived
             // 
@@ -113,7 +113,7 @@
             this.lblCashReceived.Name = "lblCashReceived";
             this.lblCashReceived.Size = new System.Drawing.Size(24, 17);
             this.lblCashReceived.TabIndex = 49;
-            this.lblCashReceived.Text = "10";
+            this.lblCashReceived.Text = "₱10.00";
             // 
             // lblTotalAmount
             // 
@@ -123,7 +123,7 @@
             this.lblTotalAmount.Name = "lblTotalAmount";
             this.lblTotalAmount.Size = new System.Drawing.Size(23, 16);
             this.lblTotalAmount.TabIndex = 48;
-            this.lblTotalAmount.Text = "10";
+            this.lblTotalAmount.Text = "₱10.00";
             // 
             // lblTotalItems
             // 

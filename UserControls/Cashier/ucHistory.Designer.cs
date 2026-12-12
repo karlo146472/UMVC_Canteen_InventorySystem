@@ -21,7 +21,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.searchBar = new System.Windows.Forms.Panel();
             this.searchBox = new System.Windows.Forms.TextBox();
             this.transactionTableCard = new System.Windows.Forms.Panel();
-            this.dgvTransactionHistory = new System.Windows.Forms.DataGridView();
+            this.dgvTransactionHistory = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.colSale = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTender = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -42,8 +42,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.authorizationInfoLabel = new System.Windows.Forms.Label();
             this.reasonLabel = new System.Windows.Forms.Label();
             this.reasonComboBox = new System.Windows.Forms.ComboBox();
-            this.managerPinLabel = new System.Windows.Forms.Label();
-            this.managerPinTextBox = new System.Windows.Forms.TextBox();
             this.approvalNotice = new System.Windows.Forms.Panel();
             this.approvalNoticeTitle = new System.Windows.Forms.Label();
             this.approvalNoticeText = new System.Windows.Forms.Label();
@@ -138,7 +136,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.dgvTransactionHistory.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvTransactionHistory.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvTransactionHistory.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dgvTransactionHistory.ColumnHeadersHeight = 40;
+            this.dgvTransactionHistory.ColumnHeadersHeight = Utilities.TransactionTableStyle.HeaderHeight;
             this.dgvTransactionHistory.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colSale, this.colTime, this.colTender, this.colStatus, this.colTotal });
             this.dgvTransactionHistory.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvTransactionHistory.EnableHeadersVisualStyles = false;
@@ -147,7 +145,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.dgvTransactionHistory.Name = "dgvTransactionHistory";
             this.dgvTransactionHistory.ReadOnly = true;
             this.dgvTransactionHistory.RowHeadersVisible = false;
-            this.dgvTransactionHistory.RowTemplate.Height = 63;
+            this.dgvTransactionHistory.RowTemplate.Height = Utilities.TransactionTableStyle.RowHeight;
             this.dgvTransactionHistory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvTransactionHistory.Size = new System.Drawing.Size(700, 467);
             this.dgvTransactionHistory.TabIndex = 0;
@@ -181,7 +179,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.tenderCaptionLabel.AutoSize = true; this.tenderCaptionLabel.Font = new System.Drawing.Font("Segoe UI", 11F); this.tenderCaptionLabel.ForeColor = System.Drawing.Color.FromArgb(108, 99, 90); this.tenderCaptionLabel.Location = new System.Drawing.Point(24, 77); this.tenderCaptionLabel.Name = "tenderCaptionLabel"; this.tenderCaptionLabel.Text = "Tender";
             this.tenderValueLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold); this.tenderValueLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.tenderValueLabel.Location = new System.Drawing.Point(228, 77); this.tenderValueLabel.Name = "tenderValueLabel"; this.tenderValueLabel.Size = new System.Drawing.Size(177, 24); this.tenderValueLabel.Text = "Cash"; this.tenderValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.refundCaptionLabel.AutoSize = true; this.refundCaptionLabel.Font = new System.Drawing.Font("Segoe UI", 11F); this.refundCaptionLabel.ForeColor = System.Drawing.Color.FromArgb(108, 99, 90); this.refundCaptionLabel.Location = new System.Drawing.Point(24, 112); this.refundCaptionLabel.Name = "refundCaptionLabel"; this.refundCaptionLabel.Text = "Amount eligible for refund";
-            this.refundValueLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold); this.refundValueLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.refundValueLabel.Location = new System.Drawing.Point(258, 112); this.refundValueLabel.Name = "refundValueLabel"; this.refundValueLabel.Size = new System.Drawing.Size(147, 24); this.refundValueLabel.Text = "$20.52"; this.refundValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.refundValueLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold); this.refundValueLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.refundValueLabel.Location = new System.Drawing.Point(258, 112); this.refundValueLabel.Name = "refundValueLabel"; this.refundValueLabel.Size = new System.Drawing.Size(147, 24); this.refundValueLabel.Text = "₱20.52"; this.refundValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.summaryDivider.BackColor = System.Drawing.Color.FromArgb(230, 224, 214); this.summaryDivider.Location = new System.Drawing.Point(24, 148); this.summaryDivider.Name = "summaryDivider"; this.summaryDivider.Size = new System.Drawing.Size(381, 1);
             this.actionCaptionLabel.AutoSize = true; this.actionCaptionLabel.Font = new System.Drawing.Font("Segoe UI", 11F); this.actionCaptionLabel.ForeColor = System.Drawing.Color.FromArgb(108, 99, 90); this.actionCaptionLabel.Location = new System.Drawing.Point(24, 158); this.actionCaptionLabel.Name = "actionCaptionLabel"; this.actionCaptionLabel.Text = "Action";
             this.actionValueLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold); this.actionValueLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.actionValueLabel.Location = new System.Drawing.Point(228, 158); this.actionValueLabel.Name = "actionValueLabel"; this.actionValueLabel.Size = new System.Drawing.Size(177, 24); this.actionValueLabel.Text = "Full refund"; this.actionValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -189,20 +187,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.authorizationCard.BackColor = System.Drawing.Color.White;
             this.authorizationCard.Controls.Add(this.authorizationTitleLabel); this.authorizationCard.Controls.Add(this.authorizationInfoLabel);
             this.authorizationCard.Controls.Add(this.reasonLabel); this.authorizationCard.Controls.Add(this.reasonComboBox);
-            this.authorizationCard.Controls.Add(this.managerPinLabel); this.authorizationCard.Controls.Add(this.managerPinTextBox);
             this.authorizationCard.Controls.Add(this.approvalNotice); this.authorizationCard.Controls.Add(this.cancelButton); this.authorizationCard.Controls.Add(this.approveRefundButton);
-            this.authorizationCard.Location = new System.Drawing.Point(752, 332); this.authorizationCard.Name = "authorizationCard"; this.authorizationCard.Size = new System.Drawing.Size(434, 412); this.authorizationCard.TabIndex = 5;
+            this.authorizationCard.Location = new System.Drawing.Point(752, 332); this.authorizationCard.Name = "authorizationCard"; this.authorizationCard.Size = new System.Drawing.Size(434, 344); this.authorizationCard.TabIndex = 5;
             this.authorizationTitleLabel.AutoSize = true; this.authorizationTitleLabel.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold); this.authorizationTitleLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.authorizationTitleLabel.Location = new System.Drawing.Point(22, 20); this.authorizationTitleLabel.Name = "authorizationTitleLabel"; this.authorizationTitleLabel.Text = "Manager authorization";
             this.authorizationInfoLabel.Font = new System.Drawing.Font("Segoe UI", 10F); this.authorizationInfoLabel.ForeColor = System.Drawing.Color.FromArgb(108, 99, 90); this.authorizationInfoLabel.Location = new System.Drawing.Point(25, 67); this.authorizationInfoLabel.Name = "authorizationInfoLabel"; this.authorizationInfoLabel.Size = new System.Drawing.Size(382, 42); this.authorizationInfoLabel.Text = "A manager must confirm this refund before funds are returned.";
             this.reasonLabel.AutoSize = true; this.reasonLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold); this.reasonLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.reasonLabel.Location = new System.Drawing.Point(24, 113); this.reasonLabel.Name = "reasonLabel"; this.reasonLabel.Text = "Reason";
             this.reasonComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList; this.reasonComboBox.Font = new System.Drawing.Font("Segoe UI", 11F); this.reasonComboBox.FormattingEnabled = true; this.reasonComboBox.Location = new System.Drawing.Point(24, 140); this.reasonComboBox.Name = "reasonComboBox"; this.reasonComboBox.Size = new System.Drawing.Size(386, 28); this.reasonComboBox.TabIndex = 0;
-            this.managerPinLabel.AutoSize = true; this.managerPinLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold); this.managerPinLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.managerPinLabel.Location = new System.Drawing.Point(24, 180); this.managerPinLabel.Name = "managerPinLabel"; this.managerPinLabel.Text = "Manager PIN";
-            this.managerPinTextBox.Font = new System.Drawing.Font("Segoe UI", 11F); this.managerPinTextBox.Location = new System.Drawing.Point(24, 207); this.managerPinTextBox.Name = "managerPinTextBox"; this.managerPinTextBox.Size = new System.Drawing.Size(386, 27); this.managerPinTextBox.TabIndex = 1; this.managerPinTextBox.UseSystemPasswordChar = true;
-            this.approvalNotice.BackColor = System.Drawing.Color.FromArgb(255, 244, 206); this.approvalNotice.Controls.Add(this.approvalNoticeTitle); this.approvalNotice.Controls.Add(this.approvalNoticeText); this.approvalNotice.Location = new System.Drawing.Point(24, 249); this.approvalNotice.Name = "approvalNotice"; this.approvalNotice.Size = new System.Drawing.Size(386, 70); this.approvalNotice.TabIndex = 2;
+            this.approvalNotice.BackColor = System.Drawing.Color.FromArgb(255, 244, 206); this.approvalNotice.Controls.Add(this.approvalNoticeTitle); this.approvalNotice.Controls.Add(this.approvalNoticeText); this.approvalNotice.Location = new System.Drawing.Point(24, 181); this.approvalNotice.Name = "approvalNotice"; this.approvalNotice.Size = new System.Drawing.Size(386, 70); this.approvalNotice.TabIndex = 2;
             this.approvalNoticeTitle.AutoSize = true; this.approvalNoticeTitle.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold); this.approvalNoticeTitle.ForeColor = System.Drawing.Color.FromArgb(156, 69, 28); this.approvalNoticeTitle.Location = new System.Drawing.Point(13, 9); this.approvalNoticeTitle.Name = "approvalNoticeTitle"; this.approvalNoticeTitle.Text = "Approval required";
             this.approvalNoticeText.Font = new System.Drawing.Font("Segoe UI", 9F); this.approvalNoticeText.ForeColor = System.Drawing.Color.FromArgb(108, 83, 50); this.approvalNoticeText.Location = new System.Drawing.Point(13, 34); this.approvalNoticeText.Name = "approvalNoticeText"; this.approvalNoticeText.Size = new System.Drawing.Size(360, 27); this.approvalNoticeText.Text = "The manager, reason, and time are recorded in the audit trail.";
-            this.cancelButton.BackColor = System.Drawing.Color.White; this.cancelButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat; this.cancelButton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold); this.cancelButton.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.cancelButton.Location = new System.Drawing.Point(24, 343); this.cancelButton.Name = "cancelButton"; this.cancelButton.Size = new System.Drawing.Size(104, 42); this.cancelButton.TabIndex = 3; this.cancelButton.Text = "Cancel"; this.cancelButton.UseVisualStyleBackColor = false;
-            this.approveRefundButton.BackColor = System.Drawing.Color.FromArgb(239, 234, 225); this.approveRefundButton.Enabled = false; this.approveRefundButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat; this.approveRefundButton.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold); this.approveRefundButton.ForeColor = System.Drawing.Color.FromArgb(108, 99, 90); this.approveRefundButton.Location = new System.Drawing.Point(140, 343); this.approveRefundButton.Name = "approveRefundButton"; this.approveRefundButton.Size = new System.Drawing.Size(270, 42); this.approveRefundButton.TabIndex = 4; this.approveRefundButton.Text = "Approve refund · $20.52"; this.approveRefundButton.UseVisualStyleBackColor = false;
+            this.cancelButton.BackColor = System.Drawing.Color.White; this.cancelButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat; this.cancelButton.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold); this.cancelButton.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.cancelButton.Location = new System.Drawing.Point(24, 275); this.cancelButton.Name = "cancelButton"; this.cancelButton.Size = new System.Drawing.Size(104, 42); this.cancelButton.TabIndex = 3; this.cancelButton.Text = "Cancel"; this.cancelButton.UseVisualStyleBackColor = false;
+            this.approveRefundButton.BackColor = System.Drawing.Color.FromArgb(239, 234, 225); this.approveRefundButton.Enabled = false; this.approveRefundButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat; this.approveRefundButton.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold); this.approveRefundButton.ForeColor = System.Drawing.Color.FromArgb(108, 99, 90); this.approveRefundButton.Location = new System.Drawing.Point(140, 275); this.approveRefundButton.Name = "approveRefundButton"; this.approveRefundButton.Size = new System.Drawing.Size(270, 42); this.approveRefundButton.TabIndex = 4; this.approveRefundButton.Text = "Continue to approval"; this.approveRefundButton.UseVisualStyleBackColor = false;
             // ucHistory
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F); this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font; this.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             this.Controls.Add(this.pageBody); this.Controls.Add(this.pageHeader); this.Name = "ucHistory"; this.Size = new System.Drawing.Size(1214, 844);
@@ -217,8 +212,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls
         #endregion
 
         private System.Windows.Forms.Panel pageHeader, pageBody, historyContent, searchBar, transactionTableCard, summaryCard, authorizationCard, summaryDivider, approvalNotice;
-        private System.Windows.Forms.Label breadcrumbLabel, titleLabel, subtitleLabel, summaryTitleLabel, paidBadge, tenderCaptionLabel, tenderValueLabel, refundCaptionLabel, refundValueLabel, actionCaptionLabel, actionValueLabel, authorizationTitleLabel, authorizationInfoLabel, reasonLabel, managerPinLabel, approvalNoticeTitle, approvalNoticeText;
-        private System.Windows.Forms.TextBox searchBox, managerPinTextBox;
+        private System.Windows.Forms.Label breadcrumbLabel, titleLabel, subtitleLabel, summaryTitleLabel, paidBadge, tenderCaptionLabel, tenderValueLabel, refundCaptionLabel, refundValueLabel, actionCaptionLabel, actionValueLabel, authorizationTitleLabel, authorizationInfoLabel, reasonLabel, approvalNoticeTitle, approvalNoticeText;
+        private System.Windows.Forms.TextBox searchBox;
         private System.Windows.Forms.DataGridView dgvTransactionHistory;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSale, colTime, colTender, colStatus, colTotal;
         private System.Windows.Forms.ComboBox reasonComboBox;

@@ -35,7 +35,7 @@ namespace UMVC_Canteen_InventorySystem.Services
                 throw new ArgumentException("The image path must be 255 characters or fewer.");
             if (product.CategoryID <= 0) throw new ArgumentException("Select a product category.");
             if (product.SellingPrice < 0 || product.CostPrice < 0) throw new ArgumentException("Prices cannot be negative.");
-            if (product.StockQuantity < 0 || product.CriticalStockLevel < 0) throw new ArgumentException("Stock quantities cannot be negative.");
+            if (product.StockQuantity < 0) throw new ArgumentException("Stock quantities cannot be negative.");
 
             if (product.ProductID == 0)
             {

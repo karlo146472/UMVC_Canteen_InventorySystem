@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.Utilities;
 
@@ -117,36 +118,41 @@ namespace UMVC_Canteen_InventorySystem.Forms
                 return;
             }
 
-            if (txtEmail.Text == "cashier" && txtPassword.Text == "cashier")
+
+            try
             {
-                MainForm cashierForm = new MainForm();
-                cashierForm.Show();
-                this.Hide();
-            }
-            else if (txtEmail.Text == "admin" && txtPassword.Text == "admin")
-            {
-                AdminMainForm cashierForm = new AdminMainForm();
-                cashierForm.Show();
-                this.Hide();
-            }
-            else if (txtEmail.Text == "clerk" && txtPassword.Text == "clerk")
-            {
-                var clerkForm = new ClerkMainForm();
-                clerkForm.FormClosed += (closedForm, args) =>
+                var account = CanteenStore.SignIn(txtEmail.Text.Trim(), txtPassword.Text);
+                if (account == null)
                 {
-                    txtPassword.Clear();
+                    MessageBox.Show(this, "The username or password is incorrect, or the account is inactive.",
+                        "Sign in", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtPassword.SelectAll();
+                    return;
+                }
+                CanteenStore.CurrentUser = account;
+                Form main;
+                switch (account.Role)
+                {
+                    case CanteenStore.Admin: main = new AdminMainForm(); break;
+                    case CanteenStore.Cashier: main = new MainForm(); break;
+                    case CanteenStore.Clerk: main = new ClerkMainForm(); break;
+                    default: throw new InvalidOperationException("This role cannot sign in.");
+                }
+                main.FormClosed += (closed, args) =>
+                {
+                    CanteenStore.CurrentUser = null;
+                    SetPlaceholder(txtPassword, PasswordPlaceholder);
                     Show();
                     txtPassword.Focus();
                 };
-                clerkForm.Show();
                 Hide();
+                main.Show();
             }
-            else
+            catch (Exception exception)
             {
-                MessageBox.Show("The email or password is incorrect.", "Sign in",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtPassword.Focus();
-                txtPassword.SelectAll();
+                CanteenStore.CurrentUser = null;
+                Show();
+                MessageBox.Show(this, exception.Message, "Sign in failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

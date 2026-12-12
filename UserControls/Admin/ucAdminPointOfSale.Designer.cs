@@ -27,16 +27,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchIcon = new System.Windows.Forms.PictureBox();
             this.searchInput = new System.Windows.Forms.TextBox();
             this.searchKey = new System.Windows.Forms.Label();
-            this.btnAll = new System.Windows.Forms.Button();
-            this.btnDrinks = new System.Windows.Forms.Button();
-            this.btnSnacks = new System.Windows.Forms.Button();
-            this.btnBakery = new System.Windows.Forms.Button();
-            this.btnEssentials = new System.Windows.Forms.Button();
+            this.categoryPickerBox = new System.Windows.Forms.Panel();
+            this.categoryPicker = new System.Windows.Forms.ComboBox();
             this.catalogHeading = new System.Windows.Forms.Label();
             this.results = new System.Windows.Forms.Panel();
             this.columnHeadings = new System.Windows.Forms.TableLayoutPanel();
             this.columnProduct = new System.Windows.Forms.Label();
             this.columnCode = new System.Windows.Forms.Label();
+            this.columnBarcode = new System.Windows.Forms.Label();
             this.columnPrice = new System.Windows.Forms.Label();
             this.columnStock = new System.Windows.Forms.Label();
             this.columnAdd = new System.Windows.Forms.Label();
@@ -111,7 +109,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // instruction
             this.instruction.Name = "instruction";
             this.instruction.Location = new System.Drawing.Point(0, 49);
-            this.instruction.Size = new System.Drawing.Size(465, 26);
+            this.instruction.Size = new System.Drawing.Size(702, 26);
+            this.instruction.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.instruction.AutoEllipsis = true;
             this.instruction.Text = "Scan a barcode or find a product to start a sale.";
             this.instruction.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.instruction.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular);
@@ -136,7 +136,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchInput.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.searchInput.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.searchInput.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
-            this.searchInput.AccessibleName = "Scan a barcode or search by product name or code";
+            this.searchInput.AccessibleName = "Scan a barcode or search by name or SKU";
             // searchKey
             this.searchKey.Name = "searchKey";
             this.searchKey.Location = new System.Drawing.Point(660, 14);
@@ -147,66 +147,22 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchKey.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             this.searchKey.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.searchKey.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
-            // btnAll
-            this.btnAll.Name = "btnAll";
-            this.btnAll.Location = new System.Drawing.Point(0, 154);
-            this.btnAll.Size = new System.Drawing.Size(91, 32);
-            this.btnAll.Text = "All products";
-            this.btnAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAll.FlatAppearance.BorderSize = 0;
-            this.btnAll.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
-            this.btnAll.UseVisualStyleBackColor = false;
-            this.btnAll.BackColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.btnAll.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.btnAll.ForeColor = System.Drawing.Color.FromArgb(253, 249, 242);
-            // btnDrinks
-            this.btnDrinks.Name = "btnDrinks";
-            this.btnDrinks.Location = new System.Drawing.Point(98, 154);
-            this.btnDrinks.Size = new System.Drawing.Size(60, 32);
-            this.btnDrinks.Text = "Drinks";
-            this.btnDrinks.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDrinks.FlatAppearance.BorderSize = 1;
-            this.btnDrinks.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
-            this.btnDrinks.UseVisualStyleBackColor = false;
-            this.btnDrinks.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnDrinks.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.btnDrinks.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            // btnSnacks
-            this.btnSnacks.Name = "btnSnacks";
-            this.btnSnacks.Location = new System.Drawing.Point(165, 154);
-            this.btnSnacks.Size = new System.Drawing.Size(63, 32);
-            this.btnSnacks.Text = "Snacks";
-            this.btnSnacks.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSnacks.FlatAppearance.BorderSize = 1;
-            this.btnSnacks.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
-            this.btnSnacks.UseVisualStyleBackColor = false;
-            this.btnSnacks.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnSnacks.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.btnSnacks.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            // btnBakery
-            this.btnBakery.Name = "btnBakery";
-            this.btnBakery.Location = new System.Drawing.Point(235, 154);
-            this.btnBakery.Size = new System.Drawing.Size(63, 32);
-            this.btnBakery.Text = "Bakery";
-            this.btnBakery.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBakery.FlatAppearance.BorderSize = 1;
-            this.btnBakery.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
-            this.btnBakery.UseVisualStyleBackColor = false;
-            this.btnBakery.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnBakery.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.btnBakery.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            // btnEssentials
-            this.btnEssentials.Name = "btnEssentials";
-            this.btnEssentials.Location = new System.Drawing.Point(305, 154);
-            this.btnEssentials.Size = new System.Drawing.Size(81, 32);
-            this.btnEssentials.Text = "Essentials";
-            this.btnEssentials.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnEssentials.FlatAppearance.BorderSize = 1;
-            this.btnEssentials.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
-            this.btnEssentials.UseVisualStyleBackColor = false;
-            this.btnEssentials.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnEssentials.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.btnEssentials.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            // categoryPickerBox
+            this.categoryPickerBox.Name = "categoryPickerBox";
+            this.categoryPickerBox.Location = new System.Drawing.Point(0, 151);
+            this.categoryPickerBox.Size = new System.Drawing.Size(224, 36);
+            this.categoryPickerBox.BackColor = System.Drawing.Color.White;
+            // categoryPicker
+            this.categoryPicker.Name = "categoryPicker";
+            this.categoryPicker.AccessibleName = "Filter products by category";
+            this.categoryPicker.Location = new System.Drawing.Point(8, 6);
+            this.categoryPicker.Size = new System.Drawing.Size(208, 24);
+            this.categoryPicker.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.categoryPicker.DropDownWidth = 280;
+            this.categoryPicker.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.categoryPicker.BackColor = System.Drawing.Color.White;
+            this.categoryPicker.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.categoryPicker.Font = new System.Drawing.Font("Segoe UI", 10F);
             // catalogHeading
             this.catalogHeading.Name = "catalogHeading";
             this.catalogHeading.Location = new System.Drawing.Point(0, 194);
@@ -217,24 +173,25 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.catalogHeading.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // results
             this.results.Name = "results";
-            this.results.Location = new System.Drawing.Point(0, 243);
-            this.results.Size = new System.Drawing.Size(702, 375);
+            this.results.Location = new System.Drawing.Point(0, 234);
+            this.results.Size = new System.Drawing.Size(702, 384);
             this.results.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.results.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // columnHeadings
             this.columnHeadings.Name = "columnHeadings";
             this.columnHeadings.Location = new System.Drawing.Point(0, 0);
             this.columnHeadings.Size = new System.Drawing.Size(702, 34);
-            this.columnHeadings.ColumnCount = 5;
+            this.columnHeadings.ColumnCount = 6;
             this.columnHeadings.RowCount = 1;
             this.columnHeadings.Margin = new System.Windows.Forms.Padding(0);
-            this.columnHeadings.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.columnHeadings.Dock = System.Windows.Forms.DockStyle.Top;
             this.columnHeadings.BackColor = System.Drawing.Color.FromArgb(240, 237, 230);
-            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 39F));
-            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19F));
-            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 15F));
+            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30F));
+            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16F));
+            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
             this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 13F));
-            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14F));
+            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 9F));
+            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 12F));
             this.columnHeadings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             // columnProduct
             this.columnProduct.Name = "columnProduct";
@@ -251,13 +208,24 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.columnCode.Name = "columnCode";
             this.columnCode.Location = new System.Drawing.Point(0, 0);
             this.columnCode.Size = new System.Drawing.Size(100, 34);
-            this.columnCode.Text = "Code";
+            this.columnCode.Text = "SKU";
             this.columnCode.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.columnCode.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Regular);
             this.columnCode.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             this.columnCode.Dock = System.Windows.Forms.DockStyle.Fill;
             this.columnCode.Margin = new System.Windows.Forms.Padding(0);
             this.columnCode.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            // columnBarcode
+            this.columnBarcode.Name = "columnBarcode";
+            this.columnBarcode.Location = new System.Drawing.Point(0, 0);
+            this.columnBarcode.Size = new System.Drawing.Size(100, 34);
+            this.columnBarcode.Text = "Barcode";
+            this.columnBarcode.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.columnBarcode.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Regular);
+            this.columnBarcode.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.columnBarcode.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.columnBarcode.Margin = new System.Windows.Forms.Padding(0);
+            this.columnBarcode.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             // columnPrice
             this.columnPrice.Name = "columnPrice";
             this.columnPrice.Location = new System.Drawing.Point(0, 0);
@@ -404,19 +372,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.search.Controls.Add(this.searchIcon);
             this.search.Controls.Add(this.searchInput);
             this.search.Controls.Add(this.searchKey);
-            this.catalog.Controls.Add(this.btnAll);
-            this.catalog.Controls.Add(this.btnDrinks);
-            this.catalog.Controls.Add(this.btnSnacks);
-            this.catalog.Controls.Add(this.btnBakery);
-            this.catalog.Controls.Add(this.btnEssentials);
+            this.catalog.Controls.Add(this.categoryPickerBox);
+            this.categoryPickerBox.Controls.Add(this.categoryPicker);
             this.catalog.Controls.Add(this.catalogHeading);
             this.catalog.Controls.Add(this.results);
             this.results.Controls.Add(this.columnHeadings);
             this.columnHeadings.Controls.Add(this.columnProduct, 0, 0);
             this.columnHeadings.Controls.Add(this.columnCode, 1, 0);
-            this.columnHeadings.Controls.Add(this.columnPrice, 2, 0);
-            this.columnHeadings.Controls.Add(this.columnStock, 3, 0);
-            this.columnHeadings.Controls.Add(this.columnAdd, 4, 0);
+            this.columnHeadings.Controls.Add(this.columnBarcode, 2, 0);
+            this.columnHeadings.Controls.Add(this.columnPrice, 3, 0);
+            this.columnHeadings.Controls.Add(this.columnStock, 4, 0);
+            this.columnHeadings.Controls.Add(this.columnAdd, 5, 0);
             this.catalog.Controls.Add(this.shortcuts);
             this.sale.Controls.Add(this.saleHeading);
             this.sale.Controls.Add(this.openBadge);
@@ -459,16 +425,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.PictureBox searchIcon;
         private System.Windows.Forms.TextBox searchInput;
         private System.Windows.Forms.Label searchKey;
-        private System.Windows.Forms.Button btnAll;
-        private System.Windows.Forms.Button btnDrinks;
-        private System.Windows.Forms.Button btnSnacks;
-        private System.Windows.Forms.Button btnBakery;
-        private System.Windows.Forms.Button btnEssentials;
+        private System.Windows.Forms.Panel categoryPickerBox;
+        private System.Windows.Forms.ComboBox categoryPicker;
         private System.Windows.Forms.Label catalogHeading;
         private System.Windows.Forms.Panel results;
         private System.Windows.Forms.TableLayoutPanel columnHeadings;
         private System.Windows.Forms.Label columnProduct;
         private System.Windows.Forms.Label columnCode;
+        private System.Windows.Forms.Label columnBarcode;
         private System.Windows.Forms.Label columnPrice;
         private System.Windows.Forms.Label columnStock;
         private System.Windows.Forms.Label columnAdd;

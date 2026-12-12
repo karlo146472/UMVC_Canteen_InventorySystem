@@ -56,6 +56,7 @@
         private System.Windows.Forms.DataGridView dgvInventoryReport;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductName;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colBarcode;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCategory;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStockQuantity;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCriticalStock;
@@ -130,9 +131,10 @@
             this.lblReportPreview = new System.Windows.Forms.Label();
             this.btnDownloadCSV = new System.Windows.Forms.Button();
             this.pnlReportTable = new System.Windows.Forms.Panel();
-            this.dgvInventoryReport = new System.Windows.Forms.DataGridView();
+            this.dgvInventoryReport = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colProductCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colBarcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStockQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCriticalStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -182,8 +184,8 @@
             rowStyle.SelectionBackColor = System.Drawing.Color.FromArgb(255, 242, 207);
             rowStyle.SelectionForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             productStyle.Font = new System.Drawing.Font("Poppins SemiBold", 10F);
-            priceStyle.Format = "₱#,##0.00";
-            priceStyle.FormatProvider = System.Globalization.CultureInfo.GetCultureInfo("en-PH");
+            priceStyle.Format = "C2";
+            priceStyle.FormatProvider = UMVC_Canteen_InventorySystem.Utilities.Peso.Culture;
             //
             // pnlHeader
             //
@@ -778,7 +780,7 @@
             this.dgvInventoryReport.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvInventoryReport.Size = new System.Drawing.Size(1157, 323);
             this.dgvInventoryReport.Name = "dgvInventoryReport";
-            this.dgvInventoryReport.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colProductName, this.colProductCode, this.colCategory, this.colStockQuantity, this.colCriticalStock, this.colUnitCost, this.colStockValue, this.colStatus });
+            this.dgvInventoryReport.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colProductName, this.colProductCode, this.colBarcode, this.colCategory, this.colStockQuantity, this.colCriticalStock, this.colUnitCost, this.colStockValue, this.colStatus });
             this.dgvInventoryReport.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvInventoryReport_CellFormatting);
             this.dgvInventoryReport.CellPainting += new System.Windows.Forms.DataGridViewCellPaintingEventHandler(this.dgvInventoryReport_CellPainting);
             //
@@ -794,7 +796,12 @@
             //
             // colProductCode
             //
-            this.colProductCode.HeaderText = "Code";
+            this.colProductCode.HeaderText = "SKU";
+            this.colBarcode.Name = "colBarcode";
+            this.colBarcode.HeaderText = "Barcode";
+            this.colBarcode.FillWeight = 14F;
+            this.colBarcode.MinimumWidth = 95;
+            this.colBarcode.ReadOnly = true;
             this.colProductCode.FillWeight = 11F;
             this.colProductCode.MinimumWidth = 65;
             this.colProductCode.ReadOnly = true;
@@ -821,7 +828,7 @@
             //
             // colCriticalStock
             //
-            this.colCriticalStock.HeaderText = "Critical level";
+            this.colCriticalStock.HeaderText = "Auto level";
             this.colCriticalStock.FillWeight = 12F;
             this.colCriticalStock.MinimumWidth = 82;
             this.colCriticalStock.ReadOnly = true;

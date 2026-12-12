@@ -42,11 +42,11 @@
         private System.Windows.Forms.Panel pnlCategoryInput;
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.ComboBox cmbCategory;
-        private System.Windows.Forms.Panel pnlPrimarySupplierField;
-        private System.Windows.Forms.Panel pnlPrimarySupplierBorder;
-        private System.Windows.Forms.Panel pnlPrimarySupplierInput;
-        private System.Windows.Forms.Label lblPrimarySupplier;
-        private System.Windows.Forms.ComboBox cmbPrimarySupplier;
+        private System.Windows.Forms.Panel pnlBarcodeField;
+        private System.Windows.Forms.Panel pnlBarcodeBorder;
+        private System.Windows.Forms.Panel pnlBarcodeInput;
+        private System.Windows.Forms.Label lblBarcode;
+        private System.Windows.Forms.TextBox txtBarcode;
         private System.Windows.Forms.Panel pnlDescriptionField;
         private System.Windows.Forms.Panel pnlDescriptionBorder;
         private System.Windows.Forms.Panel pnlDescriptionInput;
@@ -68,7 +68,7 @@
         private System.Windows.Forms.Panel pnlCriticalStockLevelBorder;
         private System.Windows.Forms.Panel pnlCriticalStockLevelInput;
         private System.Windows.Forms.Label lblCriticalStockLevel;
-        private System.Windows.Forms.NumericUpDown nudCriticalStockLevel;
+        private System.Windows.Forms.Label lblCriticalStockLevelValue;
         private System.Windows.Forms.Panel pnlOpeningStock;
         private System.Windows.Forms.Label lblOpeningStock;
         private System.Windows.Forms.Label lblOpeningStockValue;
@@ -133,11 +133,11 @@
             this.pnlCategoryInput = new System.Windows.Forms.Panel();
             this.lblCategory = new System.Windows.Forms.Label();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
-            this.pnlPrimarySupplierField = new System.Windows.Forms.Panel();
-            this.pnlPrimarySupplierBorder = new System.Windows.Forms.Panel();
-            this.pnlPrimarySupplierInput = new System.Windows.Forms.Panel();
-            this.lblPrimarySupplier = new System.Windows.Forms.Label();
-            this.cmbPrimarySupplier = new System.Windows.Forms.ComboBox();
+            this.pnlBarcodeField = new System.Windows.Forms.Panel();
+            this.pnlBarcodeBorder = new System.Windows.Forms.Panel();
+            this.pnlBarcodeInput = new System.Windows.Forms.Panel();
+            this.lblBarcode = new System.Windows.Forms.Label();
+            this.txtBarcode = new System.Windows.Forms.TextBox();
             this.pnlDescriptionField = new System.Windows.Forms.Panel();
             this.pnlDescriptionBorder = new System.Windows.Forms.Panel();
             this.pnlDescriptionInput = new System.Windows.Forms.Panel();
@@ -159,7 +159,7 @@
             this.pnlCriticalStockLevelBorder = new System.Windows.Forms.Panel();
             this.pnlCriticalStockLevelInput = new System.Windows.Forms.Panel();
             this.lblCriticalStockLevel = new System.Windows.Forms.Label();
-            this.nudCriticalStockLevel = new System.Windows.Forms.NumericUpDown();
+            this.lblCriticalStockLevelValue = new System.Windows.Forms.Label();
             this.pnlOpeningStock = new System.Windows.Forms.Panel();
             this.lblOpeningStock = new System.Windows.Forms.Label();
             this.lblOpeningStockValue = new System.Windows.Forms.Label();
@@ -196,9 +196,9 @@
             this.pnlCategoryField.SuspendLayout();
             this.pnlCategoryBorder.SuspendLayout();
             this.pnlCategoryInput.SuspendLayout();
-            this.pnlPrimarySupplierField.SuspendLayout();
-            this.pnlPrimarySupplierBorder.SuspendLayout();
-            this.pnlPrimarySupplierInput.SuspendLayout();
+            this.pnlBarcodeField.SuspendLayout();
+            this.pnlBarcodeBorder.SuspendLayout();
+            this.pnlBarcodeInput.SuspendLayout();
             this.pnlDescriptionField.SuspendLayout();
             this.pnlDescriptionBorder.SuspendLayout();
             this.pnlDescriptionInput.SuspendLayout();
@@ -217,7 +217,6 @@
             this.flpFooterButtons.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudUnitPrice)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudCostPrice)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudCriticalStockLevel)).BeginInit();
             this.SuspendLayout();
             // pnlHeader
             this.pnlHeader.Name = "pnlHeader";
@@ -234,7 +233,7 @@
             this.pnlHeader.Controls.Add(this.lblModalTitle);
             // lblModalDescription
             this.lblModalDescription.Name = "lblModalDescription";
-            this.lblModalDescription.Text = "Create a catalog item and set its prices and reorder threshold.";
+            this.lblModalDescription.Text = "Add a product to the catalog.";
             this.lblModalDescription.UseCompatibleTextRendering = true;
             this.lblModalDescription.AutoSize = true;
             this.lblModalDescription.Location = new System.Drawing.Point(0, 40);
@@ -434,7 +433,7 @@
             this.pnlProductCodeBorder.Controls.Add(this.pnlProductCodeInput);
             // lblProductCode
             this.lblProductCode.Name = "lblProductCode";
-            this.lblProductCode.Text = "Product code";
+            this.lblProductCode.Text = "Product code (SKU)";
             this.lblProductCode.UseCompatibleTextRendering = true;
             this.lblProductCode.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblProductCode.Size = new System.Drawing.Size(230, 22);
@@ -535,47 +534,46 @@
             this.pnlCategoryField.Controls.Add(this.pnlCategoryBorder);
             this.pnlCategoryField.Controls.Add(this.lblCategory);
             this.tlpProductFields.Controls.Add(this.pnlCategoryField, 0, 1);
-            // pnlPrimarySupplierField
-            this.pnlPrimarySupplierField.Name = "pnlPrimarySupplierField";
-            this.pnlPrimarySupplierField.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlPrimarySupplierField.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
-            this.pnlPrimarySupplierField.Size = new System.Drawing.Size(230, 67);
-            this.pnlPrimarySupplierField.TabIndex = 3;
-            // pnlPrimarySupplierBorder
-            this.pnlPrimarySupplierBorder.Name = "pnlPrimarySupplierBorder";
-            this.pnlPrimarySupplierBorder.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlPrimarySupplierBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
-            this.pnlPrimarySupplierBorder.Padding = new System.Windows.Forms.Padding(1);
-            this.pnlPrimarySupplierBorder.Size = new System.Drawing.Size(230, 42);
-            this.pnlPrimarySupplierBorder.TabIndex = 1;
-            // pnlPrimarySupplierInput
-            this.pnlPrimarySupplierInput.Name = "pnlPrimarySupplierInput";
-            this.pnlPrimarySupplierInput.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlPrimarySupplierInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.pnlPrimarySupplierInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
-            this.pnlPrimarySupplierInput.Size = new System.Drawing.Size(228, 40);
-            this.pnlPrimarySupplierBorder.Controls.Add(this.pnlPrimarySupplierInput);
-            // lblPrimarySupplier
-            this.lblPrimarySupplier.Name = "lblPrimarySupplier";
-            this.lblPrimarySupplier.Text = "Primary supplier";
-            this.lblPrimarySupplier.UseCompatibleTextRendering = true;
-            this.lblPrimarySupplier.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblPrimarySupplier.Size = new System.Drawing.Size(230, 22);
-            this.lblPrimarySupplier.Font = new System.Drawing.Font("Poppins Medium", 9F);
-            this.lblPrimarySupplier.TabIndex = 0;
-            // cmbPrimarySupplier
-            this.cmbPrimarySupplier.Name = "cmbPrimarySupplier";
-            this.cmbPrimarySupplier.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.cmbPrimarySupplier.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.cmbPrimarySupplier.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.cmbPrimarySupplier.AccessibleName = "Primary supplier";
-            this.cmbPrimarySupplier.Font = new System.Drawing.Font("Poppins", 10F);
-            this.cmbPrimarySupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbPrimarySupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.pnlPrimarySupplierInput.Controls.Add(this.cmbPrimarySupplier);
-            this.pnlPrimarySupplierField.Controls.Add(this.pnlPrimarySupplierBorder);
-            this.pnlPrimarySupplierField.Controls.Add(this.lblPrimarySupplier);
-            this.tlpProductFields.Controls.Add(this.pnlPrimarySupplierField, 1, 1);
+            // pnlBarcodeField
+            this.pnlBarcodeField.Name = "pnlBarcodeField";
+            this.pnlBarcodeField.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlBarcodeField.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
+            this.pnlBarcodeField.Size = new System.Drawing.Size(230, 67);
+            this.pnlBarcodeField.TabIndex = 3;
+            // pnlBarcodeBorder
+            this.pnlBarcodeBorder.Name = "pnlBarcodeBorder";
+            this.pnlBarcodeBorder.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlBarcodeBorder.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
+            this.pnlBarcodeBorder.Padding = new System.Windows.Forms.Padding(1);
+            this.pnlBarcodeBorder.Size = new System.Drawing.Size(230, 42);
+            this.pnlBarcodeBorder.TabIndex = 1;
+            // pnlBarcodeInput
+            this.pnlBarcodeInput.Name = "pnlBarcodeInput";
+            this.pnlBarcodeInput.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlBarcodeInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.pnlBarcodeInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
+            this.pnlBarcodeInput.Size = new System.Drawing.Size(228, 40);
+            this.pnlBarcodeBorder.Controls.Add(this.pnlBarcodeInput);
+            // lblBarcode
+            this.lblBarcode.Name = "lblBarcode";
+            this.lblBarcode.Text = "Barcode (optional)";
+            this.lblBarcode.UseCompatibleTextRendering = true;
+            this.lblBarcode.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblBarcode.Size = new System.Drawing.Size(230, 22);
+            this.lblBarcode.Font = new System.Drawing.Font("Poppins Medium", 9F);
+            this.lblBarcode.TabIndex = 0;
+            // txtBarcode
+            this.txtBarcode.Name = "txtBarcode";
+            this.txtBarcode.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtBarcode.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtBarcode.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtBarcode.AccessibleName = "Barcode (optional)";
+            this.txtBarcode.Font = new System.Drawing.Font("Poppins", 10F);
+            this.txtBarcode.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.pnlBarcodeInput.Controls.Add(this.txtBarcode);
+            this.pnlBarcodeField.Controls.Add(this.pnlBarcodeBorder);
+            this.pnlBarcodeField.Controls.Add(this.lblBarcode);
+            this.tlpProductFields.Controls.Add(this.pnlBarcodeField, 1, 1);
             // pnlDescriptionField
             this.pnlDescriptionField.Name = "pnlDescriptionField";
             this.pnlDescriptionField.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -753,22 +751,21 @@
             this.pnlCriticalStockLevelBorder.Controls.Add(this.pnlCriticalStockLevelInput);
             // lblCriticalStockLevel
             this.lblCriticalStockLevel.Name = "lblCriticalStockLevel";
-            this.lblCriticalStockLevel.Text = "Critical stock level";
+            this.lblCriticalStockLevel.Text = "Critical stock level (automatic)";
             this.lblCriticalStockLevel.UseCompatibleTextRendering = true;
             this.lblCriticalStockLevel.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblCriticalStockLevel.Size = new System.Drawing.Size(340, 22);
             this.lblCriticalStockLevel.Font = new System.Drawing.Font("Poppins Medium", 9F);
             this.lblCriticalStockLevel.TabIndex = 0;
-            // nudCriticalStockLevel
-            this.nudCriticalStockLevel.Name = "nudCriticalStockLevel";
-            this.nudCriticalStockLevel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.nudCriticalStockLevel.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.nudCriticalStockLevel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.nudCriticalStockLevel.AccessibleName = "Critical stock level";
-            this.nudCriticalStockLevel.Font = new System.Drawing.Font("Poppins", 10F);
-            this.nudCriticalStockLevel.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.nudCriticalStockLevel.Maximum = new decimal(new int[] { 100000, 0, 0, 0 });
-            this.pnlCriticalStockLevelInput.Controls.Add(this.nudCriticalStockLevel);
+            // lblCriticalStockLevelValue
+            this.lblCriticalStockLevelValue.Name = "lblCriticalStockLevelValue";
+            this.lblCriticalStockLevelValue.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblCriticalStockLevelValue.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.lblCriticalStockLevelValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.lblCriticalStockLevelValue.AccessibleName = "Calculated critical stock level";
+            this.lblCriticalStockLevelValue.Font = new System.Drawing.Font("Poppins", 10F);
+            this.lblCriticalStockLevelValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.pnlCriticalStockLevelInput.Controls.Add(this.lblCriticalStockLevelValue);
             this.pnlCriticalStockLevelField.Controls.Add(this.pnlCriticalStockLevelBorder);
             this.pnlCriticalStockLevelField.Controls.Add(this.lblCriticalStockLevel);
             // pnlOpeningStock
@@ -892,7 +889,6 @@
             this.btnCancel.TabIndex = 0;
             this.flpFooterButtons.Controls.Add(this.btnCancel);
             this.cmbCategory.Items.AddRange(new object[] { "Select category", "Beverages", "Snacks", "Bakery", "Essentials", "Meals" });
-            this.cmbPrimarySupplier.Items.AddRange(new object[] { "Select supplier", "Northline Foods" });
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
@@ -927,8 +923,8 @@
             this.roundedCorners.SetCornerRadius(this.pnlProductNameInput, 7);
             this.roundedCorners.SetCornerRadius(this.pnlCategoryBorder, 8);
             this.roundedCorners.SetCornerRadius(this.pnlCategoryInput, 7);
-            this.roundedCorners.SetCornerRadius(this.pnlPrimarySupplierBorder, 8);
-            this.roundedCorners.SetCornerRadius(this.pnlPrimarySupplierInput, 7);
+            this.roundedCorners.SetCornerRadius(this.pnlBarcodeBorder, 8);
+            this.roundedCorners.SetCornerRadius(this.pnlBarcodeInput, 7);
             this.roundedCorners.SetCornerRadius(this.pnlDescriptionBorder, 8);
             this.roundedCorners.SetCornerRadius(this.pnlDescriptionInput, 7);
             this.roundedCorners.SetCornerRadius(this.pnlUnitPriceBorder, 8);
@@ -943,7 +939,6 @@
             this.roundedCorners.SetCornerRadius(this, 14);
             ((System.ComponentModel.ISupportInitialize)(this.nudUnitPrice)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudCostPrice)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudCriticalStockLevel)).EndInit();
             this.flpFooterButtons.ResumeLayout(false);
             this.pnlFooter.ResumeLayout(false);
             this.pnlImageActions.ResumeLayout(false);
@@ -960,9 +955,9 @@
             this.pnlDescriptionInput.ResumeLayout(false);
             this.pnlDescriptionBorder.ResumeLayout(false);
             this.pnlDescriptionField.ResumeLayout(false);
-            this.pnlPrimarySupplierInput.ResumeLayout(false);
-            this.pnlPrimarySupplierBorder.ResumeLayout(false);
-            this.pnlPrimarySupplierField.ResumeLayout(false);
+            this.pnlBarcodeInput.ResumeLayout(false);
+            this.pnlBarcodeBorder.ResumeLayout(false);
+            this.pnlBarcodeField.ResumeLayout(false);
             this.pnlCategoryInput.ResumeLayout(false);
             this.pnlCategoryBorder.ResumeLayout(false);
             this.pnlCategoryField.ResumeLayout(false);

@@ -61,14 +61,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.statusFilterBox = new Panel();
             this.statusFilter = new ComboBox();
             this.usersCard = new Panel();
-            this.users = new DataGridView();
+            this.users = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.usersName = new DataGridViewTextBoxColumn();
             this.usersWorkemail = new DataGridViewTextBoxColumn();
             this.usersRole = new DataGridViewTextBoxColumn();
             this.usersStatus = new DataGridViewTextBoxColumn();
             this.permissionsHeading = new Label();
             this.permissionsCard = new Panel();
-            this.permissions = new DataGridView();
+            this.permissions = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.permissionsPermission = new DataGridViewTextBoxColumn();
             this.permissionsAdminManager = new DataGridViewTextBoxColumn();
             this.permissionsCashier = new DataGridViewTextBoxColumn();
@@ -192,7 +192,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.statusFilter.BackColor = Color.White;
             this.statusFilter.AccessibleName = "Status filter";
             this.statusFilter.Name = "statusFilter";
-            this.statusFilter.Items.AddRange(new object[] { "All statuses", "Active", "Invited" });
+            this.statusFilter.Items.AddRange(new object[] { "All statuses", "Active", "Inactive" });
             this.usersCard.TabIndex = 7;
             this.usersCard.Location = new Point(28, 251);
             this.usersCard.Size = new Size(1158, 220);

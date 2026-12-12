@@ -146,7 +146,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.closeoutTitle = new Label();
             this.closeoutSubtitle = new Label();
             this.registersCard = new Panel();
-            this.registers = new DataGridView();
+            this.registers = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.registersRegister = new DataGridViewTextBoxColumn();
             this.registersNetsales = new DataGridViewTextBoxColumn();
             this.registersOpeningfloat = new DataGridViewTextBoxColumn();

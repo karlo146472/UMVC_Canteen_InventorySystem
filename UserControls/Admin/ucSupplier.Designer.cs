@@ -64,7 +64,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.supplierFilterBox = new Panel();
             this.supplierFilter = new ComboBox();
             this.suppliersCard = new Panel();
-            this.suppliers = new DataGridView();
+            this.suppliers = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.suppliersSupplier = new DataGridViewTextBoxColumn();
             this.suppliersContact = new DataGridViewTextBoxColumn();
             this.suppliersAddress = new DataGridViewTextBoxColumn();
@@ -74,7 +74,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.orderFilterBox = new Panel();
             this.orderFilter = new ComboBox();
             this.ordersCard = new Panel();
-            this.orders = new DataGridView();
+            this.orders = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.ordersOrder = new DataGridViewTextBoxColumn();
             this.ordersSupplier = new DataGridViewTextBoxColumn();
             this.ordersCreated = new DataGridViewTextBoxColumn();

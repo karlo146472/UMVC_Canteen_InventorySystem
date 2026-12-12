@@ -1,19 +1,37 @@
 ﻿using System;
+using System.Data.Common;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     public partial class PosVoidDialog : Form
     {
+        private readonly TextBox username;
+        private readonly Label approvalError;
+        internal Action<string, string, string> Authorize { get; set; }
+
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SendMessage(IntPtr handle, int message, IntPtr parameter, string text);
 
         public PosVoidDialog()
         {
             InitializeComponent();
+            username = AddManagerUsername();
+            approvalError = new Label
+            {
+                Location = new Point(pinBox.Left, pinBox.Bottom + 5),
+                Size = new Size(pinBox.Width, 34), Font = new Font("Segoe UI", 9.5f),
+                ForeColor = Color.FromArgb(145, 52, 43), AccessibleName = "Validation message",
+                UseCompatibleTextRendering = true
+            };
+            Controls.Add(approvalError);
+            pin.MaxLength = 6;
+            pin.KeyPress += (sender, args) =>
+                args.Handled = !char.IsControl(args.KeyChar) && (args.KeyChar < '0' || args.KeyChar > '9');
             pin.HandleCreated += (sender, e) => SendMessage(pin.Handle, 0x1501, new IntPtr(1), "Enter manager PIN");
             reason.DropDownStyle = ComboBoxStyle.DropDownList;
             reason.Items.AddRange(new object[]
@@ -28,9 +46,45 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             reason.SelectedIndex = 0;
             reason.SelectedIndexChanged += ApprovalFields_Changed;
             pin.TextChanged += ApprovalFields_Changed;
-            keepSale.Click += (sender, e) => Close();
+            username.TextChanged += ApprovalFields_Changed;
+            AcceptButton = approve;
+            ActiveControl = reason;
             approve.Click += Approve_Click;
             UpdateApprovalState();
+        }
+
+        private TextBox AddManagerUsername()
+        {
+            const int fieldHeight = 70;
+            const int errorHeight = 30;
+            var label = new Label
+            {
+                Text = "Manager username", Location = pinLabel.Location, Size = pinLabel.Size,
+                ForeColor = pinLabel.ForeColor, Font = pinLabel.Font, UseCompatibleTextRendering = true
+            };
+            var field = new Panel
+            {
+                Location = pinBox.Location, Size = pinBox.Size, BackColor = pinBox.BackColor, TabIndex = 1
+            };
+            var input = new TextBox
+            {
+                AccessibleName = "Manager username", MaxLength = 80, Location = pin.Location, Size = pin.Size,
+                BackColor = pin.BackColor, BorderStyle = BorderStyle.None, Font = pin.Font
+            };
+            field.Controls.Add(input);
+            ClientSize = new Size(ClientSize.Width, ClientSize.Height + fieldHeight + errorHeight);
+            pinLabel.Top += fieldHeight;
+            pinBox.Top += fieldHeight;
+            keepSale.Top += fieldHeight + errorHeight;
+            approve.Top += fieldHeight + errorHeight;
+            reasonBox.TabIndex = 0;
+            pinBox.TabIndex = 2;
+            keepSale.TabIndex = 3;
+            approve.TabIndex = 4;
+            Controls.Add(label);
+            Controls.Add(field);
+            roundedCorners.SetCornerRadius(field, 8);
+            return input;
         }
 
         public PosVoidDialog(string saleNumber, int itemCount) : this()
@@ -52,12 +106,14 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 
         private void ApprovalFields_Changed(object sender, EventArgs e)
         {
+            approvalError.Text = string.Empty;
             UpdateApprovalState();
         }
 
         private void UpdateApprovalState()
         {
-            bool ready = reason.SelectedIndex > 0 && !string.IsNullOrWhiteSpace(pin.Text);
+            bool ready = reason.SelectedIndex > 0 && !string.IsNullOrWhiteSpace(username.Text) &&
+                PasswordHelper.IsManagerPin(pin.Text);
             approve.Enabled = ready;
             approve.BackColor = ready
                 ? System.Drawing.Color.FromArgb(255, 216, 95)
@@ -69,8 +125,22 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 
         private void Approve_Click(object sender, EventArgs e)
         {
-            DialogResult = DialogResult.Yes;
-            Close();
+            if (!approve.Enabled) return;
+            try
+            {
+                Authorize?.Invoke(SelectedReason, username.Text.Trim(), pin.Text);
+                DialogResult = DialogResult.Yes;
+            }
+            catch (InvalidOperationException exception)
+            {
+                approvalError.Text = exception.Message;
+                pin.SelectAll();
+                pin.Focus();
+            }
+            catch (DbException)
+            {
+                approvalError.Text = "Could not save the void. Try again.";
+            }
         }
 
         protected override void OnSizeChanged(EventArgs e)

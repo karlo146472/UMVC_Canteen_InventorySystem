@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Data;
+using UMVC_Canteen_InventorySystem.Repositories;
 using System.Linq;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms.AdminForms;
@@ -10,11 +12,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     public partial class ucUserManagement : UserControl
     {
-        private static readonly List<UserAccountSample> userAccounts = new List<UserAccountSample>
-        {
-            new UserAccountSample("Alex Reyes", "alex.reyes@umvc.example", "Admin / Manager", "Active"),
-            new UserAccountSample("Maya Santos", "maya.santos@umvc.example", "Cashier", "Active")
-        };
+        private List<UserAccountView> accounts = new List<UserAccountView>();
 
         public ucUserManagement()
         {
@@ -36,6 +34,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             permissions.Rows.Add("Adjust selling prices", "Allowed", "—", "—");
             permissions.Rows.Add("Void or refund a sale", "Approve / process", "Request approval", "—");
             permissions.ClearSelection();
+            LoadUsers();
             RefreshUsers();
             ResizeSurface(this, EventArgs.Empty);
         }
@@ -70,21 +69,34 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 shade.Show(owner);
                 if (dialog.ShowDialog(shade) == DialogResult.OK)
                 {
-                    if (userAccounts.Any(user => user.Email.Equals(dialog.WorkEmail, StringComparison.OrdinalIgnoreCase)))
+                    try
                     {
-                        MessageBox.Show(owner, "A user with this email address already exists.", "User already exists",
-                            MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    else
-                    {
-                        userAccounts.Add(new UserAccountSample(dialog.FullName, dialog.WorkEmail, dialog.UserRole, "Active"));
+                        string selected = dialog.UserRole;
+                        string role = selected == "Admin / Manager" ? CanteenStore.Admin :
+                            selected == "Inventory Clerk" ? CanteenStore.Clerk : selected;
+                        CanteenStore.CreateAccount(dialog.FullName, dialog.WorkEmail, role, dialog.InitialPassword);
+                        LoadUsers();
                         RefreshUsers();
+                    }
+                    catch (Exception exception)
+                    {
+                        MessageBox.Show(owner, exception.Message, "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 }
             }
 
             owner.Activate();
             createUser.Focus();
+        }
+
+        private void LoadUsers()
+        {
+            accounts = CanteenStore.Read(@"SELECT FullName,Username,RoleName,IsActive FROM users JOIN roles USING (RoleID)
+                ORDER BY FullName").Rows.Cast<DataRow>().Select(row => new UserAccountView(
+                    (string)row["FullName"], (string)row["Username"],
+                    (string)row["RoleName"] == CanteenStore.Admin ? "Admin / Manager" :
+                        (string)row["RoleName"] == CanteenStore.Clerk ? "Inventory Clerk" : (string)row["RoleName"],
+                    Convert.ToBoolean(row["IsActive"]) ? "Active" : "Inactive")).ToList();
         }
 
         private void RefreshUsers()
@@ -94,7 +106,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             string selectedRole = roleFilter.SelectedItem as string;
             string selectedStatus = statusFilter.SelectedItem as string;
             users.Rows.Clear();
-            foreach (UserAccountSample account in userAccounts.Where(user =>
+            foreach (UserAccountView account in accounts.Where(user =>
                 (string.IsNullOrEmpty(selectedRole) || selectedRole == "All roles" || user.Role == selectedRole) &&
                 (string.IsNullOrEmpty(selectedStatus) || selectedStatus == "All statuses" || user.Status == selectedStatus) &&
                 (query.Length == 0 || user.Name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
@@ -118,9 +130,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             users.ClearSelection();
         }
 
-        private sealed class UserAccountSample
+        private sealed class UserAccountView
         {
-            public UserAccountSample(string name, string email, string role, string status)
+            public UserAccountView(string name, string email, string role, string status)
             { Name = name; Email = email; Role = role; Status = status; }
             public string Name { get; private set; }
             public string Email { get; private set; }

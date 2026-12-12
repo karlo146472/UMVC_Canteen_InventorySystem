@@ -16,16 +16,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
     public partial class ucAdminPointOfSale : UserControl
     {
         private const int SetCueBanner = 0x1501;
-        private const decimal TaxRate = 0.08m;
+        private const string RegisterPrompt = "Scan a barcode or find a product to start a sale.";
         private readonly bool cashierMode;
         private readonly IProductRepository productRepository;
+        private readonly ICategoryRepository categoryRepository;
         private readonly List<PosCartLine> cart = new List<PosCartLine>();
         private readonly List<Product> catalogItems = new List<Product>();
         private readonly FlowLayoutPanel productRows = new FlowLayoutPanel();
         private readonly FlowLayoutPanel cartRows = new FlowLayoutPanel();
-        private string categoryFilter = "All";
         private UserControl activeStep;
-        private int saleSequence = 148;
+        private string saleReference = CanteenStore.NewReference("POS");
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SendMessage(IntPtr handle, int message, IntPtr parameter, string text);
@@ -33,11 +33,15 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public ucAdminPointOfSale() : this(false) { }
 
         public ucAdminPointOfSale(bool cashierMode)
-            : this(cashierMode, new ProductRepository(new global::UMVC_Canteen_InventorySystem.Database())) { }
+            : this(cashierMode, new global::UMVC_Canteen_InventorySystem.Database()) { }
 
-        internal ucAdminPointOfSale(bool cashierMode, IProductRepository productRepository)
+        private ucAdminPointOfSale(bool cashierMode, IDatabaseConnection database)
+            : this(cashierMode, new ProductRepository(database), new CategoryRepository(database)) { }
+
+        internal ucAdminPointOfSale(bool cashierMode, IProductRepository productRepository, ICategoryRepository categoryRepository)
         {
             this.productRepository = productRepository;
+            this.categoryRepository = categoryRepository;
             InitializeComponent();
             ApplyCornerRadiusSettings();
             this.cashierMode = cashierMode;
@@ -46,7 +50,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             productRows.Dock = DockStyle.Fill; productRows.AutoScroll = true; productRows.WrapContents = false;
             productRows.FlowDirection = FlowDirection.TopDown; productRows.BackColor = Color.White; productRows.Padding = new Padding(0, 0, 0, 3);
             productRows.SizeChanged += (s, e) => RenderProducts();
-            productRows.Location = new Point(0, columnHeadings.Bottom); productRows.Height = results.Height - columnHeadings.Height;
+            columnHeadings.Padding = new Padding(0, 0, SystemInformation.VerticalScrollBarWidth + 2, 0);
             results.Controls.Add(productRows); productRows.BringToFront();
 
             cartRows.Location = new Point(14, 108); cartRows.Size = new Size(Math.Max(300, sale.Width - 28), 445);
@@ -58,13 +62,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
             btnPayment.Click += OpenPayment; btnVoid.Click += OpenVoidDialog;
             searchInput.HandleCreated += SearchInput_HandleCreated;
-            searchInput.TextChanged += (s, e) => RenderProducts();
+            searchInput.TextChanged += (s, e) =>
+            {
+                SetRegisterFeedback();
+                RenderProducts();
+            };
             searchInput.KeyDown += SearchInput_KeyDown;
-            btnAll.Click += (s, e) => SelectCategory("All", btnAll);
-            btnDrinks.Click += (s, e) => SelectCategory("Drinks", btnDrinks);
-            btnSnacks.Click += (s, e) => SelectCategory("Snacks", btnSnacks);
-            btnBakery.Click += (s, e) => SelectCategory("Bakery", btnBakery);
-            btnEssentials.Click += (s, e) => SelectCategory("Essentials", btnEssentials);
+            categoryPicker.SelectedIndexChanged += (s, e) => RenderProducts();
             if (!designTime)
             {
                 LoadCatalog();
@@ -72,50 +76,25 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             }
         }
 
-        private void LoadCatalog()
+        private bool LoadCatalog()
         {
-            catalogItems.Clear();
+            IList<ProductCategory> categories;
             try
             {
-                catalogItems.AddRange(productRepository.GetAll().Where(product => product.IsActive));
+                var products = productRepository.GetAll();
+                categories = categoryRepository.GetAll();
+                catalogItems.Clear();
+                catalogItems.AddRange(products.Where(product => product.IsActive));
             }
-            catch (System.Data.Common.DbException)
+            catch (System.Data.Common.DbException exception)
             {
-                // The register can still be previewed while the database is unavailable.
+                MessageBox.Show(this, exception.Message, "Catalog unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
             }
-
-            bool usingDemoCatalog = catalogItems.Count == 0;
-            if (usingDemoCatalog)
-                LoadDemoCatalog();
-
-            title.Text = usingDemoCatalog ? "Point of Sale (Demo)" : "Point of Sale";
+            saleHeading.Text = saleReference;
+            RefreshCategoryPicker(categories);
             RenderProducts();
-        }
-
-        // Demo items are kept in memory and never written to the product repository.
-        private void LoadDemoCatalog()
-        {
-            AddDemoProduct(1, "Iced Coffee", "Beverages", 45m, 36);
-            AddDemoProduct(2, "Sea Salt Chips", "Snacks", 25m, 24);
-            AddDemoProduct(3, "Butter Croissant", "Bakery", 35m, 12);
-            AddDemoProduct(4, "Fresh Milk", "Essentials", 38m, 18);
-            AddDemoProduct(5, "Sparkling Water", "Beverages", 24m, 30);
-            AddDemoProduct(6, "Oat Cookies", "Snacks", 20m, 5);
-        }
-
-        private void AddDemoProduct(int id, string name, string category, decimal price, int quantity)
-        {
-            catalogItems.Add(new Product
-            {
-                ProductID = -id,
-                ProductCode = $"DEMO-{id:000}",
-                Barcode = $"200000000{id:0000}",
-                ProductName = name,
-                CategoryName = category,
-                SellingPrice = price,
-                StockQuantity = quantity,
-                IsActive = true
-            });
+            return true;
         }
 
         private void SearchInput_KeyDown(object sender, KeyEventArgs e)
@@ -130,16 +109,28 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             var matches = BarcodeHelper.FindMatches(catalogItems, searchInput.Text);
             if (matches.Count == 1)
             {
-                searchInput.Clear();
-                AddToCart(matches[0]);
+                Product product = matches[0];
+                if (AddToCart(product))
+                    searchInput.Clear();
+                else
+                {
+                    if (categoryPicker.SelectedItem is ProductCategory filter && product.CategoryID != filter.CategoryID)
+                        categoryPicker.SelectedIndex = 0;
+                    searchInput.SelectAll();
+                }
                 return;
             }
 
-            string message = matches.Count == 0
-                ? "No product has that barcode or product code."
-                : "More than one product uses that barcode or product code. Select the product manually.";
-            MessageBox.Show(this, message, "Product scan", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            SetRegisterFeedback(matches.Count == 0
+                ? "No product has that barcode or SKU."
+                : "Several products match that barcode or SKU. Select the product from the list.");
             searchInput.SelectAll();
+        }
+
+        private void SetRegisterFeedback(string message = null)
+        {
+            instruction.Text = message ?? RegisterPrompt;
+            instruction.ForeColor = message == null ? UiTheme.MutedBrown : UiTheme.AccentBrown;
         }
 
         private void RenderProducts()
@@ -150,58 +141,73 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 productRows.Controls[0].Dispose();
             int width = Math.Max(520, productRows.ClientSize.Width - SystemInformation.VerticalScrollBarWidth - 2);
             string query = (searchInput.Text ?? string.Empty).Trim();
-            IEnumerable<Product> filtered = catalogItems.Where(p =>
-                (categoryFilter == "All" || CategoryMatches(p.CategoryName, categoryFilter)) &&
-                (query.Length == 0 || (p.ProductName ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                 (p.ProductCode ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                 (p.Barcode ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0));
+            var category = categoryPicker.SelectedItem as ProductCategory;
+            var categoryProducts = catalogItems.Where(product => category == null || product.CategoryID == category.CategoryID)
+                .ToList();
+            var filtered = categoryProducts.Where(product => BarcodeHelper.MatchesSearch(product, query));
             foreach (Product product in filtered) productRows.Controls.Add(CreateProductRow(product, width));
             if (productRows.Controls.Count == 0)
-                productRows.Controls.Add(new Label { Text = "No products match this search.", Width = width, Height = 58, Padding = new Padding(18), ForeColor = Color.FromArgb(109, 100, 91), Font = new Font("Segoe UI", 10F) });
+                productRows.Controls.Add(new Label
+                {
+                    Text = category != null && categoryProducts.Count == 0
+                        ? "No active products in this category." : "No products match this search.",
+                    Width = width, Height = 58, Padding = new Padding(18),
+                    ForeColor = UiTheme.MutedBrown, Font = new Font("Segoe UI", 10F)
+                });
             productRows.ResumeLayout();
         }
 
         private Control CreateProductRow(Product product, int width)
         {
-            var row = new TableLayoutPanel { Width = width, Height = 76, ColumnCount = 5, RowCount = 1, BackColor = Color.White, Margin = new Padding(0), Padding = new Padding(0) };
-            row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 39)); row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 19));
-            row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 15)); row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 13)); row.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14));
-            var name = new Label { Text = product.ProductName + Environment.NewLine + (product.CategoryName ?? ""), Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(14, 0, 4, 0), Font = new Font("Segoe UI", 9.5F), ForeColor = Color.FromArgb(41, 37, 34), AutoEllipsis = true };
-            var code = Cell(product.ProductCode); var price = Cell(product.SellingPrice.ToString("C2", CultureInfo.GetCultureInfo("en-US"))); price.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            var row = new TableLayoutPanel { Width = width, Height = ProductCatalogStyle.RowHeight, ColumnCount = columnHeadings.ColumnCount, RowCount = 1, BackColor = Color.White, Margin = new Padding(0), Padding = new Padding(0) };
+            foreach (ColumnStyle column in columnHeadings.ColumnStyles)
+                row.ColumnStyles.Add(new ColumnStyle(column.SizeType, column.Width));
+            var name = new Label { Text = ProductCatalogStyle.ProductTitle(product.ProductName, product.CategoryName), Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(14, 0, 4, 0), Font = ProductCatalogStyle.ProductFont, ForeColor = ProductCatalogStyle.ProductColor, AutoEllipsis = true };
+            var code = Cell(product.ProductCode); var price = Cell(product.SellingPrice.ToString("C2", Peso.Culture)); price.Font = ProductCatalogStyle.PriceFont;
             var stock = Cell(product.StockQuantity.ToString(CultureInfo.InvariantCulture));
             var add = new Button { Text = product.StockQuantity > 0 ? "+" : "—", Width = 38, Height = 38, Anchor = AnchorStyles.None, FlatStyle = FlatStyle.Flat, BackColor = Color.White, Font = new Font("Segoe UI", 16F), Enabled = product.StockQuantity > 0, Cursor = Cursors.Hand };
-            add.FlatAppearance.BorderColor = Color.FromArgb(230, 224, 214); add.Click += (s, e) => AddToCart(product);
-            row.Controls.Add(name, 0, 0); row.Controls.Add(code, 1, 0); row.Controls.Add(price, 2, 0); row.Controls.Add(stock, 3, 0); row.Controls.Add(add, 4, 0);
-            row.Paint += (s, e) => { using (var pen = new Pen(Color.FromArgb(230, 224, 214))) e.Graphics.DrawLine(pen, 0, row.Height - 1, row.Width, row.Height - 1); };
+            add.FlatAppearance.BorderColor = ProductCatalogStyle.DividerColor; add.Click += (s, e) => AddToCart(product);
+            row.Controls.Add(name, 0, 0);
+            row.Controls.Add(code, 1, 0);
+            row.Controls.Add(Cell(product.Barcode), 2, 0);
+            row.Controls.Add(price, 3, 0);
+            row.Controls.Add(stock, 4, 0);
+            row.Controls.Add(add, 5, 0);
+            row.Paint += (s, e) => { using (var pen = new Pen(ProductCatalogStyle.DividerColor)) e.Graphics.DrawLine(pen, 0, row.Height - 1, row.Width, row.Height - 1); };
             return row;
         }
 
-        private static Label Cell(string text) => new Label { Text = text, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(10, 0, 0, 0), Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(109, 100, 91), AutoEllipsis = true };
+        private static Label Cell(string text) => new Label { Text = text, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(10, 0, 0, 0), Font = ProductCatalogStyle.DetailFont, ForeColor = ProductCatalogStyle.DetailColor, AutoEllipsis = true };
 
-        private static bool CategoryMatches(string name, string filter)
+        private void RefreshCategoryPicker(IEnumerable<ProductCategory> categories)
         {
-            if (string.Equals(name, filter, StringComparison.OrdinalIgnoreCase)) return true;
-            return filter == "Drinks" && string.Equals(name, "Beverages", StringComparison.OrdinalIgnoreCase);
+            var selected = categoryPicker.SelectedItem as ProductCategory;
+            categoryPicker.BeginUpdate();
+            categoryPicker.Items.Clear();
+            categoryPicker.Items.Add("All products");
+            categoryPicker.Items.AddRange(categories.OrderBy(category => category.CategoryName, StringComparer.CurrentCultureIgnoreCase)
+                .Cast<object>().ToArray());
+            categoryPicker.SelectedItem = categoryPicker.Items.OfType<ProductCategory>()
+                .FirstOrDefault(category => category.CategoryID == selected?.CategoryID);
+            if (categoryPicker.SelectedIndex < 0) categoryPicker.SelectedIndex = 0;
+            categoryPicker.EndUpdate();
         }
 
-        private void SelectCategory(string category, Button selected)
-        {
-            categoryFilter = category;
-            foreach (Button button in new[] { btnAll, btnDrinks, btnSnacks, btnBakery, btnEssentials })
-            {
-                bool active = button == selected; button.BackColor = active ? Color.FromArgb(41, 37, 34) : Color.White;
-                button.ForeColor = active ? Color.White : Color.FromArgb(41, 37, 34);
-            }
-            RenderProducts();
-        }
-
-        private void AddToCart(Product product)
+        private bool AddToCart(Product product)
         {
             PosCartLine line = cart.FirstOrDefault(i => i.Product.ProductID == product.ProductID);
             int qty = line == null ? 0 : line.Quantity;
-            if (qty >= product.StockQuantity) { MessageBox.Show("The cart quantity cannot exceed stock on hand.", "Stock limit", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+            if (qty >= product.StockQuantity)
+            {
+                SetRegisterFeedback(product.StockQuantity <= 0
+                    ? "Out of stock: " + product.ProductName + " (0 on hand)."
+                    : "All " + product.StockQuantity + " available units of " + product.ProductName + " are already in the cart.");
+                return false;
+            }
             if (line == null) cart.Add(new PosCartLine { Product = product, Quantity = 1 }); else line.Quantity++;
+            SetRegisterFeedback();
             UpdateCart();
+            return true;
         }
 
         private void UpdateCart()
@@ -212,8 +218,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 var row = new Panel { Width = width, Height = 82, BackColor = Color.White, Margin = new Padding(0) };
                 var title = new Label { Text = item.Product.ProductName, Location = new Point(5, 5), Size = new Size(Math.Max(120, width - 115), 28), Font = new Font("Segoe UI", 10F, FontStyle.Bold), AutoEllipsis = true };
-                var unit = new Label { Text = item.Product.SellingPrice.ToString("C2", CultureInfo.GetCultureInfo("en-US")) + " each", Location = new Point(5, 38), Size = new Size(width / 2, 27), Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(109, 100, 91) };
-                var amount = new Label { Text = item.LineTotal.ToString("C2", CultureInfo.GetCultureInfo("en-US")), Location = new Point(width - 95, 5), Size = new Size(88, 28), TextAlign = ContentAlignment.MiddleRight, Font = new Font("Segoe UI", 10F, FontStyle.Bold) };
+                var unit = new Label { Text = item.Product.SellingPrice.ToString("C2", Peso.Culture) + " each", Location = new Point(5, 38), Size = new Size(width / 2, 27), Font = new Font("Segoe UI", 9F), ForeColor = Color.FromArgb(109, 100, 91) };
+                var amount = new Label { Text = item.LineTotal.ToString("C2", Peso.Culture), Location = new Point(width - 95, 5), Size = new Size(88, 28), TextAlign = ContentAlignment.MiddleRight, Font = new Font("Segoe UI", 10F, FontStyle.Bold) };
                 var less = CartButton("−", width - 120); less.Click += (s, e) => ChangeQuantity(item, -1);
                 var count = new Label { Text = item.Quantity.ToString(), Location = new Point(width - 83, 39), Size = new Size(34, 28), TextAlign = ContentAlignment.MiddleCenter, Font = new Font("Segoe UI", 10F, FontStyle.Bold) };
                 var more = CartButton("+", width - 47); more.Click += (s, e) => ChangeQuantity(item, 1);
@@ -222,13 +228,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 cartRows.Controls.Add(row);
             }
             cartRows.ResumeLayout();
-            decimal sub = cart.Sum(i => i.LineTotal); decimal tax = Math.Round(sub * TaxRate, 2, MidpointRounding.AwayFromZero); decimal total = sub + tax;
-            subtotal.Text = "Subtotal     " + sub.ToString("C2", CultureInfo.GetCultureInfo("en-US"));
-            salesTax.Text = "Sales tax (8%)     " + tax.ToString("C2", CultureInfo.GetCultureInfo("en-US"));
-            totalDue.Text = "Total due     " + total.ToString("C2", CultureInfo.GetCultureInfo("en-US"));
+            decimal sub = cart.Sum(i => i.LineTotal); decimal tax = CanteenStore.SaleTax(sub); decimal total = sub + tax;
+            subtotal.Text = "Subtotal     " + sub.ToString("C2", Peso.Culture);
+            salesTax.Text = "Sales tax (8%)     " + tax.ToString("C2", Peso.Culture);
+            totalDue.Text = "Total due     " + total.ToString("C2", Peso.Culture);
             btnPayment.Enabled = cart.Count > 0;
             btnVoid.Enabled = cart.Count > 0;
-            btnPayment.Text = cart.Count == 0 ? "  Add products to start" : "  Confirm payment  ·  " + total.ToString("C2", CultureInfo.GetCultureInfo("en-US"));
+            btnPayment.Text = cart.Count == 0 ? "  Add products to start" : "  Confirm payment  ·  " + total.ToString("C2", Peso.Culture);
             openBadge.Text = cart.Count == 0 ? "OPEN" : cart.Sum(i => i.Quantity) + " items";
         }
 
@@ -240,16 +246,22 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private void ChangeQuantity(PosCartLine item, int delta)
         {
-            if (delta > 0 && item.Quantity >= item.Product.StockQuantity) return;
+            if (delta > 0)
+            {
+                AddToCart(item.Product);
+                return;
+            }
             item.Quantity += delta; if (item.Quantity <= 0) cart.Remove(item); UpdateCart();
+            SetRegisterFeedback();
         }
 
         private void OpenPayment(object sender, EventArgs e)
         {
             if (cart.Count == 0) return;
             var payment = new PosPaymentPanel(!cashierMode, cart.Select(i => new PosCartLine { Product = i.Product, Quantity = i.Quantity }).ToList(),
-                cashierMode ? "Cashier" : "Admin", cart.Sum(i => i.LineTotal));
+                saleReference, cart.Sum(i => i.LineTotal));
             payment.BackRequested += ReturnToRegister; payment.ReceiptRequested += OpenReceipt; ShowStep(payment);
+            payment.FocusCashInput();
         }
 
         private void OpenReceipt(object sender, EventArgs e)
@@ -257,11 +269,32 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             var payment = sender as PosPaymentPanel;
             if (payment == null || payment.CompletedReceipt == null) return;
             var receipt = new PosReceiptPanel(payment.CompletedReceipt);
-            receipt.NextSaleRequested += (s, args) => { cart.Clear(); saleSequence++; UpdateCart(); LoadCatalog(); ReturnToRegister(s, args); };
+            receipt.NextSaleRequested += (s, args) => { cart.Clear(); saleReference = CanteenStore.NewReference("POS"); ReturnToRegister(s, args); };
             ShowStep(receipt);
         }
 
-        private void ReturnToRegister(object sender, EventArgs e) => ShowStep(null);
+        private void ReturnToRegister(object sender, EventArgs e)
+        {
+            ShowStep(null);
+            SetRegisterFeedback();
+            if (!LoadCatalog())
+            {
+                UpdateCart();
+                return;
+            }
+            foreach (var line in cart.ToList())
+            {
+                Product live = catalogItems.FirstOrDefault(p => p.ProductID == line.Product.ProductID);
+                if (live == null || live.StockQuantity == 0)
+                    cart.Remove(line);
+                else
+                {
+                    line.Product = live;
+                    line.Quantity = Math.Min(line.Quantity, live.StockQuantity);
+                }
+            }
+            UpdateCart();
+        }
 
         private void ShowStep(UserControl next)
         {
@@ -274,7 +307,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (activeStep == null && keyData == Keys.F9 && cart.Count > 0) { OpenVoidDialog(this, EventArgs.Empty); return true; }
-            if (activeStep == null && keyData == Keys.F2) { searchInput.Focus(); searchInput.SelectAll(); return true; }
+            if (activeStep == null && (keyData == Keys.F2 || keyData == Keys.F4)) { searchInput.Focus(); searchInput.SelectAll(); return true; }
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
@@ -285,10 +318,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             DialogResult result;
             string reason;
             int itemCount = cart.Sum(item => item.Quantity);
-            using (var shade = new Form()) using (var dialog = new Forms.AdminForms.PosVoidDialog("Sale #" + saleSequence.ToString("0000"), itemCount))
+            using (var shade = new Form()) using (var dialog = new Forms.AdminForms.PosVoidDialog(saleReference, itemCount))
             {
                 shade.FormBorderStyle = FormBorderStyle.None; shade.ShowInTaskbar = false; shade.StartPosition = FormStartPosition.Manual;
                 shade.Bounds = owner.RectangleToScreen(owner.ClientRectangle); shade.BackColor = Color.Black; shade.Opacity = 0.40; shade.Show(owner);
+
+                dialog.Authorize = (selectedReason, username, pin) =>
+                    CanteenStore.FinishSale(saleReference, cart, null, 0m, selectedReason, username, pin);
                 result = dialog.ShowDialog(shade);
                 reason = dialog.SelectedReason;
             }
@@ -296,23 +332,19 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             if (result != DialogResult.Yes) return;
 
             cart.Clear();
-            saleSequence++;
+            saleReference = CanteenStore.NewReference("POS"); saleHeading.Text = saleReference;
             UpdateCart();
             MessageBox.Show("Sale voided with manager approval. The cart was cleared.\nReason: " + reason,
                 "Sale voided", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        private void SearchInput_HandleCreated(object sender, EventArgs e) => SendMessage(searchInput.Handle, SetCueBanner, new IntPtr(1), "Scan a barcode or search by product name or code");
+        private void SearchInput_HandleCreated(object sender, EventArgs e) => SendMessage(searchInput.Handle, SetCueBanner, new IntPtr(1), "Scan a barcode or search by name or SKU");
         private void ApplyCornerRadiusSettings()
         {
             roundedCorners.SetCornerRadius(sale, 16);
             roundedCorners.SetCornerRadius(search, 10);
             roundedCorners.SetCornerRadius(searchKey, 8);
-            roundedCorners.SetCornerRadius(btnAll, 8);
-            roundedCorners.SetCornerRadius(btnDrinks, 8);
-            roundedCorners.SetCornerRadius(btnSnacks, 8);
-            roundedCorners.SetCornerRadius(btnBakery, 8);
-            roundedCorners.SetCornerRadius(btnEssentials, 8);
+            roundedCorners.SetCornerRadius(categoryPickerBox, 8);
             roundedCorners.SetCornerRadius(results, 13);
             roundedCorners.SetCornerRadius(columnHeadings, 9);
             roundedCorners.SetCornerRadius(openBadge, 8);

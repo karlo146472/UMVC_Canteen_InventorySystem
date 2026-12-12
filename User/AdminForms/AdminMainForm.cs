@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
+using UMVC_Canteen_InventorySystem.Forms.AdminForms;
 using UMVC_Canteen_InventorySystem.UserControls;
 using UMVC_Canteen_InventorySystem.UserControls.Admin;
 using UMVC_Canteen_InventorySystem.Interfaces;
@@ -19,9 +21,21 @@ namespace UMVC_Canteen_InventorySystem.Forms
         public AdminMainForm()
         {
             InitializeComponent();
+
+            if (CanteenStore.CurrentUser != null) lblProfileName.Text = CanteenStore.CurrentUser.Name;
+            profileMenu.Items.Insert(0, new ToolStripMenuItem("Set manager PIN", null, SetManagerPin));
             ShowDashboard();
 
         }
+        private void SetManagerPin(object sender, EventArgs args)
+        {
+            using (var dialog = new ManagerPinDialog(CanteenStore.SetManagerPin))
+            {
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                    MessageBox.Show(this, "Your manager PIN has been saved.", "Manager PIN", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
         private void LoadUserControl(UserControl uc)
         {
             bool inventoryActive = uc is InventoryOverview || uc is InventoryProductEditor || uc is InventoryStockOperations;
@@ -90,6 +104,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         {
             var editor = new PurchaseOrderEditor();
             editor.CancelRequested += (s, e) => LoadUserControl(new ucSupplier());
+            editor.OrderSaved += (s, e) => LoadUserControl(new ucSupplier());
             LoadUserControl(editor);
         }
 
@@ -150,10 +165,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
                 if (result == DialogResult.Yes)
                 {
-                    LoginForm login = new LoginForm();
-                    login.Show();
-
-                    this.Close();
+                    Close();
                 }
             }
         }

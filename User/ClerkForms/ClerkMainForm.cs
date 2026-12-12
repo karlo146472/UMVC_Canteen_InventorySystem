@@ -15,13 +15,13 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private readonly Dictionary<Button, Image> navigationIcons = new Dictionary<Button, Image>();
         private readonly Dictionary<(float, FontStyle), Font> bundledFonts = new Dictionary<(float, FontStyle), Font>();
         private PrivateFontCollection poppinsFonts;
-        private List<ClerkInventoryItem> inventoryItems;
         private UserControl currentPage;
         private Bitmap activeIcon;
 
         public ClerkMainForm()
         {
             InitializeComponent();
+            if (Repositories.CanteenStore.CurrentUser != null) lblClerkName.Text = Repositories.CanteenStore.CurrentUser.Name;
         }
 
         protected override void OnLoad(EventArgs e)
@@ -34,8 +34,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 navigationIcons.Add(btnReports, btnReports.Image);
                 Disposed += ReleaseSidebarResources;
 
-                inventoryItems = ucClerkInventory.CreateSampleItems();
-                LoadUserControl(new ucClerkInventory(inventoryItems));
+                LoadUserControl(new ucClerkInventory());
                 SetActiveButton(btnInventory);
             }
 
@@ -175,19 +174,19 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
         private void btnInventory_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucClerkInventory(inventoryItems));
+            LoadUserControl(new ucClerkInventory());
             SetActiveButton(btnInventory);
         }
 
         private void btnStockLevels_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucClerkStockLevels(inventoryItems));
+            LoadUserControl(new ucClerkStockLevels());
             SetActiveButton(btnStockLevels);
         }
 
         private void btnReports_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucClerkReports(inventoryItems));
+            LoadUserControl(new ucClerkReports());
             SetActiveButton(btnReports);
         }
     }

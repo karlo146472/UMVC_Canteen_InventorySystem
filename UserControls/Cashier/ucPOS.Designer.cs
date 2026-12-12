@@ -83,7 +83,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.lblCatalogTitle = new System.Windows.Forms.Label();
             this.lblProductCount = new System.Windows.Forms.Label();
             this.pnlProductList = new System.Windows.Forms.Panel();
-            this.dgvProducts = new System.Windows.Forms.DataGridView();
+            this.dgvProducts = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.colProduct = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -677,7 +677,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.lblSubtotalValue.Name = "lblSubtotalValue";
             this.lblSubtotalValue.Size = new System.Drawing.Size(151, 38);
             this.lblSubtotalValue.TabIndex = 1;
-            this.lblSubtotalValue.Text = "$0.00";
+            this.lblSubtotalValue.Text = "₱0.00";
             this.lblSubtotalValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lblTaxCaption
@@ -701,7 +701,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.lblTaxValue.Name = "lblTaxValue";
             this.lblTaxValue.Size = new System.Drawing.Size(151, 38);
             this.lblTaxValue.TabIndex = 3;
-            this.lblTaxValue.Text = "$0.00";
+            this.lblTaxValue.Text = "₱0.00";
             this.lblTaxValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lblTotalCaption
@@ -725,7 +725,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.lblTotalValue.Name = "lblTotalValue";
             this.lblTotalValue.Size = new System.Drawing.Size(151, 42);
             this.lblTotalValue.TabIndex = 5;
-            this.lblTotalValue.Text = "$0.00";
+            this.lblTotalValue.Text = "₱0.00";
             this.lblTotalValue.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // btnConfirmPayment

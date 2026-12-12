@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Forms;
 using UMVC_Canteen_InventorySystem.Models;
 using UMVC_Canteen_InventorySystem.Utilities;
@@ -13,7 +14,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
     {
         private enum Operation { StockIn, StockOut, Adjustment }
         private Operation selected;
-        private readonly List<StockProduct> sampleProducts = CreateSampleProducts();
+        private readonly List<StockProduct> catalog = new List<StockProduct>();
         private bool initializing;
 
         public InventoryStockOperations()
@@ -22,15 +23,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             ApplyCornerRadiusSettings();
             InventoryInputHint.Set(product, "Select product");
             initializing = true;
+            if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return;
+            catalog.AddRange(CanteenStore.Catalog.GetProducts().Select(p => new StockProduct(p)));
             product.Items.Clear();
-            product.Items.AddRange(sampleProducts.Cast<object>().ToArray());
+            product.Items.AddRange(catalog.Cast<object>().ToArray());
             if (product.Items.Count > 0) product.SelectedIndex = 0;
             product.SelectedIndexChanged += ProductChanged;
             quantity.TextChanged += QuantityChanged;
             record.Click += RecordMovement;
             cancel.Click += ReturnToInventory;
             SelectOperation(Operation.StockIn);
-            AddSampleHistory();
+            LoadHistory();
             initializing = false;
             UpdateImpact();
         }
@@ -82,7 +85,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     difference.Text = "Incoming quantity";
                     guideTitle.Text = "When to use each type";
                     guideText.Text = "Stock out: record damaged or expired items with a reason.\r\nAdjustment: enter the counted quantity and explain the variance.";
-                    source.Items.AddRange(new object[] { "Northline Foods", "Daily Bakehouse" });
+
+                    foreach (System.Data.DataRow supplier in CanteenStore.Suppliers().Rows)
+                        source.Items.Add(new SupplierChoice((int)supplier["SupplierID"], (string)supplier["SupplierName"]));
                     break;
             }
             if (source.Items.Count > 0) source.SelectedIndex = 0;
@@ -129,7 +134,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 product.Focus();
                 return;
             }
-            if (!int.TryParse(quantity.Text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out amount) || amount <= 0)
+            if (!int.TryParse(quantity.Text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out amount) || (selected != Operation.Adjustment && amount == 0))
             {
                 MessageBox.Show(this, "Enter a quantity greater than zero.", "Stock operation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 quantity.Focus();
@@ -148,55 +153,48 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 return;
             }
 
-            int newStock = selected == Operation.Adjustment ? amount :
-                selected == Operation.StockIn ? selectedProduct.StockQuantity + amount : selectedProduct.StockQuantity - amount;
-            if (newStock < 0)
+            try
             {
-                MessageBox.Show(this, "The quantity removed cannot exceed the current stock.", "Stock operation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                quantity.Focus();
-                return;
+                var supplier = source.SelectedItem as SupplierChoice;
+                selectedProduct.StockQuantity = CanteenStore.PostStock(selectedProduct.Id, selected.ToString(),
+                    amount, supplier?.Id, reference.Text.Trim(),
+                    selected == Operation.StockIn ? notes.Text.Trim() : Convert.ToString(source.SelectedItem) + " · " + notes.Text.Trim());
+                quantity.Clear();
+                reference.Clear();
+                notes.Clear();
+                UpdateImpact();
+                LoadHistory();
             }
-
-            int change = newStock - selectedProduct.StockQuantity;
-            selectedProduct.StockQuantity = newStock;
-            string movementType = selected == Operation.StockIn ? "Stock in" : selected == Operation.StockOut ? "Stock out" : "Adjustment";
-            string details = Convert.ToString(source.SelectedItem);
-            if (!string.IsNullOrWhiteSpace(reference.Text)) details += " · " + reference.Text.Trim();
-            if (!string.IsNullOrWhiteSpace(notes.Text)) details += " · " + notes.Text.Trim();
-            history.Rows.Insert(0, DateTime.Now.ToString("h:mm tt"), selectedProduct.Name, movementType,
-                change > 0 ? "+" + change : change.ToString(), details, "Current cashier");
-            quantity.Clear();
-            reference.Clear();
-            notes.Clear();
-            UpdateImpact();
-            MessageBox.Show(this, "Stock updated for " + selectedProduct.Name + ".", "Stock operation saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Stock operation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
-        private void AddSampleHistory()
+        private void LoadHistory()
         {
-            history.Rows.Add("2:18 PM", "Oat Cookies", "Stock in", "+10", "Northline Foods · PO-1048", "Maya Santos");
-            history.Rows.Add("1:42 PM", "Iced Coffee", "Stock out", "-2", "Damaged · Batch 02", "Maya Santos");
-            history.Rows.Add("12:56 PM", "Butter Croissant", "Adjustment", "+1", "Physical count correction", "Maya Santos");
+            history.Rows.Clear();
+            foreach (System.Data.DataRow row in CanteenStore.Movements().Rows)
+                history.Rows.Add(CanteenStore.LocalDate(row[0]).ToString("g"), row[1], row[2], row[3], row[4], row[5]);
         }
 
-        private static List<StockProduct> CreateSampleProducts() => new List<StockProduct>
+        private sealed class SupplierChoice
         {
-            new StockProduct("Iced Coffee", "DRK-101", 36),
-            new StockProduct("Sea Salt Chips", "SNK-204", 24),
-            new StockProduct("Butter Croissant", "BKY-301", 12),
-            new StockProduct("Fresh Milk", "ESS-412", 18),
-            new StockProduct("Sparkling Water", "DRK-115", 30),
-            new StockProduct("Oat Cookies", "SNK-426", 5)
-        };
+            public int Id { get; }
+            private string Name { get; }
+            internal SupplierChoice(int id, string name) { Id = id; Name = name; }
+            public override string ToString() => Name;
+        }
 
         private sealed class StockProduct
         {
-            public StockProduct(string name, string code, int stockQuantity)
-            { Name = name; Code = code; StockQuantity = stockQuantity; }
-            public string Name { get; private set; }
-            public string Code { get; private set; }
-            public int StockQuantity { get; set; }
-            public override string ToString() => Name + "  ·  " + Code;
+            private readonly Product product;
+
+            internal StockProduct(Product product) { this.product = product; }
+            public int Id => product.ProductID;
+            public string Name => product.ProductName;
+            public int StockQuantity { get => product.StockQuantity; set => product.StockQuantity = value; }
+            public override string ToString() => BarcodeHelper.ProductChoice(product);
         }
 
         private static void SetTab(Button button, bool selected)

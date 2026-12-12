@@ -4,9 +4,11 @@ using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms;
+using UMVC_Canteen_InventorySystem.Forms.AdminForms;
 using UMVC_Canteen_InventorySystem.Interfaces;
 using UMVC_Canteen_InventorySystem.Models;
 using UMVC_Canteen_InventorySystem.Setup;
+using UMVC_Canteen_InventorySystem.Services;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
@@ -45,12 +47,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             InventoryInputHint.Set(description, "Describe the product");
             InventoryInputHint.Set(unitPrice, "0.00");
             InventoryInputHint.Set(costPrice, "0.00");
-            InventoryInputHint.Set(threshold, "Enter threshold");
+            thresholdValue.Text = StockThresholdPolicy.FallbackUnits + " units · default";
             InventoryInputHint.Set(category, "Select category");
-            supplier.Enabled = false;
-            supplier.Items.Clear();
-            supplier.Items.Add("Supplier is selected on a purchase order");
-            supplier.SelectedIndex = 0;
+            InventoryInputHint.SetBarcode(barcode);
+            addCategory.Click += AddCategory;
             save.Click += SaveProduct;
             upload.Click += SelectProductImage;
 
@@ -58,9 +58,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             try
             {
                 new ProductCatalogInitializer(database).EnsureReady();
-                category.DataSource = productService.GetCategories().ToList();
                 category.DisplayMember = "CategoryName";
                 category.ValueMember = "CategoryID";
+                LoadCategories();
                 if (product != null) LoadProduct(product);
             }
             catch (Exception exception)
@@ -68,7 +68,32 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 MessageBox.Show(this, "Product categories could not be loaded. Check the MySQL connection.\r\n\r\n" + exception.Message,
                     "Product catalog unavailable", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 save.Enabled = false;
+                addCategory.Enabled = false;
             }
+        }
+
+        private void AddCategory(object sender, EventArgs e)
+        {
+            using (var dialog = new AddCategoryDialog())
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+                try
+                {
+                    LoadCategories(dialog.CategoryId);
+                    category.Focus();
+                }
+                catch (System.Data.Common.DbException)
+                {
+                    MessageBox.Show(this, "The category was saved. Reopen the product form to refresh the list.",
+                        "Product categories", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+        }
+
+        private void LoadCategories(int? selectedCategoryId = null)
+        {
+            category.DataSource = productService.GetCategories().ToList();
+            if (selectedCategoryId.HasValue) category.SelectedValue = selectedCategoryId.Value;
         }
 
         private void ApplyCornerRadiusSettings()
@@ -79,7 +104,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             roundedCorners.SetCornerRadius(codeBox, 8);
             roundedCorners.SetCornerRadius(productNameBox, 8);
             roundedCorners.SetCornerRadius(categoryBox, 8);
-            roundedCorners.SetCornerRadius(supplierBox, 8);
+            roundedCorners.SetCornerRadius(barcodeBox, 8);
             roundedCorners.SetCornerRadius(descriptionBox, 8);
             roundedCorners.SetCornerRadius(imageCard, 15);
             roundedCorners.SetCornerRadius(upload, 9);
@@ -88,6 +113,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             roundedCorners.SetCornerRadius(unitPriceBox, 8);
             roundedCorners.SetCornerRadius(costPriceBox, 8);
             roundedCorners.SetCornerRadius(settings, 15);
+            roundedCorners.SetCornerRadius(openingStockBox, 8);
             roundedCorners.SetCornerRadius(thresholdBox, 8);
             roundedCorners.SetCornerRadius(afterCreation, 15);
             roundedCorners.SetCornerRadius(viewStock, 9);
@@ -165,7 +191,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             heading.Text = "Edit product";
             subtitle.Text = "Manage catalog information and reorder settings.";
             save.Text = "Save changes";
-            stockLabel.Text = editingProduct == null ? "Current stock" : "Current stock: " + editingProduct.StockQuantity;
+            stockLabel.Text = editingProduct == null ? "Current stock" : $"Stock on hand: {editingProduct.StockQuantity:N0} units";
+            openingStockBox.Visible = false;
+            thresholdField.Top = openingStockBox.Top;
+            settings.Height = thresholdField.Bottom + 19;
             managerBadge.Visible = true;
             afterCreation.Visible = false;
         }
@@ -174,11 +203,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             editingProduct = product;
             code.Text = product.ProductCode;
+            barcode.Text = product.Barcode;
             productName.Text = product.ProductName;
             description.Text = product.Description;
-            unitPrice.Text = product.SellingPrice.ToString("0.00", CultureInfo.InvariantCulture);
-            costPrice.Text = product.CostPrice.ToString("0.00", CultureInfo.InvariantCulture);
-            threshold.Text = product.CriticalStockLevel.ToString(CultureInfo.InvariantCulture);
+            unitPrice.Text = product.SellingPrice.ToString("0.00", Peso.Culture);
+            costPrice.Text = product.CostPrice.ToString("0.00", Peso.Culture);
+            thresholdValue.Text = product.CriticalStockLevel.ToString(CultureInfo.CurrentCulture) + " units";
             selectedImagePath = product.ProductImage;
             if (product.CategoryID > 0) category.SelectedValue = product.CategoryID;
             ShowEditMode();
@@ -188,39 +218,40 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             decimal sellingPrice;
             decimal cost;
-            int criticalLevel;
-            if (!decimal.TryParse(unitPrice.Text, NumberStyles.Currency, CultureInfo.CurrentCulture, out sellingPrice) &&
-                !decimal.TryParse(unitPrice.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out sellingPrice))
+            if (!decimal.TryParse(unitPrice.Text, NumberStyles.Currency, Peso.Culture, out sellingPrice))
             {
                 MessageBox.Show(this, "Enter a valid selling price.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 unitPrice.Focus();
                 return;
             }
-            if (!decimal.TryParse(costPrice.Text, NumberStyles.Currency, CultureInfo.CurrentCulture, out cost) &&
-                !decimal.TryParse(costPrice.Text, NumberStyles.Number, CultureInfo.InvariantCulture, out cost))
+            if (!decimal.TryParse(costPrice.Text, NumberStyles.Currency, Peso.Culture, out cost))
             {
                 MessageBox.Show(this, "Enter a valid cost price.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 costPrice.Focus();
                 return;
             }
-            if (!int.TryParse(threshold.Text, out criticalLevel))
+            int openingQuantity = 0;
+            if (editingProduct == null &&
+                !int.TryParse(openingStock.Text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out openingQuantity))
             {
-                MessageBox.Show(this, "Enter a whole-number critical stock level.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                threshold.Focus();
+                MessageBox.Show(this, "Enter a whole number of units, zero or more.", "Stock on hand",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                openingStock.SelectAll();
+                openingStock.Focus();
                 return;
             }
-            Product product = editingProduct ?? new Product { StockQuantity = 0, IsActive = true };
+            Product product = editingProduct ?? new Product { StockQuantity = openingQuantity, IsActive = true };
             product.ProductCode = code.Text;
+            product.Barcode = barcode.Text;
             product.ProductName = productName.Text;
             product.CategoryID = category.SelectedValue is int ? (int)category.SelectedValue : 0;
             product.Description = description.Text;
             product.SellingPrice = sellingPrice;
             product.CostPrice = cost;
-            product.CriticalStockLevel = criticalLevel;
             product.ProductImage = selectedImagePath;
             try
             {
-                productService.SaveProduct(product);
+                UMVC_Canteen_InventorySystem.Repositories.CanteenStore.SaveProduct(product);
                 (FindForm() as AdminMainForm)?.OpenInventory();
             }
             catch (ArgumentException exception)
