@@ -10,6 +10,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     public partial class PosVoidDialog : Form
     {
+        private readonly bool previewOnly;
         private readonly TextBox username;
         private readonly Label approvalError;
         internal Action<string, string, string> Authorize { get; set; }
@@ -17,9 +18,21 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SendMessage(IntPtr handle, int message, IntPtr parameter, string text);
 
-        public PosVoidDialog()
+        public PosVoidDialog() : this(false)
         {
+        }
+
+        internal PosVoidDialog(bool previewOnly, int previewItemCount = 4)
+        {
+            this.previewOnly = previewOnly;
             InitializeComponent();
+
+            if (previewOnly)
+            {
+                ConfigurePreview(previewItemCount);
+                return;
+            }
+
             username = AddManagerUsername();
             approvalError = new Label
             {
@@ -51,6 +64,101 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             ActiveControl = reason;
             approve.Click += Approve_Click;
             UpdateApprovalState();
+        }
+
+        internal PosVoidDialog(string name, string code, string quantity, string unitPrice, string lineTotal)
+            : this(previewOnly: true)
+        {
+            Text = title.Text = "Void this product?";
+            description.Text = "Only the product below will be removed from sale #0148. All other items will remain in the sale.";
+            productName.Text = name;
+            productDetails.Text = $"{code} · {quantity} × {unitPrice}";
+            productTotal.Text = lineTotal;
+            productSummary.Show();
+
+            const int summarySpace = 82;
+            ClientSize = new Size(ClientSize.Width, ClientSize.Height + summarySpace);
+            foreach (Control field in new Control[] { reasonLabel, reasonBox, pinLabel, pinBox, keepSale, approve })
+                field.Top += summarySpace;
+
+            reason.Items.Clear();
+            reason.Items.AddRange(new object[]
+            {
+                "Select a reason", "Incorrect item added", "Customer changed order",
+                "Wrong quantity", "Duplicate item", "Other"
+            });
+            reason.SelectedIndex = 0;
+            keepSale.Text = "Keep product";
+            approve.Text = "Approve product void";
+            keepSale.SetBounds(204, keepSale.Top, 116, 44);
+            approve.SetBounds(328, approve.Top, 166, 44);
+        }
+
+        private void ConfigurePreview(int itemCount)
+        {
+            ClientSize = new Size(520, 398);
+            description.Width = 468;
+            string items = itemCount == 1 ? "1 item" : $"all {itemCount} items";
+            description.Text = $"Sale #0148 is still open. Voiding it removes {items} and records the action in the audit trail. No payment has been taken.";
+
+            foreach (Control control in new Control[] { eyebrow, title, description, reasonLabel, reason,
+                pinLabel, pin, keepSale, approve })
+            {
+                var font = control.Font;
+                control.Font = new Font("Poppins", font.SizeInPoints, font.Style);
+            }
+
+            reason.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            reason.Width = reasonBox.Width - 24;
+            reason.DropDownStyle = ComboBoxStyle.DropDownList;
+            reason.Items.AddRange(new object[]
+            {
+                "Select a reason", "Incorrect order", "Duplicate transaction",
+                "Customer changed order", "Wrong items added", "Other"
+            });
+            reason.SelectedIndex = 0;
+            reasonBox.TabIndex = 0;
+            pinBox.TabIndex = 1;
+            keepSale.TabIndex = 2;
+            approve.TabIndex = 3;
+            keepSale.SetBounds(280, 325, 96, 44);
+            approve.SetBounds(384, 325, 110, 44);
+
+            pin.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pin.Width = pinBox.Width - 26;
+            // A separate hint remains visible even when the native password field is masked.
+            var pinHint = new Label
+            {
+                Text = "Enter manager PIN",
+                Bounds = pin.Bounds,
+                Anchor = pin.Anchor,
+                Font = pin.Font,
+                ForeColor = UiTheme.MutedBrown,
+                BackColor = pin.BackColor
+            };
+            pinBox.Controls.Add(pinHint);
+            pinHint.BringToFront();
+            pinHint.Click += (sender, e) => pin.Focus();
+            pin.Enter += (sender, e) => pinHint.Hide();
+            pin.Leave += (sender, e) => pinHint.Visible = pin.TextLength == 0;
+            reason.SelectedIndexChanged += (sender, e) => UpdateApprovalState();
+            pin.TextChanged += (sender, e) => UpdateApprovalState();
+
+            // Return only a UI result. The live confirmation keeps its own handler.
+            approve.DialogResult = DialogResult.Yes;
+            ActiveControl = reason;
+            UpdateApprovalState();
+        }
+
+        protected override CreateParams CreateParams
+        {
+            get
+            {
+                var parameters = base.CreateParams;
+                if (previewOnly)
+                    parameters.ClassStyle |= 0x00020000; // CS_DROPSHADOW
+                return parameters;
+            }
         }
 
         private TextBox AddManagerUsername()
@@ -112,8 +220,9 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 
         private void UpdateApprovalState()
         {
-            bool ready = reason.SelectedIndex > 0 && !string.IsNullOrWhiteSpace(username.Text) &&
-                PasswordHelper.IsManagerPin(pin.Text);
+            bool ready = reason.SelectedIndex > 0 && (previewOnly
+                ? !string.IsNullOrWhiteSpace(pin.Text)
+                : !string.IsNullOrWhiteSpace(username.Text) && PasswordHelper.IsManagerPin(pin.Text));
             approve.Enabled = ready;
             approve.BackColor = ready
                 ? System.Drawing.Color.FromArgb(255, 216, 95)

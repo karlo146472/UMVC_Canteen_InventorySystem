@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -18,6 +18,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private readonly decimal cartSubtotal;
         private readonly decimal taxAmount;
         private readonly decimal totalAmount;
+        private readonly bool previewOnly;
         private bool isCash = true;
         private string presetCashText;
         public PosSaleReceipt CompletedReceipt { get; private set; }
@@ -26,18 +27,39 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public PosPaymentPanel(bool allowCard) : this(allowCard, null, null, 0m) { }
 
         public PosPaymentPanel(bool allowCard, IList<PosCartLine> cartItems, string saleReference, decimal subtotal)
+            : this(allowCard, cartItems, saleReference, subtotal, false, 0)
         {
+        }
+
+        internal PosPaymentPanel(decimal subtotal, int itemCount)
+            : this(true, null, "Sale #0148", subtotal, true, itemCount)
+        {
+        }
+
+        private PosPaymentPanel(bool allowCard, IList<PosCartLine> cartItems, string saleReference,
+            decimal subtotal, bool previewOnly, int itemCount)
+        {
+            this.previewOnly = previewOnly;
             InitializeComponent();
             ApplyCornerRadiusSettings();
             this.cartItems = cartItems ?? new List<PosCartLine>(); this.saleReference = saleReference;
             cartSubtotal = subtotal; taxAmount = CanteenStore.SaleTax(subtotal); totalAmount = subtotal + taxAmount;
            
 
+            if (previewOnly)
+                ConfigurePreview(itemCount);
+
+            decimal firstPreset = previewOnly ? 25m : Math.Ceiling(totalAmount / 5m) * 5m;
+            decimal secondPreset = previewOnly ? 30m : Math.Ceiling(totalAmount / 10m) * 10m;
+            decimal thirdPreset = previewOnly ? 50m : Math.Ceiling(totalAmount / 50m) * 50m;
             presetKey0.Text = "Exact · " + Money(totalAmount);
-            presetKey1.Text = Money(Math.Ceiling(totalAmount / 5m) * 5m);
-            presetKey2.Text = Money(Math.Ceiling(totalAmount / 10m) * 10m);
-            presetKey3.Text = Money(Math.Ceiling(totalAmount / 50m) * 50m);
-            SelectPreset(totalAmount, presetKey0);
+            presetKey1.Text = Money(firstPreset);
+            presetKey2.Text = Money(secondPreset);
+            presetKey3.Text = Money(thirdPreset);
+            if (previewOnly)
+                SelectPreset(firstPreset, presetKey1);
+            else
+                SelectPreset(totalAmount, presetKey0);
             amountInput.TextChanged += (sender, args) =>
             {
                 if (amountInput.Text != presetCashText)
@@ -48,18 +70,65 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 UpdateCashSummary();
             };
             presetKey0.Click += (sender, args) => SelectPreset(totalAmount, presetKey0);
-            presetKey1.Click += (sender, args) => SelectPreset(Math.Ceiling(totalAmount / 5m) * 5m, presetKey1);
-            presetKey2.Click += (sender, args) => SelectPreset(Math.Ceiling(totalAmount / 10m) * 10m, presetKey2);
-            presetKey3.Click += (sender, args) => SelectPreset(Math.Ceiling(totalAmount / 50m) * 50m, presetKey3);
+            presetKey1.Click += (sender, args) => SelectPreset(firstPreset, presetKey1);
+            presetKey2.Click += (sender, args) => SelectPreset(secondPreset, presetKey2);
+            presetKey3.Click += (sender, args) => SelectPreset(thirdPreset, presetKey3);
             foreach (Button key in new[] { firstKey0, firstKey1, firstKey2, secondKey0, secondKey1, secondKey2, thirdKey0, thirdKey1, thirdKey2, fourthKey0, fourthKey1, fourthKey2 })
                 key.Click += (sender, args) => EnterCashKey(key == fourthKey2 ? '\b' : key.Text[0]);
             amountInput.KeyPress += AmountInput_KeyPress;
             UpdateCashSummary();
         }
 
+        private void ConfigurePreview(int itemCount)
+        {
+            // Reposition the existing payment controls inside the modal frame.
+            SuspendLayout();
+            breadcrumb.Hide();
+            header.Height = 102;
+            header.Controls.Add(title);
+            title.Location = new Point(28, 16);
+            header.Controls.Add(subtitle);
+            subtitle.SetBounds(28, 59, 710, 30);
+            paymentHeaderRule.Show();
+            closePayment.Show();
+
+            columns.Top = 126;
+            columns.Height = 490;
+            entry.Top = 0;
+            summary.Top = 0;
+            change.Top = summary.Bottom + 16;
+            card.Show();
+            roundedCorners.SetCornerRadius(card, 9);
+
+            paymentFooter.Controls.Add(back);
+            back.Location = new Point(28, 16);
+            paymentFooter.Controls.Add(complete);
+            complete.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            complete.SetBounds(846, 16, 340, 49);
+            paymentFooter.Show();
+            AutoScrollMinSize = new Size(850, 716);
+            summaryMeta.Text = $"Sale #0148 · {itemCount} {(itemCount == 1 ? "item" : "items")}";
+
+            foreach (Control control in new Control[] { title, subtitle, methodLabel, cash, amountLabel, amountInput,
+                presetKey0, presetKey1, presetKey2, presetKey3, back, complete, summaryTitle, summaryMeta,
+                subtotal, tax, due, subtotalValue, taxValue, dueValue, received, receivedValue, owed, owedValue,
+                changeDue, changeValue })
+            {
+                var font = control.Font;
+                control.Font = new Font("Poppins", font.SizeInPoints, font.Style);
+            }
+            ResumeLayout();
+        }
+
         private void BackClick(object sender, EventArgs e) => BackRequested?.Invoke(this, e);
         private void CompleteClick(object sender, EventArgs e)
         {
+            if (previewOnly)
+            {
+                ReceiptRequested?.Invoke(this, e);
+                return;
+            }
+
             try
             {
                 decimal tendered = isCash ? ReadCashAmount() : totalAmount;
@@ -79,6 +148,15 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             isCash = cashSelected;
             cash.BackColor = cashSelected ? UiTheme.PrimaryYellow : Color.White;
+            if (previewOnly)
+            {
+                cash.FlatAppearance.BorderSize = cashSelected ? 0 : 1;
+                card.FlatAppearance.BorderSize = cashSelected ? 1 : 0;
+                card.BackColor = cashSelected ? Color.White : UiTheme.PrimaryYellow;
+                amountLabel.Text = cashSelected ? "Cash received" : "Card payment";
+                amountInput.Visible = cashSelected;
+                received.Text = cashSelected ? "Cash received" : "Card amount";
+            }
            
             amountInput.Enabled = cashSelected;
             preset.Enabled = first.Enabled = second.Enabled = third.Enabled = fourth.Enabled = cashSelected;
@@ -136,7 +214,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             string entry = UnformatCash(text);
             int start = entry.Length;
             int end = start;
-            if (text == presetCashText)
+            if (text == presetCashText && (!previewOnly || (key != '\b' && key != '\u007f')))
             {
                 // The first manual key starts the cash amount over from a preset.
                 start = 0;
@@ -219,6 +297,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 changeDue.ForeColor = changeValue.ForeColor = Color.FromArgb(156, 69, 28);
             }
             complete.Enabled = !isCash || receivedAmount >= totalAmount;
+            if (previewOnly)
+                complete.BackColor = complete.Enabled ? UiTheme.PrimaryYellow : Color.FromArgb(238, 234, 226);
         }
 
         private static string Money(decimal amount) => amount.ToString("C2", Peso.Culture);

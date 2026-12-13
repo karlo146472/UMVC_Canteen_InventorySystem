@@ -14,6 +14,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
     {
         private List<ClerkInventoryItem> products;
         private bool previewLoaded;
+        private readonly bool isAdminPreview;
 
         public frmClerkStockIn()
         {
@@ -26,9 +27,22 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.products = products;
         }
 
+        internal frmClerkStockIn(string product, int quantity) : this()
+        {
+            isAdminPreview = true;
+            btnRecordStockIn.Click -= SaveMovement;
+            cmbProduct.Visible = false;
+            txtPreviewProduct.Text = product;
+            txtPreviewProduct.Visible = true;
+            lblCurrentQuantityValue.Text = $"{quantity} units";
+            cmbSupplier.Items.AddRange(new object[] { "Harvest Bakery Co.", "Northline Foods" });
+            cmbSupplier.SelectedIndex = 0;
+            lblNewQuantityValue.Text = $"{quantity + 24} units";
+        }
+
         protected override void OnLoad(EventArgs e)
         {
-            if (!DesignMode && !previewLoaded)
+            if (!DesignMode && !previewLoaded && !isAdminPreview)
             {
                 InventoryInputHint.Set(txtSupplierReference, "Enter supplier reference", true);
                 if (Owner is ClerkMainForm clerk)

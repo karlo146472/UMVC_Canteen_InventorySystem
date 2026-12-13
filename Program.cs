@@ -15,6 +15,14 @@ namespace UMVC_Canteen_InventorySystem
 
             Application.SetCompatibleTextRenderingDefault(false);
 
+#if DEBUG
+            if (Array.IndexOf(args, "--preview-admin-inventory") >= 0)
+            {
+                Application.Run(new AdminMainForm(inventoryPreview: true));
+                return;
+            }
+#endif
+
             if (Array.IndexOf(args, "--setup-admin") >= 0)
             {
                 try

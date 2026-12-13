@@ -14,6 +14,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private List<ClerkInventoryItem> products;
         private readonly ClerkInventoryItem initialProduct;
         private bool previewLoaded;
+        private readonly bool isAdminPreview;
 
         public frmClerkAdjustStock()
         {
@@ -27,9 +28,30 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.initialProduct = initialProduct;
         }
 
+        internal frmClerkAdjustStock(string product, int quantity) : this()
+        {
+            isAdminPreview = true;
+            btnSaveAdjustment.Click -= SaveMovement;
+            cmbProduct.Visible = false;
+            txtPreviewProduct.Text = product;
+            txtPreviewProduct.Visible = true;
+            lblCurrentQuantityValue.Text = $"{quantity} units";
+            cmbReason.Items.Clear();
+            cmbReason.Items.AddRange(new object[]
+            {
+                "Physical count correction", "Damaged stock correction", "Missing stock correction",
+                "Receiving discrepancy", "Other"
+            });
+            cmbReason.SelectedIndex = 0;
+            nudCountedQuantity.Visible = false;
+            txtPreviewCountedQuantity.Text = $"{quantity + 1} units";
+            txtPreviewCountedQuantity.Visible = true;
+            lblNewQuantityValue.Text = $"{quantity + 1} units";
+        }
+
         protected override void OnLoad(EventArgs e)
         {
-            if (!DesignMode && !previewLoaded)
+            if (!DesignMode && !previewLoaded && !isAdminPreview)
             {
                 InventoryInputHint.Set(txtCountReference, "Enter count reference", true);
                 if (Owner is ClerkMainForm clerk)

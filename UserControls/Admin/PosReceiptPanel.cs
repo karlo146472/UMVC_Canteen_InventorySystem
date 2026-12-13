@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
@@ -15,6 +15,52 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             InitializeComponent();
             ApplyCornerRadiusSettings();
+        }
+
+        internal PosReceiptPanel(bool previewOnly) : this()
+        {
+            if (!previewOnly)
+                return;
+
+            SuspendLayout();
+            breadcrumb.Hide();
+            header.Height = 102;
+            header.Controls.Add(title);
+            title.Location = new Point(28, 13);
+            header.Controls.Add(intro);
+            intro.SetBounds(28, 57, 710, 31);
+            closeReceipt.Show();
+            previewHeaderRule.Show();
+            roundedCorners.SetCornerRadius(closeReceipt, 8);
+
+            columns.Top = 126;
+            confirmation.Top = 0;
+            print.Top = 264;
+            print.FlatAppearance.BorderSize = 1;
+            print.BackColor = Color.White;
+            print.Font = new Font("Poppins", 10F, FontStyle.Bold);
+            next.Top = 263;
+            next.FlatAppearance.BorderSize = 0;
+            next.BackColor = UiTheme.PrimaryYellow;
+            next.Font = new Font("Poppins", 10F, FontStyle.Bold);
+            previewTotal.Font = new Font("Consolas", 10F, FontStyle.Bold);
+            printerDot.Top = printerStatus.Top = 325;
+            AutoScrollMinSize = new Size(850, 821);
+
+            foreach (Control control in new Control[] { previewSaleMeta, previewPaid, previewReceived,
+                previewChange, printerDot, printerStatus, previewReceiptDate, previewReceiptId, previewRegisterId,
+                previewCashier, previewCoffee, previewCoffeeTotal, previewChips, previewChipsTotal, previewCroissant,
+                previewCroissantTotal, previewSubtotal, previewTax, previewTotal, previewCash, previewChangeLine })
+            {
+                control.Show();
+            }
+
+            foreach (Control control in new Control[] { title, intro, success, paid, received, change, print, next, previewTitle, store, receiptTitle })
+            {
+                var font = control.Font;
+                control.Font = new Font("Poppins", font.SizeInPoints, font.Style);
+            }
+            ResumeLayout();
         }
 
         public PosReceiptPanel(PosSaleReceipt receipt) : this()
@@ -56,6 +102,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 paper.Controls.Add(itemLabel); itemLabel.BringToFront(); y += 36;
             }
         }
+
+        private void ClosePreviewClick(object sender, EventArgs e) => FindForm()?.Close();
 
         private void NextClick(object sender, EventArgs e) => NextSaleRequested?.Invoke(this, e);
 

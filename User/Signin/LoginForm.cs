@@ -206,5 +206,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
             path.CloseFigure();
             return path;
         }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

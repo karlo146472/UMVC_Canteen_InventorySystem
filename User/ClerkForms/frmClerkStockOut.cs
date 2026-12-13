@@ -13,6 +13,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
     {
         private List<ClerkInventoryItem> products;
         private bool previewLoaded;
+        private readonly bool isAdminPreview;
 
         public frmClerkStockOut()
         {
@@ -25,9 +26,28 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.products = products;
         }
 
+        internal frmClerkStockOut(string product, int quantity) : this()
+        {
+            isAdminPreview = true;
+            btnRecordStockOut.Click -= SaveMovement;
+            cmbProduct.Visible = false;
+            txtPreviewProduct.Text = product;
+            txtPreviewProduct.Visible = true;
+            lblCurrentQuantityValue.Text = $"{quantity} units";
+            cmbReason.Items.Clear();
+            cmbReason.Items.AddRange(new object[] { "Expired items", "Damaged items", "Spoiled items", "Internal consumption", "Other" });
+            cmbReason.SelectedIndex = 0;
+            int removed = Math.Min(quantity, 3);
+            nudQuantityRemoved.Visible = false;
+            txtPreviewQuantityRemoved.Text = $"{removed} units";
+            txtPreviewQuantityRemoved.Visible = true;
+            lblRemovedQuantityValue.Text = $"−{removed} units";
+            lblNewQuantityValue.Text = $"{quantity - removed} units";
+        }
+
         protected override void OnLoad(EventArgs e)
         {
-            if (!DesignMode && !previewLoaded)
+            if (!DesignMode && !previewLoaded && !isAdminPreview)
             {
                 InventoryInputHint.Set(txtBatchReference, "Enter batch reference", true);
                 if (Owner is ClerkMainForm clerk)

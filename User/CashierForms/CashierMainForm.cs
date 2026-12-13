@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
@@ -22,7 +22,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         private void MainForm_Load(object sender, EventArgs e)
         {
             ApplyRoundedCorners();
-            LoadPOSUserControl(new ucAdminPointOfSale(true));
+            LoadPOSUserControl(new ucPointOfSalePreview());
         }
 
         private void ApplyRoundedCorners()
@@ -37,7 +37,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void LoadPOSUserControl(UserControl uc)
         {
-            SetNavigationState(btnPOS, uc is ucAdminPointOfSale);
+            SetNavigationState(btnPOS, uc is ucPointOfSalePreview);
             SetNavigationState(btnInventory, uc is ucInventory);
             SetNavigationState(btnHistory, uc is ucHistory);
 
@@ -64,7 +64,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void btnPOS_Click(object sender, EventArgs e)
         {
-            LoadPOSUserControl(new ucAdminPointOfSale(true));
+            LoadPOSUserControl(new ucPointOfSalePreview());
         }
 
         private void btnHistory_Click(object sender, EventArgs e)

@@ -1,4 +1,4 @@
-namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
+﻿namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     partial class PosVoidDialog
     {
@@ -11,6 +11,11 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 components.Dispose();
             base.Dispose(disposing);
         }
+
+        private System.Windows.Forms.Panel productSummary;
+        private System.Windows.Forms.Label productName;
+        private System.Windows.Forms.Label productDetails;
+        private System.Windows.Forms.Label productTotal;
 
         private void InitializeComponent()
         {
@@ -27,6 +32,10 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.pin = new System.Windows.Forms.TextBox();
             this.keepSale = new System.Windows.Forms.Button();
             this.approve = new System.Windows.Forms.Button();
+            this.productSummary = new System.Windows.Forms.Panel();
+            this.productName = new System.Windows.Forms.Label();
+            this.productDetails = new System.Windows.Forms.Label();
+            this.productTotal = new System.Windows.Forms.Label();
             this.SuspendLayout();
             this.reasonBox.SuspendLayout();
             this.pinBox.SuspendLayout();
@@ -139,6 +148,33 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.pinBox.Controls.Add(this.pin);
             this.Controls.Add(this.keepSale);
             this.Controls.Add(this.approve);
+            this.productSummary.Name = "productSummary";
+            this.productSummary.Location = new System.Drawing.Point(26, 147);
+            this.productSummary.Size = new System.Drawing.Size(448, 64);
+            this.productSummary.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.productSummary.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
+            this.productSummary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.productSummary.Visible = false;
+            this.roundedCorners.SetCornerRadius(this.productSummary, 8);
+            this.Controls.Add(this.productSummary);
+            this.productName.Name = "productName";
+            this.productName.Location = new System.Drawing.Point(12, 9);
+            this.productName.Size = new System.Drawing.Size(300, 22);
+            this.productName.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
+            this.productSummary.Controls.Add(this.productName);
+            this.productDetails.Name = "productDetails";
+            this.productDetails.Location = new System.Drawing.Point(12, 32);
+            this.productDetails.Size = new System.Drawing.Size(300, 22);
+            this.productDetails.Font = new System.Drawing.Font("Poppins", 10F);
+            this.productDetails.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.productSummary.Controls.Add(this.productDetails);
+            this.productTotal.Name = "productTotal";
+            this.productTotal.Location = new System.Drawing.Point(326, 10);
+            this.productTotal.Size = new System.Drawing.Size(108, 42);
+            this.productTotal.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.productTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.productTotal.Font = new System.Drawing.Font("Poppins", 11F, System.Drawing.FontStyle.Bold);
+            this.productSummary.Controls.Add(this.productTotal);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Forms.AdminForms;
+using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.UserControls;
 using UMVC_Canteen_InventorySystem.UserControls.Admin;
 using UMVC_Canteen_InventorySystem.Interfaces;
@@ -27,6 +28,32 @@ namespace UMVC_Canteen_InventorySystem.Forms
             ShowDashboard();
 
         }
+#if DEBUG
+        internal AdminMainForm(bool inventoryPreview)
+        {
+            if (!inventoryPreview)
+                throw new ArgumentException("This constructor opens the inventory preview only.", nameof(inventoryPreview));
+
+            InitializeComponent();
+            Text += " · Inventory Preview";
+            lblProfileName.Text = "Preview";
+            // Keep the sidebar available while limiting this offline preview to sample inventory.
+            foreach (var button in new[] { btnDashboard, btnPointOfSale, btnSupplier,
+                btnSalesManagement, btnReportAnalysis, btnAdministration })
+                button.Enabled = false;
+
+            btnProfileDropdown.Enabled = false;
+            pnlProfile.ContextMenuStrip = null;
+            profileMenu.Enabled = false;
+            pnlContent.Controls.Add(new Label
+            {
+                Dock = DockStyle.Fill,
+                Text = "Select Inventory in the sidebar to view the sample data.",
+                TextAlign = ContentAlignment.MiddleCenter
+            });
+        }
+#endif
+
         private void SetManagerPin(object sender, EventArgs args)
         {
             using (var dialog = new ManagerPinDialog(CanteenStore.SetManagerPin))
@@ -38,7 +65,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void LoadUserControl(UserControl uc)
         {
-            bool inventoryActive = uc is InventoryOverview || uc is InventoryProductEditor || uc is InventoryStockOperations;
+            bool inventoryActive = uc is ucAdminInventoryPreview || uc is InventoryOverview || uc is InventoryProductEditor || uc is InventoryStockOperations;
             btnInventoryManagement.BackColor = inventoryActive ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
             btnInventoryManagement.ForeColor = inventoryActive ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
             btnInventoryManagement.Image = inventoryActive ? Properties.Resources.InventorySelected : Properties.Resources.AdminInventory;
@@ -54,7 +81,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             bool usersActive = uc is ucUserManagement;
             btnAdministration.BackColor = usersActive ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
             btnAdministration.ForeColor = usersActive ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
-            bool showRegister = uc is ucAdminPointOfSale;
+            bool showRegister = uc is ucPointOfSalePreview;
             bool showDashboard = uc is ucAdminDashboard;
             btnPointOfSale.BackColor = showRegister ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
             btnPointOfSale.ForeColor = showRegister ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
@@ -92,12 +119,25 @@ namespace UMVC_Canteen_InventorySystem.Forms
         {
             var dashboard = new ucAdminDashboard();
             dashboard.CreateUserRequested += (s, e) => LoadUserControl(new ucUserManagement());
-            dashboard.AddProductRequested += (s, e) => LoadUserControl(new InventoryProductEditor());
-            dashboard.StockInRequested += (s, e) => OpenInventoryStock();
+            dashboard.AddProductRequested += (s, e) => ShowDashboardAddProduct();
+            dashboard.StockInRequested += (s, e) => ShowDashboardStockIn();
             dashboard.CreatePurchaseOrderRequested += (s, e) => OpenPurchaseOrderEditor();
             dashboard.ViewPurchaseOrdersRequested += (s, e) => LoadUserControl(new ucSupplier());
             dashboard.ReportsRequested += (s, e) => LoadUserControl(new ucReportsAnalytics());
             LoadUserControl(dashboard);
+        }
+
+        private void ShowDashboardAddProduct()
+        {
+            using (var dialog = new frmAdminAddProduct())
+                ClerkMainForm.ShowDimmedDialog(this, dialog);
+        }
+
+        private void ShowDashboardStockIn()
+        {
+            MessageBox.Show(this, "Select a product in Inventory to open Record stock in.",
+                "Record stock in", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            ShowInventoryPreview(openStockInOnSelection: true);
         }
 
         private void OpenPurchaseOrderEditor()
@@ -111,12 +151,23 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void btnInventoryManagement_Click(object sender, EventArgs e)
         {
-            if (!(pnlContent.Controls.Count > 0 && pnlContent.Controls[0] is InventoryOverview)) OpenInventory();
+            ShowInventoryPreview();
+        }
+
+        private void ShowInventoryPreview(bool openStockInOnSelection = false)
+        {
+            if (!(pnlContent.Controls.Count > 0 && pnlContent.Controls[0] is ucAdminInventoryPreview))
+            {
+                var inventory = new ucAdminInventoryPreview();
+                LoadUserControl(inventory);
+                if (openStockInOnSelection)
+                    inventory.OpenStockInOnNextSelection();
+            }
         }
 
         private void btnPointOfSale_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucAdminPointOfSale());
+            LoadUserControl(new ucPointOfSalePreview());
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -137,6 +188,8 @@ namespace UMVC_Canteen_InventorySystem.Forms
         private void OpenProfileMenu(object sender, EventArgs e)
         {
             // Anchor the native menu above the arrow so clicking outside dismisses it.
+            if (!profileMenu.Enabled)
+                return;
             profileMenu.Show(btnProfileDropdown, Point.Empty, ToolStripDropDownDirection.AboveRight);
         }
 

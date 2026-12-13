@@ -16,6 +16,7 @@
         private System.Windows.Forms.Panel pnlProductInput;
         private System.Windows.Forms.Label lblProduct;
         private System.Windows.Forms.ComboBox cmbProduct;
+        private System.Windows.Forms.TextBox txtPreviewProduct;
         private System.Windows.Forms.Panel pnlQuantityReceivedField;
         private System.Windows.Forms.Panel pnlQuantityReceivedBorder;
         private System.Windows.Forms.Panel pnlQuantityReceivedInput;
@@ -75,6 +76,7 @@
             this.pnlProductInput = new System.Windows.Forms.Panel();
             this.lblProduct = new System.Windows.Forms.Label();
             this.cmbProduct = new System.Windows.Forms.ComboBox();
+            this.txtPreviewProduct = new System.Windows.Forms.TextBox();
             this.pnlQuantityReceivedField = new System.Windows.Forms.Panel();
             this.pnlQuantityReceivedBorder = new System.Windows.Forms.Panel();
             this.pnlQuantityReceivedInput = new System.Windows.Forms.Panel();
@@ -244,6 +246,17 @@
             this.cmbProduct.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.pnlProductInput.Controls.Add(this.cmbProduct);
+            this.txtPreviewProduct.Name = "txtPreviewProduct";
+            this.txtPreviewProduct.AccessibleName = "Product";
+            this.txtPreviewProduct.ReadOnly = true;
+            this.txtPreviewProduct.TabStop = false;
+            this.txtPreviewProduct.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtPreviewProduct.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtPreviewProduct.Font = new System.Drawing.Font("Poppins", 10F);
+            this.txtPreviewProduct.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtPreviewProduct.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtPreviewProduct.Visible = false;
+            this.pnlProductInput.Controls.Add(this.txtPreviewProduct);
             this.pnlProductField.Controls.Add(this.pnlProductBorder);
             this.pnlProductField.Controls.Add(this.lblProduct);
             this.tlpStockInFields.Controls.Add(this.pnlProductField, 0, 0);

@@ -1,4 +1,4 @@
-namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class PosPaymentPanel
     {
@@ -11,6 +11,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 components.Dispose();
             base.Dispose(disposing);
         }
+
+        private System.Windows.Forms.Button card;
+        private System.Windows.Forms.Button closePayment;
+        private System.Windows.Forms.Panel paymentFooter;
+        private System.Windows.Forms.Panel paymentFooterRule;
+        private System.Windows.Forms.Panel paymentHeaderRule;
 
         private void InitializeComponent()
         {
@@ -855,6 +861,51 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // 
             // PosPaymentPanel
             // 
+            this.card = new System.Windows.Forms.Button();
+            this.card.Name = "card";
+            this.card.Text = "Card";
+            this.card.Location = new System.Drawing.Point(143, 63);
+            this.card.Size = new System.Drawing.Size(110, 42);
+            this.card.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
+            this.card.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.card.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
+            this.card.BackColor = System.Drawing.Color.White;
+            this.card.UseVisualStyleBackColor = false;
+            this.card.Visible = false;
+            this.card.Click += new System.EventHandler(this.SelectCard);
+            this.entry.Controls.Add(this.card);
+            this.closePayment = new System.Windows.Forms.Button();
+            this.closePayment.Name = "closePayment";
+            this.closePayment.AccessibleName = "Close payment";
+            this.closePayment.Text = "×";
+            this.closePayment.Location = new System.Drawing.Point(1142, 24);
+            this.closePayment.Size = new System.Drawing.Size(44, 44);
+            this.closePayment.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.closePayment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.closePayment.FlatAppearance.BorderSize = 0;
+            this.closePayment.Font = new System.Drawing.Font("Poppins", 16F);
+            this.closePayment.Visible = false;
+            this.closePayment.Click += new System.EventHandler(this.BackClick);
+            this.header.Controls.Add(this.closePayment);
+            this.paymentHeaderRule = new System.Windows.Forms.Panel();
+            this.paymentHeaderRule.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.paymentHeaderRule.Height = 1;
+            this.paymentHeaderRule.BackColor = System.Drawing.Color.FromArgb(230, 224, 214);
+            this.paymentHeaderRule.Visible = false;
+            this.header.Controls.Add(this.paymentHeaderRule);
+            this.paymentFooter = new System.Windows.Forms.Panel();
+            this.paymentFooter.Name = "paymentFooter";
+            this.paymentFooter.Location = new System.Drawing.Point(0, 636);
+            this.paymentFooter.Size = new System.Drawing.Size(1214, 80);
+            this.paymentFooter.BackColor = System.Drawing.Color.White;
+            this.paymentFooter.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.paymentFooter.Visible = false;
+            this.paymentFooterRule = new System.Windows.Forms.Panel();
+            this.paymentFooterRule.Dock = System.Windows.Forms.DockStyle.Top;
+            this.paymentFooterRule.Height = 1;
+            this.paymentFooterRule.BackColor = System.Drawing.Color.FromArgb(230, 224, 214);
+            this.paymentFooter.Controls.Add(this.paymentFooterRule);
+            this.Controls.Add(this.paymentFooter);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
