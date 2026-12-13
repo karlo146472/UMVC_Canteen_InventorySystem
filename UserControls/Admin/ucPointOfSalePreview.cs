@@ -1,4 +1,6 @@
-﻿using System.Drawing;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Drawing;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
 
@@ -6,9 +8,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     public partial class ucPointOfSalePreview : UserControl
     {
-        private int demoItemCount = 4;
+        private int demoItemCount;
+        private readonly List<DemoCartItem> demoCart = new List<DemoCartItem>();
         private readonly int defaultCartTop;
-        private string firstProductCode = "DRK-101";
+
 
         public ucPointOfSalePreview()
         {
@@ -28,12 +31,24 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             for (int row = 0; row < products.RowCount; row++)
                 products.RowStyles.Add(new RowStyle(SizeType.Percent, 100F / products.RowCount));
 
-            AddSampleRow(products, 0, "Iced Coffee", "Drinks", "DRK-101", "₱4.50", "36", Properties.Resources.PosCupIcon, true);
-            AddSampleRow(products, 1, "Sea Salt Chips", "Snacks", "SNK-204", "₱6.75", "24", Properties.Resources.PosBagIcon, false);
-            AddSampleRow(products, 2, "Butter Croissant", "Bakery", "BKY-301", "₱3.25", "12", Properties.Resources.PosBreadIcon, true);
-            AddSampleRow(products, 3, "Fresh Milk", "Essentials", "ESS-412", "₱3.80", "18", Properties.Resources.PosMilkIcon, false);
-            AddSampleRow(products, 4, "Sparkling Water", "Drinks", "DRK-115", "₱2.40", "30", Properties.Resources.PosCupIcon, true);
-            AddSampleRow(products, 5, "Oat Cookies", "Snacks", "SNK-426", "₱4.20", "5 left", Properties.Resources.PosBagIcon, false);
+            AddSampleRow(products, new DemoCartItem("Iced Coffee", "DRK-101", 4.50m, 36, 2,
+                cartItem1, cartItem1Name, cartItem1Unit, cartItem1Total, cartItem1QuantityValue, cartItem1QuantityMinus, cartItem1QuantityPlus, cartItem1Remove),
+                "Drinks", "36", Properties.Resources.PosCupIcon, true);
+            AddSampleRow(products, new DemoCartItem("Sea Salt Chips", "SNK-204", 6.75m, 24, 1,
+                cartItem2, cartItem2Name, cartItem2Unit, cartItem2Total, cartItem2QuantityValue, cartItem2QuantityMinus, cartItem2QuantityPlus, cartItem2Remove),
+                "Snacks", "24", Properties.Resources.PosBagIcon, false);
+            AddSampleRow(products, new DemoCartItem("Butter Croissant", "BKY-301", 3.25m, 12, 1,
+                cartItem3, cartItem3Name, cartItem3Unit, cartItem3Total, cartItem3QuantityValue, cartItem3QuantityMinus, cartItem3QuantityPlus, cartItem3Remove),
+                "Bakery", "12", Properties.Resources.PosBreadIcon, true);
+            AddSampleRow(products, new DemoCartItem("Fresh Milk", "ESS-412", 3.80m, 18, 0,
+                cartItem4, cartItem4Name, cartItem4Unit, cartItem4Total, cartItem4QuantityValue, cartItem4QuantityMinus, cartItem4QuantityPlus, cartItem4Remove),
+                "Essentials", "18", Properties.Resources.PosMilkIcon, false);
+            AddSampleRow(products, new DemoCartItem("Sparkling Water", "DRK-115", 2.40m, 30, 0,
+                cartItem5, cartItem5Name, cartItem5Unit, cartItem5Total, cartItem5QuantityValue, cartItem5QuantityMinus, cartItem5QuantityPlus, cartItem5Remove),
+                "Drinks", "30", Properties.Resources.PosCupIcon, true);
+            AddSampleRow(products, new DemoCartItem("Oat Cookies", "SNK-426", 4.20m, 5, 0,
+                cartItem6, cartItem6Name, cartItem6Unit, cartItem6Total, cartItem6QuantityValue, cartItem6QuantityMinus, cartItem6QuantityPlus, cartItem6Remove),
+                "Snacks", "5 left", Properties.Resources.PosBagIcon, false);
 
             results.Controls.Add(products);
             products.BringToFront();
@@ -44,12 +59,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             refund.Click += OpenRefundReview;
             takePayment.Click += OpenPaymentPreview;
             voidSale.Click += OpenVoidSale;
-            cartItem1Remove.Click += (sender, e) => VoidPreviewProduct(cartItem1, cartItem1Name,
-                firstProductCode, cartItem1QuantityValue, cartItem1Unit, cartItem1Total);
-            cartItem2Remove.Click += (sender, e) => VoidPreviewProduct(cartItem2, cartItem2Name,
-                "SNK-204", cartItem2QuantityValue, cartItem2Unit, cartItem2Total);
-            cartItem3Remove.Click += (sender, e) => VoidPreviewProduct(cartItem3, cartItem3Name,
-                "BKY-301", cartItem3QuantityValue, cartItem3Unit, cartItem3Total);
+            RefreshDemoCart();
         }
 
         private void OpenPaymentPreview(object sender, System.EventArgs e)
@@ -97,9 +107,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 roundedCorners.SetCornerRadius(dialog, 16);
                 if (Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, dialog) == DialogResult.OK)
                 {
-                    demoItemCount = 0;
                     voidNotice.Hide();
-                    ShowEmptySale();
+                    ClearDemoCart();
                 }
             }
         }
@@ -128,9 +137,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     return;
             }
 
-            demoItemCount = 0;
             ShowVoidNotice("Sale #0148 voided", "No payment was taken.");
-            ShowEmptySale();
+            ClearDemoCart();
         }
 
         private void ShowEmptySale()
@@ -155,41 +163,77 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             cartItems.SetBounds(cartItems.Left, top, cartItems.Width, cartItems.Bottom - top);
         }
 
-        private void VoidPreviewProduct(Panel row, Label name, string code, Label quantity, Label unit, Label lineTotal)
+        private void VoidPreviewProduct(DemoCartItem item)
         {
-            string unitPrice = unit.Text.Replace(" each", string.Empty);
-            using (var dialog = new Forms.AdminForms.PosVoidDialog(name.Text, code, quantity.Text, unitPrice, lineTotal.Text))
+            string quantity = item.Quantity.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            using (var dialog = new Forms.AdminForms.PosVoidDialog(item.Name, item.Code, quantity,
+                item.Price.ToString("C2", Peso.Culture), item.LineTotal.ToString("C2", Peso.Culture)))
             {
                 if (Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) != DialogResult.Yes)
                     return;
             }
 
-            demoItemCount -= int.Parse(quantity.Text, System.Globalization.CultureInfo.InvariantCulture);
-            row.Hide();
-            ShowVoidNotice("Product voided", $"{name.Text} was removed from sale #0148.");
+            item.Quantity = 0;
+            ShowVoidNotice("Product voided", $"{item.Name} was removed from sale #0148.");
+            RefreshDemoCart();
+        }
+
+        private void ClearDemoCart()
+        {
+            foreach (var item in demoCart)
+                item.Quantity = 0;
+
+            RefreshDemoCart();
+        }
+
+        private void ChangeQuantity(DemoCartItem item, int change)
+        {
+            int quantity = item.Quantity + change;
+            if (quantity < 1 || quantity > item.Stock)
+                return;
+
+            if (demoItemCount == 0)
+                voidNotice.Hide();
+
+            item.Quantity = quantity;
+            RefreshDemoCart();
+        }
+
+        private void RefreshDemoCart()
+        {
+            demoItemCount = demoCart.Sum(item => item.Quantity);
+            UpdatePreviewTotals(demoCart.Sum(item => item.LineTotal));
+
+            int scrollTop = -cartItems.AutoScrollPosition.Y;
+            cartItems.AutoScrollPosition = Point.Empty;
+            cartItems.SuspendLayout();
+            int nextTop = 0;
+            foreach (var item in demoCart)
+            {
+                item.RefreshRow();
+                if (item.Quantity == 0)
+                    continue;
+
+                item.Row.Top = nextTop;
+                nextTop += item.Row.Height;
+            }
+            cartEndDivider.Top = nextTop;
+            cartItems.ResumeLayout();
+
             if (demoItemCount == 0)
             {
                 ShowEmptySale();
                 return;
             }
 
-            MoveCartTop(voidEmptyState.Top);
-            int nextTop = 0;
-            foreach (var remaining in new[] { cartItem1, cartItem2, cartItem3 })
-            {
-                if (!remaining.Visible)
-                    continue;
-
-                remaining.Top = nextTop;
-                nextTop += remaining.Height;
-            }
-            cartEndDivider.Top = nextTop;
-
+            voidEmptyState.Hide();
             voidItemCount.Text = demoItemCount == 1 ? "1 item" : $"{demoItemCount} items";
             voidItemCount.Show();
             voidItemCount.BringToFront();
-            decimal remainingSubtotal = ParsePreviewAmount(subtotalAmount.Text) - ParsePreviewAmount(lineTotal.Text);
-            UpdatePreviewTotals(remainingSubtotal);
+            MoveCartTop(voidNotice.Visible ? voidEmptyState.Top : defaultCartTop + voidItemCount.Height);
+            cartItems.Show();
+            cartItems.AutoScrollPosition = new Point(0, scrollTop);
+            cartSummary.Show();
         }
 
         private static decimal ParsePreviewAmount(string price) =>
@@ -203,37 +247,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             totalAmount.Text = (subtotal + tax).ToString("C2", Peso.Culture);
         }
 
-        private void StartPreviewSale(string name, string code, string price)
-        {
-            if (demoItemCount != 0)
-                return;
-
-            // Reuse the first cart row to demonstrate starting a sale with the selected product.
-            demoItemCount = 1;
-            firstProductCode = code;
-            cartItem1.Top = 0;
-            cartItem1.Show();
-            cartItem1Name.Text = name;
-            cartItem1Unit.Text = price + " each";
-            cartItem1Total.Text = price;
-            cartItem1QuantityValue.Text = "1";
-            cartItem1QuantityMinus.AccessibleName = "Decrease " + name;
-            cartItem1QuantityPlus.AccessibleName = "Increase " + name;
-            cartItem1Remove.AccessibleName = "Remove " + name;
-            cartItem2.Hide();
-            cartItem3.Hide();
-            cartEndDivider.Top = cartItem1.Bottom;
-
-            UpdatePreviewTotals(ParsePreviewAmount(price));
-
-            voidItemCount.Hide();
-            voidNotice.Hide();
-            voidEmptyState.Hide();
-            MoveCartTop(defaultCartTop);
-            cartItems.Show();
-            cartSummary.Show();
-        }
-
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (keyData != Keys.F9 || demoItemCount == 0)
@@ -243,9 +256,15 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             return true;
         }
 
-        private void AddSampleRow(TableLayoutPanel products, int index, string name, string category,
-            string code, string price, string stock, Image icon, bool yellowTile)
+        private void AddSampleRow(TableLayoutPanel products, DemoCartItem item, string category,
+            string stock, Image icon, bool yellowTile)
         {
+            int index = demoCart.Count;
+            demoCart.Add(item);
+            item.Minus.Click += (sender, e) => ChangeQuantity(item, -1);
+            item.Plus.Click += (sender, e) => ChangeQuantity(item, 1);
+            item.Remove.Click += (sender, e) => VoidPreviewProduct(item);
+
             var row = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -274,7 +293,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             });
             roundedCorners.SetCornerRadius(tile, 8);
 
-            var productName = CreateCell(name, true);
+            var productName = CreateCell(item.Name, true);
             productName.Dock = DockStyle.Top;
             productName.Height = 29;
             productName.TextAlign = ContentAlignment.BottomLeft;
@@ -293,7 +312,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
             var add = new Button
             {
-                AccessibleName = "Add " + name,
+                AccessibleName = "Add " + item.Name,
                 Text = "+",
                 Size = new Size(33, 33),
                 Anchor = AnchorStyles.None,
@@ -305,12 +324,63 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             add.FlatAppearance.BorderColor = Color.FromArgb(224, 221, 214);
             roundedCorners.SetCornerRadius(add, 7);
             row.Controls.Add(product, 0, 0);
-            row.Controls.Add(CreateCell(code), 1, 0);
-            row.Controls.Add(CreateCell(price, true), 2, 0);
+            row.Controls.Add(CreateCell(item.Code), 1, 0);
+            row.Controls.Add(CreateCell(item.Price.ToString("C2", Peso.Culture), true), 2, 0);
             row.Controls.Add(stockValue, 3, 0);
-            add.Click += (sender, e) => StartPreviewSale(name, code, price);
+            add.Click += (sender, e) => ChangeQuantity(item, 1);
+            item.CatalogAdd = add;
             row.Controls.Add(add, 4, 0);
             products.Controls.Add(row, 0, index);
+        }
+
+        private sealed class DemoCartItem
+        {
+            internal DemoCartItem(string name, string code, decimal price, int stock, int quantity,
+                Panel row, Label nameLabel, Label unitLabel, Label totalLabel, Label quantityLabel,
+                Button minus, Button plus, Button remove)
+            {
+                Name = name;
+                Code = code;
+                Price = price;
+                Stock = stock;
+                Quantity = quantity;
+                Row = row;
+                this.totalLabel = totalLabel;
+                this.quantityLabel = quantityLabel;
+                Minus = minus;
+                Plus = plus;
+                Remove = remove;
+
+                nameLabel.Text = name;
+                unitLabel.Text = price.ToString("C2", Peso.Culture) + " each";
+                minus.AccessibleName = "Decrease " + name;
+                plus.AccessibleName = "Increase " + name;
+                remove.AccessibleName = "Remove " + name;
+            }
+
+            internal string Name { get; }
+            internal string Code { get; }
+            internal decimal Price { get; }
+            internal int Stock { get; }
+            internal int Quantity { get; set; }
+            internal decimal LineTotal => Price * Quantity;
+            internal Panel Row { get; }
+            internal Button Minus { get; }
+            internal Button Plus { get; }
+            internal Button Remove { get; }
+            internal Button CatalogAdd { get; set; }
+            private readonly Label totalLabel;
+            private readonly Label quantityLabel;
+
+            internal void RefreshRow()
+            {
+                Row.Visible = Quantity > 0;
+                quantityLabel.Text = Quantity.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                totalLabel.Text = LineTotal.ToString("C2", Peso.Culture);
+                // Removing the last unit uses the existing product-void flow.
+                Minus.Enabled = Quantity > 1;
+                Plus.Enabled = CatalogAdd.Enabled = Quantity < Stock;
+            }
         }
 
         private static Label CreateCell(string text, bool bold = false)

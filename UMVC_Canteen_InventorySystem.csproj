@@ -521,6 +521,12 @@
     <Compile Include="UserControls\Admin\PosReceiptPanel.Designer.cs">
       <DependentUpon>PosReceiptPanel.cs</DependentUpon>
     </Compile>
+    <Compile Include="User\AdminForms\AdminConfirmationDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="User\AdminForms\AdminConfirmationDialog.Designer.cs">
+      <DependentUpon>AdminConfirmationDialog.cs</DependentUpon>
+    </Compile>
     <Compile Include="User\AdminForms\PosRefundCompleteDialog.cs">
       <SubType>Form</SubType>
     </Compile>

@@ -55,37 +55,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             Form owner = FindForm();
             if (owner == null) return;
 
-            using (var shade = new Form
+            if (CreateUserAccount.ShowForAdmin(owner, "Back to Users"))
             {
-                FormBorderStyle = FormBorderStyle.None,
-                ShowInTaskbar = false,
-                StartPosition = FormStartPosition.Manual,
-                Bounds = owner.RectangleToScreen(owner.ClientRectangle),
-                BackColor = Color.Black,
-                Opacity = 0.4
-            })
-            using (var dialog = new CreateUserAccount())
-            {
-                shade.Show(owner);
-                if (dialog.ShowDialog(shade) == DialogResult.OK)
-                {
-                    try
-                    {
-                        string selected = dialog.UserRole;
-                        string role = selected == "Admin / Manager" ? CanteenStore.Admin :
-                            selected == "Inventory Clerk" ? CanteenStore.Clerk : selected;
-                        CanteenStore.CreateAccount(dialog.FullName, dialog.WorkEmail, role, dialog.InitialPassword);
-                        LoadUsers();
-                        RefreshUsers();
-                    }
-                    catch (Exception exception)
-                    {
-                        MessageBox.Show(owner, exception.Message, "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    }
-                }
+                LoadUsers();
+                RefreshUsers();
             }
 
-            owner.Activate();
             createUser.Focus();
         }
 

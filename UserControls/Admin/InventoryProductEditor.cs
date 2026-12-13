@@ -1,5 +1,7 @@
 using System;
 using System.ComponentModel;
+using System.Drawing;
+using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
@@ -21,6 +23,45 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private string selectedImagePath;
         private bool stackedLayout;
         private bool runtimeLayoutEnabled;
+        private Action<Product> completeModalSave;
+
+        internal static void ShowAddModal(Form owner, string returnButtonText)
+        {
+            var workArea = Screen.FromControl(owner).WorkingArea;
+            using (var dialog = new Form
+            {
+                Text = "Add product",
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MinimizeBox = false,
+                MaximizeBox = false,
+                ShowInTaskbar = false,
+                ClientSize = new Size(Math.Min(1214, workArea.Width - 32), Math.Min(900, workArea.Height - 64))
+            })
+            {
+                Product savedProduct = null;
+                var editor = new InventoryProductEditor { Dock = DockStyle.Fill };
+                dialog.Controls.Add(editor);
+                editor.afterCreation.Visible = false;
+                editor.completeModalSave = product =>
+                {
+                    savedProduct = product;
+                    dialog.DialogResult = DialogResult.OK;
+                };
+
+                if (ClerkMainForm.ShowDimmedDialog(owner, dialog) == DialogResult.OK && savedProduct != null)
+                    ShowCreatedConfirmation(owner, savedProduct, returnButtonText);
+            }
+        }
+
+        private static void ShowCreatedConfirmation(Form owner, Product product, string returnButtonText)
+        {
+            using (var confirmation = new AdminConfirmationDialog("Product created",
+                "The product was saved successfully.", product.ProductName, returnButtonText))
+            {
+                ClerkMainForm.ShowDimmedDialog(owner, confirmation);
+            }
+        }
 
         public InventoryProductEditor() : this(CreateDatabase(), CreateProductService(), null) { }
 
@@ -252,16 +293,30 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             try
             {
                 UMVC_Canteen_InventorySystem.Repositories.CanteenStore.SaveProduct(product);
-                (FindForm() as AdminMainForm)?.OpenInventory();
             }
             catch (ArgumentException exception)
             {
                 MessageBox.Show(this, exception.Message, "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
             catch (Exception exception)
             {
                 MessageBox.Show(this, "The product could not be saved. Check for a duplicate product code and verify the database connection.\r\n\r\n" + exception.Message,
                     "Save product failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (completeModalSave != null)
+            {
+                completeModalSave(product);
+                return;
+            }
+
+            if (FindForm() is AdminMainForm owner)
+            {
+                if (editingProduct == null)
+                    ShowCreatedConfirmation(owner, product, "Back to Inventory");
+                owner.OpenInventory();
             }
         }
 
@@ -277,7 +332,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             }
         }
 
-        private void ReturnToInventory(object sender, EventArgs e) => (FindForm() as AdminMainForm)?.OpenInventory();
+        private void ReturnToInventory(object sender, EventArgs e)
+        {
+            var owner = FindForm();
+            if (completeModalSave != null && owner != null)
+                owner.DialogResult = DialogResult.Cancel;
+            else
+                (owner as AdminMainForm)?.OpenInventory();
+        }
         private void OpenStock(object sender, EventArgs e) => (FindForm() as AdminMainForm)?.OpenInventoryStock();
     }
 }

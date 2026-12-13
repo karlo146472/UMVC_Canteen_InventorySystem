@@ -2,6 +2,7 @@ using System;
 using System.Net.Mail;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
+using UMVC_Canteen_InventorySystem.Repositories;
 
 namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
@@ -30,6 +31,35 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             submit.Click += SubmitUser;
             cancel.Click += (sender, args) => { DialogResult = DialogResult.Cancel; Close(); };
             close.Click += (sender, args) => { DialogResult = DialogResult.Cancel; Close(); };
+        }
+
+        internal static bool ShowForAdmin(Form owner, string returnButtonText)
+        {
+            using (var dialog = new CreateUserAccount())
+            {
+                if (ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, dialog) != DialogResult.OK)
+                    return false;
+
+                try
+                {
+                    string selected = dialog.UserRole;
+                    string role = selected == "Admin / Manager" ? CanteenStore.Admin :
+                        selected == "Inventory Clerk" ? CanteenStore.Clerk : selected;
+                    CanteenStore.CreateAccount(dialog.FullName, dialog.WorkEmail, role, dialog.InitialPassword);
+                }
+                catch (Exception exception)
+                {
+                    MessageBox.Show(owner, exception.Message, "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+
+                using (var confirmation = new AdminConfirmationDialog("User account created",
+                    "The user account was saved successfully.", dialog.FullName, returnButtonText))
+                {
+                    ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, confirmation);
+                }
+                return true;
+            }
         }
 
         public string FullName => fullName.Text.Trim();

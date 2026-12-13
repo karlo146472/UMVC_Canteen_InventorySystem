@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -118,7 +118,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         private void ShowDashboard()
         {
             var dashboard = new ucAdminDashboard();
-            dashboard.CreateUserRequested += (s, e) => LoadUserControl(new ucUserManagement());
+            dashboard.CreateUserRequested += (s, e) => CreateUserAccount.ShowForAdmin(this, "Back to Dashboard");
             dashboard.AddProductRequested += (s, e) => ShowDashboardAddProduct();
             dashboard.StockInRequested += (s, e) => ShowDashboardStockIn();
             dashboard.CreatePurchaseOrderRequested += (s, e) => OpenPurchaseOrderEditor();
@@ -129,8 +129,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void ShowDashboardAddProduct()
         {
-            using (var dialog = new frmAdminAddProduct())
-                ClerkMainForm.ShowDimmedDialog(this, dialog);
+            InventoryProductEditor.ShowAddModal(this, "Back to Dashboard");
         }
 
         private void ShowDashboardStockIn()
@@ -142,12 +141,8 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void OpenPurchaseOrderEditor()
         {
-            var editor = new PurchaseOrderEditor();
-            editor.CancelRequested += (s, e) => LoadUserControl(new ucSupplier());
-            editor.OrderSaved += (s, e) => LoadUserControl(new ucSupplier());
-            LoadUserControl(editor);
+            PurchaseOrderEditor.ShowModal(this, "Back to Dashboard");
         }
-
 
         private void btnInventoryManagement_Click(object sender, EventArgs e)
         {

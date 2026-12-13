@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms.AdminForms;
@@ -31,8 +31,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private void btnAddProduct_Click(object sender, EventArgs e)
         {
-            using (var dialog = new frmAdminAddProduct())
-                ClerkMainForm.ShowDimmedDialog(FindForm(), dialog);
+            var owner = FindForm();
+            if (owner != null)
+                InventoryProductEditor.ShowAddModal(owner, "Back to Inventory");
         }
 
         private void dgvStockLevels_CellContentClick(object sender, DataGridViewCellEventArgs e)

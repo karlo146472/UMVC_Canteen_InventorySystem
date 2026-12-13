@@ -13,7 +13,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
     public partial class ucSupplier : UserControl
     {
         private DataTable supplierList;
-        private PurchaseOrderEditor editor;
         private bool rebuildingSupplierFilter;
 
         public ucSupplier()
@@ -82,29 +81,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private void OpenPurchaseOrder(object sender, EventArgs e)
         {
-            editor = new PurchaseOrderEditor { Dock = DockStyle.Fill };
-            editor.CancelRequested += ClosePurchaseOrder;
-            editor.OrderSaved += SaveOrder;
-            viewport.Visible = false;
-            Controls.Add(editor);
-            editor.Focus();
-        }
+            Form owner = FindForm();
+            if (owner == null)
+                return;
 
-        private void ClosePurchaseOrder(object sender, EventArgs e)
-        {
-            if (editor == null) return;
-            editor.Dispose();
-            editor = null;
-            viewport.Visible = true;
+            var saved = PurchaseOrderEditor.ShowModal(owner, "Back to Suppliers");
             createOrder.Focus();
-        }
+            if (saved == null)
+                return;
 
-        private void SaveOrder(object sender, PurchaseOrderSavedEventArgs e)
-        {
             RefreshOrders();
-            ClosePurchaseOrder(sender, EventArgs.Empty);
-            MessageBox.Show(this, e.IsDraft ? "Purchase order draft saved." : "Purchase order created.",
-                "Purchase order", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void RefreshSuppliers()
