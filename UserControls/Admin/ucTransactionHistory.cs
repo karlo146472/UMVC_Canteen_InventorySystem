@@ -59,9 +59,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             var approvals = CanteenStore.SaleApprovals(businessDate.Value);
             audit.Rows.Clear();
             foreach (DataRow approval in approvals.Rows)
-                audit.Rows.Add(approval["SaleNumber"], approval["RequestType"],
+            {
+                int index = audit.Rows.Add(approval["SaleNumber"], approval["RequestType"],
                     CanteenStore.LocalDate(approval["RequestedAt"]).ToString("g"), approval["Reason"],
                     approval["Approver"], Convert.ToDecimal(approval["Amount"]).ToString("C2", Peso.Culture));
+                audit.Rows[index].Cells[auditSale.Index].ToolTipText = (string)approval["SaleNumber"];
+            }
         }
 
         private void Render()
@@ -80,6 +83,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 int index = sales.Rows.Add(row["ReceiptNumber"], date.ToString("t"), row["FullName"], row["Tender"],
                     status, ((decimal)row["TotalAmount"]).ToString("C2", Peso.Culture));
                 sales.Rows[index].Tag = row;
+                sales.Rows[index].Cells[salesSale.Index].ToolTipText = (string)row["ReceiptNumber"];
             }
             records.Text = sales.Rows.Count + " transactions";
             ShowSale();
@@ -100,7 +104,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             var receipt = CanteenStore.Receipt((int)selected["SaleID"]);
             detailsHint.Text = receipt.ReceiptNumber + " · " + receipt.CashierName;
             foreach (var item in receipt.Items)
-                saleItems.Rows.Add(item.Quantity + " × " + item.Product.ProductName, item.LineTotal.ToString("C2", Peso.Culture));
+                saleItems.Rows.Add(ProductUnits.FormatQuantity(item.Quantity, item.Product.UnitOfMeasurement) + " × " + item.Product.ProductName, item.LineTotal.ToString("C2", Peso.Culture));
             subtotalValue.Text = receipt.Subtotal.ToString("C2", Peso.Culture);
             cashTotalValue.Text = receipt.Total.ToString("C2", Peso.Culture);
         }

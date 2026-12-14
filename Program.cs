@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms;
 using UMVC_Canteen_InventorySystem.Forms.AdminForms;
@@ -32,7 +32,8 @@ namespace UMVC_Canteen_InventorySystem
                     using (var dialog = new CreateUserAccount(true))
                     {
                         if (dialog.ShowDialog() != DialogResult.OK) return;
-                        CanteenStore.CreateAccount(dialog.FullName, dialog.WorkEmail, CanteenStore.Admin,
+                        CanteenStore.CreateAccount(dialog.FirstName, dialog.MiddleName, dialog.LastName,
+                            dialog.WorkEmail, CanteenStore.Admin,
                             dialog.InitialPassword, firstAdmin: true);
                     }
                 }

@@ -15,7 +15,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
     {
         private readonly List<PurchaseOrderItemDraft> orderItems = new List<PurchaseOrderItemDraft>();
         private const decimal MaxUnitCost = 999999999999.99m;
-        private string orderReference = CanteenStore.NewReference("PO");
+        private readonly string orderReference = CanteenStore.NewReference("PO");
         public PurchaseOrderEditor()
         {
             InitializeComponent();
@@ -25,13 +25,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             supplier.ValueMember = "SupplierID";
             supplier.DataSource = CanteenStore.Suppliers();
             productPicker.DisplayMember = nameof(Product.ProductName);
-            productPicker.DataSource = CanteenStore.Catalog.GetProducts();
             productPicker.SelectedIndexChanged += (sender, args) => FillUnitCost();
-            FillUnitCost();
+            supplier.SelectedValueChanged += (sender, args) => LoadSupplierProducts();
+            LoadSupplierProducts();
             InventoryInputHint.Set(supplier, "Select supplier");
+            draftNumber.Text = orderReference;
+            if (supplier.Items.Count == 0)
+                subtitle.Text = "Register or activate a supplier in Suppliers before creating an order.";
             ResizeSurface(this, EventArgs.Empty);
             UpdateSummary();
             send.Click += (sender, args) => SaveOrder(false);
+            saveDraft.Click += (sender, args) => SaveOrder(true);
         }
 
         internal event EventHandler CancelRequested;
@@ -64,8 +68,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, dialog);
                 if (saved != null)
                 {
-                    using (var confirmation = new AdminConfirmationDialog("Purchase order created",
-                        "The purchase order was saved successfully.", saved.OrderNumber, returnButtonText))
+                    using (var confirmation = new AdminConfirmationDialog(saved.IsDraft ? "Draft saved" : "Purchase order submitted",
+                        saved.IsDraft ? "Open the draft in Suppliers to submit it." :
+                        "The order is pending. Stock updates when items are received.", saved.OrderNumber, returnButtonText))
                         Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, confirmation);
                 }
                 return saved;
@@ -77,16 +82,47 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             surface.Width = Math.Max(925, viewport.ClientSize.Width);
         }
 
+        private void CopyPurchaseOrderNumber(object sender, EventArgs e)
+        {
+            try
+            {
+                Clipboard.SetDataObject(orderReference, true, 5, 50);
+            }
+            catch (System.Runtime.InteropServices.ExternalException)
+            {
+                MessageBox.Show(this, "The clipboard is busy. Try copying the purchase order number again.",
+                    "Copy purchase order number", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
         private void GoBack(object sender, EventArgs e)
         {
             CancelRequested?.Invoke(this, EventArgs.Empty);
         }
 
+        private void LoadSupplierProducts()
+        {
+            var products = supplier.SelectedValue is int supplierId
+                ? CanteenStore.ProductsForSupplier(supplierId)
+                : Array.Empty<Product>();
+            productPicker.DataSource = products;
+            productPicker.Enabled = addItem.Enabled = products.Count > 0;
+            productLabel.Text = products.Count > 0 ? "Product" : supplier.SelectedIndex < 0
+                ? "Select a supplier first" : "No products assigned to this supplier";
+            FillUnitCost();
+        }
+
         private void FillUnitCost()
         {
-            unitCostInput.Text = productPicker.SelectedItem is Product product
-                ? product.CostPrice.ToString("C2", Peso.Culture)
-                : string.Empty;
+            var product = productPicker.SelectedItem as Product;
+            if (product != null)
+                productLabel.Text = "Product · " + product.ProductCode + " · " +
+                    ProductUnits.FormatStockQuantity(product.StockQuantity, product.UnitOfMeasurement) + " on hand";
+            unitCostInput.Text = product?.CostPrice.ToString("C2", Peso.Culture) ?? string.Empty;
+            string unit = product?.UnitOfMeasurement;
+            orderQtyUnit.Text = ProductUnits.IsValid(unit) ? unit : product != null ? "units" : string.Empty;
+            orderQtyInput.AccessibleName = "Quantity to order" +
+                (orderQtyUnit.Text.Length == 0 ? string.Empty : " (" + orderQtyUnit.Text + ")");
         }
 
         private void AddLineItem(object sender, EventArgs e)
@@ -139,7 +175,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             var row = new Panel
             {
                 Width = selectedItems.ClientSize.Width - SystemInformation.VerticalScrollBarWidth - 2,
-                Height = 86,
+                Height = 111,
                 Margin = Padding.Empty
             };
             var divider = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = UiTheme.InputBorder };
@@ -157,10 +193,18 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             row.Controls.Add(new Label
             {
                 Text = item.UnitCost.ToString("C2", Peso.Culture) + " each", Location = new Point(0, 46),
-                Size = new Size(row.Width - 130, 29), ForeColor = UiTheme.MutedBrown
+                Size = new Size(row.Width - 196, 29), ForeColor = UiTheme.MutedBrown
             });
 
-            var minus = CreateSummaryButton("−", row.Width - 126, "Decrease " + item.Product.ProductName);
+            row.Controls.Add(new Label
+            {
+                Text = item.Product.ProductCode + "  ·  " + ProductUnits.FormatStockQuantity(item.Product.StockQuantity,
+                    item.Product.UnitOfMeasurement) + " on hand",
+                Location = new Point(0, 78), Size = new Size(row.Width, 25),
+                AutoEllipsis = true, ForeColor = UiTheme.MutedBrown
+            });
+
+            var minus = CreateSummaryButton("−", row.Width - 192, "Decrease " + item.Product.ProductName);
             minus.Enabled = item.Quantity > 1;
             minus.Click += (sender, args) => ChangeOrderQuantity(index, -1);
             var plus = CreateSummaryButton("+", row.Width - 66, "Increase " + item.Product.ProductName);
@@ -175,9 +219,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             };
             row.Controls.Add(new Label
             {
-                Text = item.Quantity.ToString(CultureInfo.CurrentCulture),
-                Location = new Point(row.Width - 96, 44),
-                Size = new Size(30, 30), TextAlign = ContentAlignment.MiddleCenter
+                Text = ProductUnits.FormatStockQuantity(item.Quantity, item.Product.UnitOfMeasurement),
+                AutoEllipsis = true, Location = new Point(row.Width - 162, 44),
+                Size = new Size(96, 30), TextAlign = ContentAlignment.MiddleCenter
             });
             row.Controls.AddRange(new Control[] { minus, plus, remove });
             return row;
@@ -228,11 +272,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 UnitCost = item.UnitCost
             }).ToList();
 
-            string number = string.IsNullOrWhiteSpace(draftNumber.Text) ? orderReference : draftNumber.Text.Trim();
+            string number = orderReference;
             DateTime expected = expectedDelivery.Checked ? expectedDelivery.Value.Date : DateTime.Today.AddDays(7);
             try
             {
-                CanteenStore.CreateOrder(number, supplierId, expected, notes.Text.Trim(), lines);
+                CanteenStore.CreateOrder(number, supplierId, expected, notes.Text.Trim(), lines, isDraft);
             }
             catch (Exception exception)
             {
@@ -244,6 +288,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private void UpdateSummary()
         {
+            supplier.Enabled = orderItems.Count == 0;
             quantityValue.Text = orderItems.Sum(item => (long)item.Quantity).ToString(CultureInfo.CurrentCulture);
             subtotalValue.Text = orderItems.Sum(item => item.LineTotal).ToString("C2", Peso.Culture);
             UpdateSelectedItems();
@@ -252,11 +297,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void ApplyCornerRadiusSettings()
         {
             roundedCorners.SetCornerRadius(cancel, 8);
+            roundedCorners.SetCornerRadius(saveDraft, 8);
             roundedCorners.SetCornerRadius(send, 8);
             roundedCorners.SetCornerRadius(orderInformation, 14);
             roundedCorners.SetCornerRadius(supplierBox, 8);
             roundedCorners.SetCornerRadius(expectedDeliveryBox, 8);
             roundedCorners.SetCornerRadius(draftNumberBox, 8);
+            roundedCorners.SetCornerRadius(copyOrderNumber, 5);
             roundedCorners.SetCornerRadius(sendToBox, 8);
             roundedCorners.SetCornerRadius(summary, 14);
             roundedCorners.SetCornerRadius(itemInformation, 14);

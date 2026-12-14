@@ -28,7 +28,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.summaryCard = new System.Windows.Forms.Panel();
-            this.summaryTitleLabel = new System.Windows.Forms.Label();
+            this.summaryTitleLabel = new System.Windows.Forms.TextBox();
             this.paidBadge = new System.Windows.Forms.Label();
             this.tenderCaptionLabel = new System.Windows.Forms.Label();
             this.tenderValueLabel = new System.Windows.Forms.Label();
@@ -140,6 +140,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.dgvTransactionHistory.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colSale, this.colTime, this.colTender, this.colStatus, this.colTotal });
             this.dgvTransactionHistory.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvTransactionHistory.EnableHeadersVisualStyles = false;
+            this.dgvTransactionHistory.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            this.dgvTransactionHistory.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.EnableWithoutHeaderText;
+            this.colSale.DefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvTransactionHistory.Location = new System.Drawing.Point(1, 1);
             this.dgvTransactionHistory.MultiSelect = false;
             this.dgvTransactionHistory.Name = "dgvTransactionHistory";
@@ -161,7 +164,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.dgvTransactionHistory.DefaultCellStyle.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.dgvTransactionHistory.GridColor = System.Drawing.Color.FromArgb(230, 224, 214);
             this.dgvTransactionHistory.RowTemplate.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(255, 242, 201);
-            this.colSale.FillWeight = 84F; this.colSale.HeaderText = "Sale"; this.colSale.Name = "colSale"; this.colSale.ReadOnly = true;
+            this.colSale.FillWeight = 84F; this.colSale.HeaderText = "Receipt"; this.colSale.Name = "colSale"; this.colSale.ReadOnly = true;
             this.colTime.FillWeight = 100F; this.colTime.HeaderText = "Time"; this.colTime.Name = "colTime"; this.colTime.ReadOnly = true;
             this.colTender.FillWeight = 86F; this.colTender.HeaderText = "Tender"; this.colTender.Name = "colTender"; this.colTender.ReadOnly = true;
             this.colStatus.FillWeight = 96F; this.colStatus.HeaderText = "Status"; this.colStatus.Name = "colStatus"; this.colStatus.ReadOnly = true;
@@ -174,8 +177,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.summaryCard.Controls.Add(this.summaryDivider); this.summaryCard.Controls.Add(this.actionCaptionLabel); this.summaryCard.Controls.Add(this.actionValueLabel);
             this.summaryCard.Location = new System.Drawing.Point(752, 116);
             this.summaryCard.Name = "summaryCard"; this.summaryCard.Size = new System.Drawing.Size(434, 196); this.summaryCard.TabIndex = 4;
-            this.summaryTitleLabel.AutoSize = true; this.summaryTitleLabel.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold); this.summaryTitleLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.summaryTitleLabel.Location = new System.Drawing.Point(22, 17); this.summaryTitleLabel.Name = "summaryTitleLabel"; this.summaryTitleLabel.Text = "Sale #0148";
-            this.paidBadge.BackColor = System.Drawing.Color.FromArgb(232, 243, 235); this.paidBadge.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold); this.paidBadge.ForeColor = System.Drawing.Color.FromArgb(43, 107, 80); this.paidBadge.Location = new System.Drawing.Point(360, 27); this.paidBadge.Name = "paidBadge"; this.paidBadge.Size = new System.Drawing.Size(56, 27); this.paidBadge.Text = "Paid"; this.paidBadge.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.summaryTitleLabel.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold); this.summaryTitleLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.summaryTitleLabel.Location = new System.Drawing.Point(22, 23); this.summaryTitleLabel.Size = new System.Drawing.Size(247, 36); this.summaryTitleLabel.Name = "summaryTitleLabel";
+            this.summaryTitleLabel.ReadOnly = true; this.summaryTitleLabel.BorderStyle = System.Windows.Forms.BorderStyle.None; this.summaryTitleLabel.BackColor = System.Drawing.Color.White; this.summaryTitleLabel.AccessibleName = "Selected receipt number"; this.summaryTitleLabel.Text = "Sale #0148";
+            this.paidBadge.BackColor = System.Drawing.Color.FromArgb(232, 243, 235); this.paidBadge.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold); this.paidBadge.ForeColor = System.Drawing.Color.FromArgb(43, 107, 80); this.paidBadge.Location = new System.Drawing.Point(280, 27); this.paidBadge.Name = "paidBadge"; this.paidBadge.Size = new System.Drawing.Size(136, 27); this.paidBadge.Text = "Paid"; this.paidBadge.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.tenderCaptionLabel.AutoSize = true; this.tenderCaptionLabel.Font = new System.Drawing.Font("Segoe UI", 11F); this.tenderCaptionLabel.ForeColor = System.Drawing.Color.FromArgb(108, 99, 90); this.tenderCaptionLabel.Location = new System.Drawing.Point(24, 77); this.tenderCaptionLabel.Name = "tenderCaptionLabel"; this.tenderCaptionLabel.Text = "Tender";
             this.tenderValueLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold); this.tenderValueLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34); this.tenderValueLabel.Location = new System.Drawing.Point(228, 77); this.tenderValueLabel.Name = "tenderValueLabel"; this.tenderValueLabel.Size = new System.Drawing.Size(177, 24); this.tenderValueLabel.Text = "Cash"; this.tenderValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.refundCaptionLabel.AutoSize = true; this.refundCaptionLabel.Font = new System.Drawing.Font("Segoe UI", 11F); this.refundCaptionLabel.ForeColor = System.Drawing.Color.FromArgb(108, 99, 90); this.refundCaptionLabel.Location = new System.Drawing.Point(24, 112); this.refundCaptionLabel.Name = "refundCaptionLabel"; this.refundCaptionLabel.Text = "Amount eligible for refund";
@@ -212,8 +216,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls
         #endregion
 
         private System.Windows.Forms.Panel pageHeader, pageBody, historyContent, searchBar, transactionTableCard, summaryCard, authorizationCard, summaryDivider, approvalNotice;
-        private System.Windows.Forms.Label breadcrumbLabel, titleLabel, subtitleLabel, summaryTitleLabel, paidBadge, tenderCaptionLabel, tenderValueLabel, refundCaptionLabel, refundValueLabel, actionCaptionLabel, actionValueLabel, authorizationTitleLabel, authorizationInfoLabel, reasonLabel, approvalNoticeTitle, approvalNoticeText;
+        private System.Windows.Forms.Label breadcrumbLabel, titleLabel, subtitleLabel, paidBadge, tenderCaptionLabel, tenderValueLabel, refundCaptionLabel, refundValueLabel, actionCaptionLabel, actionValueLabel, authorizationTitleLabel, authorizationInfoLabel, reasonLabel, approvalNoticeTitle, approvalNoticeText;
         private System.Windows.Forms.TextBox searchBox;
+        private System.Windows.Forms.TextBox summaryTitleLabel;
         private System.Windows.Forms.DataGridView dgvTransactionHistory;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSale, colTime, colTender, colStatus, colTotal;
         private System.Windows.Forms.ComboBox reasonComboBox;

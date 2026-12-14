@@ -99,6 +99,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
                     transaction.Status, transaction.Total.HasValue ? transaction.Total.Value.ToString("C2", Peso.Culture) : "—");
                 DataGridViewRow row = dgvTransactionHistory.Rows[index];
                 row.Tag = transaction;
+                row.Cells[colSale.Index].ToolTipText = transaction.Sale;
                 row.Cells[0].Style.Font = TransactionTableStyle.BoldText;
                 row.Cells[3].Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
                 row.Cells[3].Style.Font = new Font("Segoe UI", 9F, FontStyle.Bold);

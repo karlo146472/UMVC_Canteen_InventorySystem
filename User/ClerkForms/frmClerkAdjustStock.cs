@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -123,12 +123,18 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             if (!previewLoaded)
                 return;
 
+            int index = cmbProduct.SelectedIndex;
+            bool hasProduct = index >= 0 && index < products.Count;
+            string unit = hasProduct ? products[index].Product.UnitOfMeasurement : null;
+            lblQuantityUnit.Text = ProductUnits.IsValid(unit) ? unit : hasProduct ? "units" : string.Empty;
+            nudCountedQuantity.AccessibleName = "Counted quantity" +
+                (lblQuantityUnit.Text.Length == 0 ? string.Empty : " (" + lblQuantityUnit.Text + ")");
             int? current = GetRecordedQuantity();
             bool validCount = int.TryParse(nudCountedQuantity.Text, NumberStyles.None,
                 CultureInfo.CurrentCulture, out int counted) &&
                 counted >= nudCountedQuantity.Minimum && counted <= nudCountedQuantity.Maximum;
 
-            lblCurrentQuantityValue.Text = current.HasValue ? FormatUnits(current.Value) : "—";
+            lblCurrentQuantityValue.Text = current.HasValue ? ProductUnits.FormatStockQuantity(current.Value, unit) : "—";
             lblQuantityVarianceValue.Text = "—";
             lblNewQuantityValue.Text = "—";
 
@@ -139,8 +145,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             else
             {
                 long variance = (long)counted - current.Value;
-                lblQuantityVarianceValue.Text = (variance > 0 ? "+" : string.Empty) + FormatUnits(variance);
-                lblNewQuantityValue.Text = FormatUnits(counted);
+                lblQuantityVarianceValue.Text = (variance > 0 ? "+" : string.Empty) + ProductUnits.FormatStockQuantity(variance, unit);
+                lblNewQuantityValue.Text = ProductUnits.FormatStockQuantity(counted, unit);
                 lblValidation.Text = GetAdjustmentMessage(variance);
             }
 
@@ -160,11 +166,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return "Explain the reason in Notes.";
 
             return string.Empty;
-        }
-
-        private static string FormatUnits(long quantity)
-        {
-            return $"{quantity:N0} {(quantity == 1 || quantity == -1 ? "unit" : "units")}";
         }
 
         private void SaveMovement(object sender, EventArgs args)

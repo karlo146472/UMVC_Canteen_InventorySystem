@@ -462,7 +462,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             // colCode
             // 
             this.colCode.FillWeight = 18F;
-            this.colCode.HeaderText = "Code";
+            this.colCode.HeaderText = "Barcode";
             this.colCode.Name = "colCode";
             this.colCode.ReadOnly = true;
             // 

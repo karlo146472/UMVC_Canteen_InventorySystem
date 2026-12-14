@@ -1,6 +1,9 @@
 using System;
 using System.ComponentModel;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Data;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using System.Globalization;
 using System.Linq;
@@ -25,7 +28,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private bool runtimeLayoutEnabled;
         private Action<Product> completeModalSave;
 
-        internal static void ShowAddModal(Form owner, string returnButtonText)
+        internal static bool ShowAddModal(Form owner, string returnButtonText)
         {
             var workArea = Screen.FromControl(owner).WorkingArea;
             using (var dialog = new Form
@@ -43,14 +46,142 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 var editor = new InventoryProductEditor { Dock = DockStyle.Fill };
                 dialog.Controls.Add(editor);
                 editor.afterCreation.Visible = false;
+                editor.ConfigureAddProductFields();
                 editor.completeModalSave = product =>
                 {
                     savedProduct = product;
                     dialog.DialogResult = DialogResult.OK;
                 };
 
-                if (ClerkMainForm.ShowDimmedDialog(owner, dialog) == DialogResult.OK && savedProduct != null)
-                    ShowCreatedConfirmation(owner, savedProduct, returnButtonText);
+                if (ClerkMainForm.ShowDimmedDialog(owner, dialog) != DialogResult.OK || savedProduct == null)
+                    return false;
+
+                ShowCreatedConfirmation(owner, savedProduct, returnButtonText);
+                return true;
+            }
+        }
+
+        private void ConfigureAddProductFields()
+        {
+            identifiers.SuspendLayout();
+            sources.SuspendLayout();
+            identifiers.Controls.Remove(codeField);
+            sources.Controls.Remove(barcodeField);
+            var codeMargin = codeField.Margin;
+            codeField.Margin = barcodeField.Margin;
+            barcodeField.Margin = codeMargin;
+            barcodeLabel.Text = "Barcode (required)";
+            barcode.AccessibleName = barcodeLabel.Text;
+            barcodeField.TabIndex = 0;
+            productNameField.TabIndex = 1;
+            categoryField.TabIndex = 0;
+            codeField.TabIndex = 1;
+            codeLabel.Text = "Product code (automatic)";
+            code.AccessibleName = codeLabel.Text;
+            code.ReadOnly = true;
+            thresholdValue.ReadOnly = false;
+            thresholdValue.TabStop = true;
+            thresholdValue.Text = StockThresholdPolicy.FallbackUnits.ToString(CultureInfo.InvariantCulture);
+            category.SelectedIndexChanged += (sender, args) => RefreshAutomaticProductCode();
+            identifiers.Controls.Add(barcodeField, 0, 0);
+            sources.Controls.Add(codeField, 1, 0);
+            sources.ResumeLayout();
+            identifiers.ResumeLayout();
+
+            ShowSupplierField();
+            ShowCodeCategoryNote(sources);
+            LoadSuppliers();
+            RefreshAutomaticProductCode();
+        }
+
+        private void ShowSupplierField()
+        {
+            int rowHeight = identifiers.Height + sources.Top - identifiers.Bottom;
+            identifiers.Top += rowHeight;
+            sources.Top += rowHeight;
+            descriptionField.Top += rowHeight;
+            measurementField.Top += rowHeight;
+            info.Height += rowHeight;
+            imageCard.Top += rowHeight;
+            supplierField.TabIndex = 1;
+            identifiers.TabIndex = 2;
+            sources.TabIndex = 3;
+            descriptionField.TabIndex = 4;
+            supplierLabel.Text = "Supplier name (required)";
+            subtitle.Text = "Choose an active supplier registered in Suppliers for this product.";
+            roundedCorners.SetCornerRadius(supplierBox, 8);
+            supplierField.Show();
+        }
+
+        private void ShowCodeCategoryNote(Control codeRow)
+        {
+            int noteSpace = codeCategoryNote.Bottom - codeRow.Height + 4;
+            codeRow.Height += noteSpace;
+            if (codeRow == identifiers) sources.Top += noteSpace;
+            descriptionField.Top += noteSpace;
+            measurementField.Top += noteSpace;
+            info.Height += noteSpace;
+            imageCard.Top += noteSpace;
+            codeCategoryNote.Show();
+        }
+
+        private void LoadSuppliers(int? currentSupplierId = null)
+        {
+            supplierPicker.DisplayMember = nameof(KeyValuePair<int, string>.Value);
+            supplierPicker.Items.Add(new KeyValuePair<int, string>(0, "Select a supplier"));
+            try
+            {
+                supplierPicker.Items.AddRange(CanteenStore.Suppliers().Rows.Cast<DataRow>()
+                    .Select(row => new KeyValuePair<int, string>((int)row["SupplierID"], (string)row["SupplierName"]))
+                    .Cast<object>().ToArray());
+                if (supplierPicker.Items.Count == 1)
+                    supplierPicker.Items[0] = new KeyValuePair<int, string>(0, "No active suppliers");
+            }
+            catch (System.Data.Common.DbException)
+            {
+                supplierPicker.Items[0] = new KeyValuePair<int, string>(0, "Suppliers unavailable");
+            }
+            supplierPicker.SelectedIndex = 0;
+            if (currentSupplierId.HasValue)
+            {
+                foreach (KeyValuePair<int, string> choice in supplierPicker.Items)
+                {
+                    if (choice.Key != currentSupplierId.Value) continue;
+                    supplierPicker.SelectedItem = choice;
+                    break;
+                }
+            }
+        }
+
+        private int originalCategoryId;
+        private string originalProductCode;
+
+        private void PreviewEditedProductCode()
+        {
+            if (!(category.SelectedValue is int categoryId)) return;
+            if (categoryId == originalCategoryId)
+            {
+                code.Text = originalProductCode;
+                return;
+            }
+            RefreshAutomaticProductCode();
+        }
+
+        private void RefreshAutomaticProductCode()
+        {
+            if (!(category.SelectedValue is int categoryId))
+            {
+                code.Clear();
+                return;
+            }
+
+            try
+            {
+                code.Text = CanteenStore.PreviewProductCode(categoryId);
+            }
+            catch (System.Data.Common.DbException)
+            {
+                code.Clear();
             }
         }
 
@@ -78,6 +209,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public InventoryProductEditor(IDatabaseConnection database, IProductService productService, Product product)
         {
             InitializeComponent();
+            ProductUnits.Populate(unitPicker);
+            roundedCorners.SetCornerRadius(unitBox, 8);
             ApplyCornerRadiusSettings();
             Resize += (sender, args) => { if (runtimeLayoutEnabled) ApplyResponsiveLayout(); };
             Load += (sender, args) => { runtimeLayoutEnabled = true; ApplyResponsiveLayout(); };
@@ -150,7 +283,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             roundedCorners.SetCornerRadius(imageCard, 15);
             roundedCorners.SetCornerRadius(upload, 9);
             roundedCorners.SetCornerRadius(pricing, 15);
-            roundedCorners.SetCornerRadius(managerBadge, 8);
             roundedCorners.SetCornerRadius(unitPriceBox, 8);
             roundedCorners.SetCornerRadius(costPriceBox, 8);
             roundedCorners.SetCornerRadius(settings, 15);
@@ -164,7 +296,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             if (editorColumns == null || heading == null) return;
 
-            int availableWidth = Math.Max(320, ClientSize.Width - 56);
+            int availableWidth = Math.Max(699, editorViewport.ClientSize.Width - 56);
             bool useStackedLayout = availableWidth < 1100;
             editorColumns.SuspendLayout();
 
@@ -180,8 +312,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     editorColumns.ColumnCount = 1;
                     editorColumns.RowCount = 2;
                     editorColumns.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-                    editorColumns.RowStyles.Add(new RowStyle(SizeType.Absolute, 540F));
-                    editorColumns.RowStyles.Add(new RowStyle(SizeType.Absolute, 540F));
+                    editorColumns.RowStyles.Add(new RowStyle(SizeType.Absolute, 640F));
+                    editorColumns.RowStyles.Add(new RowStyle(SizeType.Absolute, 640F));
                     leftColumn.Margin = Padding.Empty;
                     rightColumn.Margin = Padding.Empty;
                     editorColumns.Controls.Add(leftColumn, 0, 0);
@@ -204,70 +336,98 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             }
 
             editorColumns.Width = availableWidth;
-            editorColumns.Height = useStackedLayout ? 1080 : 540;
+            editorColumns.Height = useStackedLayout ? 1280 : 640;
             editorColumns.Location = new System.Drawing.Point(28, useStackedLayout ? 240 : 187);
             if (useStackedLayout)
             {
                 heading.Width = Math.Max(280, availableWidth - 250);
                 subtitle.Width = availableWidth;
-                int actionX = Math.Max(28, ClientSize.Width - 28 - cancel.Width - 10 - save.Width);
-                cancel.Location = new System.Drawing.Point(actionX, 184);
-                save.Location = new System.Drawing.Point(actionX + cancel.Width + 10, 184);
             }
             else
             {
                 heading.Width = 460;
                 subtitle.Width = 660;
-                int actionX = Math.Max(28, ClientSize.Width - 28 - cancel.Width - 10 - save.Width);
-                cancel.Location = new System.Drawing.Point(actionX, 113);
-                save.Location = new System.Drawing.Point(actionX + cancel.Width + 10, 113);
             }
 
-            AutoScrollMinSize = new System.Drawing.Size(Math.Max(755, editorColumns.Right + 28), Math.Max(765, editorColumns.Bottom + 80));
+            editorViewport.AutoScrollMinSize = new Size(755, editorColumns.Bottom + 24);
             editorColumns.ResumeLayout(true);
         }
 
         public void ShowEditMode()
         {
             heading.Text = "Edit product";
-            subtitle.Text = "Manage catalog information and reorder settings.";
+            subtitle.Text = "Choose an active supplier registered in Suppliers for this product.";
             save.Text = "Save changes";
-            stockLabel.Text = editingProduct == null ? "Current stock" : $"Stock on hand: {editingProduct.StockQuantity:N0} units";
+            stockLabel.Text = editingProduct == null ? "Current stock" : "Stock on hand: " + ProductUnits.FormatQuantity(editingProduct.StockQuantity, editingProduct.UnitOfMeasurement);
             openingStockBox.Visible = false;
             thresholdField.Top = openingStockBox.Top;
             settings.Height = thresholdField.Bottom + 19;
-            managerBadge.Visible = true;
             afterCreation.Visible = false;
         }
 
         private void LoadProduct(Product product)
         {
             editingProduct = product;
+            originalCategoryId = product.CategoryID;
+            originalProductCode = product.ProductCode;
+            code.ReadOnly = true;
+            ShowSupplierField();
+            ShowCodeCategoryNote(identifiers);
+            supplierLabel.Text = supplierPicker.AccessibleName = "Supplier name (required)";
+            LoadSuppliers(product.SupplierID);
             code.Text = product.ProductCode;
             barcode.Text = product.Barcode;
             productName.Text = product.ProductName;
             description.Text = product.Description;
             unitPrice.Text = product.SellingPrice.ToString("0.00", Peso.Culture);
             costPrice.Text = product.CostPrice.ToString("0.00", Peso.Culture);
-            thresholdValue.Text = product.CriticalStockLevel.ToString(CultureInfo.CurrentCulture) + " units";
+            thresholdValue.ReadOnly = false;
+            thresholdValue.TabStop = true;
+            thresholdValue.Text = product.CriticalStockLevel.ToString(CultureInfo.InvariantCulture);
+            ProductUnits.Select(unitPicker, product.UnitOfMeasurement);
             selectedImagePath = product.ProductImage;
             if (product.CategoryID > 0) category.SelectedValue = product.CategoryID;
+            category.SelectedIndexChanged += (sender, args) => PreviewEditedProductCode();
             ShowEditMode();
         }
 
         private void SaveProduct(object sender, EventArgs e)
         {
+            int? supplierId = supplierPicker.SelectedItem is KeyValuePair<int, string> supplier && supplier.Key > 0
+                ? (int?)supplier.Key : null;
+            if ((editingProduct != null || completeModalSave != null) && !supplierId.HasValue)
+            {
+                MessageBox.Show(this, "Select a supplier.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                supplierPicker.Focus();
+                return;
+            }
+
+            if ((editingProduct != null || completeModalSave != null) && string.IsNullOrWhiteSpace(barcode.Text))
+            {
+                MessageBox.Show(this, "Enter or scan a barcode.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                barcode.Focus();
+                return;
+            }
+
+            string selectedUnit = ProductUnits.Selected(unitPicker);
+            if (!ProductUnits.IsValid(selectedUnit))
+            {
+                MessageBox.Show(this, "Select a unit of measurement.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                unitPicker.Focus();
+                return;
+            }
+
             decimal sellingPrice;
             decimal cost;
-            if (!decimal.TryParse(unitPrice.Text, NumberStyles.Currency, Peso.Culture, out sellingPrice))
+            if (!Peso.TryParseProductPrice(unitPrice.Text, out sellingPrice))
             {
-                MessageBox.Show(this, "Enter a valid selling price.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "Enter a nonnegative selling price with up to two decimal places.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 unitPrice.Focus();
                 return;
             }
-            if (!decimal.TryParse(costPrice.Text, NumberStyles.Currency, Peso.Culture, out cost))
+            if (!Peso.TryParseProductPrice(costPrice.Text, out cost))
             {
-                MessageBox.Show(this, "Enter a valid cost price.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "Enter a nonnegative cost price with up to two decimal places.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 costPrice.Focus();
                 return;
             }
@@ -281,7 +441,23 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 openingStock.Focus();
                 return;
             }
-            Product product = editingProduct ?? new Product { StockQuantity = openingQuantity, IsActive = true };
+            int threshold = 0;
+            if ((completeModalSave != null || editingProduct != null) &&
+                (!int.TryParse(thresholdValue.Text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out threshold) || threshold < 1))
+            {
+                MessageBox.Show(this, "Enter a whole number of 1 or more for critical stock level.", "Stock settings",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                thresholdValue.Focus();
+                return;
+            }
+
+            Product product = editingProduct ?? new Product
+            {
+                StockQuantity = openingQuantity,
+                CriticalStockLevel = threshold,
+                IsActive = true
+            };
+            product.UnitOfMeasurement = selectedUnit;
             product.ProductCode = code.Text;
             product.Barcode = barcode.Text;
             product.ProductName = productName.Text;
@@ -292,7 +468,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             product.ProductImage = selectedImagePath;
             try
             {
-                UMVC_Canteen_InventorySystem.Repositories.CanteenStore.SaveProduct(product);
+                int? updatedThreshold = editingProduct != null && threshold != editingProduct.CriticalStockLevel
+                    ? (int?)threshold : null;
+                CanteenStore.SaveProduct(product, supplierId, generateCode: completeModalSave != null || (editingProduct != null && product.CategoryID != originalCategoryId),
+                    updatedThreshold: updatedThreshold);
             }
             catch (ArgumentException exception)
             {

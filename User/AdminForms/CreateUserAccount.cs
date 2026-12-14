@@ -8,12 +8,14 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     public partial class CreateUserAccount : Form
     {
+        private bool editingName;
+
         public CreateUserAccount() : this(false) { }
 
         internal CreateUserAccount(bool firstAdmin)
         {
             InitializeComponent();
-            InventoryInputHint.Set(fullName, "Enter full name", showWhileFocused: true);
+            InventoryInputHint.Set(middleName, "Optional", showWhileFocused: true);
             InventoryInputHint.Set(workEmail, "name@umvc.example");
             InventoryInputHint.Set(password, "password");
             role.SelectedIndex = 0;
@@ -23,7 +25,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 role.Enabled = false;
                 Text = "Create the first administrator";
             }
-            ActiveControl = fullName;
+            ActiveControl = firstName;
             // The designer starts this button disabled; the click handler performs the
             // field validation and presents a message for any missing information.
             submit.Enabled = true;
@@ -45,7 +47,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                     string selected = dialog.UserRole;
                     string role = selected == "Admin / Manager" ? CanteenStore.Admin :
                         selected == "Inventory Clerk" ? CanteenStore.Clerk : selected;
-                    CanteenStore.CreateAccount(dialog.FullName, dialog.WorkEmail, role, dialog.InitialPassword);
+                    CanteenStore.CreateAccount(dialog.FirstName, dialog.MiddleName, dialog.LastName,
+                        dialog.WorkEmail, role, dialog.InitialPassword);
                 }
                 catch (Exception exception)
                 {
@@ -62,17 +65,78 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             }
         }
 
-        public string FullName => fullName.Text.Trim();
+        internal void ConfigureNameEdit(string name, string savedFirstName, string savedMiddleName, string savedLastName)
+        {
+            editingName = true;
+            Text = heading.Text = "Edit user";
+            subtitle.Text = "Update the name on this staff account.";
+            submit.Text = "Save changes";
+
+            workEmailLabel.Visible = workEmailOutline.Visible = false;
+            passwordLabel.Visible = passwordOutline.Visible = false;
+            roleLabel.Visible = roleOutline.Visible = roleHint.Visible = false;
+
+            footer.Top = firstNameOutline.Bottom + 24;
+            ClientSize = new System.Drawing.Size(ClientSize.Width, footer.Bottom);
+
+            if (savedFirstName != null && savedLastName != null)
+            {
+                firstName.Text = savedFirstName;
+                middleName.Text = savedMiddleName;
+                lastName.Text = savedLastName;
+                return;
+            }
+
+            string[] parts = name.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0) return;
+
+            firstName.Text = parts[0];
+            if (parts.Length >= 2)
+                lastName.Text = parts[parts.Length - 1];
+            if (parts.Length > 2)
+                middleName.Text = string.Join(" ", parts, 1, parts.Length - 2);
+        }
+
+        internal string FirstName => firstName.Text.Trim();
+        internal string MiddleName => string.IsNullOrWhiteSpace(middleName.Text) ? null : middleName.Text.Trim();
+        internal string LastName => lastName.Text.Trim();
+
+        public string FullName
+        {
+            get
+            {
+                string middle = middleName.Text.Trim();
+                return firstName.Text.Trim() + (middle.Length == 0 ? " " : " " + middle + " ") + lastName.Text.Trim();
+            }
+        }
         public string WorkEmail => workEmail.Text.Trim();
         public string UserRole => Convert.ToString(role.SelectedItem);
         internal string InitialPassword => password.Text;
 
         private void SubmitUser(object sender, EventArgs e)
         {
-            if (FullName.Length == 0)
+            if (string.IsNullOrWhiteSpace(firstName.Text))
             {
-                MessageBox.Show(this, "Enter the user's full name.", "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                fullName.Focus();
+                MessageBox.Show(this, "Enter the user's first name.", "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                firstName.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(lastName.Text))
+            {
+                MessageBox.Show(this, "Enter the user's last name.", "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                lastName.Focus();
+                return;
+            }
+            if (FullName.Length > 100)
+            {
+                MessageBox.Show(this, "Use 100 characters or fewer for the combined name.", "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                firstName.Focus();
+                return;
+            }
+            if (editingName)
+            {
+                DialogResult = DialogResult.OK;
+                Close();
                 return;
             }
             try

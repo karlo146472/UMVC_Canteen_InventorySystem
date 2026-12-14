@@ -23,6 +23,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private ComboBox supplierFilter;
         private Panel suppliersCard;
         private DataGridView suppliers;
+        private DataGridViewTextBoxColumn suppliersId;
         private DataGridViewTextBoxColumn suppliersSupplier;
         private DataGridViewTextBoxColumn suppliersContact;
         private DataGridViewTextBoxColumn suppliersAddress;
@@ -65,6 +66,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.supplierFilter = new ComboBox();
             this.suppliersCard = new Panel();
             this.suppliers = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
+            this.suppliersId = new DataGridViewTextBoxColumn();
             this.suppliersSupplier = new DataGridViewTextBoxColumn();
             this.suppliersContact = new DataGridViewTextBoxColumn();
             this.suppliersAddress = new DataGridViewTextBoxColumn();
@@ -128,8 +130,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.heading.Name = "heading";
             this.subtitle.TabIndex = 2;
             this.subtitle.Location = new Point(28, 149);
-            this.subtitle.Size = new Size(590, 26);
-            this.subtitle.Text = "Manage supplier contacts and track orders awaiting delivery.";
+            this.subtitle.Size = new Size(690, 26);
+            this.subtitle.Text = "Register suppliers first, then assign them to products in Inventory.";
             this.subtitle.Font = new Font("Segoe UI", 10.5F);
             this.subtitle.ForeColor = UiTheme.MutedBrown;
             this.subtitle.Name = "subtitle";
@@ -264,7 +266,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.suppliersPhone.MinimumWidth = 48;
             this.suppliersPhone.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.suppliersPhone.Name = "suppliersPhone";
-            this.suppliers.Columns.AddRange(new DataGridViewColumn[] { this.suppliersSupplier, this.suppliersContact, this.suppliersAddress, this.suppliersEmail, this.suppliersPhone });
+            this.suppliersId.HeaderText = "Supplier ID";
+            this.suppliersId.Name = "suppliersId";
+            this.suppliersId.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            this.suppliersId.Width = 96;
+            this.suppliersId.ReadOnly = true;
+            this.suppliersId.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.suppliers.Columns.AddRange(new DataGridViewColumn[] { this.suppliersId, this.suppliersSupplier, this.suppliersContact, this.suppliersAddress, this.suppliersEmail, this.suppliersPhone });
             this.suppliersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.ordersHeading.TabIndex = 8;
             this.ordersHeading.Location = new Point(28, 430);

@@ -182,11 +182,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             foreach (Product product in rows)
             {
                 int rowIndex = products.Rows.Add(product.ProductName, product.ProductCode, product.Barcode, product.CategoryName,
+                    product.SupplierName ?? "Unassigned",
                     product.SellingPrice.ToString("C2", Peso.Culture),
                     product.CostPrice.ToString("C2", Peso.Culture),
-                    product.StockQuantity, product.CriticalStockLevel, productService.GetStockStatus(product), "Adjust stock");
+                    ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement), product.CriticalStockLevel, productService.GetStockStatus(product), "Adjust stock");
                 DataGridViewRow row = products.Rows[rowIndex];
                 row.Tag = product;
+                row.Cells[productsSupplier.Index].ToolTipText = product.SupplierName;
                 row.Cells[productsStatus.Index].Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
                 row.Cells[productsStatus.Index].Style.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
                 string status = productService.GetStockStatus(product);
@@ -218,7 +220,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             emptyTitle.Text = "Out of stock";
         }
 
-        private void OpenAdd(object sender, EventArgs e) => (FindForm() as AdminMainForm)?.OpenInventoryEditor(null, database, productService);
+        private void OpenAdd(object sender, EventArgs e)
+        {
+            Form owner = FindForm();
+            if (owner != null && InventoryProductEditor.ShowAddModal(owner, "Back to Inventory"))
+                LoadProducts();
+        }
 
         private void OpenEdit(object sender, EventArgs e)
         {

@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class PosReceiptPanel
     {
@@ -12,16 +12,16 @@
             base.Dispose(disposing);
         }
 
-        private System.Windows.Forms.Label previewSaleMeta;
+        private System.Windows.Forms.TextBox previewSaleMeta;
         private System.Windows.Forms.Label previewPaid;
         private System.Windows.Forms.Label previewReceived;
         private System.Windows.Forms.Label previewChange;
         private System.Windows.Forms.Label printerDot;
         private System.Windows.Forms.Label printerStatus;
         private System.Windows.Forms.Label previewReceiptDate;
-        private System.Windows.Forms.Label previewReceiptId;
+        private System.Windows.Forms.TextBox previewReceiptId;
         private System.Windows.Forms.Label previewRegisterId;
-        private System.Windows.Forms.Label previewCashier;
+        private System.Windows.Forms.TextBox previewCashier;
         private System.Windows.Forms.Label previewCoffeeTotal;
         private System.Windows.Forms.Label previewChipsTotal;
         private System.Windows.Forms.Label previewCroissantTotal;
@@ -312,7 +312,7 @@
             this.receiptId.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
             this.receiptId.Location = new System.Drawing.Point(27, 179);
             this.receiptId.Name = "receiptId";
-            this.receiptId.Size = new System.Drawing.Size(240, 28);
+            this.receiptId.Size = new System.Drawing.Size(104, 28);
             this.receiptId.TabIndex = 7;
             this.receiptId.Text = "Receipt";
             this.receiptId.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -334,7 +334,7 @@
             this.cashier.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
             this.cashier.Location = new System.Drawing.Point(27, 245);
             this.cashier.Name = "cashier";
-            this.cashier.Size = new System.Drawing.Size(240, 28);
+            this.cashier.Size = new System.Drawing.Size(104, 28);
             this.cashier.TabIndex = 9;
             this.cashier.Text = "Cashier";
             this.cashier.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -510,15 +510,15 @@
             // 
             // PosReceiptPanel
             // 
-            this.previewSaleMeta = new System.Windows.Forms.Label();
+            this.previewSaleMeta = new System.Windows.Forms.TextBox();
             this.previewSaleMeta.Name = "previewSaleMeta";
+            this.previewSaleMeta.ReadOnly = true; this.previewSaleMeta.BorderStyle = System.Windows.Forms.BorderStyle.None; this.previewSaleMeta.BackColor = System.Drawing.Color.White; this.previewSaleMeta.AccessibleName = "Receipt number and payment method";
             this.previewSaleMeta.Text = "Sale #0148 · Cash · 2:42 PM";
             this.previewSaleMeta.Location = new System.Drawing.Point(87, 58);
-            this.previewSaleMeta.Size = new System.Drawing.Size(320, 26);
+            this.previewSaleMeta.Size = new System.Drawing.Size(512, 26);
             this.previewSaleMeta.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Regular);
             this.previewSaleMeta.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
-            this.previewSaleMeta.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.previewSaleMeta.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.previewSaleMeta.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.previewSaleMeta.Visible = false;
             this.confirmation.Controls.Add(this.previewSaleMeta);
             this.previewPaid = new System.Windows.Forms.Label();
@@ -587,15 +587,15 @@
             this.previewReceiptDate.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.previewReceiptDate.Visible = false;
             this.paper.Controls.Add(this.previewReceiptDate);
-            this.previewReceiptId = new System.Windows.Forms.Label();
+            this.previewReceiptId = new System.Windows.Forms.TextBox();
             this.previewReceiptId.Name = "previewReceiptId";
+            this.previewReceiptId.ReadOnly = true; this.previewReceiptId.BorderStyle = System.Windows.Forms.BorderStyle.None; this.previewReceiptId.BackColor = System.Drawing.Color.White; this.previewReceiptId.AccessibleName = "Receipt number";
             this.previewReceiptId.Text = "0148";
-            this.previewReceiptId.Location = new System.Drawing.Point(315, 179);
-            this.previewReceiptId.Size = new System.Drawing.Size(169, 28);
+            this.previewReceiptId.Location = new System.Drawing.Point(145, 184);
+            this.previewReceiptId.Size = new System.Drawing.Size(339, 24);
             this.previewReceiptId.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Regular);
             this.previewReceiptId.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.previewReceiptId.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.previewReceiptId.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.previewReceiptId.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.previewReceiptId.Visible = false;
             this.paper.Controls.Add(this.previewReceiptId);
             this.previewRegisterId = new System.Windows.Forms.Label();
@@ -609,15 +609,15 @@
             this.previewRegisterId.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.previewRegisterId.Visible = false;
             this.paper.Controls.Add(this.previewRegisterId);
-            this.previewCashier = new System.Windows.Forms.Label();
+            this.previewCashier = new System.Windows.Forms.TextBox();
             this.previewCashier.Name = "previewCashier";
+            this.previewCashier.ReadOnly = true; this.previewCashier.BorderStyle = System.Windows.Forms.BorderStyle.None; this.previewCashier.BackColor = System.Drawing.Color.White; this.previewCashier.AccessibleName = "Cashier name";
             this.previewCashier.Text = "Alex Reyes";
-            this.previewCashier.Location = new System.Drawing.Point(315, 245);
-            this.previewCashier.Size = new System.Drawing.Size(169, 28);
+            this.previewCashier.Location = new System.Drawing.Point(145, 250);
+            this.previewCashier.Size = new System.Drawing.Size(339, 24);
             this.previewCashier.Font = new System.Drawing.Font("Consolas", 10F, System.Drawing.FontStyle.Regular);
             this.previewCashier.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.previewCashier.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.previewCashier.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.previewCashier.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.previewCashier.Visible = false;
             this.paper.Controls.Add(this.previewCashier);
             this.previewCoffeeTotal = new System.Windows.Forms.Label();

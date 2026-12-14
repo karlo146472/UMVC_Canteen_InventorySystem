@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -118,9 +118,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
                 if (cmbStockLevelFilter.SelectedIndex > 0 && !string.Equals(cmbStockLevelFilter.Text, item.StockStatus,
                     StringComparison.OrdinalIgnoreCase)) continue;
                 if (!BarcodeHelper.MatchesSearch(product, query)) continue;
-                int rowIndex = dgvStockLevels.Rows.Add(product.ProductName, product.ProductCode, product.Barcode, item.Category,
-                    product.StockQuantity, product.CriticalStockLevel, item.StockStatus);
+                int rowIndex = dgvStockLevels.Rows.Add(product.ProductName, product.ProductCode, product.Barcode, item.Category, product.SupplierName ?? "Unassigned",
+                    ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement), product.CriticalStockLevel, item.StockStatus);
                 dgvStockLevels.Rows[rowIndex].Tag = item;
+                dgvStockLevels.Rows[rowIndex].Cells[colSupplier.Index].ToolTipText = product.SupplierName;
             }
 
             lblActiveProductsValue.Text = products.Count(item => item.Product.IsActive).ToString();
@@ -135,7 +136,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
         {
             dgvStockMovements.Rows.Clear();
             foreach (System.Data.DataRow row in CanteenStore.Movements().Rows)
-                dgvStockMovements.Rows.Add(CanteenStore.LocalDate(row[0]).ToString("g"), row[1], row[2], row[3], row[4], row[5]);
+                dgvStockMovements.Rows.Add(CanteenStore.LocalDate(row[0]).ToString("g"), row[1], row[2], ProductUnits.FormatStockQuantity(Convert.ToInt64(row[3]), row["UnitOfMeasurement"] as string), row[4], row[5]);
             dgvStockMovements.ClearSelection();
         }
 

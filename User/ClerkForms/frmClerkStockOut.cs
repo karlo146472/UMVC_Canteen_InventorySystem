@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -90,13 +90,18 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return;
 
             int index = cmbProduct.SelectedIndex;
+            bool hasProduct = index >= 0 && index < products.Count;
+            string unit = hasProduct ? products[index].Product.UnitOfMeasurement : null;
+            lblQuantityUnit.Text = ProductUnits.IsValid(unit) ? unit : hasProduct ? "units" : string.Empty;
+            nudQuantityRemoved.AccessibleName = "Quantity removed" +
+                (lblQuantityUnit.Text.Length == 0 ? string.Empty : " (" + lblQuantityUnit.Text + ")");
             int? current = index >= 0 && index < products.Count ? (int?)products[index].Product.StockQuantity : null;
             bool validQuantity = int.TryParse(nudQuantityRemoved.Text, NumberStyles.None,
                 CultureInfo.CurrentCulture, out int removed) &&
                 removed >= nudQuantityRemoved.Minimum && removed <= nudQuantityRemoved.Maximum;
 
-            lblCurrentQuantityValue.Text = current.HasValue ? $"{current:N0} units" : "—";
-            lblRemovedQuantityValue.Text = validQuantity ? $"−{removed:N0} units" : "—";
+            lblCurrentQuantityValue.Text = current.HasValue ? ProductUnits.FormatStockQuantity(current.Value, unit) : "—";
+            lblRemovedQuantityValue.Text = validQuantity ? "−" + ProductUnits.FormatStockQuantity(removed, unit) : "—";
             lblNewQuantityValue.Text = "—";
             btnRecordStockOut.Enabled = false;
 
@@ -110,7 +115,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 lblValidation.Text = "Insufficient stock";
             else
             {
-                lblNewQuantityValue.Text = $"{current.Value - removed:N0} units";
+                lblNewQuantityValue.Text = ProductUnits.FormatStockQuantity(current.Value - removed, unit);
                 bool hasReason = cmbReason.SelectedIndex > 0;
                 lblValidation.Text = hasReason ? string.Empty : "Select a reason.";
                 btnRecordStockOut.Enabled = hasReason;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -60,7 +60,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             {
                 Product product = item.Product;
                 dgvInventoryReport.Rows.Add(product.ProductName, product.ProductCode, product.Barcode, item.Category,
-                    product.StockQuantity, product.CriticalStockLevel, product.CostPrice,
+                    ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement), product.CriticalStockLevel, product.CostPrice,
                     CalculateStockValue(product), item.StockStatus);
             }
 

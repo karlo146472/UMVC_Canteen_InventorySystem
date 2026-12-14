@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class PosPaymentPanel
     {
@@ -12,7 +12,6 @@
             base.Dispose(disposing);
         }
 
-        private System.Windows.Forms.Button card;
         private System.Windows.Forms.Button closePayment;
         private System.Windows.Forms.Panel paymentFooter;
         private System.Windows.Forms.Panel paymentFooterRule;
@@ -52,7 +51,7 @@
             this.back = new System.Windows.Forms.Button();
             this.summary = new System.Windows.Forms.Panel();
             this.summaryTitle = new System.Windows.Forms.Label();
-            this.summaryMeta = new System.Windows.Forms.Label();
+            this.summaryMeta = new System.Windows.Forms.TextBox();
             this.summaryRule = new System.Windows.Forms.Panel();
             this.subtotal = new System.Windows.Forms.Label();
             this.subtotalValue = new System.Windows.Forms.Label();
@@ -134,7 +133,7 @@
             this.cash.TabIndex = 1;
             this.cash.Text = "Cash";
             this.cash.UseVisualStyleBackColor = false;
-            this.cash.Click += new System.EventHandler(this.SelectCash);
+            this.cash.TabStop = false;
             // 
             // amount
             // 
@@ -562,10 +561,10 @@
             this.summaryMeta.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
             this.summaryMeta.Location = new System.Drawing.Point(25, 66);
             this.summaryMeta.Name = "summaryMeta";
+            this.summaryMeta.ReadOnly = true; this.summaryMeta.BorderStyle = System.Windows.Forms.BorderStyle.None; this.summaryMeta.BackColor = System.Drawing.Color.White; this.summaryMeta.AccessibleName = "Sale reference and item count";
             this.summaryMeta.Size = new System.Drawing.Size(383, 28);
             this.summaryMeta.TabIndex = 1;
             this.summaryMeta.Text = "Sale #0148 · 4 items";
-            this.summaryMeta.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // summaryRule
             // 
@@ -861,19 +860,6 @@
             // 
             // PosPaymentPanel
             // 
-            this.card = new System.Windows.Forms.Button();
-            this.card.Name = "card";
-            this.card.Text = "Card";
-            this.card.Location = new System.Drawing.Point(143, 63);
-            this.card.Size = new System.Drawing.Size(110, 42);
-            this.card.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
-            this.card.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.card.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
-            this.card.BackColor = System.Drawing.Color.White;
-            this.card.UseVisualStyleBackColor = false;
-            this.card.Visible = false;
-            this.card.Click += new System.EventHandler(this.SelectCard);
-            this.entry.Controls.Add(this.card);
             this.closePayment = new System.Windows.Forms.Button();
             this.closePayment.Name = "closePayment";
             this.closePayment.AccessibleName = "Close payment";
@@ -970,7 +956,7 @@
         private System.Windows.Forms.Button back;
         private System.Windows.Forms.Panel summary;
         private System.Windows.Forms.Label summaryTitle;
-        private System.Windows.Forms.Label summaryMeta;
+        private System.Windows.Forms.TextBox summaryMeta;
         private System.Windows.Forms.Panel summaryRule;
         private System.Windows.Forms.Label subtotal;
         private System.Windows.Forms.Label subtotalValue;

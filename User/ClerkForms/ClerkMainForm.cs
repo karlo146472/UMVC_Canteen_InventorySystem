@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -52,6 +52,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
             userControl.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(userControl);
+            ContentOverflow.EnableFor(userControl);
             currentPage = userControl;
         }
 
@@ -142,6 +143,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         // Share the background shade across Clerk dialogs. Disposing it restores the owner.
         internal static DialogResult ShowDimmedDialog(Form owner, Form dialog)
         {
+            ContentOverflow.EnableFor(dialog);
             if (owner == null)
                 return dialog.ShowDialog();
 

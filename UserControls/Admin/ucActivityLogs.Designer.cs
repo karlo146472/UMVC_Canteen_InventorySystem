@@ -1,185 +1,525 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+using System.ComponentModel;
+using System.Drawing;
+using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Utilities;
+
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class ucActivityLogs
     {
-        /// <summary> 
-        /// Required designer variable.
-        /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components;
+        private RoundedCorners roundedCorners;
+        private ToolTip metricHints;
+        private Panel viewport;
+        private Panel surface;
+        private Label heading;
+        private Label subtitle;
+        private TableLayoutPanel metrics;
+        private Panel totalCard;
+        private Label totalIcon;
+        private Label totalValue;
+        private Label totalLabel;
+        private Panel todayCard;
+        private Label todayIcon;
+        private Label todayValue;
+        private Label todayLabel;
+        private Panel activeCard;
+        private Label activeIcon;
+        private Label activeValue;
+        private Label activeLabel;
+        private Panel criticalCard;
+        private Label criticalIcon;
+        private Label criticalValue;
+        private Label criticalLabel;
+        private Panel filterCard;
+        private TextBox searchInput;
+        private Button clearFilters;
+        private ComboBox moduleFilter;
+        private ComboBox typeFilter;
+        private ComboBox dateFilter;
+        private ComboBox userFilter;
+        private Label fromLabel;
+        private DateTimePicker dateFrom;
+        private Label toLabel;
+        private DateTimePicker dateTo;
+        private Panel tableCard;
+        private Panel tableBody;
+        private CanteenDataGridView dataGridView1;
+        private DataGridViewTextBoxColumn dgvTime;
+        private DataGridViewTextBoxColumn dgvUser;
+        private DataGridViewTextBoxColumn dgvRole;
+        private DataGridViewTextBoxColumn dgvModule;
+        private DataGridViewTextBoxColumn dgvActivity;
+        private DataGridViewTextBoxColumn dgvDescription;
+        private DataGridViewButtonColumn dgvDetails;
+        private Label tableState;
+        private Panel pagination;
+        private Label recordsShown;
+        private Label pageIndicator;
+        private Button previousPage;
+        private Button nextPage;
+        private ComboBox pageSize;
 
-        /// <summary> 
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing)
+                components?.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Component Designer generated code
-
-        /// <summary> 
-        /// Required method for Designer support - do not modify 
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.btnActivity = new System.Windows.Forms.Button();
-            this.btnUsers = new System.Windows.Forms.Button();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.panel5 = new System.Windows.Forms.Panel();
-            this.dataGridView1 = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
-            this.dgvTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dgvActivity = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.panel3.SuspendLayout();
-            this.panel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.components = new Container();
+            this.roundedCorners = new RoundedCorners(this.components);
+            this.metricHints = new ToolTip(this.components);
             this.SuspendLayout();
-            // 
-            // btnActivity
-            // 
-            this.btnActivity.BackColor = System.Drawing.Color.Transparent;
-            this.btnActivity.FlatAppearance.BorderColor = System.Drawing.Color.Gray;
-            this.btnActivity.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnActivity.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnActivity.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(87)))), ((int)(((byte)(93)))), ((int)(((byte)(87)))));
-            this.btnActivity.Location = new System.Drawing.Point(173, 86);
-            this.btnActivity.Name = "btnActivity";
-            this.btnActivity.Size = new System.Drawing.Size(139, 27);
-            this.btnActivity.TabIndex = 40;
-            this.btnActivity.Text = "Activity";
-            this.btnActivity.UseVisualStyleBackColor = false;
-            // 
-            // btnUsers
-            // 
-            this.btnUsers.BackColor = System.Drawing.Color.Transparent;
-            this.btnUsers.FlatAppearance.BorderColor = System.Drawing.Color.Gray;
-            this.btnUsers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUsers.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.btnUsers.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(87)))), ((int)(((byte)(93)))), ((int)(((byte)(87)))));
-            this.btnUsers.Location = new System.Drawing.Point(18, 86);
-            this.btnUsers.Name = "btnUsers";
-            this.btnUsers.Size = new System.Drawing.Size(139, 27);
-            this.btnUsers.TabIndex = 39;
-            this.btnUsers.Text = "Users";
-            this.btnUsers.UseVisualStyleBackColor = false;
-            // 
-            // panel3
-            // 
-            this.panel3.BackColor = System.Drawing.Color.White;
-            this.panel3.Controls.Add(this.label2);
-            this.panel3.Location = new System.Drawing.Point(0, 0);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(751, 55);
-            this.panel3.TabIndex = 37;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.White;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(160)))), ((int)(((byte)(183)))), ((int)(((byte)(105)))));
-            this.label2.Location = new System.Drawing.Point(14, 13);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(212, 24);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Reports and Analytics";
-            // 
-            // comboBox1
-            // 
-            this.comboBox1.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.comboBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.comboBox1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(87)))), ((int)(((byte)(93)))), ((int)(((byte)(87)))));
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Items.AddRange(new object[] {
-            "Date Range"});
-            this.comboBox1.Location = new System.Drawing.Point(581, 90);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(147, 23);
-            this.comboBox1.TabIndex = 41;
-            // 
-            // panel5
-            // 
-            this.panel5.BackColor = System.Drawing.Color.White;
-            this.panel5.Controls.Add(this.dataGridView1);
-            this.panel5.Location = new System.Drawing.Point(18, 119);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(710, 655);
-            this.panel5.TabIndex = 42;
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dataGridView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.dataGridView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dgvTime,
-            this.dgvUser,
-            this.dgvActivity});
-            this.dataGridView1.GridColor = System.Drawing.Color.White;
-            this.dataGridView1.Location = new System.Drawing.Point(21, 12);
+            this.viewport = new Panel();
+            this.Controls.Add(this.viewport);
+            this.viewport.Name = "viewport";
+            this.viewport.Dock = DockStyle.Fill;
+            this.viewport.AutoScroll = true;
+            this.surface = new Panel();
+            this.viewport.Controls.Add(this.surface);
+            this.surface.Name = "surface";
+            this.surface.Size = new Size(1130, 730);
+            this.heading = new Label();
+            this.surface.Controls.Add(this.heading);
+            this.heading.Name = "heading";
+            this.heading.Location = new Point(24, 18);
+            this.heading.Size = new Size(500, 52);
+            this.heading.Text = "Activity Logs";
+            this.heading.Font = new Font("Poppins", 27F, FontStyle.Bold);
+            this.subtitle = new Label();
+            this.surface.Controls.Add(this.subtitle);
+            this.subtitle.Name = "subtitle";
+            this.subtitle.Location = new Point(24, 74);
+            this.subtitle.Size = new Size(870, 28);
+            this.subtitle.Text = "Monitor user activities and track important changes made throughout the system.";
+            this.subtitle.ForeColor = UiTheme.MutedBrown;
+            this.metrics = new TableLayoutPanel();
+            this.surface.Controls.Add(this.metrics);
+            this.metrics.Name = "metrics";
+            this.metrics.Location = new Point(24, 113);
+            this.metrics.Size = new Size(1082, 95);
+            this.metrics.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.metrics.ColumnCount = 4;
+            this.metrics.RowCount = 1;
+            this.metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            this.metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            this.metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            this.metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            this.metrics.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            this.totalCard = new Panel();
+            this.totalCard.Name = "totalCard";
+            this.totalCard.Dock = DockStyle.Fill;
+            this.totalCard.Margin = new Padding(0, 0, 12, 0);
+            this.totalCard.BackColor = Color.White;
+            this.totalCard.BorderStyle = BorderStyle.FixedSingle;
+            this.metrics.Controls.Add(this.totalCard, 0, 0);
+            this.roundedCorners.SetCornerRadius(this.totalCard, 10);
+            this.totalIcon = new Label();
+            this.totalCard.Controls.Add(this.totalIcon);
+            this.totalIcon.Name = "totalIcon";
+            this.totalIcon.Location = new Point(14, 17);
+            this.totalIcon.Size = new Size(31, 31);
+            this.totalIcon.Text = "▤";
+            this.totalIcon.Font = new Font("Segoe UI Symbol", 13F, FontStyle.Bold);
+            this.totalIcon.BackColor = Color.FromArgb(255, 242, 204);
+            this.totalIcon.ForeColor = UiTheme.AccentBrown;
+            this.totalIcon.TextAlign = ContentAlignment.MiddleCenter;
+            this.roundedCorners.SetCornerRadius(this.totalIcon, 6);
+            this.totalValue = new Label();
+            this.totalCard.Controls.Add(this.totalValue);
+            this.totalValue.Name = "totalValue";
+            this.totalValue.Location = new Point(53, 10);
+            this.totalValue.Size = new Size(125, 43);
+            this.totalValue.Text = "—";
+            this.totalValue.Font = new Font("Poppins", 19F, FontStyle.Bold);
+            this.totalLabel = new Label();
+            this.totalCard.Controls.Add(this.totalLabel);
+            this.totalLabel.Name = "totalLabel";
+            this.totalLabel.Location = new Point(53, 55);
+            this.totalLabel.Size = new Size(143, 28);
+            this.totalLabel.Text = "Total activities";
+            this.totalLabel.ForeColor = UiTheme.MutedBrown;
+            this.totalLabel.Font = new Font("Poppins", 9F);
+            this.todayCard = new Panel();
+            this.todayCard.Name = "todayCard";
+            this.todayCard.Dock = DockStyle.Fill;
+            this.todayCard.Margin = new Padding(0, 0, 12, 0);
+            this.todayCard.BackColor = Color.White;
+            this.todayCard.BorderStyle = BorderStyle.FixedSingle;
+            this.metrics.Controls.Add(this.todayCard, 1, 0);
+            this.roundedCorners.SetCornerRadius(this.todayCard, 10);
+            this.todayIcon = new Label();
+            this.todayCard.Controls.Add(this.todayIcon);
+            this.todayIcon.Name = "todayIcon";
+            this.todayIcon.Location = new Point(14, 17);
+            this.todayIcon.Size = new Size(31, 31);
+            this.todayIcon.Text = "◷";
+            this.todayIcon.Font = new Font("Segoe UI Symbol", 13F, FontStyle.Bold);
+            this.todayIcon.BackColor = Color.FromArgb(255, 242, 204);
+            this.todayIcon.ForeColor = UiTheme.AccentBrown;
+            this.todayIcon.TextAlign = ContentAlignment.MiddleCenter;
+            this.roundedCorners.SetCornerRadius(this.todayIcon, 6);
+            this.todayValue = new Label();
+            this.todayCard.Controls.Add(this.todayValue);
+            this.todayValue.Name = "todayValue";
+            this.todayValue.Location = new Point(53, 10);
+            this.todayValue.Size = new Size(125, 43);
+            this.todayValue.Text = "—";
+            this.todayValue.Font = new Font("Poppins", 19F, FontStyle.Bold);
+            this.todayLabel = new Label();
+            this.todayCard.Controls.Add(this.todayLabel);
+            this.todayLabel.Name = "todayLabel";
+            this.todayLabel.Location = new Point(53, 55);
+            this.todayLabel.Size = new Size(143, 28);
+            this.todayLabel.Text = "Today’s activities";
+            this.todayLabel.ForeColor = UiTheme.MutedBrown;
+            this.todayLabel.Font = new Font("Poppins", 9F);
+            this.activeCard = new Panel();
+            this.activeCard.Name = "activeCard";
+            this.activeCard.Dock = DockStyle.Fill;
+            this.activeCard.Margin = new Padding(0, 0, 12, 0);
+            this.activeCard.BackColor = Color.White;
+            this.activeCard.BorderStyle = BorderStyle.FixedSingle;
+            this.metrics.Controls.Add(this.activeCard, 2, 0);
+            this.roundedCorners.SetCornerRadius(this.activeCard, 10);
+            this.activeIcon = new Label();
+            this.activeCard.Controls.Add(this.activeIcon);
+            this.activeIcon.Name = "activeIcon";
+            this.activeIcon.Location = new Point(14, 17);
+            this.activeIcon.Size = new Size(31, 31);
+            this.activeIcon.Text = "♟";
+            this.activeIcon.Font = new Font("Segoe UI Symbol", 13F, FontStyle.Bold);
+            this.activeIcon.BackColor = Color.FromArgb(255, 242, 204);
+            this.activeIcon.ForeColor = UiTheme.AccentBrown;
+            this.activeIcon.TextAlign = ContentAlignment.MiddleCenter;
+            this.roundedCorners.SetCornerRadius(this.activeIcon, 6);
+            this.activeValue = new Label();
+            this.activeCard.Controls.Add(this.activeValue);
+            this.activeValue.Name = "activeValue";
+            this.activeValue.Location = new Point(53, 10);
+            this.activeValue.Size = new Size(125, 43);
+            this.activeValue.Text = "—";
+            this.activeValue.Font = new Font("Poppins", 19F, FontStyle.Bold);
+            this.activeLabel = new Label();
+            this.activeCard.Controls.Add(this.activeLabel);
+            this.activeLabel.Name = "activeLabel";
+            this.activeLabel.Location = new Point(53, 55);
+            this.activeLabel.Size = new Size(143, 28);
+            this.activeLabel.Text = "Active users";
+            this.activeLabel.ForeColor = UiTheme.MutedBrown;
+            this.activeLabel.Font = new Font("Poppins", 9F);
+            this.criticalCard = new Panel();
+            this.criticalCard.Name = "criticalCard";
+            this.criticalCard.Dock = DockStyle.Fill;
+            this.criticalCard.Margin = new Padding(0, 0, 0, 0);
+            this.criticalCard.BackColor = Color.White;
+            this.criticalCard.BorderStyle = BorderStyle.FixedSingle;
+            this.metrics.Controls.Add(this.criticalCard, 3, 0);
+            this.roundedCorners.SetCornerRadius(this.criticalCard, 10);
+            this.criticalIcon = new Label();
+            this.criticalCard.Controls.Add(this.criticalIcon);
+            this.criticalIcon.Name = "criticalIcon";
+            this.criticalIcon.Location = new Point(14, 17);
+            this.criticalIcon.Size = new Size(31, 31);
+            this.criticalIcon.Text = "!";
+            this.criticalIcon.Font = new Font("Segoe UI Symbol", 13F, FontStyle.Bold);
+            this.criticalIcon.BackColor = Color.FromArgb(255, 242, 204);
+            this.criticalIcon.ForeColor = UiTheme.AccentBrown;
+            this.criticalIcon.TextAlign = ContentAlignment.MiddleCenter;
+            this.roundedCorners.SetCornerRadius(this.criticalIcon, 6);
+            this.criticalValue = new Label();
+            this.criticalCard.Controls.Add(this.criticalValue);
+            this.criticalValue.Name = "criticalValue";
+            this.criticalValue.Location = new Point(53, 10);
+            this.criticalValue.Size = new Size(125, 43);
+            this.criticalValue.Text = "—";
+            this.criticalValue.Font = new Font("Poppins", 19F, FontStyle.Bold);
+            this.criticalLabel = new Label();
+            this.criticalCard.Controls.Add(this.criticalLabel);
+            this.criticalLabel.Name = "criticalLabel";
+            this.criticalLabel.Location = new Point(53, 55);
+            this.criticalLabel.Size = new Size(143, 28);
+            this.criticalLabel.Text = "Critical activities";
+            this.criticalLabel.ForeColor = UiTheme.MutedBrown;
+            this.criticalLabel.Font = new Font("Poppins", 9F);
+            this.filterCard = new Panel();
+            this.surface.Controls.Add(this.filterCard);
+            this.filterCard.Name = "filterCard";
+            this.filterCard.Location = new Point(24, 226);
+            this.filterCard.Size = new Size(1082, 132);
+            this.filterCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.filterCard.BackColor = Color.White;
+            this.filterCard.BorderStyle = BorderStyle.FixedSingle;
+            this.roundedCorners.SetCornerRadius(this.filterCard, 10);
+            this.searchInput = new TextBox();
+            this.filterCard.Controls.Add(this.searchInput);
+            this.searchInput.Name = "searchInput";
+            this.searchInput.Location = new Point(14, 14);
+            this.searchInput.Size = new Size(909, 29);
+            this.searchInput.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.searchInput.AccessibleName = "Search activity logs";
+            this.searchInput.BorderStyle = BorderStyle.FixedSingle;
+            this.searchInput.Font = new Font("Poppins", 11F);
+            this.clearFilters = new Button();
+            this.filterCard.Controls.Add(this.clearFilters);
+            this.clearFilters.Name = "clearFilters";
+            this.clearFilters.Location = new Point(939, 11);
+            this.clearFilters.Size = new Size(126, 34);
+            this.clearFilters.Text = "Clear filters";
+            this.clearFilters.FlatStyle = FlatStyle.Flat;
+            this.clearFilters.BackColor = Color.White;
+            this.clearFilters.UseVisualStyleBackColor = false;
+            this.clearFilters.Cursor = Cursors.Hand;
+            this.clearFilters.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.clearFilters.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.roundedCorners.SetCornerRadius(this.clearFilters, 7);
+            this.moduleFilter = new ComboBox();
+            this.filterCard.Controls.Add(this.moduleFilter);
+            this.moduleFilter.Name = "moduleFilter";
+            this.moduleFilter.Location = new Point(14, 54);
+            this.moduleFilter.Size = new Size(201, 30);
+            this.moduleFilter.AccessibleName = "Module";
+            this.moduleFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.moduleFilter.FlatStyle = FlatStyle.Flat;
+            this.moduleFilter.BackColor = UiTheme.MainBackground;
+            this.typeFilter = new ComboBox();
+            this.filterCard.Controls.Add(this.typeFilter);
+            this.typeFilter.Name = "typeFilter";
+            this.typeFilter.Location = new Point(228, 54);
+            this.typeFilter.Size = new Size(201, 30);
+            this.typeFilter.AccessibleName = "Activity type";
+            this.typeFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.typeFilter.FlatStyle = FlatStyle.Flat;
+            this.typeFilter.BackColor = UiTheme.MainBackground;
+            this.dateFilter = new ComboBox();
+            this.filterCard.Controls.Add(this.dateFilter);
+            this.dateFilter.Name = "dateFilter";
+            this.dateFilter.Location = new Point(442, 54);
+            this.dateFilter.Size = new Size(201, 30);
+            this.dateFilter.AccessibleName = "Date range";
+            this.dateFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.dateFilter.FlatStyle = FlatStyle.Flat;
+            this.dateFilter.BackColor = UiTheme.MainBackground;
+            this.userFilter = new ComboBox();
+            this.filterCard.Controls.Add(this.userFilter);
+            this.userFilter.Name = "userFilter";
+            this.userFilter.Location = new Point(656, 54);
+            this.userFilter.Size = new Size(201, 30);
+            this.userFilter.AccessibleName = "User";
+            this.userFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.userFilter.FlatStyle = FlatStyle.Flat;
+            this.userFilter.BackColor = UiTheme.MainBackground;
+            this.fromLabel = new Label();
+            this.filterCard.Controls.Add(this.fromLabel);
+            this.fromLabel.Name = "fromLabel";
+            this.fromLabel.Location = new Point(14, 96);
+            this.fromLabel.Size = new Size(48, 27);
+            this.fromLabel.Text = "From";
+            this.fromLabel.Visible = false;
+            this.fromLabel.ForeColor = UiTheme.MutedBrown;
+            this.dateFrom = new DateTimePicker();
+            this.filterCard.Controls.Add(this.dateFrom);
+            this.dateFrom.Name = "dateFrom";
+            this.dateFrom.Location = new Point(64, 93);
+            this.dateFrom.Size = new Size(144, 28);
+            this.dateFrom.Format = DateTimePickerFormat.Short;
+            this.dateFrom.Visible = false;
+            this.dateFrom.AccessibleName = "From date";
+            this.toLabel = new Label();
+            this.filterCard.Controls.Add(this.toLabel);
+            this.toLabel.Name = "toLabel";
+            this.toLabel.Location = new Point(230, 96);
+            this.toLabel.Size = new Size(33, 27);
+            this.toLabel.Text = "To";
+            this.toLabel.Visible = false;
+            this.toLabel.ForeColor = UiTheme.MutedBrown;
+            this.dateTo = new DateTimePicker();
+            this.filterCard.Controls.Add(this.dateTo);
+            this.dateTo.Name = "dateTo";
+            this.dateTo.Location = new Point(266, 93);
+            this.dateTo.Size = new Size(144, 28);
+            this.dateTo.Format = DateTimePickerFormat.Short;
+            this.dateTo.Visible = false;
+            this.dateTo.AccessibleName = "To date";
+            this.tableCard = new Panel();
+            this.surface.Controls.Add(this.tableCard);
+            this.tableCard.Name = "tableCard";
+            this.tableCard.Location = new Point(24, 376);
+            this.tableCard.Size = new Size(1082, 330);
+            this.tableCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+            this.tableCard.BackColor = Color.White;
+            this.tableCard.BorderStyle = BorderStyle.FixedSingle;
+            this.tableCard.Padding = new Padding(1);
+            this.roundedCorners.SetCornerRadius(this.tableCard, 10);
+            this.tableBody = new Panel();
+            this.tableBody.Name = "tableBody";
+            this.tableBody.Dock = DockStyle.Fill;
+            this.tableBody.BackColor = Color.White;
+            this.dataGridView1 = new CanteenDataGridView();
+            this.tableBody.Controls.Add(this.dataGridView1);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dataGridView1.Dock = DockStyle.Fill;
+            this.dataGridView1.ReadOnly = true;
+            this.dataGridView1.AllowUserToAddRows = false;
+            this.dataGridView1.AllowUserToDeleteRows = false;
+            this.dataGridView1.AllowUserToResizeRows = false;
+            this.dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridView1.BackgroundColor = Color.White;
+            this.dataGridView1.BorderStyle = BorderStyle.None;
+            this.dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            this.dataGridView1.ColumnHeadersHeight = 41;
+            this.dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dataGridView1.GridColor = UiTheme.InputBorder;
             this.dataGridView1.RowHeadersVisible = false;
-            this.dataGridView1.Size = new System.Drawing.Size(675, 627);
-            this.dataGridView1.TabIndex = 5;
-            // 
-            // dgvTime
-            // 
-            this.dgvTime.HeaderText = "Time";
+            this.dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.dataGridView1.MultiSelect = false;
+            this.dataGridView1.RowTemplate.Height = 45;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle = new DataGridViewCellStyle
+            {
+                BackColor = UiTheme.MainBackground, ForeColor = UiTheme.MutedBrown,
+                Font = new Font("Poppins", 9F, FontStyle.Bold), Padding = new Padding(6, 0, 0, 0)
+            };
+            this.dataGridView1.DefaultCellStyle = new DataGridViewCellStyle
+            {
+                BackColor = Color.White, ForeColor = UiTheme.PrimaryDark, Font = new Font("Poppins", 9F),
+                SelectionBackColor = Color.FromArgb(255, 244, 209), SelectionForeColor = UiTheme.PrimaryDark,
+                Padding = new Padding(6, 0, 6, 0)
+            };
+            this.dgvTime = new DataGridViewTextBoxColumn();
             this.dgvTime.Name = "dgvTime";
-            // 
-            // dgvUser
-            // 
-            this.dgvUser.HeaderText = "User";
+            this.dgvTime.HeaderText = "Date & time";
+            this.dgvTime.FillWeight = 18F;
+            this.dgvTime.MinimumWidth = 142;
+            this.dgvTime.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.dataGridView1.Columns.Add(this.dgvTime);
+            this.dgvUser = new DataGridViewTextBoxColumn();
             this.dgvUser.Name = "dgvUser";
-            // 
-            // dgvActivity
-            // 
-            this.dgvActivity.HeaderText = "Activity";
+            this.dgvUser.HeaderText = "User";
+            this.dgvUser.FillWeight = 15F;
+            this.dgvUser.MinimumWidth = 105;
+            this.dgvUser.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.dataGridView1.Columns.Add(this.dgvUser);
+            this.dgvRole = new DataGridViewTextBoxColumn();
+            this.dgvRole.Name = "dgvRole";
+            this.dgvRole.HeaderText = "Role";
+            this.dgvRole.FillWeight = 13F;
+            this.dgvRole.MinimumWidth = 98;
+            this.dgvRole.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.dataGridView1.Columns.Add(this.dgvRole);
+            this.dgvModule = new DataGridViewTextBoxColumn();
+            this.dgvModule.Name = "dgvModule";
+            this.dgvModule.HeaderText = "Module";
+            this.dgvModule.FillWeight = 12F;
+            this.dgvModule.MinimumWidth = 92;
+            this.dgvModule.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.dataGridView1.Columns.Add(this.dgvModule);
+            this.dgvActivity = new DataGridViewTextBoxColumn();
             this.dgvActivity.Name = "dgvActivity";
-            // 
-            // ucActivityLogs
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(252)))), ((int)(((byte)(248)))), ((int)(((byte)(223)))));
-            this.Controls.Add(this.panel5);
-            this.Controls.Add(this.comboBox1);
-            this.Controls.Add(this.btnActivity);
-            this.Controls.Add(this.btnUsers);
-            this.Controls.Add(this.panel3);
+            this.dgvActivity.HeaderText = "Activity";
+            this.dgvActivity.FillWeight = 13F;
+            this.dgvActivity.MinimumWidth = 92;
+            this.dgvActivity.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.dataGridView1.Columns.Add(this.dgvActivity);
+            this.dgvDescription = new DataGridViewTextBoxColumn();
+            this.dgvDescription.Name = "dgvDescription";
+            this.dgvDescription.HeaderText = "Description";
+            this.dgvDescription.FillWeight = 28F;
+            this.dgvDescription.MinimumWidth = 148;
+            this.dgvDescription.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.dataGridView1.Columns.Add(this.dgvDescription);
+            this.dgvDetails = new DataGridViewButtonColumn();
+            this.dgvDetails.Name = "dgvDetails";
+            this.dgvDetails.HeaderText = "Action";
+            this.dgvDetails.FillWeight = 12F;
+            this.dgvDetails.MinimumWidth = 100;
+            this.dgvDetails.SortMode = DataGridViewColumnSortMode.NotSortable;
+            this.dataGridView1.Columns.Add(this.dgvDetails);
+            this.dgvDetails.Text = "View details";
+            this.dgvDetails.UseColumnTextForButtonValue = true;
+            this.dgvDetails.FlatStyle = FlatStyle.Flat;
+            this.dgvUser.DefaultCellStyle = new DataGridViewCellStyle { Font = new Font("Poppins", 9F, FontStyle.Bold) };
+            this.dgvDescription.DefaultCellStyle = new DataGridViewCellStyle { ForeColor = UiTheme.MutedBrown };
+            this.tableState = new Label();
+            this.tableBody.Controls.Add(this.tableState);
+            this.tableState.Name = "tableState";
+            this.tableState.Dock = DockStyle.Fill;
+            this.tableState.TextAlign = ContentAlignment.MiddleCenter;
+            this.tableState.BackColor = Color.White;
+            this.tableState.Text = "Loading activity logs…";
+            this.tableState.Font = new Font("Poppins", 11F, FontStyle.Bold);
+            this.tableState.ForeColor = UiTheme.MutedBrown;
+            this.tableState.BringToFront();
+            this.pagination = new Panel();
+            this.pagination.Name = "pagination";
+            this.pagination.Dock = DockStyle.Bottom;
+            this.pagination.Size = new Size(1080, 54);
+            this.pagination.BackColor = Color.White;
+            this.recordsShown = new Label();
+            this.pagination.Controls.Add(this.recordsShown);
+            this.recordsShown.Name = "recordsShown";
+            this.recordsShown.Location = new Point(14, 14);
+            this.recordsShown.Size = new Size(310, 28);
+            this.recordsShown.Text = "Showing 0 activities";
+            this.recordsShown.ForeColor = UiTheme.MutedBrown;
+            this.pageIndicator = new Label();
+            this.pagination.Controls.Add(this.pageIndicator);
+            this.pageIndicator.Name = "pageIndicator";
+            this.pageIndicator.Location = new Point(803, 14);
+            this.pageIndicator.Size = new Size(92, 28);
+            this.pageIndicator.Text = "Page 1 of 1";
+            this.pageIndicator.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.pageIndicator.TextAlign = ContentAlignment.MiddleCenter;
+            this.pageIndicator.Font = new Font("Poppins", 9F);
+            this.previousPage = new Button();
+            this.pagination.Controls.Add(this.previousPage);
+            this.previousPage.Name = "previousPage";
+            this.previousPage.Location = new Point(713, 10);
+            this.previousPage.Size = new Size(86, 34);
+            this.previousPage.Text = "Previous";
+            this.previousPage.FlatStyle = FlatStyle.Flat;
+            this.previousPage.BackColor = Color.White;
+            this.previousPage.UseVisualStyleBackColor = false;
+            this.previousPage.Cursor = Cursors.Hand;
+            this.previousPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.previousPage.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.roundedCorners.SetCornerRadius(this.previousPage, 7);
+            this.nextPage = new Button();
+            this.pagination.Controls.Add(this.nextPage);
+            this.nextPage.Name = "nextPage";
+            this.nextPage.Location = new Point(899, 10);
+            this.nextPage.Size = new Size(68, 34);
+            this.nextPage.Text = "Next";
+            this.nextPage.FlatStyle = FlatStyle.Flat;
+            this.nextPage.BackColor = Color.White;
+            this.nextPage.UseVisualStyleBackColor = false;
+            this.nextPage.Cursor = Cursors.Hand;
+            this.nextPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.nextPage.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.roundedCorners.SetCornerRadius(this.nextPage, 7);
+            this.pageSize = new ComboBox();
+            this.pagination.Controls.Add(this.pageSize);
+            this.pageSize.Name = "pageSize";
+            this.pageSize.Location = new Point(979, 13);
+            this.pageSize.Size = new Size(87, 28);
+            this.pageSize.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.pageSize.AccessibleName = "Records per page";
+            this.pageSize.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.pageSize.FlatStyle = FlatStyle.Flat;
+            this.pageSize.BackColor = UiTheme.MainBackground;
+            this.tableCard.Controls.Add(this.tableBody);
+            this.tableCard.Controls.Add(this.pagination);
+            this.AutoScaleDimensions = new SizeF(96F, 96F);
+            this.AutoScaleMode = AutoScaleMode.Dpi;
+            this.BackColor = Color.FromArgb(253, 249, 242);
+            this.ForeColor = UiTheme.PrimaryDark;
+            this.Font = new Font("Poppins", 10F);
             this.Name = "ucActivityLogs";
-            this.Size = new System.Drawing.Size(749, 789);
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
-            this.panel5.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.Size = new Size(1130, 730);
             this.ResumeLayout(false);
-
         }
-
-        #endregion
-
-        private System.Windows.Forms.Button btnActivity;
-        private System.Windows.Forms.Button btnUsers;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.Panel panel5;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvUser;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dgvActivity;
     }
 }

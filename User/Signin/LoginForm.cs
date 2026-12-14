@@ -19,6 +19,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         {
             InitializeComponent();
             ApplyAvailableFont();
+            lblVersion.Text = $"UMVC Version {typeof(LoginForm).Assembly.GetName().Version.ToString(3)}";
             SetPlaceholder(txtEmail, EmailPlaceholder);
             SetPlaceholder(txtPassword, PasswordPlaceholder);
             CenterLoginForm();
@@ -48,6 +49,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void CenterLoginForm()
         {
+            int margin = LogicalToDeviceUnits(24);
+            int preferredWidth = (int)(pnlLogin.ClientSize.Width * 0.52);
+            pnlLoginForm.Width = Math.Min(Math.Max(0, pnlLogin.ClientSize.Width - margin * 2),
+                Math.Max(LogicalToDeviceUnits(365), Math.Min(LogicalToDeviceUnits(520), preferredWidth)));
             int x = Math.Max(0, (pnlLogin.ClientSize.Width - pnlLoginForm.Width) / 2);
             int y = Math.Max(0, (pnlLogin.ClientSize.Height - pnlLoginForm.Height) / 2);
             pnlLoginForm.Location = new Point(x, y);
@@ -205,6 +210,16 @@ namespace UMVC_Canteen_InventorySystem.Forms
             path.AddArc(arc, 90, 90);
             path.CloseFigure();
             return path;
+        }
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+            lblPasswordPlaceholder.Visible = txtPassword.Text == PasswordPlaceholder;
+        }
+
+        private void lblPasswordPlaceholder_Click(object sender, EventArgs e)
+        {
+            txtPassword.Focus();
         }
 
         private void txtEmail_TextChanged(object sender, EventArgs e)

@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
+namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
 {
     partial class ucClerkInventory
     {
@@ -48,6 +48,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn colBarcode;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCategory;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSupplier;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSellingPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCostPrice;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStockQuantity;
@@ -86,6 +87,7 @@
             this.colProductCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colBarcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSupplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSellingPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCostPrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStockQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -305,6 +307,7 @@
             this.colProductName,
             this.colProductCode, this.colBarcode,
             this.colCategory,
+            this.colSupplier,
             this.colSellingPrice,
             this.colCostPrice,
             this.colStockQuantity,
@@ -371,6 +374,12 @@
             this.colCategory.Name = "colCategory";
             this.colCategory.ReadOnly = true;
             this.colCategory.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colSupplier.Name = "colSupplier";
+            this.colSupplier.HeaderText = "Supplier";
+            this.colSupplier.FillWeight = 15F;
+            this.colSupplier.MinimumWidth = 104;
+            this.colSupplier.ReadOnly = true;
+            this.colSupplier.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // colSellingPrice
             // 

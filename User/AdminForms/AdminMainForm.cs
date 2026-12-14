@@ -19,6 +19,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 {
     public partial class AdminMainForm : Form
     {
+        private readonly ucPointOfSalePreview.RegisterState posRegister = new ucPointOfSalePreview.RegisterState();
         public AdminMainForm()
         {
             InitializeComponent();
@@ -95,6 +96,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             uc.Dock = DockStyle.Fill;
 
             pnlContent.Controls.Add(uc);
+            Utilities.ContentOverflow.EnableFor(uc);
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -162,7 +164,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void btnPointOfSale_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucPointOfSalePreview());
+            LoadUserControl(new ucPointOfSalePreview(posRegister));
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)

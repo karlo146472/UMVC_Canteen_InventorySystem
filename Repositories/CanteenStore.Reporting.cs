@@ -41,9 +41,11 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                 date.Date.ToUniversalTime(), date.Date.AddDays(1).ToUniversalTime());
         }
 
-        internal static DataTable Activity() => Read(@"SELECT l.OccurredAt AS LoggedAt,u.FullName AS Name,l.Action,
+        internal static DataTable Activity() => Read(@"SELECT l.AuditLogID,l.ActorUserID,l.OccurredAt AS LoggedAt,
+            u.FullName AS Name,u.Username,r.RoleName,l.Action,l.TargetType,l.TargetID,
             COALESCE(JSON_UNQUOTE(JSON_EXTRACT(l.Details,'$.message')),CAST(l.Details AS CHAR)) AS Details
-            FROM audit_logs l JOIN users u ON u.UserID=l.ActorUserID ORDER BY l.AuditLogID DESC LIMIT 500");
+            FROM audit_logs l JOIN users u ON u.UserID=l.ActorUserID
+            LEFT JOIN roles r ON r.RoleID=u.RoleID ORDER BY l.OccurredAt DESC,l.AuditLogID DESC");
 
         internal static DataTable SaleApprovals(DateTime date) => Read(@"SELECT s.SaleNumber,CONCAT('Refund · ',r.Status) AS RequestType,
             r.RequestedAt,r.Reason,COALESCE(u.FullName,'—') AS Approver,

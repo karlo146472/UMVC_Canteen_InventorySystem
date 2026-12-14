@@ -31,9 +31,18 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             permissions.Rows.Add("View inventory levels", "Allowed", "Allowed", "Allowed");
             permissions.Rows.Add("Manage stock, record in/out and update products", "Allowed", "—", "Allowed");
             permissions.Rows.Add("Generate inventory reports", "Allowed", "—", "Allowed");
-            permissions.Rows.Add("Adjust selling prices", "Allowed", "—", "—");
+            permissions.Rows.Add("Adjust unit and cost prices", "Allowed", "—", "Allowed");
             permissions.Rows.Add("Void or refund a sale", "Approve / process", "Request approval", "—");
             permissions.ClearSelection();
+            users.Columns.Add(new DataGridViewButtonColumn
+            {
+                Name = "editUserName",
+                HeaderText = "Action",
+                Text = "Edit user",
+                UseColumnTextForButtonValue = true,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
+            });
+            users.CellContentClick += OpenEditUser;
             LoadUsers();
             RefreshUsers();
             ResizeSurface(this, EventArgs.Empty);
@@ -64,11 +73,38 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             createUser.Focus();
         }
 
+        private void OpenEditUser(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != users.Columns["editUserName"].Index) return;
+            Form owner = FindForm();
+            if (owner == null || !(users.Rows[e.RowIndex].Tag is UserAccountView account)) return;
+
+            using (var dialog = new CreateUserAccount())
+            {
+                dialog.ConfigureNameEdit(account.Name, account.FirstName, account.MiddleName, account.LastName);
+                if (UMVC_Canteen_InventorySystem.Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, dialog) != DialogResult.OK)
+                    return;
+
+                try
+                {
+                    CanteenStore.UpdateUserName(account.Id, dialog.FirstName, dialog.MiddleName, dialog.LastName);
+                }
+                catch (Exception exception)
+                {
+                    MessageBox.Show(owner, exception.Message, "Edit user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+            LoadUsers();
+            RefreshUsers();
+        }
+
         private void LoadUsers()
         {
-            accounts = CanteenStore.Read(@"SELECT FullName,Username,RoleName,IsActive FROM users JOIN roles USING (RoleID)
+            accounts = CanteenStore.Read(@"SELECT UserID,FullName,FirstName,MiddleName,LastName,Username,RoleName,IsActive FROM users JOIN roles USING (RoleID)
                 ORDER BY FullName").Rows.Cast<DataRow>().Select(row => new UserAccountView(
-                    (string)row["FullName"], (string)row["Username"],
+                    (int)row["UserID"], (string)row["FullName"], row.Field<string>("FirstName"),
+                    row.Field<string>("MiddleName"), row.Field<string>("LastName"), (string)row["Username"],
                     (string)row["RoleName"] == CanteenStore.Admin ? "Admin / Manager" :
                         (string)row["RoleName"] == CanteenStore.Clerk ? "Inventory Clerk" : (string)row["RoleName"],
                     Convert.ToBoolean(row["IsActive"]) ? "Active" : "Inactive")).ToList();
@@ -107,8 +143,22 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private sealed class UserAccountView
         {
-            public UserAccountView(string name, string email, string role, string status)
-            { Name = name; Email = email; Role = role; Status = status; }
+            public UserAccountView(int id, string name, string firstName, string middleName, string lastName,
+                string email, string role, string status)
+            {
+                Id = id;
+                Name = name;
+                FirstName = firstName;
+                MiddleName = middleName;
+                LastName = lastName;
+                Email = email;
+                Role = role;
+                Status = status;
+            }
+            public int Id { get; }
+            public string FirstName { get; }
+            public string MiddleName { get; }
+            public string LastName { get; }
             public string Name { get; private set; }
             public string Email { get; private set; }
             public string Role { get; private set; }

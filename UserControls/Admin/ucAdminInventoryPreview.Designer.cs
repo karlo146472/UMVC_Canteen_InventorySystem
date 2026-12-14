@@ -53,6 +53,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductName;
         private System.Windows.Forms.DataGridViewTextBoxColumn colProductCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCategory;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSupplier;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStockQuantity;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCriticalStock;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStockStatus;
@@ -100,6 +101,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colProductCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSupplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStockQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCriticalStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -352,6 +354,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.colProductName,
             this.colProductCode,
             this.colCategory,
+            this.colSupplier,
             this.colStockQuantity,
             this.colCriticalStock,
             this.colStockStatus,
@@ -410,6 +413,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.colCategory.Name = "colCategory";
             this.colCategory.ReadOnly = true;
             this.colCategory.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            this.colSupplier.Name = "colSupplier";
+            this.colSupplier.HeaderText = "Supplier";
+            this.colSupplier.FillWeight = 15F;
+            this.colSupplier.MinimumWidth = 104;
+            this.colSupplier.ReadOnly = true;
+            this.colSupplier.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             //
             // colStockQuantity
             //

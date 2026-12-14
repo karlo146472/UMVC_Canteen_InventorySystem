@@ -142,7 +142,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 unitCost.Text = product.CostPrice.ToString("0.00", Peso.Culture);
             }
             if (product != null)
-                stock.Text = product.StockQuantity.ToString("N0", CultureInfo.CurrentCulture) + " units on hand";
+                stock.Text = ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement) + " on hand";
             else if (catalog.Count == 0)
                 stock.Text = "Add a product in Inventory before creating an order.";
             else

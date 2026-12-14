@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +9,10 @@ namespace UMVC_Canteen_InventorySystem.Models
     public class Product
     {
         public int ProductID { get; set; }
+
+        public int? SupplierID { get; set; }
+
+        public string SupplierName { get; set; }
 
         public int CategoryID { get; set; }
 
@@ -25,6 +29,8 @@ namespace UMVC_Canteen_InventorySystem.Models
         public decimal SellingPrice { get; set; }
 
         public decimal CostPrice { get; set; }
+
+        public string UnitOfMeasurement { get; set; }
 
         public int StockQuantity { get; set; }
 

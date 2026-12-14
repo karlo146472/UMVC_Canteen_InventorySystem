@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data.Common;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -200,6 +200,14 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             description.Text = saleNumber + " is still open. Voiding it removes all " + itemCount +
                 (itemCount == 1 ? " item" : " items") +
                 " and records the action in the audit trail. No payment has been taken.";
+        }
+
+        internal PosVoidDialog(string saleNumber, string itemName, int quantity) : this()
+        {
+            Text = title.Text = "Void this product?";
+            description.Text = $"Remove {quantity} × {itemName} from {saleNumber}. Other items will remain in the sale.";
+            keepSale.Text = "Keep product";
+            approve.Text = "Approve product void";
         }
 
         public string SelectedReason

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -91,15 +91,20 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return;
 
             int index = cmbProduct.SelectedIndex;
+            bool hasProduct = index >= 0 && index < products.Count;
+            string unit = hasProduct ? products[index].Product.UnitOfMeasurement : null;
+            lblQuantityUnit.Text = ProductUnits.IsValid(unit) ? unit : hasProduct ? "units" : string.Empty;
+            nudQuantityReceived.AccessibleName = "Quantity received" +
+                (lblQuantityUnit.Text.Length == 0 ? string.Empty : " (" + lblQuantityUnit.Text + ")");
             int? current = index >= 0 && index < products.Count ? (int?)products[index].Product.StockQuantity : null;
             bool validQuantity = int.TryParse(nudQuantityReceived.Text, NumberStyles.None,
                 CultureInfo.CurrentCulture, out int received) &&
                 received >= nudQuantityReceived.Minimum && received <= nudQuantityReceived.Maximum;
 
-            lblCurrentQuantityValue.Text = current.HasValue ? $"{current:N0} units" : "—";
-            lblIncomingQuantityValue.Text = validQuantity ? $"+{received:N0} units" : "—";
+            lblCurrentQuantityValue.Text = current.HasValue ? ProductUnits.FormatStockQuantity(current.Value, unit) : "—";
+            lblIncomingQuantityValue.Text = validQuantity ? "+" + ProductUnits.FormatStockQuantity(received, unit) : "—";
             lblNewQuantityValue.Text = current.HasValue && validQuantity
-                ? $"{(long)current.Value + received:N0} units" : "—";
+                ? ProductUnits.FormatStockQuantity((long)current.Value + received, unit) : "—";
         }
 
         private void SaveMovement(object sender, EventArgs args)

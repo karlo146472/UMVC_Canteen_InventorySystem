@@ -33,8 +33,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Padding = new Padding(24, 16, 24, 20), ColumnCount = 2, GrowStyle = TableLayoutPanelGrowStyle.AddRows
             };
-            paper.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 66f));
-            paper.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34f));
+            paper.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60f));
+            paper.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40f));
             viewport.Controls.Add(paper);
             Controls.Add(viewport);
 
@@ -53,11 +53,11 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             AddFullWidth(title);
             AddDivider();
 
-            AddLine("Receipt", receipt.ReceiptNumber);
-            AddLine("Cashier", receipt.CashierName);
+            AddLine("Receipt", receipt.ReceiptNumber, copyable: true);
+            AddLine("Cashier", receipt.CashierName, copyable: true);
             AddDivider();
             foreach (var item in receipt.Items)
-                AddLine(item.Quantity + " × " + item.Product.ProductName, Money(item.LineTotal));
+                AddLine(ProductUnits.FormatQuantity(item.Quantity, item.Product.UnitOfMeasurement) + " × " + item.Product.ProductName, Money(item.LineTotal));
             AddDivider();
 
             AddLine("Subtotal", Money(receipt.Subtotal));
@@ -70,6 +70,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             footer.ForeColor = UiTheme.MutedBrown;
             AddFullWidth(footer);
             paper.ResumeLayout(false);
+            ContentOverflow.EnableFor(this);
         }
 
         protected override void OnLoad(EventArgs e)
@@ -96,12 +97,20 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             UseMnemonic = false, Margin = new Padding(0, 5, 0, 5)
         };
 
-        private void AddLine(string label, string value, Font font = null)
+        private void AddLine(string label, string value, Font font = null, bool copyable = false)
         {
             int row = paper.RowCount++;
             paper.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             var labelCell = CreateLabel(label, ContentAlignment.MiddleLeft);
-            var valueCell = CreateLabel(value, ContentAlignment.MiddleRight);
+            Control valueCell = copyable
+                ? (Control)new TextBox
+                {
+                    Name = label == "Receipt" ? "receiptNumber" : "cashierName",
+                    AccessibleName = label == "Receipt" ? "Receipt number" : label,
+                    Text = value, ReadOnly = true, BorderStyle = BorderStyle.None,
+                    BackColor = UiTheme.InputBackground, Dock = DockStyle.Fill, Margin = new Padding(0, 5, 0, 5)
+                }
+                : CreateLabel(value, ContentAlignment.MiddleRight);
             labelCell.Margin = new Padding(0, 5, 12, 5);
             if (font != null)
                 labelCell.Font = valueCell.Font = font;

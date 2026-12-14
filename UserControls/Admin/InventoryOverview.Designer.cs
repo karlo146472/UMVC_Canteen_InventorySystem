@@ -10,6 +10,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.DataGridViewTextBoxColumn productsCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsBarcode;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsCategory;
+        private System.Windows.Forms.DataGridViewTextBoxColumn productsSupplier;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsUnitprice;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsCostprice;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsOnhand;
@@ -340,6 +341,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.productsCategory.HeaderText = "Category";
             this.productsCategory.FillWeight = 12F;
             this.products.Columns.Add(this.productsCategory);
+            this.productsSupplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsSupplier.Name = "productsSupplier";
+            this.productsSupplier.HeaderText = "Supplier";
+            this.productsSupplier.FillWeight = 15F;
+            this.productsSupplier.MinimumWidth = 104;
+            this.products.Columns.Add(this.productsSupplier);
             this.productsUnitprice = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.productsUnitprice.Name = "productsUnitprice";
             this.productsUnitprice.HeaderText = "Unit price";

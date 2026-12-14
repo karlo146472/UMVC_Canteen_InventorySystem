@@ -1,6 +1,7 @@
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
 using System;
+using System.Data;
 
 namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
@@ -10,17 +11,31 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         {
             InitializeComponent();
             InventoryInputHint.Set(supplierName, "Enter supplier name");
-            supplierId.ReadOnly = true;
-            InventoryInputHint.Set(supplierId, "Assigned when saved");
             InventoryInputHint.Set(contactPerson, "Enter full name");
             InventoryInputHint.Set(email, "name@company.com");
             InventoryInputHint.Set(contactNumber, "Enter phone number");
             InventoryInputHint.Set(address, "Enter street address, city, and postal code");
+            supplierStatus.SelectedIndex = 0;
             ActiveControl = supplierName;
             save.Click += SaveSupplier;
             cancel.Click += (sender, args) => { DialogResult = DialogResult.Cancel; Close(); };
             close.Click += (sender, args) => { DialogResult = DialogResult.Cancel; Close(); };
         }
+
+        internal AddSupplierDialog(DataRow supplier) : this()
+        {
+            Text = heading.Text = "Supplier details";
+            subtitle.Text = "Edit contact information or set this supplier inactive.";
+            supplierName.Text = Convert.ToString(supplier["SupplierName"]);
+            contactPerson.Text = Convert.ToString(supplier["ContactPerson"]);
+            contactNumber.Text = Convert.ToString(supplier["Phone"]);
+            email.Text = Convert.ToString(supplier["Email"]);
+            address.Text = Convert.ToString(supplier["Address"]);
+            supplierStatus.SelectedIndex = Convert.ToBoolean(supplier["IsActive"]) ? 0 : 1;
+            save.Text = "Save changes";
+        }
+
+        internal bool SupplierActive => supplierStatus.SelectedIndex == 0;
 
         public string SupplierName => supplierName.Text.Trim();
         public string ContactPerson => contactPerson.Text.Trim();

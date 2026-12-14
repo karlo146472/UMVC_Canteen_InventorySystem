@@ -43,6 +43,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.quantityLabel = new System.Windows.Forms.Label();
             this.quantityBox = new System.Windows.Forms.Panel();
             this.quantity = new System.Windows.Forms.TextBox();
+            this.quantityUnit = new System.Windows.Forms.Label();
             this.lineTwo = new System.Windows.Forms.TableLayoutPanel();
             this.sourceField = new System.Windows.Forms.Panel();
             this.referenceField = new System.Windows.Forms.Panel();
@@ -266,7 +267,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // quantity
             this.quantity.Name = "quantity";
             this.quantity.Location = new System.Drawing.Point(11, 12);
-            this.quantity.Size = new System.Drawing.Size(304, 24);
+            this.quantity.Size = new System.Drawing.Size(240, 24);
             this.quantity.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.quantity.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.quantity.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
@@ -552,6 +553,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.quantityField.Controls.Add(this.quantityLabel);
             this.quantityField.Controls.Add(this.quantityBox);
             this.quantityBox.Controls.Add(this.quantity);
+            this.quantityUnit.Name = "quantityUnit";
+            this.quantityUnit.Location = new System.Drawing.Point(251, 10);
+            this.quantityUnit.Size = new System.Drawing.Size(64, 25);
+            this.quantityUnit.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.quantityUnit.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.quantityUnit.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.quantityUnit.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.quantityBox.Controls.Add(this.quantityUnit);
             this.entry.Controls.Add(this.lineTwo);
             this.lineTwo.Controls.Add(this.sourceField, 0, 0);
             this.lineTwo.Controls.Add(this.referenceField, 1, 0);
@@ -631,6 +640,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.Label quantityLabel;
         private System.Windows.Forms.Panel quantityBox;
         private System.Windows.Forms.TextBox quantity;
+        private System.Windows.Forms.Label quantityUnit;
         private System.Windows.Forms.TableLayoutPanel lineTwo;
         private System.Windows.Forms.Panel sourceField;
         private System.Windows.Forms.Panel referenceField;

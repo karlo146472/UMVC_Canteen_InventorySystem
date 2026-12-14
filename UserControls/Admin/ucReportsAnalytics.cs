@@ -119,8 +119,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             unitsValue.Text = items.Sum(product => (long)product.StockQuantity).ToString("N0");
             stockLevels.Rows.Clear();
             foreach (var product in items)
-                stockLevels.Rows.Add(product.ProductName, product.Barcode, product.StockQuantity, product.CriticalStockLevel);
+                stockLevels.Rows.Add(product.ProductName, product.Barcode, ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement), product.CriticalStockLevel);
         }
+
+        private void OpenPurchasingReport(object sender, EventArgs e) =>
+            ucSupplier.ShowPurchasingReport(FindForm());
 
         private void PrintSummary()
         {

@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class InventoryProductEditor
     {
@@ -17,6 +17,10 @@
             this.components = new System.ComponentModel.Container();
             this.roundedCorners = new UMVC_Canteen_InventorySystem.Utilities.RoundedCorners(this.components);
             this.header = new System.Windows.Forms.Panel();
+            this.editorViewport = new System.Windows.Forms.Panel();
+            this.editorFooter = new System.Windows.Forms.Panel();
+            this.editorViewport.SuspendLayout();
+            this.editorFooter.SuspendLayout();
             this.breadcrumb = new System.Windows.Forms.Label();
             this.heading = new System.Windows.Forms.Label();
             this.subtitle = new System.Windows.Forms.Label();
@@ -27,8 +31,17 @@
             this.rightColumn = new System.Windows.Forms.Panel();
             this.info = new System.Windows.Forms.Panel();
             this.infoTitle = new System.Windows.Forms.Label();
+            this.supplierField = new System.Windows.Forms.Panel();
+            this.measurementField = new System.Windows.Forms.Panel();
+            this.supplierLabel = new System.Windows.Forms.Label();
+            this.unitLabel = new System.Windows.Forms.Label();
+            this.supplierBox = new System.Windows.Forms.Panel();
+            this.unitBox = new System.Windows.Forms.Panel();
+            this.supplierPicker = new System.Windows.Forms.ComboBox();
+            this.unitPicker = new System.Windows.Forms.ComboBox();
             this.identifiers = new System.Windows.Forms.TableLayoutPanel();
             this.codeField = new System.Windows.Forms.Panel();
+            this.codeCategoryNote = new System.Windows.Forms.Label();
             this.productNameField = new System.Windows.Forms.Panel();
             this.codeLabel = new System.Windows.Forms.Label();
             this.codeBox = new System.Windows.Forms.Panel();
@@ -56,7 +69,6 @@
             this.upload = new System.Windows.Forms.Button();
             this.pricing = new System.Windows.Forms.Panel();
             this.pricingTitle = new System.Windows.Forms.Label();
-            this.managerBadge = new System.Windows.Forms.Label();
             this.prices = new System.Windows.Forms.TableLayoutPanel();
             this.unitField = new System.Windows.Forms.Panel();
             this.costField = new System.Windows.Forms.Panel();
@@ -74,7 +86,7 @@
             this.thresholdField = new System.Windows.Forms.Panel();
             this.thresholdLabel = new System.Windows.Forms.Label();
             this.thresholdBox = new System.Windows.Forms.Panel();
-            this.thresholdValue = new System.Windows.Forms.Label();
+            this.thresholdValue = new System.Windows.Forms.TextBox();
             this.afterCreation = new System.Windows.Forms.Panel();
             this.afterTitle = new System.Windows.Forms.Label();
             this.afterText = new System.Windows.Forms.Label();
@@ -140,29 +152,29 @@
             this.subtitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // cancel
             this.cancel.Name = "cancel";
-            this.cancel.Location = new System.Drawing.Point(982, 113);
-            this.cancel.Size = new System.Drawing.Size(72, 43);
+            this.cancel.Location = new System.Drawing.Point(955, 18);
+            this.cancel.Size = new System.Drawing.Size(81, 42);
             this.cancel.Text = "Cancel";
             this.cancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cancel.FlatAppearance.BorderSize = 1;
             this.cancel.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
             this.cancel.UseVisualStyleBackColor = false;
             this.cancel.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.cancel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.cancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.cancel.Font = new System.Drawing.Font("Poppins", 10F);
+            this.cancel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             this.cancel.Click += new System.EventHandler(this.ReturnToInventory);
             // save
             this.save.Name = "save";
-            this.save.Location = new System.Drawing.Point(1064, 113);
-            this.save.Size = new System.Drawing.Size(122, 43);
+            this.save.Location = new System.Drawing.Point(1046, 18);
+            this.save.Size = new System.Drawing.Size(150, 42);
             this.save.Text = "Create product";
             this.save.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.save.FlatAppearance.BorderSize = 0;
             this.save.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
             this.save.UseVisualStyleBackColor = false;
             this.save.BackColor = System.Drawing.Color.FromArgb(255, 216, 95);
-            this.save.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.save.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.save.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
+            this.save.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             // editorColumns
             this.editorColumns.Name = "editorColumns";
             this.editorColumns.Location = new System.Drawing.Point(28, 187);
@@ -191,7 +203,7 @@
             // info
             this.info.Name = "info";
             this.info.Location = new System.Drawing.Point(0, 0);
-            this.info.Size = new System.Drawing.Size(710, 305);
+            this.info.Size = new System.Drawing.Size(710, 384);
             this.info.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.info.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // infoTitle
@@ -338,7 +350,7 @@
             this.barcodeLabel.Name = "barcodeLabel";
             this.barcodeLabel.Location = new System.Drawing.Point(0, 0);
             this.barcodeLabel.Size = new System.Drawing.Size(329, 22);
-            this.barcodeLabel.Text = "Barcode (optional)";
+            this.barcodeLabel.Text = "Barcode";
             this.barcodeLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.barcodeLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.barcodeLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -355,7 +367,7 @@
             this.barcode.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.barcode.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.barcode.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
-            this.barcode.AccessibleName = "Barcode (optional)";
+            this.barcode.AccessibleName = "Barcode";
             this.barcode.BorderStyle = System.Windows.Forms.BorderStyle.None;
             // descriptionField
             this.descriptionField.Name = "descriptionField";
@@ -388,7 +400,7 @@
             this.description.BorderStyle = System.Windows.Forms.BorderStyle.None;
             // imageCard
             this.imageCard.Name = "imageCard";
-            this.imageCard.Location = new System.Drawing.Point(0, 320);
+            this.imageCard.Location = new System.Drawing.Point(0, 399);
             this.imageCard.Size = new System.Drawing.Size(710, 118);
             this.imageCard.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.imageCard.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
@@ -434,17 +446,6 @@
             this.pricingTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.pricingTitle.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.pricingTitle.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            // managerBadge
-            this.managerBadge.Name = "managerBadge";
-            this.managerBadge.Location = new System.Drawing.Point(274, 22);
-            this.managerBadge.Size = new System.Drawing.Size(138, 23);
-            this.managerBadge.Text = "MANAGER ACCESS";
-            this.managerBadge.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.managerBadge.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
-            this.managerBadge.ForeColor = System.Drawing.Color.FromArgb(156, 69, 28);
-            this.managerBadge.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.managerBadge.BackColor = System.Drawing.Color.FromArgb(255, 244, 206);
-            this.managerBadge.Visible = false;
             // prices
             this.prices.Name = "prices";
             this.prices.Location = new System.Drawing.Point(20, 60);
@@ -564,7 +565,7 @@
             this.thresholdLabel.Name = "thresholdLabel";
             this.thresholdLabel.Location = new System.Drawing.Point(0, 0);
             this.thresholdLabel.Size = new System.Drawing.Size(392, 22);
-            this.thresholdLabel.Text = "Critical stock level (automatic)";
+            this.thresholdLabel.Text = "Critical stock level";
             this.thresholdLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.thresholdLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.thresholdLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -581,7 +582,10 @@
             this.thresholdValue.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.thresholdValue.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.thresholdValue.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
-            this.thresholdValue.AccessibleName = "Calculated critical stock level";
+            this.thresholdValue.AccessibleName = "Critical stock level";
+            this.thresholdValue.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.thresholdValue.ReadOnly = true;
+            this.thresholdValue.TabStop = false;
             // afterCreation
             this.afterCreation.Name = "afterCreation";
             this.afterCreation.Location = new System.Drawing.Point(0, 416);
@@ -617,22 +621,87 @@
             this.viewStock.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
             this.viewStock.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.viewStock.Click += new System.EventHandler(this.OpenStock);
-            this.Controls.Add(this.header);
+            this.editorViewport.Controls.Add(this.header);
             this.header.Controls.Add(this.breadcrumb);
-            this.Controls.Add(this.heading);
-            this.Controls.Add(this.subtitle);
-            this.Controls.Add(this.cancel);
-            this.Controls.Add(this.save);
-            this.Controls.Add(this.editorColumns);
+            this.editorViewport.Controls.Add(this.heading);
+            this.editorViewport.Controls.Add(this.subtitle);
+            this.editorFooter.Controls.Add(this.cancel);
+            this.editorFooter.Controls.Add(this.save);
+            this.editorViewport.Controls.Add(this.editorColumns);
             this.editorColumns.Controls.Add(this.leftColumn, 0, 0);
             this.editorColumns.Controls.Add(this.rightColumn, 1, 0);
             this.leftColumn.Controls.Add(this.info);
             this.info.Controls.Add(this.infoTitle);
+            this.supplierField.Name = "supplierField";
+            this.supplierField.Location = new System.Drawing.Point(20, 60);
+            this.supplierField.Size = new System.Drawing.Size(670, 72);
+            this.supplierField.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.supplierField.Visible = false;
+            this.supplierLabel.Name = "supplierLabel";
+            this.supplierLabel.Text = "Supplier name (required)";
+            this.supplierLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
+            this.supplierLabel.Location = new System.Drawing.Point(0, 0);
+            this.supplierLabel.Size = new System.Drawing.Size(200, 22);
+            this.supplierBox.Name = "supplierBox";
+            this.supplierBox.Location = new System.Drawing.Point(0, 25);
+            this.supplierBox.Size = new System.Drawing.Size(670, 45);
+            this.supplierBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.supplierBox.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
+            this.supplierPicker.Name = "supplierPicker";
+            this.supplierPicker.AccessibleName = "Supplier name (required)";
+            this.supplierPicker.Location = new System.Drawing.Point(11, 9);
+            this.supplierPicker.Size = new System.Drawing.Size(648, 28);
+            this.supplierPicker.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.supplierPicker.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
+            this.supplierPicker.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.supplierPicker.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.supplierPicker.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.supplierBox.Controls.Add(this.supplierPicker);
+            this.supplierField.Controls.Add(this.supplierLabel);
+            this.supplierField.Controls.Add(this.supplierBox);
+            this.info.Controls.Add(this.supplierField);
+            this.measurementField.Name = "measurementField";
+            this.measurementField.Location = new System.Drawing.Point(20, 297);
+            this.measurementField.Size = new System.Drawing.Size(670, 72);
+            this.measurementField.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.measurementField.TabIndex = 8;
+            this.unitLabel.Name = "unitLabel";
+            this.unitLabel.Text = "Unit of Measurement";
+            this.unitLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
+            this.unitLabel.Location = new System.Drawing.Point(0, 0);
+            this.unitLabel.Size = new System.Drawing.Size(200, 22);
+            this.unitBox.Name = "unitBox";
+            this.unitBox.Location = new System.Drawing.Point(0, 25);
+            this.unitBox.Size = new System.Drawing.Size(670, 45);
+            this.unitBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.unitBox.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
+            this.unitPicker.Name = "unitPicker";
+            this.unitPicker.AccessibleName = "Unit of Measurement";
+            this.unitPicker.Location = new System.Drawing.Point(11, 9);
+            this.unitPicker.Size = new System.Drawing.Size(648, 28);
+            this.unitPicker.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.unitPicker.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
+            this.unitPicker.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.unitPicker.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.unitPicker.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.unitBox.Controls.Add(this.unitPicker);
+            this.measurementField.Controls.Add(this.unitLabel);
+            this.measurementField.Controls.Add(this.unitBox);
+            this.info.Controls.Add(this.measurementField);
             this.info.Controls.Add(this.identifiers);
             this.identifiers.Controls.Add(this.codeField, 0, 0);
             this.identifiers.Controls.Add(this.productNameField, 1, 0);
             this.codeField.Controls.Add(this.codeLabel);
             this.codeField.Controls.Add(this.codeBox);
+            this.codeCategoryNote.Name = "codeCategoryNote";
+            this.codeCategoryNote.Text = "Updates automatically when the category changes.";
+            this.codeCategoryNote.Location = new System.Drawing.Point(0, 74);
+            this.codeCategoryNote.Size = new System.Drawing.Size(329, 32);
+            this.codeCategoryNote.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.codeCategoryNote.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.codeCategoryNote.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.codeCategoryNote.Visible = false;
+            this.codeField.Controls.Add(this.codeCategoryNote);
             this.codeBox.Controls.Add(this.code);
             this.productNameField.Controls.Add(this.productNameLabel);
             this.productNameField.Controls.Add(this.productNameBox);
@@ -657,7 +726,6 @@
             this.imageCard.Controls.Add(this.upload);
             this.rightColumn.Controls.Add(this.pricing);
             this.pricing.Controls.Add(this.pricingTitle);
-            this.pricing.Controls.Add(this.managerBadge);
             this.pricing.Controls.Add(this.prices);
             this.prices.Controls.Add(this.unitField, 0, 0);
             this.prices.Controls.Add(this.costField, 1, 0);
@@ -685,8 +753,20 @@
             this.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             this.Name = "InventoryProductEditor";
             this.Size = new System.Drawing.Size(1214, 960);
-            this.AutoScroll = true;
-            this.AutoScrollMinSize = new System.Drawing.Size(755, 765);
+            this.editorViewport.Name = "editorViewport";
+            this.editorViewport.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.editorViewport.Size = new System.Drawing.Size(1214, 882);
+            this.editorViewport.AutoScroll = true;
+            this.editorViewport.AutoScrollMinSize = new System.Drawing.Size(755, 765);
+            this.editorFooter.Name = "editorFooter";
+            this.editorFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.editorFooter.Location = new System.Drawing.Point(0, 882);
+            this.editorFooter.Size = new System.Drawing.Size(1214, 78);
+            this.editorFooter.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.editorViewport);
+            this.Controls.Add(this.editorFooter);
+            this.editorViewport.ResumeLayout(false);
+            this.editorFooter.ResumeLayout(false);
             this.afterCreation.ResumeLayout(false);
             this.thresholdBox.ResumeLayout(false);
             this.thresholdField.ResumeLayout(false);
@@ -719,6 +799,8 @@
         }
 
         private System.Windows.Forms.Panel header;
+        private System.Windows.Forms.Panel editorViewport;
+        private System.Windows.Forms.Panel editorFooter;
         private System.Windows.Forms.Label breadcrumb;
         private System.Windows.Forms.Label heading;
         private System.Windows.Forms.Label subtitle;
@@ -729,8 +811,17 @@
         private System.Windows.Forms.Panel rightColumn;
         private System.Windows.Forms.Panel info;
         private System.Windows.Forms.Label infoTitle;
+        private System.Windows.Forms.Panel supplierField;
+        private System.Windows.Forms.Panel measurementField;
+        private System.Windows.Forms.Label supplierLabel;
+        private System.Windows.Forms.Label unitLabel;
+        private System.Windows.Forms.Panel supplierBox;
+        private System.Windows.Forms.Panel unitBox;
+        private System.Windows.Forms.ComboBox supplierPicker;
+        private System.Windows.Forms.ComboBox unitPicker;
         private System.Windows.Forms.TableLayoutPanel identifiers;
         private System.Windows.Forms.Panel codeField;
+        private System.Windows.Forms.Label codeCategoryNote;
         private System.Windows.Forms.Panel productNameField;
         private System.Windows.Forms.Label codeLabel;
         private System.Windows.Forms.Panel codeBox;
@@ -758,7 +849,6 @@
         private System.Windows.Forms.Button upload;
         private System.Windows.Forms.Panel pricing;
         private System.Windows.Forms.Label pricingTitle;
-        private System.Windows.Forms.Label managerBadge;
         private System.Windows.Forms.TableLayoutPanel prices;
         private System.Windows.Forms.Panel unitField;
         private System.Windows.Forms.Panel costField;
@@ -776,7 +866,7 @@
         private System.Windows.Forms.Panel thresholdField;
         private System.Windows.Forms.Label thresholdLabel;
         private System.Windows.Forms.Panel thresholdBox;
-        private System.Windows.Forms.Label thresholdValue;
+        private System.Windows.Forms.TextBox thresholdValue;
         private System.Windows.Forms.Panel afterCreation;
         private System.Windows.Forms.Label afterTitle;
         private System.Windows.Forms.Label afterText;

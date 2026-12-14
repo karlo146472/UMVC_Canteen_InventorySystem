@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
+namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 {
     partial class frmClerkStockOut
     {
@@ -22,6 +22,7 @@
         private System.Windows.Forms.Panel pnlQuantityRemovedInput;
         private System.Windows.Forms.Label lblQuantityRemoved;
         private System.Windows.Forms.NumericUpDown nudQuantityRemoved;
+        private System.Windows.Forms.Label lblQuantityUnit;
         private System.Windows.Forms.TextBox txtPreviewQuantityRemoved;
         private System.Windows.Forms.Panel pnlReasonField;
         private System.Windows.Forms.Panel pnlReasonBorder;
@@ -84,6 +85,7 @@
             this.pnlQuantityRemovedInput = new System.Windows.Forms.Panel();
             this.lblQuantityRemoved = new System.Windows.Forms.Label();
             this.nudQuantityRemoved = new System.Windows.Forms.NumericUpDown();
+            this.lblQuantityUnit = new System.Windows.Forms.Label();
             this.txtPreviewQuantityRemoved = new System.Windows.Forms.TextBox();
             this.pnlReasonField = new System.Windows.Forms.Panel();
             this.pnlReasonBorder = new System.Windows.Forms.Panel();
@@ -304,6 +306,13 @@
             this.nudQuantityRemoved.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.nudQuantityRemoved.Value = new decimal(new int[] { 3, 0, 0, 0 });
             this.pnlQuantityRemovedInput.Controls.Add(this.nudQuantityRemoved);
+            this.lblQuantityUnit.Name = "lblQuantityUnit";
+            this.lblQuantityUnit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lblQuantityUnit.Size = new System.Drawing.Size(64, 22);
+            this.lblQuantityUnit.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblQuantityUnit.Font = new System.Drawing.Font("Poppins", 9F);
+            this.lblQuantityUnit.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.pnlQuantityRemovedInput.Controls.Add(this.lblQuantityUnit);
             this.txtPreviewQuantityRemoved.Name = "txtPreviewQuantityRemoved";
             this.txtPreviewQuantityRemoved.AccessibleName = "Quantity removed";
             this.txtPreviewQuantityRemoved.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);

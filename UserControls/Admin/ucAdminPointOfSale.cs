@@ -164,15 +164,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 row.ColumnStyles.Add(new ColumnStyle(column.SizeType, column.Width));
             var name = new Label { Text = ProductCatalogStyle.ProductTitle(product.ProductName, product.CategoryName), Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(14, 0, 4, 0), Font = ProductCatalogStyle.ProductFont, ForeColor = ProductCatalogStyle.ProductColor, AutoEllipsis = true };
             var code = Cell(product.ProductCode); var price = Cell(product.SellingPrice.ToString("C2", Peso.Culture)); price.Font = ProductCatalogStyle.PriceFont;
-            var stock = Cell(product.StockQuantity.ToString(CultureInfo.InvariantCulture));
+            var stock = Cell(ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement));
             var add = new Button { Text = product.StockQuantity > 0 ? "+" : "—", Width = 38, Height = 38, Anchor = AnchorStyles.None, FlatStyle = FlatStyle.Flat, BackColor = Color.White, Font = new Font("Segoe UI", 16F), Enabled = product.StockQuantity > 0, Cursor = Cursors.Hand };
             add.FlatAppearance.BorderColor = ProductCatalogStyle.DividerColor; add.Click += (s, e) => AddToCart(product);
             row.Controls.Add(name, 0, 0);
             row.Controls.Add(code, 1, 0);
-            row.Controls.Add(Cell(product.Barcode), 2, 0);
+            var barcode = Cell(product.Barcode);
+            barcode.AutoEllipsis = false;
+            barcode.UseMnemonic = false;
+            ProductCatalogStyle.EnableBarcodeCopy(barcode, () => product.Barcode);
+            row.Controls.Add(barcode, 2, 0);
             row.Controls.Add(price, 3, 0);
             row.Controls.Add(stock, 4, 0);
             row.Controls.Add(add, 5, 0);
+            row.PerformLayout();
+            row.Height = Math.Max(ProductCatalogStyle.RowHeight, ProductCatalogStyle.WrapBarcode(barcode, product.Barcode) + 12);
             row.Paint += (s, e) => { using (var pen = new Pen(ProductCatalogStyle.DividerColor)) e.Graphics.DrawLine(pen, 0, row.Height - 1, row.Width, row.Height - 1); };
             return row;
         }
@@ -258,7 +264,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void OpenPayment(object sender, EventArgs e)
         {
             if (cart.Count == 0) return;
-            var payment = new PosPaymentPanel(!cashierMode, cart.Select(i => new PosCartLine { Product = i.Product, Quantity = i.Quantity }).ToList(),
+            var payment = new PosPaymentPanel(cart.Select(i => new PosCartLine { Product = i.Product, Quantity = i.Quantity }).ToList(),
                 saleReference, cart.Sum(i => i.LineTotal));
             payment.BackRequested += ReturnToRegister; payment.ReceiptRequested += OpenReceipt; ShowStep(payment);
             payment.FocusCashInput();

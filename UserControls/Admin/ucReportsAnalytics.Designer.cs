@@ -63,6 +63,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Label thirdRankValue;
         private Panel thirdTrack;
         private Label inventoryHeading;
+        private Button purchasingReport;
         private Label inventorySubtitle;
         private Label stockSnapshot;
         private Panel unitsCard;
@@ -173,6 +174,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.thirdRankValue = new Label();
             this.thirdTrack = new Panel();
             this.inventoryHeading = new Label();
+            this.purchasingReport = new Button();
             this.inventorySubtitle = new Label();
             this.stockSnapshot = new Label();
             this.unitsCard = new Panel();
@@ -1170,6 +1172,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.thirdRank.Controls.Add(this.thirdRankLabel);
             this.thirdRank.Controls.Add(this.thirdRankValue);
             this.thirdRank.Controls.Add(this.thirdTrack);
+            this.purchasingReport.Name = "purchasingReport";
+            this.purchasingReport.Text = "Purchasing report";
+            this.purchasingReport.Location = new Point(308, 91);
+            this.purchasingReport.Size = new Size(162, 34);
+            this.purchasingReport.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.purchasingReport.BackColor = Color.White;
+            this.purchasingReport.ForeColor = UiTheme.PrimaryDark;
+            this.purchasingReport.FlatStyle = FlatStyle.Flat;
+            this.purchasingReport.FlatAppearance.BorderColor = UiTheme.InputBorder;
+            this.purchasingReport.Click += new System.EventHandler(this.OpenPurchasingReport);
+            this.inventory.Controls.Add(this.purchasingReport);
             this.inventory.Controls.Add(this.inventoryHeading);
             this.inventory.Controls.Add(this.inventorySubtitle);
             this.inventory.Controls.Add(this.stockSnapshot);

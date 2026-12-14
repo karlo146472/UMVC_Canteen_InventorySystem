@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
+namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     partial class PosRefundCompleteDialog
     {
@@ -13,7 +13,7 @@
         }
 
         private System.Windows.Forms.Label dialogTitle;
-        private System.Windows.Forms.Label subtitle;
+        private System.Windows.Forms.TextBox subtitle;
         private System.Windows.Forms.Button closeDialog;
         private System.Windows.Forms.Panel refundBody;
         private System.Windows.Forms.Panel headerDivider;
@@ -30,7 +30,7 @@
             this.components = new System.ComponentModel.Container();
             this.roundedCorners = new UMVC_Canteen_InventorySystem.Utilities.RoundedCorners(this.components);
             this.dialogTitle = new System.Windows.Forms.Label();
-            this.subtitle = new System.Windows.Forms.Label();
+            this.subtitle = new System.Windows.Forms.TextBox();
             this.closeDialog = new System.Windows.Forms.Button();
             this.refundBody = new System.Windows.Forms.Panel();
             this.headerDivider = new System.Windows.Forms.Panel();
@@ -49,8 +49,9 @@
             this.dialogTitle.Font = new System.Drawing.Font("Poppins", 22F, System.Drawing.FontStyle.Bold);
             this.Controls.Add(this.dialogTitle);
             this.subtitle.Name = "subtitle";
+            this.subtitle.ReadOnly = true; this.subtitle.BorderStyle = System.Windows.Forms.BorderStyle.None; this.subtitle.BackColor = System.Drawing.Color.White; this.subtitle.AccessibleName = "Refunded receipt number";
             this.subtitle.Location = new System.Drawing.Point(24, 62);
-            this.subtitle.Size = new System.Drawing.Size(510, 35);
+            this.subtitle.Size = new System.Drawing.Size(472, 35);
             this.subtitle.Text = "Receipt #0147 has been refunded.";
             this.subtitle.Font = new System.Drawing.Font("Poppins", 11F, System.Drawing.FontStyle.Regular);
             this.subtitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);

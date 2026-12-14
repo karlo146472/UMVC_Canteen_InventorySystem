@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
@@ -9,6 +9,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 {
     public partial class MainForm : Form
     {
+        private readonly ucPointOfSalePreview.RegisterState posRegister = new ucPointOfSalePreview.RegisterState();
         private Utilities.RoundedCorners runtimeRoundedCorners;
 
         public MainForm()
@@ -22,7 +23,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         private void MainForm_Load(object sender, EventArgs e)
         {
             ApplyRoundedCorners();
-            LoadPOSUserControl(new ucPointOfSalePreview());
+            LoadPOSUserControl(new ucPointOfSalePreview(posRegister));
         }
 
         private void ApplyRoundedCorners()
@@ -44,6 +45,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             pnlContent.Controls.Clear();
             uc.Dock = DockStyle.Fill;
             pnlContent.Controls.Add(uc);
+            Utilities.ContentOverflow.EnableFor(uc);
             uc.BringToFront();
         }
 
@@ -64,7 +66,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void btnPOS_Click(object sender, EventArgs e)
         {
-            LoadPOSUserControl(new ucPointOfSalePreview());
+            LoadPOSUserControl(new ucPointOfSalePreview(posRegister));
         }
 
         private void btnHistory_Click(object sender, EventArgs e)

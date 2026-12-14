@@ -1,6 +1,12 @@
-﻿using System;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using UMVC_Canteen_InventorySystem.Repositories;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
+using System.Linq;
+using UMVC_Canteen_InventorySystem.Models;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
 using UMVC_Canteen_InventorySystem.UserControls.Clerk;
@@ -13,13 +19,21 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private Func<string, bool> isDuplicateCode;
         private string imagePath;
 
+        internal int? SelectedSupplierId => cmbSupplier.SelectedItem is KeyValuePair<int, string> supplier && supplier.Key > 0
+            ? (int?)supplier.Key : null;
+
+        internal bool GenerateProductCode { get; private set; }
+
+        internal int? UpdatedCriticalStockLevel { get; private set; }
+
         public ClerkEditProductDialog()
         {
             InitializeComponent();
+            ProductUnits.Populate(cmbUnit);
             InventoryInputHint.SetBarcode(txtBarcode);
         }
 
-        internal ClerkEditProductDialog(ClerkInventoryItem item, string[] categories, Func<string, bool> isDuplicateCode)
+        internal ClerkEditProductDialog(ClerkInventoryItem item, IEnumerable<ProductCategory> categories, Func<string, bool> isDuplicateCode)
             : this()
         {
             this.item = item;
@@ -29,30 +43,74 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             lblSubtitle.Text = $"Manage catalog information and reorder settings for {product.ProductCode}.";
             txtProductCode.Text = product.ProductCode;
             txtProductName.Text = product.ProductName;
-            cmbCategory.Items.AddRange(categories);
-            cmbCategory.SelectedItem = item.Category;
+            cmbCategory.Items.AddRange(categories.Cast<object>().ToArray());
+            cmbCategory.SelectedItem = cmbCategory.Items.OfType<ProductCategory>()
+                .FirstOrDefault(category => category.CategoryID == product.CategoryID);
+            cmbCategory.SelectedIndexChanged += (sender, args) => PreviewEditedProductCode();
             txtBarcode.Text = product.Barcode;
-            txtCostPrice.ReadOnly = true;
             txtDescription.Text = product.Description;
             txtSellingPrice.Text = product.SellingPrice.ToString("C2", Peso.Culture);
             txtCostPrice.Text = product.CostPrice.ToString("0.00", Peso.Culture);
-            lblOnHandValue.Text = $"{product.StockQuantity} units";
-            lblCriticalStockValue.Text = product.CriticalStockLevel.ToString(Peso.Culture) + " units";
+            ProductUnits.Select(cmbUnit, product.UnitOfMeasurement);
+            cmbSupplier.DisplayMember = nameof(KeyValuePair<int, string>.Value);
+            cmbSupplier.Items.Add(new KeyValuePair<int, string>(0, "Select a supplier"));
+            cmbSupplier.SelectedIndex = 0;
+            foreach (DataRow supplier in CanteenStore.Suppliers().Rows)
+            {
+                int supplierId = (int)supplier["SupplierID"];
+                int index = cmbSupplier.Items.Add(new KeyValuePair<int, string>(supplierId, (string)supplier["SupplierName"]));
+                if (supplierId == product.SupplierID)
+                    cmbSupplier.SelectedIndex = index;
+            }
+            lblOnHandValue.Text = ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement);
+            txtCriticalStockValue.Text = product.CriticalStockLevel.ToString(CultureInfo.InvariantCulture);
             SetImagePath(product.ProductImage);
+        }
+
+        private void PreviewEditedProductCode()
+        {
+            if (!(cmbCategory.SelectedItem is ProductCategory category)) return;
+            if (category.CategoryID == item.Product.CategoryID)
+            {
+                txtProductCode.Text = item.Product.ProductCode;
+                return;
+            }
+
+            try
+            {
+                txtProductCode.Text = CanteenStore.PreviewProductCode(category.CategoryID);
+            }
+            catch (System.Data.Common.DbException)
+            {
+                txtProductCode.Clear();
+            }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if (!SelectedSupplierId.HasValue)
+            {
+                ShowError(cmbSupplier, "Select a supplier.");
+                return;
+            }
+
             string code = txtProductCode.Text.Trim();
             string name = txtProductName.Text.Trim();
 
-            if (code.Length == 0)
+            if (!(cmbCategory.SelectedItem is ProductCategory category))
+            {
+                ShowError(cmbCategory, "Select a category.");
+                return;
+            }
+
+            bool categoryChanged = category.CategoryID != item.Product.CategoryID;
+            if (!categoryChanged && code.Length == 0)
             {
                 ShowError(txtProductCode, "Enter a product code.");
                 return;
             }
 
-            if (isDuplicateCode(code))
+            if (!categoryChanged && isDuplicateCode(code))
             {
                 ShowError(txtProductCode, "That product code is already in use.");
                 return;
@@ -64,9 +122,10 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return;
             }
 
-            if (!(cmbCategory.SelectedItem is string category))
+            string selectedUnit = ProductUnits.Selected(cmbUnit);
+            if (!ProductUnits.IsValid(selectedUnit))
             {
-                ShowError(cmbCategory, "Select a category.");
+                ShowError(cmbUnit, "Select a unit of measurement.");
                 return;
             }
 
@@ -78,14 +137,44 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return;
             }
 
+            if (barcode == null)
+            {
+                ShowError(txtBarcode, "Enter or scan a barcode.");
+                return;
+            }
+
+            if (!Peso.TryParseProductPrice(txtSellingPrice.Text, out decimal sellingPrice))
+            {
+                ShowError(txtSellingPrice, "Enter a nonnegative unit price with up to two decimal places.");
+                return;
+            }
+            if (!Peso.TryParseProductPrice(txtCostPrice.Text, out decimal costPrice))
+            {
+                ShowError(txtCostPrice, "Enter a nonnegative cost price with up to two decimal places.");
+                return;
+            }
+
+            if (!int.TryParse(txtCriticalStockValue.Text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int threshold) ||
+                threshold < 1)
+            {
+                ShowError(txtCriticalStockValue, "Enter a whole number of 1 or more for critical stock level.");
+                return;
+            }
+
             // Apply edits only after every field passes validation.
             var product = item.Product;
+            UpdatedCriticalStockLevel = threshold != product.CriticalStockLevel ? (int?)threshold : null;
+            product.UnitOfMeasurement = selectedUnit;
             product.ProductCode = code;
             product.Barcode = barcode;
             product.ProductName = name;
             product.Description = txtDescription.Text.Trim();
+            product.SellingPrice = sellingPrice;
+            product.CostPrice = costPrice;
             product.ProductImage = imagePath;
-            item.Category = category;
+            GenerateProductCode = categoryChanged;
+            product.CategoryID = category.CategoryID;
+            item.Category = category.CategoryName;
             DialogResult = DialogResult.OK;
         }
 

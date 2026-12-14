@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Drawing;
 using System.Drawing.Printing;
@@ -14,7 +14,7 @@ namespace UMVC_Canteen_InventorySystem.Utilities
         internal static void PrintReceipt(IWin32Window owner, PosSaleReceipt receipt)
         {
             var header = new[] { "UMVC Canteen", receipt.ReceiptNumber, receipt.PaidAt.ToString("g"), "Cashier: " + receipt.CashierName, "" };
-            var items = receipt.Items.Select(item => item.Quantity + " × " + item.Product.ProductName + "   " + item.LineTotal.ToString("C2", Peso.Culture));
+            var items = receipt.Items.Select(item => ProductUnits.FormatQuantity(item.Quantity, item.Product.UnitOfMeasurement) + " × " + item.Product.ProductName + "   " + item.LineTotal.ToString("C2", Peso.Culture));
             var totals = new[] { "", "Subtotal: " + receipt.Subtotal.ToString("C2", Peso.Culture), "Tax: " + receipt.Tax.ToString("C2", Peso.Culture),
                 "Total: " + receipt.Total.ToString("C2", Peso.Culture), "Tender: " + receipt.PaymentMethod,
                 "Received: " + receipt.AmountTendered.ToString("C2", Peso.Culture), "Change: " + receipt.Change.ToString("C2", Peso.Culture) };

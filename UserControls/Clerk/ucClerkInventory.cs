@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
@@ -61,15 +61,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
 
         private void btnAddProduct_Click(object sender, EventArgs e)
         {
-            var categories = cmbCategoryFilter.Items.Cast<string>().Skip(1).ToArray();
-
-            using (var dialog = new frmClerkAddProduct(categories, code => items.Any(item =>
-                string.Equals(item.Product.ProductCode, code, StringComparison.OrdinalIgnoreCase))))
+            var suppliers = CanteenStore.Suppliers().Rows.Cast<System.Data.DataRow>()
+                .Select(row => new KeyValuePair<int, string>((int)row["SupplierID"], (string)row["SupplierName"]));
+            using (var dialog = new frmClerkAddProduct(CanteenStore.Catalog.GetCategories(), suppliers))
             {
                 if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) != DialogResult.OK)
                     return;
 
-                SaveItem(dialog.CreatedProduct);
+                SaveItem(dialog.CreatedProduct, generateCode: true, supplierId: dialog.SelectedSupplierId);
             }
         }
 
@@ -82,24 +81,24 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             if (!(row.Tag is ClerkInventoryItem item))
                 return;
 
-            string[] categories = cmbCategoryFilter.Items.Cast<string>().Skip(1).ToArray();
+            var categories = CanteenStore.Catalog.GetCategories();
             using (var dialog = new ClerkEditProductDialog(item, categories, code => items.Any(other =>
                 other != item && string.Equals(other.Product.ProductCode, code, StringComparison.OrdinalIgnoreCase))))
             {
                 if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) != DialogResult.OK)
                     return;
 
-                SaveItem(item);
+                SaveItem(item, generateCode: dialog.GenerateProductCode, supplierId: dialog.SelectedSupplierId,
+                    updatedThreshold: dialog.UpdatedCriticalStockLevel);
             }
         }
 
-        private void SaveItem(ClerkInventoryItem item)
+        private void SaveItem(ClerkInventoryItem item, bool generateCode = false, int? supplierId = null,
+            int? updatedThreshold = null)
         {
             try
             {
-                var category = CanteenStore.Catalog.GetCategories().Single(c => c.CategoryName == item.Category);
-                item.Product.CategoryID = category.CategoryID;
-                CanteenStore.SaveProduct(item.Product);
+                CanteenStore.SaveProduct(item.Product, supplierId, generateCode, updatedThreshold);
             }
             catch (Exception exception)
             {
@@ -138,8 +137,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
         private static void RefreshProductRow(DataGridViewRow row, ClerkInventoryItem item)
         {
             var product = item.Product;
-            row.SetValues(product.ProductName, product.ProductCode, product.Barcode, item.Category, product.SellingPrice,
-                product.CostPrice, product.StockQuantity, product.CriticalStockLevel, item.StockStatus);
+            row.SetValues(product.ProductName, product.ProductCode, product.Barcode, item.Category, product.SupplierName ?? "Unassigned", product.SellingPrice,
+                product.CostPrice, ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement), product.CriticalStockLevel, item.StockStatus);
+            row.Cells["colSupplier"].ToolTipText = product.SupplierName;
         }
 
         private void UpdateInventorySummary()

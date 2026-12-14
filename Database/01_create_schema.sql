@@ -31,6 +31,9 @@ CREATE TABLE users (
     RoleID INT NOT NULL,
     Username VARCHAR(80) NOT NULL,
     FullName VARCHAR(120) NOT NULL,
+    FirstName VARCHAR(100) NULL,
+    MiddleName VARCHAR(100) NULL,
+    LastName VARCHAR(100) NULL,
     PasswordHash VARCHAR(255) NOT NULL,
     ManagerPinHash VARCHAR(255) NULL DEFAULT NULL,
     IsActive BOOLEAN NOT NULL DEFAULT TRUE,
@@ -68,6 +71,7 @@ CREATE TABLE products (
     ProductCode VARCHAR(30) NOT NULL,
     Barcode VARCHAR(64) COLLATE utf8mb4_0900_bin NULL DEFAULT NULL,
     ProductName VARCHAR(100) NOT NULL,
+    UnitOfMeasurement VARCHAR(16) NULL,
     Description TEXT NULL DEFAULT NULL,
     CostPrice DECIMAL(14,2) NOT NULL,
     SellingPrice DECIMAL(14,2) NOT NULL,
@@ -122,6 +126,7 @@ CREATE TABLE sale_items (
     SaleID INT NOT NULL,
     ProductID INT NOT NULL,
     ProductCodeSnapshot VARCHAR(30) NOT NULL,
+    UnitOfMeasurementSnapshot VARCHAR(16) NULL,
     ProductNameSnapshot VARCHAR(100) NOT NULL,
     Quantity INT NOT NULL,
     UnitPrice DECIMAL(14,2) NOT NULL,
@@ -178,6 +183,11 @@ CREATE TABLE suppliers (
     CONSTRAINT ck_suppliers_active CHECK (IsActive IN (0, 1))
 ) ENGINE = InnoDB;
 
+ALTER TABLE products
+    ADD COLUMN SupplierID INT NULL DEFAULT NULL,
+    ADD CONSTRAINT fk_products_SupplierID
+        FOREIGN KEY (SupplierID) REFERENCES suppliers (SupplierID);
+
 CREATE TABLE purchase_orders (
     PurchaseOrderID INT NOT NULL AUTO_INCREMENT,
     PurchaseOrderNumber VARCHAR(40) NOT NULL,
@@ -207,6 +217,7 @@ CREATE TABLE purchase_order_items (
     PurchaseOrderID INT NOT NULL,
     ProductID INT NOT NULL,
     QuantityOrdered INT NOT NULL,
+    UnitOfMeasurementSnapshot VARCHAR(16) NULL,
     UnitCost DECIMAL(14,2) NOT NULL,
 
     PRIMARY KEY (PurchaseOrderItemID),
@@ -338,6 +349,7 @@ CREATE TABLE voids (
 ) ENGINE = InnoDB;
 
 CREATE TABLE inventory_transactions (
+    UnitOfMeasurementSnapshot VARCHAR(16) NULL,
     InventoryTransactionID INT NOT NULL AUTO_INCREMENT,
     MovementKey CHAR(36) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,
     ProductID INT NOT NULL,

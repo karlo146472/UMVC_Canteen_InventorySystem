@@ -83,10 +83,11 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                     JOIN opening_balances opening ON opening.ProductID = d.ProductID
                     GROUP BY d.ProductID
                 )
-                SELECT p.ProductID, p.CategoryID, c.CategoryName, p.ProductCode, p.Barcode, p.ProductName,
-                       p.Description, p.SellingPrice, p.CostPrice, p.StockQuantity, p.ImagePath AS ProductImage,
-                       p.IsActive, demand.NetUnitsSold, demand.StockedDays
+                SELECT p.ProductID, p.SupplierID, s.SupplierName, p.CategoryID, c.CategoryName, p.ProductCode, p.Barcode, p.ProductName,
+                       p.Description, p.UnitOfMeasurement, p.SellingPrice, p.CostPrice, p.StockQuantity, p.ImagePath AS ProductImage,
+                       p.IsActive, p.CriticalStockLevel, demand.NetUnitsSold, demand.StockedDays
                 FROM products p JOIN categories c USING (CategoryID) JOIN demand USING (ProductID)
+                LEFT JOIN suppliers s ON s.SupplierID = p.SupplierID
                 WHERE p.IsActive = TRUE ORDER BY p.ProductName;";
             var products = new List<Product>();
             using (IDbConnection connection = database.GetConnection())
@@ -102,9 +103,12 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                 {
                     while (reader.Read())
                     {
+                        int threshold = Convert.ToInt32(reader["CriticalStockLevel"]);
                         products.Add(new Product
                         {
                             ProductID = Convert.ToInt32(reader["ProductID"]),
+                            SupplierName = reader["SupplierName"] as string,
+                            SupplierID = reader["SupplierID"] == DBNull.Value ? (int?)null : Convert.ToInt32(reader["SupplierID"]),
                             CategoryID = Convert.ToInt32(reader["CategoryID"]),
                             CategoryName = Convert.ToString(reader["CategoryName"]),
                             ProductCode = Convert.ToString(reader["ProductCode"]),
@@ -113,9 +117,12 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                             Description = reader["Description"] == DBNull.Value ? string.Empty : Convert.ToString(reader["Description"]),
                             SellingPrice = Convert.ToDecimal(reader["SellingPrice"]),
                             CostPrice = Convert.ToDecimal(reader["CostPrice"]),
+                            UnitOfMeasurement = reader["UnitOfMeasurement"] as string,
                             StockQuantity = Convert.ToInt32(reader["StockQuantity"]),
-                            CriticalStockLevel = StockThresholdPolicy.Calculate(Convert.ToDecimal(reader["NetUnitsSold"]),
-                                Convert.ToInt32(reader["StockedDays"])),
+                            CriticalStockLevel = threshold > 0
+                                ? threshold
+                                : StockThresholdPolicy.Calculate(Convert.ToDecimal(reader["NetUnitsSold"]),
+                                    Convert.ToInt32(reader["StockedDays"])),
                             ProductImage = reader["ProductImage"] == DBNull.Value ? string.Empty : Convert.ToString(reader["ProductImage"]),
                             IsActive = Convert.ToBoolean(reader["IsActive"])
                         });
@@ -129,9 +136,9 @@ namespace UMVC_Canteen_InventorySystem.Repositories
         {
             const string sql = @"INSERT INTO products
                 (CategoryID, ProductCode, Barcode, ProductName, Description, SellingPrice, CostPrice,
-                 StockQuantity, ImagePath, IsActive)
+                 StockQuantity, ImagePath, IsActive, UnitOfMeasurement)
                 VALUES (@CategoryID, @ProductCode, @Barcode, @ProductName, @Description, @SellingPrice, @CostPrice,
-                        @StockQuantity, @ImagePath, @IsActive);";
+                        @StockQuantity, @ImagePath, @IsActive, @UnitOfMeasurement);";
             using (IDbConnection connection = database.GetConnection())
             using (IDbCommand command = connection.CreateCommand())
             {
@@ -151,7 +158,8 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                     Barcode = @Barcode,
                     ProductName = @ProductName, Description = @Description, SellingPrice = @SellingPrice,
                     CostPrice = @CostPrice, StockQuantity = @StockQuantity,
-                    ImagePath = @ImagePath, IsActive = @IsActive
+                    ImagePath = @ImagePath, IsActive = @IsActive,
+                    UnitOfMeasurement = COALESCE(@UnitOfMeasurement, UnitOfMeasurement)
                 WHERE ProductID = @ProductID;";
             using (IDbConnection connection = database.GetConnection())
             using (IDbCommand command = connection.CreateCommand())
@@ -175,6 +183,7 @@ namespace UMVC_Canteen_InventorySystem.Repositories
         {
             AddParameter(command, "@CategoryID", product.CategoryID);
             AddParameter(command, "@ProductCode", product.ProductCode);
+            AddParameter(command, "@UnitOfMeasurement", product.UnitOfMeasurement);
             AddParameter(command, "@Barcode", BarcodeHelper.Normalize(product.Barcode));
             AddParameter(command, "@ProductName", product.ProductName);
             AddParameter(command, "@Description", product.Description ?? string.Empty);

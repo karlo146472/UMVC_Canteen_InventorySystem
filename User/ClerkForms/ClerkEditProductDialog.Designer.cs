@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
+namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 {
     partial class ClerkEditProductDialog
     {
@@ -11,10 +11,15 @@
         private System.Windows.Forms.Label lblInformation;
         private System.Windows.Forms.Label lblProductCode;
         private System.Windows.Forms.TextBox txtProductCode;
+        private System.Windows.Forms.Label lblCodeCategoryNote;
         private System.Windows.Forms.Label lblProductName;
         private System.Windows.Forms.TextBox txtProductName;
         private System.Windows.Forms.Label lblCategory;
+        private System.Windows.Forms.Label lblSupplier;
+        private System.Windows.Forms.Label lblUnit;
         private System.Windows.Forms.ComboBox cmbCategory;
+        private System.Windows.Forms.ComboBox cmbSupplier;
+        private System.Windows.Forms.ComboBox cmbUnit;
         private System.Windows.Forms.Label lblBarcode;
         private System.Windows.Forms.TextBox txtBarcode;
         private System.Windows.Forms.Label lblDescription;
@@ -37,7 +42,7 @@
         private System.Windows.Forms.Label lblOnHand;
         private System.Windows.Forms.Label lblOnHandValue;
         private System.Windows.Forms.Label lblCriticalStock;
-        private System.Windows.Forms.Label lblCriticalStockValue;
+        private System.Windows.Forms.TextBox txtCriticalStockValue;
         private System.Windows.Forms.Label lblError;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnSave;
@@ -63,10 +68,15 @@
             this.lblInformation = new System.Windows.Forms.Label();
             this.lblProductCode = new System.Windows.Forms.Label();
             this.txtProductCode = new System.Windows.Forms.TextBox();
+            this.lblCodeCategoryNote = new System.Windows.Forms.Label();
             this.lblProductName = new System.Windows.Forms.Label();
             this.txtProductName = new System.Windows.Forms.TextBox();
             this.lblCategory = new System.Windows.Forms.Label();
+            this.lblSupplier = new System.Windows.Forms.Label();
+            this.lblUnit = new System.Windows.Forms.Label();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
+            this.cmbSupplier = new System.Windows.Forms.ComboBox();
+            this.cmbUnit = new System.Windows.Forms.ComboBox();
             this.lblBarcode = new System.Windows.Forms.Label();
             this.txtBarcode = new System.Windows.Forms.TextBox();
             this.lblDescription = new System.Windows.Forms.Label();
@@ -89,7 +99,7 @@
             this.lblOnHand = new System.Windows.Forms.Label();
             this.lblOnHandValue = new System.Windows.Forms.Label();
             this.lblCriticalStock = new System.Windows.Forms.Label();
-            this.lblCriticalStockValue = new System.Windows.Forms.Label();
+            this.txtCriticalStockValue = new System.Windows.Forms.TextBox();
             this.lblError = new System.Windows.Forms.Label();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
@@ -122,13 +132,13 @@
             this.Controls.Add(this.pnlInformation);
             this.pnlInformation.Name = "pnlInformation";
             this.pnlInformation.Location = new System.Drawing.Point(24, 89);
-            this.pnlInformation.Size = new System.Drawing.Size(502, 270);
+            this.pnlInformation.Size = new System.Drawing.Size(502, 300);
             this.pnlInformation.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
             // pnlInformationSurface
             this.pnlInformation.Controls.Add(this.pnlInformationSurface);
             this.pnlInformationSurface.Name = "pnlInformationSurface";
             this.pnlInformationSurface.Location = new System.Drawing.Point(1, 1);
-            this.pnlInformationSurface.Size = new System.Drawing.Size(500, 268);
+            this.pnlInformationSurface.Size = new System.Drawing.Size(500, 298);
             this.pnlInformationSurface.BackColor = System.Drawing.Color.White;
             this.pnlInformationSurface.Dock = System.Windows.Forms.DockStyle.Fill;
             // lblInformation
@@ -157,6 +167,14 @@
             this.txtProductCode.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.txtProductCode.TabIndex = 1;
             this.txtProductCode.MaxLength = 50;
+            this.txtProductCode.ReadOnly = true;
+            this.lblCodeCategoryNote.Name = "lblCodeCategoryNote";
+            this.lblCodeCategoryNote.Text = "Updates automatically when the category changes.";
+            this.lblCodeCategoryNote.Location = new System.Drawing.Point(16, 111);
+            this.lblCodeCategoryNote.Size = new System.Drawing.Size(225, 32);
+            this.lblCodeCategoryNote.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblCodeCategoryNote.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.pnlInformationSurface.Controls.Add(this.lblCodeCategoryNote);
             // lblProductName
             this.pnlInformationSurface.Controls.Add(this.lblProductName);
             this.lblProductName.Name = "lblProductName";
@@ -178,7 +196,7 @@
             // lblCategory
             this.pnlInformationSurface.Controls.Add(this.lblCategory);
             this.lblCategory.Name = "lblCategory";
-            this.lblCategory.Location = new System.Drawing.Point(16, 119);
+            this.lblCategory.Location = new System.Drawing.Point(16, 149);
             this.lblCategory.Size = new System.Drawing.Size(225, 21);
             this.lblCategory.Text = "Category";
             this.lblCategory.UseCompatibleTextRendering = true;
@@ -186,7 +204,7 @@
             // cmbCategory
             this.pnlInformationSurface.Controls.Add(this.cmbCategory);
             this.cmbCategory.Name = "cmbCategory";
-            this.cmbCategory.Location = new System.Drawing.Point(16, 142);
+            this.cmbCategory.Location = new System.Drawing.Point(16, 172);
             this.cmbCategory.Size = new System.Drawing.Size(225, 29);
             this.cmbCategory.AccessibleName = "Category";
             this.cmbCategory.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
@@ -194,20 +212,57 @@
             this.cmbCategory.TabIndex = 5;
             this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblUnit.Name = "lblUnit";
+            this.lblUnit.Location = new System.Drawing.Point(16, 150);
+            this.lblUnit.Size = new System.Drawing.Size(225, 21);
+            this.lblUnit.Text = "Unit of Measurement";
+            this.lblUnit.UseCompatibleTextRendering = true;
+            this.lblUnit.TabIndex = 6;
+            // cmbUnit
+            this.pnlInformationSurface.Controls.Add(this.cmbUnit);
+            this.cmbUnit.Name = "cmbUnit";
+            this.cmbUnit.Location = new System.Drawing.Point(16, 173);
+            this.cmbUnit.Size = new System.Drawing.Size(225, 29);
+            this.cmbUnit.AccessibleName = "Unit of Measurement";
+            this.cmbUnit.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.cmbUnit.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.cmbUnit.TabIndex = 7;
+            this.cmbUnit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbUnit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.pnlStockSurface.Controls.Add(this.lblUnit);
+            this.pnlStockSurface.Controls.Add(this.cmbUnit);
+            this.lblSupplier.Name = "lblSupplier";
+            this.lblSupplier.Location = new System.Drawing.Point(16, 216);
+            this.lblSupplier.Size = new System.Drawing.Size(296, 21);
+            this.lblSupplier.Text = "Supplier name (required)";
+            this.lblSupplier.UseCompatibleTextRendering = true;
+            this.lblSupplier.TabIndex = 8;
+            // cmbSupplier
+            this.cmbSupplier.Name = "cmbSupplier";
+            this.cmbSupplier.Location = new System.Drawing.Point(16, 239);
+            this.cmbSupplier.Size = new System.Drawing.Size(296, 29);
+            this.cmbSupplier.AccessibleName = "Supplier name (required)";
+            this.cmbSupplier.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.cmbSupplier.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.cmbSupplier.TabIndex = 9;
+            this.cmbSupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.pnlStockSurface.Controls.Add(this.lblSupplier);
+            this.pnlStockSurface.Controls.Add(this.cmbSupplier);
             // lblBarcode
             this.pnlInformationSurface.Controls.Add(this.lblBarcode);
             this.lblBarcode.Name = "lblBarcode";
-            this.lblBarcode.Location = new System.Drawing.Point(255, 119);
+            this.lblBarcode.Location = new System.Drawing.Point(255, 149);
             this.lblBarcode.Size = new System.Drawing.Size(227, 21);
-            this.lblBarcode.Text = "Barcode (optional)";
+            this.lblBarcode.Text = "Barcode";
             this.lblBarcode.UseCompatibleTextRendering = true;
             this.lblBarcode.TabIndex = 6;
             // txtBarcode
             this.pnlInformationSurface.Controls.Add(this.txtBarcode);
             this.txtBarcode.Name = "txtBarcode";
-            this.txtBarcode.Location = new System.Drawing.Point(255, 142);
+            this.txtBarcode.Location = new System.Drawing.Point(255, 172);
             this.txtBarcode.Size = new System.Drawing.Size(227, 29);
-            this.txtBarcode.AccessibleName = "Barcode (optional)";
+            this.txtBarcode.AccessibleName = "Barcode";
             this.txtBarcode.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
             this.txtBarcode.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.txtBarcode.TabIndex = 7;
@@ -215,7 +270,7 @@
             // lblDescription
             this.pnlInformationSurface.Controls.Add(this.lblDescription);
             this.lblDescription.Name = "lblDescription";
-            this.lblDescription.Location = new System.Drawing.Point(16, 183);
+            this.lblDescription.Location = new System.Drawing.Point(16, 213);
             this.lblDescription.Size = new System.Drawing.Size(466, 21);
             this.lblDescription.Text = "Description";
             this.lblDescription.UseCompatibleTextRendering = true;
@@ -223,7 +278,7 @@
             // txtDescription
             this.pnlInformationSurface.Controls.Add(this.txtDescription);
             this.txtDescription.Name = "txtDescription";
-            this.txtDescription.Location = new System.Drawing.Point(16, 206);
+            this.txtDescription.Location = new System.Drawing.Point(16, 236);
             this.txtDescription.Size = new System.Drawing.Size(466, 45);
             this.txtDescription.AccessibleName = "Description";
             this.txtDescription.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
@@ -235,7 +290,7 @@
             // pnlImage
             this.Controls.Add(this.pnlImage);
             this.pnlImage.Name = "pnlImage";
-            this.pnlImage.Location = new System.Drawing.Point(24, 371);
+            this.pnlImage.Location = new System.Drawing.Point(24, 401);
             this.pnlImage.Size = new System.Drawing.Size(502, 101);
             this.pnlImage.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
             // pnlImageSurface
@@ -303,7 +358,7 @@
             this.lblSellingPrice.Name = "lblSellingPrice";
             this.lblSellingPrice.Location = new System.Drawing.Point(16, 56);
             this.lblSellingPrice.Size = new System.Drawing.Size(144, 21);
-            this.lblSellingPrice.Text = "Unit price (read-only)";
+            this.lblSellingPrice.Text = "Unit price (₱)";
             this.lblSellingPrice.UseCompatibleTextRendering = true;
             this.lblSellingPrice.TabIndex = 0;
             // txtSellingPrice
@@ -311,12 +366,10 @@
             this.txtSellingPrice.Name = "txtSellingPrice";
             this.txtSellingPrice.Location = new System.Drawing.Point(16, 79);
             this.txtSellingPrice.Size = new System.Drawing.Size(144, 29);
-            this.txtSellingPrice.AccessibleName = "Unit price (read-only)";
+            this.txtSellingPrice.AccessibleName = "Unit price (₱)";
             this.txtSellingPrice.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
             this.txtSellingPrice.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.txtSellingPrice.TabIndex = 1;
-            this.txtSellingPrice.ReadOnly = true;
-            this.txtSellingPrice.TabStop = false;
             // lblCostPrice
             this.pnlPricingSurface.Controls.Add(this.lblCostPrice);
             this.lblCostPrice.Name = "lblCostPrice";
@@ -334,18 +387,18 @@
             this.txtCostPrice.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
             this.txtCostPrice.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.txtCostPrice.TabIndex = 3;
-            this.txtCostPrice.MaxLength = 14;
+            this.txtCostPrice.MaxLength = 24;
             // pnlStock
             this.Controls.Add(this.pnlStock);
             this.pnlStock.Name = "pnlStock";
             this.pnlStock.Location = new System.Drawing.Point(542, 235);
-            this.pnlStock.Size = new System.Drawing.Size(334, 154);
+            this.pnlStock.Size = new System.Drawing.Size(334, 281);
             this.pnlStock.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
             // pnlStockSurface
             this.pnlStock.Controls.Add(this.pnlStockSurface);
             this.pnlStockSurface.Name = "pnlStockSurface";
             this.pnlStockSurface.Location = new System.Drawing.Point(1, 1);
-            this.pnlStockSurface.Size = new System.Drawing.Size(332, 152);
+            this.pnlStockSurface.Size = new System.Drawing.Size(332, 279);
             this.pnlStockSurface.BackColor = System.Drawing.Color.White;
             this.pnlStockSurface.Dock = System.Windows.Forms.DockStyle.Fill;
             // lblStock
@@ -378,24 +431,23 @@
             this.lblCriticalStock.Name = "lblCriticalStock";
             this.lblCriticalStock.Location = new System.Drawing.Point(16, 86);
             this.lblCriticalStock.Size = new System.Drawing.Size(301, 21);
-            this.lblCriticalStock.Text = "Critical stock level (automatic)";
+            this.lblCriticalStock.Text = "Critical stock level";
             this.lblCriticalStock.UseCompatibleTextRendering = true;
             this.lblCriticalStock.TabIndex = 0;
-            // lblCriticalStockValue
-            this.pnlStockSurface.Controls.Add(this.lblCriticalStockValue);
-            this.lblCriticalStockValue.Name = "lblCriticalStockValue";
-            this.lblCriticalStockValue.Location = new System.Drawing.Point(16, 109);
-            this.lblCriticalStockValue.Size = new System.Drawing.Size(301, 29);
-            this.lblCriticalStockValue.AccessibleName = "Calculated critical stock level";
-            this.lblCriticalStockValue.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.lblCriticalStockValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.lblCriticalStockValue.TabIndex = 1;
-            this.lblCriticalStockValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblCriticalStockValue.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            // txtCriticalStockValue
+            this.pnlStockSurface.Controls.Add(this.txtCriticalStockValue);
+            this.txtCriticalStockValue.Name = "txtCriticalStockValue";
+            this.txtCriticalStockValue.Location = new System.Drawing.Point(16, 109);
+            this.txtCriticalStockValue.Size = new System.Drawing.Size(301, 29);
+            this.txtCriticalStockValue.AccessibleName = "Critical stock level";
+            this.txtCriticalStockValue.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtCriticalStockValue.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtCriticalStockValue.TabIndex = 1;
+            this.txtCriticalStockValue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             // lblError
             this.Controls.Add(this.lblError);
             this.lblError.Name = "lblError";
-            this.lblError.Location = new System.Drawing.Point(24, 489);
+            this.lblError.Location = new System.Drawing.Point(24, 546);
             this.lblError.Size = new System.Drawing.Size(581, 40);
             this.lblError.Text = "";
             this.lblError.UseCompatibleTextRendering = true;
@@ -404,7 +456,7 @@
             // btnCancel
             this.Controls.Add(this.btnCancel);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Location = new System.Drawing.Point(618, 489);
+            this.btnCancel.Location = new System.Drawing.Point(618, 546);
             this.btnCancel.Size = new System.Drawing.Size(90, 42);
             this.btnCancel.Text = "Cancel";
             this.btnCancel.BackColor = System.Drawing.Color.White;
@@ -421,7 +473,7 @@
             // btnSave
             this.Controls.Add(this.btnSave);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Location = new System.Drawing.Point(719, 489);
+            this.btnSave.Location = new System.Drawing.Point(719, 546);
             this.btnSave.Size = new System.Drawing.Size(157, 42);
             this.btnSave.Text = "Save changes";
             this.btnSave.BackColor = System.Drawing.Color.FromArgb(255, 216, 95);
@@ -459,7 +511,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(900, 555);
+            this.ClientSize = new System.Drawing.Size(900, 612);
             this.Font = new System.Drawing.Font("Poppins", 10F);
             this.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;

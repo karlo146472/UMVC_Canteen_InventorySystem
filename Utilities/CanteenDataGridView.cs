@@ -8,6 +8,8 @@ namespace UMVC_Canteen_InventorySystem.Utilities
         public CanteenDataGridView()
         {
             EnableHeadersVisualStyles = false;
+            ShowCellToolTips = true;
+            ClipboardCopyMode = DataGridViewClipboardCopyMode.EnableWithoutHeaderText;
         }
 
         protected override void OnCellPainting(DataGridViewCellPaintingEventArgs e)

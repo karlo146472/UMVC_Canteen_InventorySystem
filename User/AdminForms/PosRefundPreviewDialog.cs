@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
@@ -7,11 +7,25 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     public partial class PosRefundPreviewDialog : Form
     {
-        public PosRefundPreviewDialog()
+        private readonly bool liveLookup;
+
+        public PosRefundPreviewDialog() : this(false) { }
+
+        internal PosRefundPreviewDialog(bool liveLookup)
         {
             InitializeComponent();
 
-            InventoryInputHint.Set(receiptNumber, "Receipt #0147", true);
+            this.liveLookup = liveLookup;
+            InventoryInputHint.Set(receiptNumber, liveLookup ? "Enter receipt number" : "Receipt #0147", true);
+            if (liveLookup)
+            {
+                pinLabel.Hide();
+                pinBoxBorder.Hide();
+                refundInfoBorder.Top = pinLabel.Top;
+                refundMethod.Text = "Manager approval required";
+                refundAmount.Text = "Continue to review the sale and approve the refund.";
+                confirmRefund.Text = "Find receipt";
+            }
             receiptBox.TabIndex = 0;
             reasonBox.TabIndex = 1;
             pinBox.TabIndex = 2;
@@ -28,10 +42,13 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             managerPin.Leave += (sender, e) => pinHint.Visible = managerPin.TextLength == 0;
         }
 
+        internal string ReceiptNumber => receiptNumber.Text.Trim();
+        internal string SelectedReason => Convert.ToString(reason.SelectedItem);
+
         private void RefundFieldsChanged(object sender, EventArgs e)
         {
             bool ready = !string.IsNullOrWhiteSpace(receiptNumber.Text) &&
-                reason.SelectedIndex > 0 && !string.IsNullOrWhiteSpace(managerPin.Text);
+                reason.SelectedIndex > 0 && (liveLookup || !string.IsNullOrWhiteSpace(managerPin.Text));
             confirmRefund.Enabled = ready;
             confirmRefund.BackColor = ready ? UiTheme.PrimaryYellow : Color.FromArgb(238, 234, 226);
         }

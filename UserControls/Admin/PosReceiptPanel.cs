@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
@@ -67,10 +67,20 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             if (receipt == null) throw new ArgumentNullException(nameof(receipt));
             print.Click += (sender, args) => ReceiptPrinter.PrintReceipt(this, receipt);
-            receiptId.Text = "Receipt                         " + receipt.ReceiptNumber;
-            registerId.Text = "Register                                      01";
-            cashier.Text = "Cashier                         " + receipt.CashierName;
+            breadcrumb.Hide();
+            closeReceipt.Show();
+            receiptId.Text = "Receipt";
+            registerId.Text = "Register";
+            cashier.Text = "Cashier";
+            previewReceiptId.Text = receipt.ReceiptNumber;
+            previewRegisterId.Text = "01";
+            previewCashier.Text = receipt.CashierName;
+            previewReceiptId.Show();
+            previewRegisterId.Show();
+            previewCashier.Show();
             receiptTitle.Text = "SALES RECEIPT  ·  " + receipt.PaidAt.ToString("dd MMM yyyy  ·  h:mm tt", CultureInfo.GetCultureInfo("en-US"));
+            previewSaleMeta.Text = receipt.ReceiptNumber + " · " + receipt.PaymentMethod;
+            previewSaleMeta.Show();
             paid.Text = "Total paid";
             received.Text = receipt.PaymentMethod == "Cash" ? "Cash received" : "Card payment";
             change.Text = "Change to give";
@@ -83,23 +93,39 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             AddValue(confirmation, "paidAmount", receipt.Total.ToString("C2", Peso.Culture), 330, 104, 268, 32, 11F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
             AddValue(confirmation, "receivedAmount", receipt.AmountTendered.ToString("C2", Peso.Culture), 330, 139, 268, 32, 11F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
             AddValue(confirmation, "changeAmount", receipt.Change.ToString("C2", Peso.Culture), 330, 181, 268, 32, 15F, FontStyle.Bold, Color.FromArgb(36, 101, 72));
-            AddValue(paper, "subtotalAmount", receipt.Subtotal.ToString("C2", Peso.Culture), 272, 409, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
-            AddValue(paper, "taxAmount", receipt.Tax.ToString("C2", Peso.Culture), 272, 442, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
-            AddValue(paper, "totalAmount", receipt.Total.ToString("C2", Peso.Culture), 272, 475, 212, 28, 9.5F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
-            AddValue(paper, "cashAmount", receipt.AmountTendered.ToString("C2", Peso.Culture), 272, 508, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
-            AddValue(paper, "changeAmount", receipt.Change.ToString("C2", Peso.Culture), 272, 541, 212, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            int extraHeight = Math.Max(0, receipt.Items.Count - 3) * 33;
+            foreach (Control control in new Control[] { paperRule2, sub, tax, total, cash, changeLine, paperRule3, thanks })
+                control.Top += extraHeight;
+            paper.Height += extraHeight;
+            paper.Parent.Height += extraHeight;
+            columns.Height += extraHeight;
+            AutoScrollMinSize = new Size(850, columns.Bottom + 24);
 
-            int y = 360;
+            AddValue(paper, "subtotalAmount", receipt.Subtotal.ToString("C2", Peso.Culture), paper.ClientSize.Width - 169, 409 + extraHeight, 142, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "taxAmount", receipt.Tax.ToString("C2", Peso.Culture), paper.ClientSize.Width - 169, 442 + extraHeight, 142, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "totalAmount", receipt.Total.ToString("C2", Peso.Culture), paper.ClientSize.Width - 169, 475 + extraHeight, 142, 28, 9.5F, FontStyle.Bold, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "cashAmount", receipt.AmountTendered.ToString("C2", Peso.Culture), paper.ClientSize.Width - 169, 508 + extraHeight, 142, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+            AddValue(paper, "changeAmount", receipt.Change.ToString("C2", Peso.Culture), paper.ClientSize.Width - 169, 541 + extraHeight, 142, 28, 9.5F, FontStyle.Regular, Color.FromArgb(41, 37, 34));
+
+            int y = 293;
+            int priceLeft = paper.ClientSize.Width - 169;
             foreach (PosCartLine item in receipt.Items)
             {
-                if (y > 486) break;
-                var itemLabel = new Label
+                var itemName = new TextBox
                 {
-                    Text = item.Quantity + " × " + item.Product.ProductName + "     " + item.LineTotal.ToString("C2", Peso.Culture),
-                    Location = new Point(34, y), Size = new Size(570, 34), Font = new Font("Consolas", 9.5F),
-                    ForeColor = Color.FromArgb(41, 37, 34), TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true
+                    Text = ProductUnits.FormatQuantity(item.Quantity, item.Product.UnitOfMeasurement) + " × " + item.Product.ProductName,
+                    AccessibleName = "Receipt item",
+                    Location = new Point(27, y + 4),
+                    Size = new Size(Math.Max(1, priceLeft - 39), 26),
+                    Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                    Font = new Font("Consolas", 9.5F),
+                    ForeColor = UiTheme.PrimaryDark, BackColor = Color.White,
+                    ReadOnly = true, BorderStyle = BorderStyle.None
                 };
-                paper.Controls.Add(itemLabel); itemLabel.BringToFront(); y += 36;
+                paper.Controls.Add(itemName);
+                AddValue(paper, "lineAmount", item.LineTotal.ToString("C2", Peso.Culture),
+                    priceLeft, y, 142, 28, 9.5F, FontStyle.Regular, UiTheme.PrimaryDark);
+                y += 33;
             }
         }
 

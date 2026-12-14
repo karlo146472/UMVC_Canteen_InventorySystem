@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 using MySql.Data.MySqlClient;
 using UMVC_Canteen_InventorySystem.Models;
 using UMVC_Canteen_InventorySystem.Utilities;
@@ -26,9 +27,11 @@ namespace UMVC_Canteen_InventorySystem.Repositories
         internal static bool NeedsAdministrator() => Read(@"SELECT 1 FROM users JOIN roles USING (RoleID)
             WHERE RoleName=@p0 AND IsActive=1 LIMIT 1", Admin).Rows.Count == 0;
 
-        internal static void CreateAccount(string name, string username, string role, string password, bool firstAdmin = false)
+        internal static void CreateAccount(string firstName, string middleName, string lastName,
+            string username, string role, string password, bool firstAdmin = false)
         {
-            if (name.Length == 0 || name.Length > 100 || username.Length == 0 || username.Length > 50)
+            string name = FormatUserName(firstName, middleName, lastName);
+            if (username.Length == 0 || username.Length > 50)
                 throw new ArgumentException("Enter a name of up to 100 characters and a username of up to 50 characters.");
             if (password.Length < 12) throw new ArgumentException("Use a password with at least 12 characters.");
             string hash = PasswordHelper.Hash(password);
@@ -45,11 +48,46 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                         throw new InvalidOperationException("An active administrator already exists.");
                 }
                 else actor = Actor(connection, transaction, Admin);
-                int id = Insert(connection, transaction, @"INSERT INTO users (RoleID,FullName,Username,PasswordHash,IsActive)
-                    VALUES (@p0,@p1,@p2,@p3,1)", roleId, name, username, hash);
+                int id = Insert(connection, transaction, @"INSERT INTO users (RoleID,FullName,FirstName,MiddleName,LastName,Username,PasswordHash,IsActive)
+                    VALUES (@p0,@p1,@p2,@p3,@p4,@p5,@p6,1)", roleId, name, firstName, middleName, lastName, username, hash);
                 Audit(connection, transaction, firstAdmin ? id : actor, "User created", username);
                 return id;
             });
+        }
+
+        internal static void UpdateUserName(int userId, string firstName, string middleName, string lastName)
+        {
+            string fullName = FormatUserName(firstName, middleName, lastName);
+
+            Transaction((connection, transaction) =>
+            {
+                int actor = Actor(connection, transaction, Admin);
+                var users = Read(connection, transaction,
+                    "SELECT Username,FirstName,MiddleName,LastName FROM users WHERE UserID=@p0 FOR UPDATE", userId);
+                if (users.Rows.Count == 0)
+                    throw new InvalidOperationException("This user account no longer exists.");
+                var user = users.Rows[0];
+                if (string.Equals(user.Field<string>("FirstName"), firstName, StringComparison.Ordinal) &&
+                    string.Equals(user.Field<string>("MiddleName"), middleName, StringComparison.Ordinal) &&
+                    string.Equals(user.Field<string>("LastName"), lastName, StringComparison.Ordinal))
+                    return userId;
+
+                Execute(connection, transaction, @"UPDATE users SET FullName=@p0,FirstName=@p1,MiddleName=@p2,LastName=@p3
+                    WHERE UserID=@p4", fullName, firstName, middleName, lastName, userId);
+                Audit(connection, transaction, actor, "User name updated", (string)users.Rows[0]["Username"]);
+                return userId;
+            });
+        }
+
+        private static string FormatUserName(string firstName, string middleName, string lastName)
+        {
+            if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
+                throw new ArgumentException("Enter a first name and last name.");
+
+            string name = firstName + (string.IsNullOrEmpty(middleName) ? " " : " " + middleName + " ") + lastName;
+            if (name.Length > 100)
+                throw new ArgumentException("Use 100 characters or fewer for the combined name.");
+            return name;
         }
 
         internal static void SetManagerPin(string password, string pin)

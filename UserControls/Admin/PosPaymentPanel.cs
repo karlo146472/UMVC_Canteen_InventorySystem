@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
@@ -19,24 +19,22 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private readonly decimal taxAmount;
         private readonly decimal totalAmount;
         private readonly bool previewOnly;
-        private bool isCash = true;
         private string presetCashText;
         public PosSaleReceipt CompletedReceipt { get; private set; }
 
-        public PosPaymentPanel() : this(true) { }
-        public PosPaymentPanel(bool allowCard) : this(allowCard, null, null, 0m) { }
+        public PosPaymentPanel() : this(null, null, 0m) { }
 
-        public PosPaymentPanel(bool allowCard, IList<PosCartLine> cartItems, string saleReference, decimal subtotal)
-            : this(allowCard, cartItems, saleReference, subtotal, false, 0)
+        public PosPaymentPanel(IList<PosCartLine> cartItems, string saleReference, decimal subtotal)
+            : this(cartItems, saleReference, subtotal, false, 0)
         {
         }
 
         internal PosPaymentPanel(decimal subtotal, int itemCount)
-            : this(true, null, "Sale #0148", subtotal, true, itemCount)
+            : this(null, "Sale #0148", subtotal, true, itemCount)
         {
         }
 
-        private PosPaymentPanel(bool allowCard, IList<PosCartLine> cartItems, string saleReference,
+        private PosPaymentPanel(IList<PosCartLine> cartItems, string saleReference,
             decimal subtotal, bool previewOnly, int itemCount)
         {
             this.previewOnly = previewOnly;
@@ -79,6 +77,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             UpdateCashSummary();
         }
 
+        internal void UseRegisterModalLayout(int itemCount)
+        {
+            ConfigurePreview(itemCount);
+            summaryMeta.Text = $"{saleReference} · {itemCount} {(itemCount == 1 ? "item" : "items")}";
+            UpdateCashSummary();
+        }
+
         private void ConfigurePreview(int itemCount)
         {
             // Reposition the existing payment controls inside the modal frame.
@@ -97,8 +102,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             entry.Top = 0;
             summary.Top = 0;
             change.Top = summary.Bottom + 16;
-            card.Show();
-            roundedCorners.SetCornerRadius(card, 9);
 
             paymentFooter.Controls.Add(back);
             back.Location = new Point(28, 16);
@@ -131,9 +134,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
             try
             {
-                decimal tendered = isCash ? ReadCashAmount() : totalAmount;
+                decimal tendered = ReadCashAmount();
 
-                CompletedReceipt = CanteenStore.FinishSale(saleReference, cartItems, isCash ? "Cash" : "Card", tendered);
+                CompletedReceipt = CanteenStore.FinishSale(saleReference, cartItems, "Cash", tendered);
                 ReceiptRequested?.Invoke(this, e);
             }
             catch (Exception ex)
@@ -141,28 +144,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 MessageBox.Show("The sale could not be confirmed. Check sales history before repeating a payment.\n\n" + ex.Message, "Checkout failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void SelectCash(object sender, EventArgs e) => SelectMethod(true);
-        private void SelectCard(object sender, EventArgs e) => SelectMethod(false);
-
-        private void SelectMethod(bool cashSelected)
-        {
-            isCash = cashSelected;
-            cash.BackColor = cashSelected ? UiTheme.PrimaryYellow : Color.White;
-            if (previewOnly)
-            {
-                cash.FlatAppearance.BorderSize = cashSelected ? 0 : 1;
-                card.FlatAppearance.BorderSize = cashSelected ? 1 : 0;
-                card.BackColor = cashSelected ? Color.White : UiTheme.PrimaryYellow;
-                amountLabel.Text = cashSelected ? "Cash received" : "Card payment";
-                amountInput.Visible = cashSelected;
-                received.Text = cashSelected ? "Cash received" : "Card amount";
-            }
-           
-            amountInput.Enabled = cashSelected;
-            preset.Enabled = first.Enabled = second.Enabled = third.Enabled = fourth.Enabled = cashSelected;
-            UpdateCashSummary();
-        }
-
         private void SelectPreset(decimal amount, Button selected)
         {
             presetCashText = Money(amount);
@@ -185,7 +166,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         protected override bool ProcessCmdKey(ref Message message, Keys keyData)
         {
-            if (!isCash || (keyData & Keys.Modifiers) != Keys.None)
+            if ((keyData & Keys.Modifiers) != Keys.None)
                 return base.ProcessCmdKey(ref message, keyData);
 
             char key;
@@ -208,8 +189,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private void EnterCashKey(char key)
         {
-            if (!isCash) return;
-
             string text = amountInput.Text;
             string entry = UnformatCash(text);
             int start = entry.Length;
@@ -282,7 +261,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private void UpdateCashSummary()
         {
-            decimal receivedAmount = isCash ? ReadCashAmount() : totalAmount;
+            decimal receivedAmount = ReadCashAmount();
             decimal delta = receivedAmount - totalAmount;
             subtotalValue.Text = Money(cartSubtotal); taxValue.Text = Money(taxAmount); dueValue.Text = Money(totalAmount);
             receivedValue.Text = Money(receivedAmount); owedValue.Text = "−" + Money(totalAmount);
@@ -296,7 +275,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 changeDue.Text = "Amount remaining"; changeValue.Text = Money(Math.Abs(delta));
                 changeDue.ForeColor = changeValue.ForeColor = Color.FromArgb(156, 69, 28);
             }
-            complete.Enabled = !isCash || receivedAmount >= totalAmount;
+            complete.Enabled = receivedAmount >= totalAmount;
             if (previewOnly)
                 complete.BackColor = complete.Enabled ? UiTheme.PrimaryYellow : Color.FromArgb(238, 234, 226);
         }

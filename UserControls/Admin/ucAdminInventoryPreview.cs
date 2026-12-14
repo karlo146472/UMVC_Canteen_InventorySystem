@@ -1,5 +1,10 @@
 using System;
 using System.Drawing;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using UMVC_Canteen_InventorySystem.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms.AdminForms;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
@@ -11,6 +16,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
     public partial class ucAdminInventoryPreview : UserControl
     {
         private bool previewLoaded;
+        private bool reloading;
+        private List<ClerkInventoryItem> products;
         private bool openStockInOnSelection;
         private int headingHeight;
         private int actionsTop;
@@ -21,19 +28,41 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             btnAddProduct.Click += btnAddProduct_Click;
             dgvStockLevels.SelectionChanged += dgvStockLevels_SelectionChanged;
             btnStockIn.Click += (sender, e) => OpenStockIn();
-            btnStockOut.Click += (sender, e) => ShowStockMovement((product, quantity) => new frmClerkStockOut(product, quantity));
-            btnAdjustStock.Click += (sender, e) => ShowStockMovement((product, quantity) => new frmClerkAdjustStock(product, quantity));
+            btnStockOut.Click += (sender, e) => ShowStockMovement(item => new frmClerkStockOut(new List<ClerkInventoryItem> { item }));
+            btnAdjustStock.Click += (sender, e) => ShowStockMovement(item => new frmClerkAdjustStock(products, item));
             dgvStockLevels_SelectionChanged(this, EventArgs.Empty);
             dgvStockLevels.CellContentClick += dgvStockLevels_CellContentClick;
             cmbCategoryFilter.SelectedIndex = 0;
             cmbStockLevelFilter.SelectedIndex = 0;
+            cmbCategoryFilter.SelectedIndexChanged += ApplyStockFilters;
+            cmbStockLevelFilter.SelectedIndexChanged += ApplyStockFilters;
+            txtSearchProduct.TextChanged += ApplyStockFilters;
+        }
+
+        private void ApplyStockFilters(object sender, EventArgs e)
+        {
+            if (reloading) return;
+            string query = txtSearchProduct.Text.Trim();
+            string category = cmbCategoryFilter.SelectedIndex > 0 ? cmbCategoryFilter.Text : null;
+            string stockLevel = cmbStockLevelFilter.SelectedIndex > 0 ? cmbStockLevelFilter.Text : null;
+
+            // The grid cannot hide its current row. Clear selection before applying filters.
+            dgvStockLevels.CurrentCell = null;
+            dgvStockLevels.ClearSelection();
+            foreach (DataGridViewRow row in dgvStockLevels.Rows)
+            {
+                row.Visible = row.Tag is ClerkInventoryItem item && BarcodeHelper.MatchesSearch(item.Product, query) && (category == null ||
+                    string.Equals(row.Cells[colCategory.Index].Value as string, category, StringComparison.OrdinalIgnoreCase))
+                    && (stockLevel == null ||
+                    string.Equals(row.Cells[colStockStatus.Index].Value as string, stockLevel, StringComparison.OrdinalIgnoreCase));
+            }
         }
 
         private void btnAddProduct_Click(object sender, EventArgs e)
         {
             var owner = FindForm();
-            if (owner != null)
-                InventoryProductEditor.ShowAddModal(owner, "Back to Inventory");
+            if (owner != null && InventoryProductEditor.ShowAddModal(owner, "Back to Inventory"))
+                ReloadInventory();
         }
 
         private void dgvStockLevels_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -41,16 +70,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             if (openStockInOnSelection || e.RowIndex < 0 || e.ColumnIndex != colAction.Index)
                 return;
 
-            var row = dgvStockLevels.Rows[e.RowIndex];
-            using (var dialog = new frmAdminAddProduct(
-                (string)row.Cells[colProductCode.Index].Value,
-                (string)row.Cells[colProductName.Index].Value,
-                (string)row.Cells[colCategory.Index].Value,
-                (int)row.Cells[colStockQuantity.Index].Value,
-                (int)row.Cells[colCriticalStock.Index].Value))
-            {
-                ClerkMainForm.ShowDimmedDialog(FindForm(), dialog);
-            }
+            if (dgvStockLevels.Rows[e.RowIndex].Tag is ClerkInventoryItem item && FindForm() is AdminMainForm owner)
+                owner.OpenInventoryEditor(item.Product, new global::UMVC_Canteen_InventorySystem.Database(), CanteenStore.Catalog);
         }
 
         private void dgvStockLevels_SelectionChanged(object sender, EventArgs e)
@@ -63,7 +84,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 button.BackColor = hasSelection ? Color.White : Color.FromArgb(239, 236, 230);
             }
 
-            if (hasSelection && openStockInOnSelection && IsHandleCreated)
+            if (!reloading && hasSelection && openStockInOnSelection && IsHandleCreated)
                 BeginInvoke((MethodInvoker)(() =>
                 {
                     if (openStockInOnSelection && !IsDisposed && FindForm() != null &&
@@ -81,20 +102,18 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void OpenStockIn()
         {
             openStockInOnSelection = false;
-            ShowStockMovement((product, quantity) => new frmClerkStockIn(product, quantity));
+            ShowStockMovement(item => new frmClerkStockIn(new List<ClerkInventoryItem> { item }));
         }
 
-        private void ShowStockMovement(Func<string, int, Form> createDialog)
+        private void ShowStockMovement(Func<ClerkInventoryItem, Form> createDialog)
         {
-            if (dgvStockLevels.SelectedRows.Count != 1 || dgvStockLevels.SelectedRows[0].IsNewRow)
+            if (dgvStockLevels.SelectedRows.Count != 1 ||
+                !(dgvStockLevels.SelectedRows[0].Tag is ClerkInventoryItem item))
                 return;
 
-            var row = dgvStockLevels.SelectedRows[0];
-            string product = $"{row.Cells[colProductName.Index].Value} · {row.Cells[colProductCode.Index].Value}";
-            int quantity = (int)row.Cells[colStockQuantity.Index].Value;
-
-            using (var dialog = createDialog(product, quantity))
-                ClerkMainForm.ShowDimmedDialog(FindForm(), dialog);
+            using (var dialog = createDialog(item))
+                if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK)
+                    ReloadInventory();
         }
 
         protected override void OnLoad(EventArgs e)
@@ -103,7 +122,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 previewLoaded = true;
                 InventoryInputHint.Set(txtSearchProduct, "Search by product name or code", true);
-                LoadPreviewRows();
+                ReloadInventory();
                 headingHeight = pnlPageHeading.Height;
                 actionsTop = flpStockActions.Top;
                 pnlPageHeading.SizeChanged += QueueHeadingLayout;
@@ -113,21 +132,49 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             base.OnLoad(e);
         }
 
-        // These sample rows are display-only and require no database.
-        private void LoadPreviewRows()
+        private void ReloadInventory()
         {
-            dgvStockLevels.Rows.Add("Iced Coffee", "DRK-101", "Beverages", 36, 10, "In stock");
-            dgvStockLevels.Rows.Add("Sea Salt Chips", "SNK-204", "Snacks", 24, 8, "In stock");
-            dgvStockLevels.Rows.Add("Butter Croissant", "BKY-301", "Bakery", 12, 6, "In stock");
-            dgvStockLevels.Rows.Add("Fresh Milk", "ESS-412", "Essentials", 18, 6, "In stock");
-            dgvStockLevels.Rows.Add("Sparkling Water", "DRK-115", "Beverages", 30, 10, "In stock");
-            dgvStockLevels.Rows.Add("Oat Cookies", "SNK-426", "Snacks", 5, 5, "Low stock");
+            try
+            {
+                var updated = ucClerkInventory.LoadItems();
+                var categories = CanteenStore.Catalog.GetCategories();
+                var movements = CanteenStore.Movements();
+                products = updated;
 
-            dgvStockMovements.Rows.Add("1:40 PM", "Fresh Milk", "Stock out", -2, "Expired items", "Jamie Cruz");
-            dgvStockMovements.Rows.Add("11:18 AM", "Sea Salt Chips", "Adjustment", 1, "Physical count correction", "Jamie Cruz");
-            dgvStockMovements.Rows.Add("9:05 AM", "Iced Coffee", "Stock in", 12, "Northline Foods · DN-00818", "Maya Santos");
-            dgvStockLevels.ClearSelection();
-            dgvStockMovements.ClearSelection();
+                reloading = true;
+                string selectedCategory = cmbCategoryFilter.SelectedItem as string;
+                cmbCategoryFilter.Items.Clear();
+                cmbCategoryFilter.Items.Add("All categories");
+                cmbCategoryFilter.Items.AddRange(categories.Select(category => category.CategoryName).ToArray());
+                cmbCategoryFilter.SelectedIndex = Math.Max(0, cmbCategoryFilter.Items.IndexOf(selectedCategory ?? ""));
+                dgvStockLevels.Rows.Clear();
+                foreach (var item in products)
+                {
+                    var product = item.Product;
+                    int index = dgvStockLevels.Rows.Add(product.ProductName, product.ProductCode, item.Category, product.SupplierName ?? "Unassigned",
+                        ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement), product.CriticalStockLevel, item.StockStatus);
+                    dgvStockLevels.Rows[index].Tag = item;
+                    dgvStockLevels.Rows[index].Cells[colSupplier.Index].ToolTipText = product.SupplierName;
+                }
+                dgvStockMovements.Rows.Clear();
+                foreach (DataRow row in movements.Rows)
+                    dgvStockMovements.Rows.Add(CanteenStore.LocalDate(row[0]).ToString("g"),
+                        row[1], row[2], ProductUnits.FormatStockQuantity(Convert.ToInt64(row[3]), row["UnitOfMeasurement"] as string), row[4], row[5]);
+                dgvStockMovements.ClearSelection();
+                lblActiveProductsValue.Text = products.Count.ToString("N0");
+                lblUnitsOnHandValue.Text = products.Sum(item => (long)item.Product.StockQuantity).ToString("N0");
+                lblCriticalStockValue.Text = products.Count(item => item.StockStatus == "Low stock").ToString("N0");
+                lblOutOfStockValue.Text = products.Count(item => item.Product.StockQuantity == 0).ToString("N0");
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(FindForm(), exception.Message, "Load inventory", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                reloading = false;
+            }
+            ApplyStockFilters(this, EventArgs.Empty);
         }
 
         private void QueueHeadingLayout(object sender, EventArgs e)

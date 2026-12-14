@@ -41,10 +41,14 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             var corners = new RoundedCorners(components);
             corners.SetCornerRadius(this, 16);
             AddLabel(Text, 23, 39, 21f, FontStyle.Bold);
-            var summary = AddLabel(receiptNumber + "  ·  " + amount, 74, 44, 11f, FontStyle.Bold);
-            summary.BackColor = UiTheme.MainBackground;
-            summary.Padding = new Padding(12, 0, 12, 0);
-            corners.SetCornerRadius(summary, 8);
+            var summary = new TextBox
+            {
+                AccessibleName = "Receipt number and refund amount", ReadOnly = true,
+                Location = new Point(26, 81), Size = new Size(448, 28),
+                Font = new Font(Font.FontFamily, 11f, FontStyle.Bold), BackColor = UiTheme.MainBackground,
+                Text = receiptNumber + "  ·  " + amount
+            };
+            Controls.Add(summary);
             var note = AddLabel("Return the payment to the customer before approving the refund.", 126, 27, 9.5f);
             note.ForeColor = UiTheme.MutedBrown;
 

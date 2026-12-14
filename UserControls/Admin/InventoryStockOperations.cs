@@ -112,16 +112,22 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void UpdateImpact()
         {
             StockProduct selectedProduct = product.SelectedItem as StockProduct;
+            string unit = selectedProduct?.UnitOfMeasurement;
+            quantityUnit.Text = ProductUnits.IsValid(unit) ? unit : selectedProduct != null ? "units" : string.Empty;
+            quantity.AccessibleName = quantityLabel.Text +
+                (quantityUnit.Text.Length == 0 ? string.Empty : " (" + quantityUnit.Text + ")");
             int amount;
             int.TryParse(quantity.Text, out amount);
             int currentStock = selectedProduct == null ? 0 : selectedProduct.StockQuantity;
             int variance = selected == Operation.Adjustment ? amount - currentStock :
                 selected == Operation.StockOut ? -amount : amount;
-            current.Text = "Current quantity: " + currentStock;
+            current.Text = "Current quantity: " + ProductUnits.FormatStockQuantity(currentStock, unit);
             difference.Text = (selected == Operation.StockOut ? "Quantity removed: " :
                 selected == Operation.Adjustment ? "Quantity variance: " : "Incoming quantity: ") +
-                (selected == Operation.Adjustment && amount > 0 ? variance.ToString("+0;-0;0") : amount.ToString());
-            result.Text = "New quantity after save: " + Math.Max(0, currentStock + variance);
+                (selected == Operation.Adjustment && amount > 0
+                    ? (variance > 0 ? "+" : string.Empty) + ProductUnits.FormatStockQuantity(variance, unit)
+                    : ProductUnits.FormatStockQuantity(amount, unit));
+            result.Text = "New quantity after save: " + ProductUnits.FormatStockQuantity(Math.Max(0, currentStock + variance), unit);
         }
 
         private void RecordMovement(object sender, EventArgs e)
@@ -175,7 +181,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             history.Rows.Clear();
             foreach (System.Data.DataRow row in CanteenStore.Movements().Rows)
-                history.Rows.Add(CanteenStore.LocalDate(row[0]).ToString("g"), row[1], row[2], row[3], row[4], row[5]);
+                history.Rows.Add(CanteenStore.LocalDate(row[0]).ToString("g"), row[1], row[2], ProductUnits.FormatStockQuantity(Convert.ToInt64(row[3]), row["UnitOfMeasurement"] as string), row[4], row[5]);
         }
 
         private sealed class SupplierChoice
@@ -193,6 +199,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             internal StockProduct(Product product) { this.product = product; }
             public int Id => product.ProductID;
             public string Name => product.ProductName;
+            public string UnitOfMeasurement => product.UnitOfMeasurement;
             public int StockQuantity { get => product.StockQuantity; set => product.StockQuantity = value; }
             public override string ToString() => BarcodeHelper.ProductChoice(product);
         }

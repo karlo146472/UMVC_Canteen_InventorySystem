@@ -33,7 +33,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             PosSearchStyle.Apply(searchBox, search, roundedCorners, "Search by name, SKU, or barcode");
 
             catalog.AddRange(CanteenStore.Catalog.GetProducts().Select(p => new InventoryProduct(p.ProductName, p.ProductCode, p.Barcode,
-                p.CategoryName, p.SellingPrice, p.CostPrice, p.StockQuantity, p.CriticalStockLevel, "")));
+                p.CategoryName, p.SellingPrice, p.CostPrice, p.StockQuantity, p.CriticalStockLevel, "", p.UnitOfMeasurement)));
             categoryFilter.Items.Add("All categories");
             categoryFilter.Items.AddRange(CanteenStore.Catalog.GetCategories().Select(c => c.CategoryName).Cast<object>().ToArray());
             categoryFilter.SelectedIndex = 0;
@@ -97,7 +97,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
                 int rowIndex = products.Rows.Add(product.Name, product.Code, product.Barcode, product.Category,
                     product.UnitPrice.ToString("C2", Peso.Culture),
                     product.CostPrice.ToString("C2", Peso.Culture),
-                    product.OnHand.ToString(), product.CriticalLevel.ToString(), product.StockStatus);
+                    ProductUnits.FormatQuantity(product.OnHand, product.UnitOfMeasurement), product.CriticalLevel.ToString(), product.StockStatus);
                 DataGridViewRow row = products.Rows[rowIndex];
                 row.Tag = product;
                 row.Cells[productsStatus.Index].Style.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -124,7 +124,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
         private sealed class InventoryProduct
         {
             public InventoryProduct(string name, string code, string barcode, string category, decimal unitPrice,
-                decimal costPrice, int onHand, int criticalLevel, string supplier)
+                decimal costPrice, int onHand, int criticalLevel, string supplier, string unitOfMeasurement)
             {
                 Name = name;
                 Code = code;
@@ -135,6 +135,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
                 OnHand = onHand;
                 CriticalLevel = criticalLevel;
                 Supplier = supplier;
+                UnitOfMeasurement = unitOfMeasurement;
                 StockStatus = onHand <= 0 ? "Out of stock" : onHand <= criticalLevel ? "Low stock" : "In stock";
             }
 
@@ -147,6 +148,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             public int OnHand { get; private set; }
             public int CriticalLevel { get; private set; }
             public string Supplier { get; private set; }
+            public string UnitOfMeasurement { get; }
             public string StockStatus { get; private set; }
         }
     }

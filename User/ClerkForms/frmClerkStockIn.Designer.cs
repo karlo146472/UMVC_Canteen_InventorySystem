@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
+namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 {
     partial class frmClerkStockIn
     {
@@ -22,6 +22,7 @@
         private System.Windows.Forms.Panel pnlQuantityReceivedInput;
         private System.Windows.Forms.Label lblQuantityReceived;
         private System.Windows.Forms.NumericUpDown nudQuantityReceived;
+        private System.Windows.Forms.Label lblQuantityUnit;
         private System.Windows.Forms.Panel pnlSupplierField;
         private System.Windows.Forms.Panel pnlSupplierBorder;
         private System.Windows.Forms.Panel pnlSupplierInput;
@@ -82,6 +83,7 @@
             this.pnlQuantityReceivedInput = new System.Windows.Forms.Panel();
             this.lblQuantityReceived = new System.Windows.Forms.Label();
             this.nudQuantityReceived = new System.Windows.Forms.NumericUpDown();
+            this.lblQuantityUnit = new System.Windows.Forms.Label();
             this.pnlSupplierField = new System.Windows.Forms.Panel();
             this.pnlSupplierBorder = new System.Windows.Forms.Panel();
             this.pnlSupplierInput = new System.Windows.Forms.Panel();
@@ -300,6 +302,13 @@
             this.nudQuantityReceived.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.nudQuantityReceived.Value = new decimal(new int[] { 24, 0, 0, 0 });
             this.pnlQuantityReceivedInput.Controls.Add(this.nudQuantityReceived);
+            this.lblQuantityUnit.Name = "lblQuantityUnit";
+            this.lblQuantityUnit.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lblQuantityUnit.Size = new System.Drawing.Size(64, 22);
+            this.lblQuantityUnit.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblQuantityUnit.Font = new System.Drawing.Font("Poppins", 9F);
+            this.lblQuantityUnit.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.pnlQuantityReceivedInput.Controls.Add(this.lblQuantityUnit);
             this.pnlQuantityReceivedField.Controls.Add(this.pnlQuantityReceivedBorder);
             this.pnlQuantityReceivedField.Controls.Add(this.lblQuantityReceived);
             this.tlpStockInFields.Controls.Add(this.pnlQuantityReceivedField, 1, 0);

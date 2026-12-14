@@ -45,7 +45,13 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             Controls.Add(NewLabel(setup ? "ACCOUNT SETTINGS" : "MANAGER AUTHORIZATION", 24, 20, 9f,
                 FontStyle.Bold, UiTheme.AccentBrown));
             Controls.Add(NewLabel(title, 44, 42, 21f, FontStyle.Bold, UiTheme.PrimaryDark));
-            Controls.Add(NewLabel(detail, 89, 49, 10.5f, FontStyle.Regular, UiTheme.MutedBrown));
+            Controls.Add(new TextBox
+            {
+                Location = new Point(26, 89), Size = new Size(448, 49), AccessibleName = "Approval details",
+                Text = detail, Font = new Font(Font.FontFamily, 10.5f), ForeColor = UiTheme.MutedBrown,
+                BackColor = UiTheme.InputBackground, BorderStyle = BorderStyle.None,
+                ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Vertical
+            });
 
             account = AddInput(corners, setup ? "Current password" : "Manager username", 146, 0, setup, false);
             pin = AddInput(corners, setup ? "New manager PIN" : "Manager PIN", 216, 1, true, true);

@@ -53,9 +53,9 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                     decimal lineTax = SaleTax(allocatedSubtotal + item.LineTotal) - SaleTax(allocatedSubtotal);
                     allocatedSubtotal += item.LineTotal;
                     int lineId = Insert(connection, transaction, @"INSERT INTO sale_items
-                        (SaleID,ProductID,Quantity,UnitPrice,ProductNameSnapshot,ProductCodeSnapshot,TaxAmount)
-                        VALUES (@p0,@p1,@p2,@p3,@p4,@p5,@p6)", saleId, productId, item.Quantity,
-                        item.Product.SellingPrice, item.Product.ProductName, item.Product.ProductCode, lineTax);
+                        (SaleID,ProductID,Quantity,UnitPrice,ProductNameSnapshot,ProductCodeSnapshot,TaxAmount,UnitOfMeasurementSnapshot)
+                        VALUES (@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7)", saleId, productId, item.Quantity,
+                        item.Product.SellingPrice, item.Product.ProductName, item.Product.ProductCode, lineTax, product.Field<string>("UnitOfMeasurement"));
                     if (!isVoid)
                         Move(connection, transaction, productId, actor, "Sale", (int)product["StockQuantity"],
                             -item.Quantity, null, lineId, null, number, null);
@@ -73,6 +73,25 @@ namespace UMVC_Canteen_InventorySystem.Repositories
             });
         }
 
+        internal static void RecordItemVoid(string saleReference, Product product, int quantity,
+            string reason, string manager, string pin)
+        {
+            if (quantity <= 0 || string.IsNullOrWhiteSpace(reason))
+                throw new InvalidOperationException("Select a product and enter a void reason.");
+
+            Transaction((connection, transaction) =>
+            {
+                int actor = Actor(connection, transaction, Admin, Cashier);
+                int approver = VerifyManager(connection, transaction, manager, pin);
+                Execute(connection, transaction, @"INSERT INTO audit_logs (ActorUserID,Action,TargetType,TargetID,Details)
+                    VALUES (@p0,'Sale item voided','Product',@p1,
+                        JSON_OBJECT('message',@p2,'requestedBy',@p3,'saleReference',@p4,'quantity',@p5,'reason',@p6))",
+                    approver, product.ProductID, $"{quantity} × {product.ProductName} removed from {saleReference}. Reason: {reason}",
+                    actor, saleReference, quantity, reason);
+                return true;
+            });
+        }
+
         private static PosSaleReceipt ReadReceipt(MySqlConnection connection, MySqlTransaction transaction, int saleId)
         {
             var rows = Read(connection, transaction, @"SELECT s.SaleNumber,s.CashierNameSnapshot,s.Status,
@@ -81,10 +100,11 @@ namespace UMVC_Canteen_InventorySystem.Repositories
             if (rows.Rows.Count == 0) throw new InvalidOperationException("This sale no longer exists.");
             DataRow row = rows.Rows[0];
             var lines = Read(connection, transaction, @"SELECT ProductID,Quantity,UnitPrice,TaxAmount,
-                ProductNameSnapshot,ProductCodeSnapshot FROM sale_items WHERE SaleID=@p0 ORDER BY SaleItemID", saleId)
+                ProductNameSnapshot,ProductCodeSnapshot,UnitOfMeasurementSnapshot FROM sale_items WHERE SaleID=@p0 ORDER BY SaleItemID", saleId)
                 .Rows.Cast<DataRow>().ToList();
             var items = lines.Select(line => new PosCartLine { Quantity = (int)line["Quantity"],
                 Product = new Product { ProductID = (int)line["ProductID"], ProductName = (string)line["ProductNameSnapshot"],
+                    UnitOfMeasurement = line.Field<string>("UnitOfMeasurementSnapshot"),
                     ProductCode = (string)line["ProductCodeSnapshot"], SellingPrice = (decimal)line["UnitPrice"] } }).ToList();
             decimal total = row.IsNull("Amount") ? 0m : (decimal)row["Amount"];
             decimal cash = row.IsNull("CashTendered") ? total : (decimal)row["CashTendered"];
@@ -114,6 +134,19 @@ namespace UMVC_Canteen_InventorySystem.Repositories
             ) r USING (SaleID)
             WHERE s.Status IN ('Paid','Voided') AND (@p0 IS NULL OR s.CashierUserID=@p0)
             ORDER BY s.SaleID DESC", cashier);
+
+        internal static PosSaleReceipt FindRefundableReceipt(string number)
+        {
+            return Transaction((connection, transaction) =>
+            {
+                int actor = Actor(connection, transaction, Admin, Cashier);
+                var sale = Read(connection, transaction, @"SELECT SaleID,CashierUserID,Status FROM sales
+                    WHERE SaleNumber=@p0 AND NOT EXISTS (
+                        SELECT 1 FROM refunds r WHERE r.SaleID=sales.SaleID AND r.Status='Completed')", number);
+                VerifyRefundableSale(sale, actor);
+                return ReadReceipt(connection, transaction, (int)sale.Rows[0]["SaleID"]);
+            });
+        }
 
         internal static void RequestRefund(string number, string reason)
         {

@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.UserControls.Admin
+namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     partial class ucPointOfSalePreview
     {
@@ -16,12 +16,6 @@
         private System.Windows.Forms.Label productCount;
         private System.Windows.Forms.Button searchShortcut;
         private System.Windows.Forms.Button scanShortcut;
-        private System.Windows.Forms.FlowLayoutPanel categoryButtons;
-        private System.Windows.Forms.Button allProducts;
-        private System.Windows.Forms.Button drinks;
-        private System.Windows.Forms.Button snacks;
-        private System.Windows.Forms.Button bakery;
-        private System.Windows.Forms.Button essentials;
 
         private System.Windows.Forms.Panel cartItems;
         private System.Windows.Forms.Panel cartItem1;
@@ -118,6 +112,8 @@
             this.breadcrumb = new System.Windows.Forms.Label();
             this.workspace = new System.Windows.Forms.TableLayoutPanel();
             this.catalog = new System.Windows.Forms.Panel();
+            this.categoryFilter = new System.Windows.Forms.ComboBox();
+            this.dismissVoidNotice = new System.Windows.Forms.Button();
             this.sale = new System.Windows.Forms.Panel();
             this.title = new System.Windows.Forms.Label();
             this.instruction = new System.Windows.Forms.Label();
@@ -129,7 +125,7 @@
             this.results = new System.Windows.Forms.Panel();
             this.columnHeadings = new System.Windows.Forms.TableLayoutPanel();
             this.columnProduct = new System.Windows.Forms.Label();
-            this.columnCode = new System.Windows.Forms.Label();
+            this.columnBarcode = new System.Windows.Forms.Label();
             this.columnPrice = new System.Windows.Forms.Label();
             this.columnStock = new System.Windows.Forms.Label();
             this.columnAdd = new System.Windows.Forms.Label();
@@ -138,12 +134,6 @@
             this.productCount = new System.Windows.Forms.Label();
             this.searchShortcut = new System.Windows.Forms.Button();
             this.scanShortcut = new System.Windows.Forms.Button();
-            this.categoryButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this.allProducts = new System.Windows.Forms.Button();
-            this.drinks = new System.Windows.Forms.Button();
-            this.snacks = new System.Windows.Forms.Button();
-            this.bakery = new System.Windows.Forms.Button();
-            this.essentials = new System.Windows.Forms.Button();
             this.cartItems = new System.Windows.Forms.Panel();
             this.cartItem1 = new System.Windows.Forms.Panel();
             this.cartItem1Divider = new System.Windows.Forms.Panel();
@@ -316,8 +306,7 @@
             this.searchInput.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.searchInput.Font = new System.Drawing.Font("Poppins", 11F, System.Drawing.FontStyle.Regular);
             this.searchInput.AccessibleName = "Search by product name or code";
-            this.searchInput.Text = "Search by product name or code";
-            this.searchInput.ReadOnly = true;
+            this.searchInput.Text = "";
             this.searchInput.BackColor = System.Drawing.Color.White;
             this.searchInput.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // searchKey
@@ -356,8 +345,8 @@
             this.columnHeadings.Margin = new System.Windows.Forms.Padding(0);
             this.columnHeadings.Dock = System.Windows.Forms.DockStyle.Top;
             this.columnHeadings.BackColor = System.Drawing.Color.FromArgb(240, 237, 230);
-            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 39F));
-            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 19F));
+            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
+            this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 23F));
             this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 15F));
             this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 14F));
             this.columnHeadings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 13F));
@@ -373,17 +362,17 @@
             this.columnProduct.Dock = System.Windows.Forms.DockStyle.Fill;
             this.columnProduct.Margin = new System.Windows.Forms.Padding(0);
             this.columnProduct.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
-            // columnCode
-            this.columnCode.Name = "columnCode";
-            this.columnCode.Location = new System.Drawing.Point(0, 0);
-            this.columnCode.Size = new System.Drawing.Size(100, 34);
-            this.columnCode.Text = "Code";
-            this.columnCode.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.columnCode.Font = new System.Drawing.Font("Poppins", 8.5F, System.Drawing.FontStyle.Regular);
-            this.columnCode.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
-            this.columnCode.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.columnCode.Margin = new System.Windows.Forms.Padding(0);
-            this.columnCode.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
+            // columnBarcode
+            this.columnBarcode.Name = "columnBarcode";
+            this.columnBarcode.Location = new System.Drawing.Point(0, 0);
+            this.columnBarcode.Size = new System.Drawing.Size(100, 34);
+            this.columnBarcode.Text = "Barcode";
+            this.columnBarcode.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.columnBarcode.Font = new System.Drawing.Font("Poppins", 8.5F, System.Drawing.FontStyle.Regular);
+            this.columnBarcode.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
+            this.columnBarcode.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.columnBarcode.Margin = new System.Windows.Forms.Padding(0);
+            this.columnBarcode.Padding = new System.Windows.Forms.Padding(14, 0, 0, 0);
             // columnBarcode
             // columnPrice
             this.columnPrice.Name = "columnPrice";
@@ -444,6 +433,15 @@
             this.catalog.Controls.Add(this.title);
             this.catalog.Controls.Add(this.instruction);
             this.catalog.Controls.Add(this.search);
+            this.categoryFilter.Name = "categoryFilter";
+            this.categoryFilter.AccessibleName = "Product category";
+            this.categoryFilter.Location = new System.Drawing.Point(0, 151);
+            this.categoryFilter.Size = new System.Drawing.Size(220, 34);
+            this.categoryFilter.BackColor = System.Drawing.Color.White;
+            this.categoryFilter.Font = new System.Drawing.Font("Poppins", 10F);
+            this.categoryFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.categoryFilter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.catalog.Controls.Add(this.categoryFilter);
             this.search.Controls.Add(this.searchIcon);
             this.search.Controls.Add(this.searchInput);
             this.search.Controls.Add(this.searchKey);
@@ -451,7 +449,7 @@
             this.catalog.Controls.Add(this.results);
             this.results.Controls.Add(this.columnHeadings);
             this.columnHeadings.Controls.Add(this.columnProduct, 0, 0);
-            this.columnHeadings.Controls.Add(this.columnCode, 1, 0);
+            this.columnHeadings.Controls.Add(this.columnBarcode, 1, 0);
             this.columnHeadings.Controls.Add(this.columnPrice, 2, 0);
             this.columnHeadings.Controls.Add(this.columnStock, 3, 0);
             this.columnHeadings.Controls.Add(this.columnAdd, 4, 0);
@@ -499,74 +497,6 @@
             this.scanShortcut.BackColor = System.Drawing.Color.White;
             this.scanShortcut.UseVisualStyleBackColor = false;
             this.catalog.Controls.Add(this.scanShortcut);
-            this.categoryButtons.Name = "categoryButtons";
-            this.categoryButtons.Location = new System.Drawing.Point(0, 151);
-            this.categoryButtons.Size = new System.Drawing.Size(702, 40);
-            this.categoryButtons.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            this.categoryButtons.WrapContents = false;
-            this.categoryButtons.AutoScroll = true;
-            this.catalog.Controls.Add(this.categoryButtons);
-            this.allProducts.Name = "allProducts";
-            this.allProducts.Location = new System.Drawing.Point(0, 0);
-            this.allProducts.Size = new System.Drawing.Size(102, 34);
-            this.allProducts.Text = "All products";
-            this.allProducts.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
-            this.allProducts.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.allProducts.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 221, 214);
-            this.allProducts.BackColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.allProducts.UseVisualStyleBackColor = false;
-            this.allProducts.ForeColor = System.Drawing.Color.White;
-            this.allProducts.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.roundedCorners.SetCornerRadius(this.allProducts, 8);
-            this.categoryButtons.Controls.Add(this.allProducts);
-            this.drinks.Name = "drinks";
-            this.drinks.Location = new System.Drawing.Point(0, 0);
-            this.drinks.Size = new System.Drawing.Size(70, 34);
-            this.drinks.Text = "Drinks";
-            this.drinks.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
-            this.drinks.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.drinks.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 221, 214);
-            this.drinks.BackColor = System.Drawing.Color.White;
-            this.drinks.UseVisualStyleBackColor = false;
-            this.drinks.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.roundedCorners.SetCornerRadius(this.drinks, 8);
-            this.categoryButtons.Controls.Add(this.drinks);
-            this.snacks.Name = "snacks";
-            this.snacks.Location = new System.Drawing.Point(0, 0);
-            this.snacks.Size = new System.Drawing.Size(74, 34);
-            this.snacks.Text = "Snacks";
-            this.snacks.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
-            this.snacks.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.snacks.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 221, 214);
-            this.snacks.BackColor = System.Drawing.Color.White;
-            this.snacks.UseVisualStyleBackColor = false;
-            this.snacks.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.roundedCorners.SetCornerRadius(this.snacks, 8);
-            this.categoryButtons.Controls.Add(this.snacks);
-            this.bakery.Name = "bakery";
-            this.bakery.Location = new System.Drawing.Point(0, 0);
-            this.bakery.Size = new System.Drawing.Size(74, 34);
-            this.bakery.Text = "Bakery";
-            this.bakery.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
-            this.bakery.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.bakery.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 221, 214);
-            this.bakery.BackColor = System.Drawing.Color.White;
-            this.bakery.UseVisualStyleBackColor = false;
-            this.bakery.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.roundedCorners.SetCornerRadius(this.bakery, 8);
-            this.categoryButtons.Controls.Add(this.bakery);
-            this.essentials.Name = "essentials";
-            this.essentials.Location = new System.Drawing.Point(0, 0);
-            this.essentials.Size = new System.Drawing.Size(95, 34);
-            this.essentials.Text = "Essentials";
-            this.essentials.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
-            this.essentials.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.essentials.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 221, 214);
-            this.essentials.BackColor = System.Drawing.Color.White;
-            this.essentials.UseVisualStyleBackColor = false;
-            this.essentials.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.roundedCorners.SetCornerRadius(this.essentials, 8);
-            this.categoryButtons.Controls.Add(this.essentials);
             this.roundedCorners.SetCornerRadius(this.search, 9);
             this.roundedCorners.SetCornerRadius(this.searchKey, 6);
             this.roundedCorners.SetCornerRadius(this.results, 12);
@@ -1278,12 +1208,21 @@
             this.sale.Controls.Add(this.voidNotice);
             this.voidNoticeTitle.Name = "voidNoticeTitle";
             this.voidNoticeTitle.Location = new System.Drawing.Point(12, 11);
-            this.voidNoticeTitle.Size = new System.Drawing.Size(350, 24);
+            this.voidNoticeTitle.Size = new System.Drawing.Size(332, 24);
             this.voidNoticeTitle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.voidNoticeTitle.AutoEllipsis = true;
             this.voidNoticeTitle.Text = "Sale #0148 voided";
             this.voidNoticeTitle.Font = new System.Drawing.Font("Poppins", 11F, System.Drawing.FontStyle.Bold);
             this.voidNotice.Controls.Add(this.voidNoticeTitle);
+            this.dismissVoidNotice.Name = "dismissVoidNotice";
+            this.dismissVoidNotice.AccessibleName = "Dismiss void confirmation";
+            this.dismissVoidNotice.Text = "×";
+            this.dismissVoidNotice.Location = new System.Drawing.Point(350, 5);
+            this.dismissVoidNotice.Size = new System.Drawing.Size(32, 28);
+            this.dismissVoidNotice.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.dismissVoidNotice.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.dismissVoidNotice.FlatAppearance.BorderSize = 0;
+            this.voidNotice.Controls.Add(this.dismissVoidNotice);
             this.voidNoticeDescription.Name = "voidNoticeDescription";
             this.voidNoticeDescription.Location = new System.Drawing.Point(12, 35);
             this.voidNoticeDescription.Size = new System.Drawing.Size(350, 24);
@@ -1340,6 +1279,8 @@
         private System.Windows.Forms.Label breadcrumb;
         private System.Windows.Forms.TableLayoutPanel workspace;
         private System.Windows.Forms.Panel catalog;
+        private System.Windows.Forms.ComboBox categoryFilter;
+        private System.Windows.Forms.Button dismissVoidNotice;
         private System.Windows.Forms.Panel sale;
         private System.Windows.Forms.Label title;
         private System.Windows.Forms.Label instruction;
@@ -1351,7 +1292,7 @@
         private System.Windows.Forms.Panel results;
         private System.Windows.Forms.TableLayoutPanel columnHeadings;
         private System.Windows.Forms.Label columnProduct;
-        private System.Windows.Forms.Label columnCode;
+        private System.Windows.Forms.Label columnBarcode;
         private System.Windows.Forms.Label columnPrice;
         private System.Windows.Forms.Label columnStock;
         private System.Windows.Forms.Label columnAdd;

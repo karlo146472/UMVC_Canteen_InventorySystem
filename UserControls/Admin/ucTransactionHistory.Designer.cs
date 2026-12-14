@@ -49,7 +49,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Button nextPage;
         private Panel details;
         private Label detailsHeading;
-        private Label detailsHint;
+        private TextBox detailsHint;
         private Panel saleItemsCard;
         private DataGridView saleItems;
         private DataGridViewTextBoxColumn saleItemsDescription;
@@ -123,7 +123,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.nextPage = new Button();
             this.details = new Panel();
             this.detailsHeading = new Label();
-            this.detailsHint = new Label();
+            this.detailsHint = new TextBox();
             this.saleItemsCard = new Panel();
             this.saleItems = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.saleItemsDescription = new DataGridViewTextBoxColumn();
@@ -424,9 +424,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             salesCellStyle.SelectionForeColor = UiTheme.PrimaryDark;
             this.sales.DefaultCellStyle = salesCellStyle;
             this.sales.RowTemplate.Height = 42;
-            this.salesSale.HeaderText = "Sale";
+            this.salesSale.HeaderText = "Receipt";
             this.salesSale.FillWeight = 14F;
-            this.salesSale.MinimumWidth = 48;
+            this.salesSale.MinimumWidth = 120;
+            this.salesSale.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
             this.salesSale.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.salesSale.Name = "salesSale";
             this.salesTime.HeaderText = "Time";
@@ -454,6 +455,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.salesTotal.MinimumWidth = 48;
             this.salesTotal.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.salesTotal.Name = "salesTotal";
+            this.sales.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            this.sales.ClipboardCopyMode = DataGridViewClipboardCopyMode.EnableWithoutHeaderText;
             this.sales.Columns.AddRange(new DataGridViewColumn[] { this.salesSale, this.salesTime, this.salesRegister, this.salesTender, this.salesStatus, this.salesTotal });
             this.salesCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.salesCard.BackColor = UiTheme.MainBackground;
@@ -496,10 +499,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.detailsHint.TabIndex = 1;
             this.detailsHint.Location = new Point(16, 49);
             this.detailsHint.Size = new Size(450, 24);
+            this.detailsHint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.detailsHint.Text = "Select a transaction to view its details.";
             this.detailsHint.Font = new Font("Segoe UI", 10F);
             this.detailsHint.ForeColor = UiTheme.MutedBrown;
             this.detailsHint.Name = "detailsHint";
+            this.detailsHint.ReadOnly = true; this.detailsHint.BorderStyle = System.Windows.Forms.BorderStyle.None; this.detailsHint.BackColor = System.Drawing.Color.White; this.detailsHint.AccessibleName = "Receipt number and cashier";
             this.saleItemsCard.TabIndex = 2;
             this.saleItemsCard.Location = new Point(16, 96);
             this.saleItemsCard.Size = new Size(450, 125);
@@ -679,9 +684,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             auditCellStyle.SelectionForeColor = UiTheme.PrimaryDark;
             this.audit.DefaultCellStyle = auditCellStyle;
             this.audit.RowTemplate.Height = 42;
-            this.auditSale.HeaderText = "Sale";
+            this.auditSale.HeaderText = "Receipt";
             this.auditSale.FillWeight = 10F;
-            this.auditSale.MinimumWidth = 48;
+            this.auditSale.MinimumWidth = 120;
+            this.auditSale.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
             this.auditSale.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.auditSale.Name = "auditSale";
             this.auditAction.HeaderText = "Action";
@@ -709,6 +715,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.auditRefundamount.MinimumWidth = 48;
             this.auditRefundamount.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.auditRefundamount.Name = "auditRefundamount";
+            this.audit.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            this.audit.ClipboardCopyMode = DataGridViewClipboardCopyMode.EnableWithoutHeaderText;
             this.audit.Columns.AddRange(new DataGridViewColumn[] { this.auditSale, this.auditAction, this.auditTime, this.auditReason, this.auditApprovedby, this.auditRefundamount });
             this.auditCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.auditCard.BackColor = UiTheme.MainBackground;
