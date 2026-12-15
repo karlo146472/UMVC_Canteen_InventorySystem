@@ -2,11 +2,14 @@ using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
 using System;
 using System.Data;
+using UMVC_Canteen_InventorySystem.Repositories;
 
 namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     public partial class AddSupplierDialog : Form
     {
+        private readonly int? supplierId;
+
         public AddSupplierDialog()
         {
             InitializeComponent();
@@ -24,6 +27,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 
         internal AddSupplierDialog(DataRow supplier) : this()
         {
+            supplierId = (int)supplier["SupplierID"];
             Text = heading.Text = "Supplier details";
             subtitle.Text = "Edit contact information or set this supplier inactive.";
             supplierName.Text = Convert.ToString(supplier["SupplierName"]);
@@ -43,7 +47,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         public string PhoneNumber => contactNumber.Text.Trim();
         public string SupplierAddress => address.Text.Trim();
 
-        private void SaveSupplier(object sender, EventArgs e)
+        private async void SaveSupplier(object sender, EventArgs e)
         {
             if (SupplierName.Length == 0)
             {
@@ -57,8 +61,28 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 email.Focus();
                 return;
             }
-            DialogResult = DialogResult.OK;
-            Close();
+            string name = SupplierName;
+            string contact = ContactPerson;
+            string addressText = SupplierAddress;
+            string emailAddress = EmailAddress;
+            string phone = PhoneNumber;
+            bool active = SupplierActive;
+            try
+            {
+                await ButtonLoading.RunAsync(save, "Saving…", () =>
+                {
+                    if (supplierId is int id)
+                        CanteenStore.UpdateSupplier(id, name, contact, addressText, emailAddress, phone, active);
+                    else
+                        CanteenStore.CreateSupplier(name, contact, addressText, emailAddress, phone, active);
+                });
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Save supplier", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }

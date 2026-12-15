@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.Models;
@@ -9,9 +10,8 @@ using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
 {
-    public partial class ucClerkReports : UserControl
+    public partial class ucClerkReports : UserControl, IPageLoading
     {
-        private bool previewLoaded;
         private int headingHeight;
         private int generateButtonTop;
         private int descriptionTop;
@@ -19,41 +19,35 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
         public ucClerkReports()
         {
             InitializeComponent();
+            Load += (sender, args) => TransactionTableStyle.FitScrollableSections(pnlReportsContent, tlpSections, 240);
             cmbReportType.SelectedIndex = 0;
             cmbCategory.SelectedIndex = 0;
             dtpSnapshotDate.Enabled = false;
         }
 
-        protected override void OnLoad(EventArgs e)
+        async Task IPageLoading.LoadPageAsync()
         {
-            if (!DesignMode && !previewLoaded)
-            {
-                dtpSnapshotDate.MaxDate = DateTime.Today;
-                dtpSnapshotDate.Value = DateTime.Today;
-                ApplyPageFonts();
-                cmbCategory.Items.Clear();
-                cmbCategory.Items.Add("All categories");
-                cmbCategory.Items.AddRange(Repositories.CanteenStore.Catalog.GetCategories()
-                    .Select(c => c.CategoryName).Cast<object>().ToArray());
-                cmbCategory.SelectedIndex = 0;
-                LoadReport();
-                headingHeight = (int)tlpSections.RowStyles[0].Height;
-                generateButtonTop = btnGenerateReport.Top;
-                descriptionTop = lblPageDescription.Top;
-                pnlPageHeading.SizeChanged += QueueHeadingResize;
-                ResizeHeading();
-                previewLoaded = true;
-            }
-
-            base.OnLoad(e);
+            var data = await Task.Run(() => (Products: ucClerkInventory.LoadItems(), Categories: ucClerkInventory.ReadCategoryNames()));
+            if (IsDisposed) return;
+            dtpSnapshotDate.MaxDate = DateTime.Today;
+            dtpSnapshotDate.Value = DateTime.Today;
+            ApplyPageFonts();
+            cmbCategory.Items.Clear();
+            cmbCategory.Items.Add("All categories");
+            cmbCategory.Items.AddRange(data.Categories);
+            cmbCategory.SelectedIndex = 0;
+            RenderReport(data.Products);
+            headingHeight = (int)tlpSections.RowStyles[0].Height;
+            generateButtonTop = btnGenerateReport.Top;
+            descriptionTop = lblPageDescription.Top;
+            pnlPageHeading.SizeChanged += QueueHeadingResize;
+            ResizeHeading();
         }
 
-        // Read current stock when the report is generated.
-        private void LoadReport()
+        private void RenderReport(IEnumerable<ClerkInventoryItem> inventory)
         {
-
             dgvInventoryReport.Rows.Clear();
-            var items = ucClerkInventory.LoadItems().Where(item => cmbCategory.SelectedIndex <= 0 || item.Category == cmbCategory.Text)
+            var items = inventory.Where(item => cmbCategory.SelectedIndex <= 0 || item.Category == cmbCategory.Text)
                 .Where(item => cmbReportType.SelectedIndex == 1 ? item.StockStatus == "Low stock" :
                     cmbReportType.SelectedIndex != 2 || item.Product.StockQuantity == 0).ToList();
             foreach (var item in items)
@@ -108,13 +102,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
 
             var row = tlpSections.RowStyles[0];
             int height = Math.Max(headingHeight, Math.Max(lblPageDescription.Bottom, btnGenerateReport.Bottom));
-            int difference = height - (int)row.Height;
-            if (difference == 0)
+            if (row.Height == height)
                 return;
 
             tlpSections.SuspendLayout();
             row.Height = height;
-            tlpSections.Height += difference;
+            TransactionTableStyle.FitScrollableSections(pnlReportsContent, tlpSections, 240);
             tlpSections.ResumeLayout(true);
         }
 
@@ -158,9 +151,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
                 ClerkGridBadges.Paint(dgvInventoryReport, e);
         }
 
-        private void btnGenerateReport_Click(object sender, EventArgs e)
+        private async void btnGenerateReport_Click(object sender, EventArgs e)
         {
-            LoadReport();
+            try
+            {
+                var inventory = await ButtonLoading.RunAsync(btnGenerateReport, "Generating…", ucClerkInventory.LoadItems);
+                RenderReport(inventory);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Report unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void btnDownloadCSV_Click(object sender, EventArgs e)

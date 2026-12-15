@@ -13,11 +13,10 @@ using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
-    public partial class ucActivityLogs : UserControl
+    public partial class ucActivityLogs : UserControl, IPageLoading
     {
         private ActivityEntry[] entries = Array.Empty<ActivityEntry>();
         private int currentPage;
-        private bool loaded;
         private bool settingFilters;
 
         public ucActivityLogs()
@@ -59,25 +58,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             dataGridView1.CellContentClick += ViewDetails;
         }
 
-        protected override async void OnLoad(EventArgs e)
+        async Task IPageLoading.LoadPageAsync()
         {
-            base.OnLoad(e);
-            if (loaded || LicenseManager.UsageMode == LicenseUsageMode.Designtime)
-                return;
-
-            loaded = true;
             ResizeSurface();
-            try
-            {
-                var records = await Task.Run(CanteenStore.Activity);
-                if (!IsDisposed && !Disposing)
-                    LoadRecords(records);
-            }
-            catch (Exception)
-            {
-                if (!IsDisposed && !Disposing)
-                    tableState.Text = "Activity logs could not be loaded. Reopen Activity Logs to try again.";
-            }
+            var records = await Task.Run(CanteenStore.Activity);
+            if (!IsDisposed) LoadRecords(records);
         }
 
         private void ResizeSurface()

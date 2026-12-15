@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Data.Common;
 using System.Drawing;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
@@ -11,24 +12,28 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
     {
         private readonly Container components = new Container();
         private readonly TextBox account;
+        private readonly ManagerUsernameInput managerUsername;
         private readonly TextBox pin;
         private readonly TextBox confirmation;
         private readonly Button submitButton;
         private readonly Label error;
-        private readonly Action<string, string> submit;
+        private readonly Func<string, string, CanteenStore.ManagerPinUpdateResult> savePin;
+        private readonly Func<CanteenStore.ManagerIdentity, string, string> approve;
         private readonly bool setup;
 
-        internal ManagerPinDialog(Action<string, string> save)
+        internal ManagerPinDialog(Func<string, string, CanteenStore.ManagerPinUpdateResult> save)
             : this("Set manager PIN", "Choose a six-digit PIN to authorize sale voids and refunds.",
-                "Save PIN", save, true) { }
+                "Save PIN", save ?? throw new ArgumentNullException(nameof(save)), null) { }
 
-        internal ManagerPinDialog(string title, string detail, string buttonText, Action<string, string> approve)
-            : this(title, detail, buttonText, approve, false) { }
+        internal ManagerPinDialog(string title, string detail, string buttonText, Func<CanteenStore.ManagerIdentity, string, string> approve)
+            : this(title, detail, buttonText, null, approve ?? throw new ArgumentNullException(nameof(approve))) { }
 
-        private ManagerPinDialog(string title, string detail, string buttonText, Action<string, string> submit, bool setup)
+        private ManagerPinDialog(string title, string detail, string buttonText, Func<string, string, CanteenStore.ManagerPinUpdateResult> savePin,
+            Func<CanteenStore.ManagerIdentity, string, string> approve)
         {
-            this.submit = submit ?? throw new ArgumentNullException(nameof(submit));
-            this.setup = setup;
+            this.savePin = savePin;
+            this.approve = approve;
+            setup = savePin != null;
             Text = title;
             AutoScaleDimensions = new SizeF(96f, 96f);
             AutoScaleMode = AutoScaleMode.Dpi;
@@ -41,7 +46,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             ClientSize = new Size(500, setup ? 460 : 390);
 
             var corners = new RoundedCorners(components);
-            corners.SetCornerRadius(this, 16);
+            corners.SetCardBorder(this, 16);
             Controls.Add(NewLabel(setup ? "ACCOUNT SETTINGS" : "MANAGER AUTHORIZATION", 24, 20, 9f,
                 FontStyle.Bold, UiTheme.AccentBrown));
             Controls.Add(NewLabel(title, 44, 42, 21f, FontStyle.Bold, UiTheme.PrimaryDark));
@@ -53,7 +58,21 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Vertical
             });
 
-            account = AddInput(corners, setup ? "Current password" : "Manager username", 146, 0, setup, false);
+            LinkLabel usernameCaption = null;
+            if (setup)
+                account = AddInput(corners, "Current password", 146, 0, true, false);
+            else
+            {
+                usernameCaption = new LinkLabel
+                {
+                    Location = new Point(26, 146), Size = new Size(448, 23), TabIndex = 2,
+                    Font = new Font(Font.FontFamily, 10f, FontStyle.Bold), ForeColor = UiTheme.PrimaryDark,
+                    LinkColor = UiTheme.AccentBrown, UseCompatibleTextRendering = true
+                };
+                Controls.Add(usernameCaption);
+                managerUsername = new ManagerUsernameInput();
+                AddInputPanel(corners, managerUsername, 146, 0);
+            }
             pin = AddInput(corners, setup ? "New manager PIN" : "Manager PIN", 216, 1, true, true);
             if (setup) confirmation = AddInput(corners, "Confirm manager PIN", 286, 2, true, true);
 
@@ -74,7 +93,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             }
             CancelButton = cancel;
             AcceptButton = submitButton;
-            ActiveControl = account;
+            if (!setup) managerUsername.Connect(usernameCaption, error, pin, UpdateSubmitState);
+            ActiveControl = setup ? (Control)account : managerUsername;
             UpdateSubmitState();
         }
 
@@ -88,15 +108,9 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         private TextBox AddInput(RoundedCorners corners, string label, int top, int tabIndex, bool masked, bool numeric)
         {
             Controls.Add(NewLabel(label, top, 23, 10f, FontStyle.Bold, UiTheme.PrimaryDark));
-            var field = new Panel
-            {
-                Location = new Point(26, top + 24), Size = new Size(448, 42),
-                BackColor = UiTheme.MainBackground, TabIndex = tabIndex
-            };
             var input = new TextBox
             {
-                AccessibleName = label, BorderStyle = BorderStyle.None, Location = new Point(12, 11),
-                Size = new Size(424, 24), ForeColor = UiTheme.PrimaryDark, BackColor = UiTheme.MainBackground,
+                AccessibleName = label, BorderStyle = BorderStyle.None,
                 UseSystemPasswordChar = masked, MaxLength = numeric ? 6 : 256
             };
             if (numeric)
@@ -107,10 +121,23 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 error.Text = string.Empty;
                 UpdateSubmitState();
             };
+            AddInputPanel(corners, input, top, tabIndex);
+            return input;
+        }
+
+        private void AddInputPanel(RoundedCorners corners, Control input, int top, int tabIndex)
+        {
+            var field = new Panel
+            {
+                Location = new Point(26, top + 24), Size = new Size(448, 42),
+                BackColor = UiTheme.MainBackground, TabIndex = tabIndex
+            };
+            input.Bounds = new Rectangle(12, 8, 424, 26);
+            input.ForeColor = UiTheme.PrimaryDark;
+            input.BackColor = UiTheme.MainBackground;
             field.Controls.Add(input);
             Controls.Add(field);
-            corners.SetCornerRadius(field, 8);
-            return input;
+            corners.SetCardBorder(field, 8);
         }
 
         private Button NewButton(string text, int left, int width, bool primary)
@@ -128,13 +155,13 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 
         private void UpdateSubmitState()
         {
-            bool ready = (setup ? account.Text.Length > 0 : !string.IsNullOrWhiteSpace(account.Text)) &&
+            bool ready = (setup ? account.Text.Length > 0 : managerUsername.MatchedManager != null) &&
                 PasswordHelper.IsManagerPin(pin.Text) && (!setup || PasswordHelper.IsManagerPin(confirmation.Text));
             submitButton.Enabled = ready;
             submitButton.BackColor = ready ? UiTheme.PrimaryYellow : Color.FromArgb(238, 234, 226);
         }
 
-        private void Submit(object sender, EventArgs args)
+        private async void Submit(object sender, EventArgs args)
         {
             if (!submitButton.Enabled) return;
             if (setup && !string.Equals(pin.Text, confirmation.Text, StringComparison.Ordinal))
@@ -147,7 +174,39 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 
             try
             {
-                submit(setup ? account.Text : account.Text.Trim(), pin.Text);
+                string pinValue = pin.Text;
+                if (setup)
+                {
+                    string password = account.Text;
+                    var result = await ButtonLoading.RunAsync(submitButton, "Saving…", () => savePin(password, pinValue));
+                    if (result == CanteenStore.ManagerPinUpdateResult.IncorrectPassword)
+                    {
+                        error.Text = "The current password is incorrect. Enter the password you use to sign in.";
+                        account.SelectAll();
+                        account.Focus();
+                        return;
+                    }
+                    if (result == CanteenStore.ManagerPinUpdateResult.SamePin)
+                    {
+                        pin.Clear();
+                        confirmation.Clear();
+                        error.Text = "This is your current manager PIN. Choose a different six-digit PIN.";
+                        pin.Focus();
+                        return;
+                    }
+                }
+                else
+                {
+                    var manager = managerUsername.MatchedManager;
+                    string message = await ButtonLoading.RunAsync(submitButton, "Approving…", () => approve(manager, pinValue));
+                    if (message != null)
+                    {
+                        error.Text = message;
+                        pin.SelectAll();
+                        pin.Focus();
+                        return;
+                    }
+                }
                 DialogResult = DialogResult.OK;
             }
             catch (InvalidOperationException exception)

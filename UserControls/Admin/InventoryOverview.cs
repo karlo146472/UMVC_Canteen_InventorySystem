@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms;
 using UMVC_Canteen_InventorySystem.Interfaces;
@@ -13,7 +14,7 @@ using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
-    public partial class InventoryOverview : UserControl
+    public partial class InventoryOverview : UserControl, IPageLoading
     {
         private readonly IProductService productService;
         private readonly IDatabaseConnection database;
@@ -47,17 +48,19 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             categoryFilter.SelectedIndexChanged += (sender, args) => RefreshProductGrid();
             stockFilter.SelectedIndexChanged += (sender, args) => RefreshProductGrid();
 
-            try
+        }
+
+        async Task IPageLoading.LoadPageAsync()
+        {
+            var data = await Task.Run(() =>
             {
                 new ProductCatalogInitializer(database).EnsureReady();
-                foreach (ProductCategory category in productService.GetCategories()) categoryFilter.Items.Add(category.CategoryName);
-                LoadProducts();
-            }
-            catch (Exception exception)
-            {
-                MessageBox.Show(this, "The product catalog could not be loaded. Check the MySQL connection and catalog schema.\r\n\r\n" + exception.Message,
-                    "Product catalog unavailable", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+                return (Categories: productService.GetCategories(), Products: productService.GetProducts());
+            });
+            if (IsDisposed) return;
+            foreach (ProductCategory category in data.Categories) categoryFilter.Items.Add(category.CategoryName);
+            loadedProducts = data.Products;
+            RefreshProductGrid();
         }
 
         private void ApplyOverviewLayout()
@@ -128,14 +131,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             int filtersTop = metrics.Bottom + gap;
             int tableTop = filtersTop + searchField.Height + gap;
             int minimumWidth = LogicalToDeviceUnits(755);
-            int minimumHeight = tableTop + LogicalToDeviceUnits(TransactionTableStyle.CardHeight) + gap;
-            int availableHeight = viewport.Height;
-            if (viewport.Width < minimumWidth)
-                availableHeight -= SystemInformation.HorizontalScrollBarHeight;
-
+            int minimumHeight = tableTop + LogicalToDeviceUnits(240) + gap;
             int availableWidth = viewport.Width;
-            if (minimumHeight > availableHeight)
+            if (minimumHeight > viewport.Height ||
+                (viewport.Width < minimumWidth && minimumHeight > viewport.Height - SystemInformation.HorizontalScrollBarHeight))
                 availableWidth -= SystemInformation.VerticalScrollBarWidth;
+            int availableHeight = viewport.Height;
+            if (availableWidth < minimumWidth)
+                availableHeight -= SystemInformation.HorizontalScrollBarHeight;
 
             searchField.Top = categoryFilterHolder.Top = stockFilterHolder.Top = filtersTop;
             productsFrame.Top = tableTop;
@@ -242,14 +245,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void ApplyCornerRadiusSettings()
         {
             roundedCorners.SetCornerRadius(addProduct, 9);
-            roundedCorners.SetCornerRadius(activeCard, 14);
-            roundedCorners.SetCornerRadius(unitsCard, 14);
-            roundedCorners.SetCornerRadius(criticalCard, 14);
-            roundedCorners.SetCornerRadius(emptyCard, 14);
-            roundedCorners.SetCornerRadius(searchBox, 8);
-            roundedCorners.SetCornerRadius(categoryFilterBox, 8);
-            roundedCorners.SetCornerRadius(stockFilterBox, 8);
-            roundedCorners.SetCornerRadius(productsFrame, 13);
+            roundedCorners.SetCardBorder(activeCard, 14);
+            roundedCorners.SetCardBorder(unitsCard, 14);
+            roundedCorners.SetCardBorder(criticalCard, 14);
+            roundedCorners.SetCardBorder(emptyCard, 14);
+            roundedCorners.SetCardBorder(searchBox, 8);
+            roundedCorners.SetCardBorder(categoryFilterBox, 8);
+            roundedCorners.SetCardBorder(stockFilterBox, 8);
+            roundedCorners.SetCardBorder(productsFrame, 13);
             roundedCorners.SetCornerRadius(editProduct, 9);
             roundedCorners.SetCornerRadius(stockOperations, 9);
         }

@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
+namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     partial class PosRefundPreviewDialog
     {
@@ -97,13 +97,13 @@
             this.closeDialog.AccessibleName = "Close refund dialog";
             this.closeDialog.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.refundBody.Name = "refundBody";
-            this.refundBody.Location = new System.Drawing.Point(0, 98);
-            this.refundBody.Size = new System.Drawing.Size(560, 350);
+            this.refundBody.Location = new System.Drawing.Point(1, 98);
+            this.refundBody.Size = new System.Drawing.Size(558, 350);
             this.Controls.Add(this.refundBody);
             this.refundBody.BackColor = System.Drawing.Color.FromArgb(244, 242, 237);
             this.headerDivider.Name = "headerDivider";
             this.headerDivider.Location = new System.Drawing.Point(0, 0);
-            this.headerDivider.Size = new System.Drawing.Size(560, 1);
+            this.headerDivider.Size = new System.Drawing.Size(558, 1);
             this.refundBody.Controls.Add(this.headerDivider);
             this.headerDivider.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
             this.receiptLabel.Name = "receiptLabel";
@@ -230,8 +230,8 @@
             this.refundAmount.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             this.refundInfo.Controls.Add(this.refundAmount);
             this.footerDivider.Name = "footerDivider";
-            this.footerDivider.Location = new System.Drawing.Point(0, 448);
-            this.footerDivider.Size = new System.Drawing.Size(560, 1);
+            this.footerDivider.Location = new System.Drawing.Point(1, 448);
+            this.footerDivider.Size = new System.Drawing.Size(558, 1);
             this.Controls.Add(this.footerDivider);
             this.footerDivider.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
             this.cancelRefund.Name = "cancelRefund";
@@ -272,7 +272,7 @@
             this.Name = "PosRefundPreviewDialog";
             this.Text = "Refund a sale";
             this.CancelButton = this.cancelRefund;
-            this.roundedCorners.SetCornerRadius(this, 16);
+            this.roundedCorners.SetCardBorder(this, 16);
             this.ResumeLayout(false);
         }
     }

@@ -755,7 +755,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             this.tlpSections.Controls.Add(this.tlpInventorySummary, 0, 2);
             this.tlpSections.Controls.Add(this.pnlFilters, 0, 4);
             this.tlpSections.Controls.Add(this.pnlProductTable, 0, 6);
-            this.tlpSections.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tlpSections.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpSections.Location = new System.Drawing.Point(35, 35);
             this.tlpSections.Margin = new System.Windows.Forms.Padding(0);
             this.tlpSections.Name = "tlpSections";
@@ -766,7 +766,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 55F));
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
-            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, ProductTableDesignHeight));
+            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tlpSections.Size = new System.Drawing.Size(1055, 323 + ProductTableDesignHeight);
             this.tlpSections.TabIndex = 0;
             // 

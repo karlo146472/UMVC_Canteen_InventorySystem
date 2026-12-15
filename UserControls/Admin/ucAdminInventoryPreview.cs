@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Threading.Tasks;
 using UMVC_Canteen_InventorySystem.Forms;
 using UMVC_Canteen_InventorySystem.Repositories;
 using System.Windows.Forms;
@@ -13,9 +14,8 @@ using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
-    public partial class ucAdminInventoryPreview : UserControl
+    public partial class ucAdminInventoryPreview : UserControl, IPageLoading
     {
-        private bool previewLoaded;
         private bool reloading;
         private List<ClerkInventoryItem> products;
         private bool openStockInOnSelection;
@@ -25,6 +25,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public ucAdminInventoryPreview()
         {
             InitializeComponent();
+            Load += (sender, args) => TransactionTableStyle.FitScrollableSections(pnlStockLevelsContent, tlpSections, 320);
             btnAddProduct.Click += btnAddProduct_Click;
             dgvStockLevels.SelectionChanged += dgvStockLevels_SelectionChanged;
             btnStockIn.Click += (sender, e) => OpenStockIn();
@@ -116,36 +117,44 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     ReloadInventory();
         }
 
-        protected override void OnLoad(EventArgs e)
+        async Task IPageLoading.LoadPageAsync()
         {
-            if (!DesignMode && !previewLoaded)
-            {
-                previewLoaded = true;
-                InventoryInputHint.Set(txtSearchProduct, "Search by product name or code", true);
-                ReloadInventory();
-                headingHeight = pnlPageHeading.Height;
-                actionsTop = flpStockActions.Top;
-                pnlPageHeading.SizeChanged += QueueHeadingLayout;
-                UpdateHeadingLayout();
-            }
-
-            base.OnLoad(e);
+            var data = await Task.Run(ReadInventory);
+            if (IsDisposed) return;
+            InventoryInputHint.Set(txtSearchProduct, "Search by product name or code", true);
+            RenderInventory(data.Products, data.Categories, data.Movements);
+            headingHeight = pnlPageHeading.Height;
+            actionsTop = flpStockActions.Top;
+            pnlPageHeading.SizeChanged += QueueHeadingLayout;
+            UpdateHeadingLayout();
         }
+
+        private static (List<ClerkInventoryItem> Products, object[] Categories, DataTable Movements) ReadInventory() =>
+            (ucClerkInventory.LoadItems(), ucClerkInventory.ReadCategoryNames(), CanteenStore.Movements());
 
         private void ReloadInventory()
         {
             try
             {
-                var updated = ucClerkInventory.LoadItems();
-                var categories = CanteenStore.Catalog.GetCategories();
-                var movements = CanteenStore.Movements();
-                products = updated;
+                var data = ReadInventory();
+                RenderInventory(data.Products, data.Categories, data.Movements);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(FindForm(), exception.Message, "Load inventory", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
 
+        private void RenderInventory(List<ClerkInventoryItem> updated, object[] categories, DataTable movements)
+        {
+            products = updated;
+            try
+            {
                 reloading = true;
                 string selectedCategory = cmbCategoryFilter.SelectedItem as string;
                 cmbCategoryFilter.Items.Clear();
                 cmbCategoryFilter.Items.Add("All categories");
-                cmbCategoryFilter.Items.AddRange(categories.Select(category => category.CategoryName).ToArray());
+                cmbCategoryFilter.Items.AddRange(categories);
                 cmbCategoryFilter.SelectedIndex = Math.Max(0, cmbCategoryFilter.Items.IndexOf(selectedCategory ?? ""));
                 dgvStockLevels.Rows.Clear();
                 foreach (var item in products)
@@ -165,10 +174,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 lblUnitsOnHandValue.Text = products.Sum(item => (long)item.Product.StockQuantity).ToString("N0");
                 lblCriticalStockValue.Text = products.Count(item => item.StockStatus == "Low stock").ToString("N0");
                 lblOutOfStockValue.Text = products.Count(item => item.Product.StockQuantity == 0).ToString("N0");
-            }
-            catch (Exception exception)
-            {
-                MessageBox.Show(FindForm(), exception.Message, "Load inventory", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             finally
             {
@@ -197,13 +202,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
             var row = tlpSections.RowStyles[0];
             int height = Math.Max(headingHeight, Math.Max(lblPageDescription.Bottom, flpStockActions.Bottom));
-            int difference = height - (int)row.Height;
-            if (difference == 0)
+            if (row.Height == height)
                 return;
 
             tlpSections.SuspendLayout();
             row.Height = height;
-            tlpSections.Height += difference;
+            TransactionTableStyle.FitScrollableSections(pnlStockLevelsContent, tlpSections, 320);
             tlpSections.ResumeLayout(true);
         }
 

@@ -14,6 +14,7 @@ using UMVC_Canteen_InventorySystem.UserControls;
 using UMVC_Canteen_InventorySystem.UserControls.Admin;
 using UMVC_Canteen_InventorySystem.Interfaces;
 using UMVC_Canteen_InventorySystem.Models;
+using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms
 {
@@ -57,14 +58,14 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void SetManagerPin(object sender, EventArgs args)
         {
-            using (var dialog = new ManagerPinDialog(CanteenStore.SetManagerPin))
+            using (var dialog = new ManagerPinDialog(CanteenStore.UpdateManagerPin))
             {
                 if (dialog.ShowDialog(this) == DialogResult.OK)
                     MessageBox.Show(this, "Your manager PIN has been saved.", "Manager PIN", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
-        private void LoadUserControl(UserControl uc)
+        private void LoadUserControl(UserControl uc, string title = null, PageLayout layout = PageLayout.Table)
         {
             bool inventoryActive = uc is ucAdminInventoryPreview || uc is InventoryOverview || uc is InventoryProductEditor || uc is InventoryStockOperations;
             btnInventoryManagement.BackColor = inventoryActive ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
@@ -91,12 +92,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             btnDashboard.ForeColor = showDashboard ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
             btnDashboard.Image = showDashboard ? Properties.Resources.AdminDashboard : Properties.Resources.PosDashboardIcon;
 
-            pnlContent.Controls.Clear();
-
-            uc.Dock = DockStyle.Fill;
-
-            pnlContent.Controls.Add(uc);
-            Utilities.ContentOverflow.EnableFor(uc);
+            PageLoading.Show(pnlContent, uc, title, layout);
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -106,7 +102,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         internal void OpenInventory()
         {
-            LoadUserControl(new InventoryOverview());
+            LoadUserControl(new InventoryOverview(), "Inventory", PageLayout.Inventory);
         }
 
         internal void OpenInventoryEditor(Product product, IDatabaseConnection database, IProductService productService)
@@ -124,9 +120,9 @@ namespace UMVC_Canteen_InventorySystem.Forms
             dashboard.AddProductRequested += (s, e) => ShowDashboardAddProduct();
             dashboard.StockInRequested += (s, e) => ShowDashboardStockIn();
             dashboard.CreatePurchaseOrderRequested += (s, e) => OpenPurchaseOrderEditor();
-            dashboard.ViewPurchaseOrdersRequested += (s, e) => LoadUserControl(new ucSupplier());
-            dashboard.ReportsRequested += (s, e) => LoadUserControl(new ucReportsAnalytics());
-            LoadUserControl(dashboard);
+            dashboard.ViewPurchaseOrdersRequested += (s, e) => ShowSuppliers();
+            dashboard.ReportsRequested += (s, e) => ShowReports();
+            LoadUserControl(dashboard, "Dashboard", PageLayout.Dashboard);
         }
 
         private void ShowDashboardAddProduct()
@@ -156,15 +152,15 @@ namespace UMVC_Canteen_InventorySystem.Forms
             if (!(pnlContent.Controls.Count > 0 && pnlContent.Controls[0] is ucAdminInventoryPreview))
             {
                 var inventory = new ucAdminInventoryPreview();
-                LoadUserControl(inventory);
                 if (openStockInOnSelection)
                     inventory.OpenStockInOnNextSelection();
+                LoadUserControl(inventory, "Inventory", PageLayout.Inventory);
             }
         }
 
         private void btnPointOfSale_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucPointOfSalePreview(posRegister));
+            LoadUserControl(new ucPointOfSalePreview(posRegister), "Point of Sale", PageLayout.Register);
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -174,12 +170,12 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void btnSalesManagement_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucTransactionHistory());
+            LoadUserControl(new ucTransactionHistory(), "Transactions", PageLayout.Inventory);
         }
 
         private void btnAdministration_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucUserManagement());
+            LoadUserControl(new ucUserManagement(), "Users");
         }
 
         private void OpenProfileMenu(object sender, EventArgs e)
@@ -192,18 +188,22 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void btnSupplier_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucSupplier());
+            ShowSuppliers();
         }
 
         private void btnReportAnalysis_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucReportsAnalytics());
+            ShowReports();
         }
 
         private void btnActivityLogs_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucActivityLogs());
+            LoadUserControl(new ucActivityLogs(), "Activity Logs", PageLayout.Inventory);
         }
+
+        private void ShowSuppliers() => LoadUserControl(new ucSupplier(), "Suppliers and purchase orders", PageLayout.Suppliers);
+
+        private void ShowReports() => LoadUserControl(new ucReportsAnalytics(), "Reports", PageLayout.Inventory);
 
         private void btnLogout_Click(object sender, EventArgs e)
         {

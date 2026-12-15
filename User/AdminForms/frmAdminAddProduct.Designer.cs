@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
+namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     partial class frmAdminAddProduct
     {
@@ -996,7 +996,7 @@
             this.roundedCorners.SetCornerRadius(this.btnUploadImage, 8);
             this.roundedCorners.SetCornerRadius(this.btnCreateProduct, 8);
             this.roundedCorners.SetCornerRadius(this.btnCancel, 8);
-            this.roundedCorners.SetCornerRadius(this, 14);
+            this.roundedCorners.SetCardBorder(this, 14);
             ((System.ComponentModel.ISupportInitialize)(this.nudUnitPrice)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudCostPrice)).EndInit();
             this.flpFooterButtons.ResumeLayout(false);

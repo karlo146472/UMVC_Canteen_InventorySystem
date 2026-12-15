@@ -330,7 +330,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 shade.Bounds = owner.RectangleToScreen(owner.ClientRectangle); shade.BackColor = Color.Black; shade.Opacity = 0.40; shade.Show(owner);
 
                 dialog.Authorize = (selectedReason, username, pin) =>
-                    CanteenStore.FinishSale(saleReference, cart, null, 0m, selectedReason, username, pin);
+                    CanteenStore.VoidSale(saleReference, cart, selectedReason, username, pin);
                 result = dialog.ShowDialog(shade);
                 reason = dialog.SelectedReason;
             }
@@ -347,11 +347,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void SearchInput_HandleCreated(object sender, EventArgs e) => SendMessage(searchInput.Handle, SetCueBanner, new IntPtr(1), "Scan a barcode or search by name or SKU");
         private void ApplyCornerRadiusSettings()
         {
-            roundedCorners.SetCornerRadius(sale, 16);
-            roundedCorners.SetCornerRadius(search, 10);
+            roundedCorners.SetCardBorder(sale, 16);
+            roundedCorners.SetCardBorder(search, 10);
             roundedCorners.SetCornerRadius(searchKey, 8);
-            roundedCorners.SetCornerRadius(categoryPickerBox, 8);
-            roundedCorners.SetCornerRadius(results, 13);
+            roundedCorners.SetCardBorder(categoryPickerBox, 8);
+            roundedCorners.SetCardBorder(results, 13);
             roundedCorners.SetCornerRadius(columnHeadings, 9);
             roundedCorners.SetCornerRadius(openBadge, 8);
             roundedCorners.SetCornerRadius(btnPayment, 9);

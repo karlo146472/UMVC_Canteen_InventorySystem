@@ -110,15 +110,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             flpReceiptItems.ResumeLayout(true);
         }
 
-        private void PrintReceipt_Click(object sender, EventArgs e)
+        private async void PrintReceipt_Click(object sender, EventArgs e)
         {
-            using (var dialog = new PrintDialog { Document = printDocument, UseEXDialog = true })
+            try
             {
-                if (dialog.ShowDialog(this) == DialogResult.OK)
-                {
-                    printDocument.Print();
+                if (await PrintReview.PrintAsync(btnPrintReceipt, printDocument))
                     lblPrinterStatus.Text = "●   Receipt sent to printer";
-                }
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Could not print receipt", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

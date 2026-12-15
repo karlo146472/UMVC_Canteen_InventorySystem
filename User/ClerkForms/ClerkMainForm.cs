@@ -15,7 +15,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private readonly Dictionary<Button, Image> navigationIcons = new Dictionary<Button, Image>();
         private readonly Dictionary<(float, FontStyle), Font> bundledFonts = new Dictionary<(float, FontStyle), Font>();
         private PrivateFontCollection poppinsFonts;
-        private UserControl currentPage;
         private Bitmap activeIcon;
 
         public ClerkMainForm()
@@ -26,7 +25,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
         protected override void OnLoad(EventArgs e)
         {
-            if (!DesignMode && currentPage == null)
+            if (!DesignMode && pnlContent.Controls.Count == 0)
             {
                 ApplyBundledFonts();
                 navigationIcons.Add(btnInventory, btnInventory.Image);
@@ -34,26 +33,10 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 navigationIcons.Add(btnReports, btnReports.Image);
                 Disposed += ReleaseSidebarResources;
 
-                LoadUserControl(new ucClerkInventory());
-                SetActiveButton(btnInventory);
+                btnInventory_Click(this, e);
             }
 
             base.OnLoad(e);
-        }
-
-        // Replace the previous page with a control hosted inside the same window.
-        private void LoadUserControl(UserControl userControl)
-        {
-            if (currentPage != null)
-            {
-                pnlContent.Controls.Remove(currentPage);
-                currentPage.Dispose();
-            }
-
-            userControl.Dock = DockStyle.Fill;
-            pnlContent.Controls.Add(userControl);
-            ContentOverflow.EnableFor(userControl);
-            currentPage = userControl;
         }
 
         // Restore the original icons before tinting the newly selected icon.
@@ -176,20 +159,20 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
         private void btnInventory_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucClerkInventory());
             SetActiveButton(btnInventory);
+            PageLoading.Show(pnlContent, new ucClerkInventory(), "Inventory", PageLayout.Inventory);
         }
 
         private void btnStockLevels_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucClerkStockLevels());
             SetActiveButton(btnStockLevels);
+            PageLoading.Show(pnlContent, new ucClerkStockLevels(), "Stock Levels", PageLayout.Inventory);
         }
 
         private void btnReports_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucClerkReports());
             SetActiveButton(btnReports);
+            PageLoading.Show(pnlContent, new ucClerkReports(), "Inventory Reports", PageLayout.Inventory);
         }
     }
 }

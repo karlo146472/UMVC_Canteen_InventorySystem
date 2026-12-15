@@ -7,7 +7,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         public ActivityDetailsDialog()
         {
             InitializeComponent();
-            roundedCorners.SetCornerRadius(this, 14);
+            roundedCorners.SetCardBorder(this, 14);
             roundedCorners.SetCornerRadius(closeButton, 8);
         }
 

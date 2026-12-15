@@ -1,5 +1,7 @@
 using System;
 using System.Data;
+using System.Drawing;
+using System.IO;
 using System.Linq;
 using UMVC_Canteen_InventorySystem.Utilities;
 using System.Windows.Forms;
@@ -9,28 +11,38 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
     public partial class EndOfDayReport : UserControl
     {
-        public EndOfDayReport()
+        public EndOfDayReport() : this(DateTime.Today)
+        {
+            if (System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)
+                RefreshTotals();
+        }
+
+        private EndOfDayReport(DateTime date)
         {
             InitializeComponent();
             ApplyCornerRadiusSettings();
             registerFilter.SelectedIndex = 0;
-            ResizeSurface(this, EventArgs.Empty);
+            Load += (sender, args) =>
+                viewport.AutoScrollMinSize = new Size(LogicalToDeviceUnits(1010), LogicalToDeviceUnits(886));
             if (!(System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)) return;
-            businessDate.Value = DateTime.Today;
+            businessDate.Value = date;
             businessDate.ValueChanged += (sender, args) => RefreshTotals();
-            exportCsv.Click += (sender, args) => ReceiptPrinter.ExportGrid(this, "register-closeout", registers);
-            RefreshTotals();
+            exportCsv.Click += ExportCsv;
         }
 
-        internal EndOfDayReport(DateTime date) : this()
+        internal EndOfDayReport(DateTime date, DataRow totals, DataTable payments) : this(date)
         {
-            businessDate.Value = date;
+            RenderTotals(totals, payments);
         }
 
         private void RefreshTotals()
         {
             DateTime date = businessDate.Value.Date;
-            var totals = CanteenStore.Totals(date, date.AddDays(1));
+            RenderTotals(CanteenStore.Totals(date, date.AddDays(1)), CanteenStore.PaymentTotals(date));
+        }
+
+        private void RenderTotals(DataRow totals, DataTable payments)
+        {
             decimal gross = Convert.ToDecimal(totals["Gross"]);
             decimal refunds = Convert.ToDecimal(totals["RefundAmount"]);
             decimal net = gross - refunds;
@@ -41,7 +53,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             completedSalesValue.Text = Convert.ToString(totals["Completed"]);
             refundCountValue.Text = Convert.ToString(totals["RefundCount"]);
             voidCountValue.Text = Convert.ToString(totals["Voids"]);
-            var tender = CanteenStore.PaymentTotals(date).Rows.Cast<DataRow>().ToList();
+            var tender = payments.Rows.Cast<DataRow>().ToList();
             decimal cash = tender.Where(row => (string)row["Method"] == "Cash").Sum(row => Convert.ToDecimal(row["Total"]));
             decimal other = tender.Where(row => (string)row["Method"] != "Cash").Sum(row => Convert.ToDecimal(row["Total"]));
             decimal collected = cash + other;
@@ -53,20 +65,26 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             totalPaymentsValue.Text = collected.ToString("C2", Peso.Culture);
             registers.Rows.Clear();
             registers.Rows.Add("Canteen", net.ToString("C2", Peso.Culture), "—", cash.ToString("C2", Peso.Culture), "—", "—");
+            exportCsv.Enabled = true;
+        }
+
+        private void ExportCsv(object sender, EventArgs e)
+        {
+            try
+            {
+                ReceiptPrinter.ExportGrid(this, "register-closeout", registers);
+            }
+            catch (IOException exception)
+            {
+                MessageBox.Show(this, exception.Message, "Could not save CSV", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (UnauthorizedAccessException exception)
+            {
+                MessageBox.Show(this, exception.Message, "Could not save CSV", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         internal event EventHandler BackRequested;
-
-        private void ResizeSurface(object sender, EventArgs e)
-        {
-            int availableWidth = viewport.Width;
-            if (surface.Height > viewport.Height)
-                availableWidth -= SystemInformation.VerticalScrollBarWidth;
-
-            surface.Width = Math.Max(1010, availableWidth);
-            if (viewport.IsHandleCreated)
-                viewport.BeginInvoke((MethodInvoker)viewport.PerformLayout);
-        }
 
         private void GoBack(object sender, EventArgs e)
         {
@@ -76,21 +94,22 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             roundedCorners.SetCornerRadius(back, 8);
             roundedCorners.SetCornerRadius(exportCsv, 8);
-            roundedCorners.SetCornerRadius(dateBox, 8);
-            roundedCorners.SetCornerRadius(registerBox, 8);
-            roundedCorners.SetCornerRadius(netSalesCard, 14);
-            roundedCorners.SetCornerRadius(completedSalesCard, 14);
-            roundedCorners.SetCornerRadius(refundCountCard, 14);
-            roundedCorners.SetCornerRadius(voidCountCard, 14);
-            roundedCorners.SetCornerRadius(salesBreakdown, 14);
-            roundedCorners.SetCornerRadius(payments, 14);
+            roundedCorners.SetCardBorder(dateBox, 8);
+            roundedCorners.SetCardBorder(registerBox, 8);
+            roundedCorners.SetCardBorder(netSalesCard, 14);
+            roundedCorners.SetCardBorder(completedSalesCard, 14);
+            roundedCorners.SetCardBorder(refundCountCard, 14);
+            roundedCorners.SetCardBorder(voidCountCard, 14);
+            roundedCorners.SetCardBorder(salesBreakdown, 14);
+            roundedCorners.SetCardBorder(payments, 14);
             roundedCorners.SetCornerRadius(netBreakdownBand, 6);
             roundedCorners.SetCornerRadius(paymentsTrack, 5);
             roundedCorners.SetCornerRadius(cardSwatch, 5);
             roundedCorners.SetCornerRadius(cashSwatch, 5);
             roundedCorners.SetCornerRadius(totalPaymentsBand, 6);
-            roundedCorners.SetCornerRadius(closeout, 14);
+            roundedCorners.SetCardBorder(closeout, 14);
             roundedCorners.SetCornerRadius(registers, 10);
+            roundedCorners.SetCardBorder(registersCard, 12);
         }
     }
 }

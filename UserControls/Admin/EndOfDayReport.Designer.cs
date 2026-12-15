@@ -179,10 +179,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.viewport.Name = "viewport";
             this.viewport.Dock = DockStyle.Fill;
             this.viewport.AutoScroll = true;
-            this.viewport.ClientSizeChanged += new System.EventHandler(this.ResizeSurface);
             this.surface.TabIndex = 0;
             this.surface.Location = new Point(0, 0);
             this.surface.Size = new Size(1214, 886);
+            this.surface.Dock = DockStyle.Fill;
             this.surface.BackColor = UiTheme.MainBackground;
             this.surface.Name = "surface";
             this.header.TabIndex = 0;
@@ -605,7 +605,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.closeout.Size = new Size(1158, 269);
             this.closeout.BackColor = Color.White;
             this.closeout.Name = "closeout";
-            this.closeout.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.closeout.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             this.closeoutTitle.TabIndex = 0;
             this.closeoutTitle.Location = new Point(16, 13);
             this.closeoutTitle.Size = new Size(500, 34);
@@ -692,7 +692,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.registersVariance.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.registersVariance.Name = "registersVariance";
             this.registers.Columns.AddRange(new DataGridViewColumn[] { this.registersRegister, this.registersNetsales, this.registersOpeningfloat, this.registersExpectedcash, this.registersCountedcash, this.registersVariance });
-            this.registersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.registersCard.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             this.registersCard.BackColor = Color.White;
             this.Controls.Add(this.viewport);
             this.viewport.Controls.Add(this.surface);

@@ -10,7 +10,9 @@ namespace UMVC_Canteen_InventorySystem.Utilities
     [ProvideProperty("CornerRadius", typeof(Control))]
     public sealed class RoundedCorners : Component, IExtenderProvider
     {
+        private static readonly Color CardBorderColor = Color.FromArgb(224, 221, 214);
         private readonly Dictionary<Control, int> radii = new Dictionary<Control, int>();
+        private readonly HashSet<Control> cards = new HashSet<Control>();
 
         public RoundedCorners(IContainer container)
         {
@@ -38,6 +40,7 @@ namespace UMVC_Canteen_InventorySystem.Utilities
 
             if (radius < 0)
                 throw new ArgumentOutOfRangeException(nameof(radius));
+            cards.Remove(control);
 
             if (radii.Remove(control))
             {
@@ -59,9 +62,18 @@ namespace UMVC_Canteen_InventorySystem.Utilities
             RefreshShape(control, EventArgs.Empty);
         }
 
+        internal void SetCardBorder(Control control, int radius)
+        {
+            SetCornerRadius(control, radius);
+            if (control != null && radius > 0)
+                cards.Add(control);
+        }
+
         private void ForgetControl(object sender, EventArgs e)
         {
-            radii.Remove((Control)sender);
+            var control = (Control)sender;
+            radii.Remove(control);
+            cards.Remove(control);
         }
 
         internal static GraphicsPath Outline(RectangleF bounds, float radius)
@@ -80,7 +92,7 @@ namespace UMVC_Canteen_InventorySystem.Utilities
         {
             var control = (Control)sender;
             float radius = GetCornerRadius(control) * control.DeviceDpi / 96f;
-            if (radius == 0 || control.Width == 0 || control.Height == 0)
+            if (radius == 0 || control.Width <= 0 || control.Height <= 0)
             {
                 control.Region = null;
             }
@@ -99,7 +111,7 @@ namespace UMVC_Canteen_InventorySystem.Utilities
         private void PaintCorners(object sender, PaintEventArgs e)
         {
             var control = (Control)sender;
-            if (control.Parent == null || control.Width < 2 || control.Height < 2)
+            if (control.ClientSize.Width < 2 || control.ClientSize.Height < 2)
                 return;
 
             float radius = GetCornerRadius(control) * control.DeviceDpi / 96f;
@@ -119,14 +131,30 @@ namespace UMVC_Canteen_InventorySystem.Utilities
                 }
 
                 // Blend only the outside of the curve over the control's native paint.
-                using (var corners = Outline(control.ClientRectangle, radius))
-                using (var brush = new SolidBrush(control.Parent.BackColor))
+                if (control.Parent != null)
                 {
-                    var outside = control.ClientRectangle;
-                    outside.Inflate(2, 2);
-                    corners.AddRectangle(outside);
-                    corners.FillMode = FillMode.Alternate;
-                    graphics.FillPath(brush, corners);
+                    using (var corners = Outline(control.ClientRectangle, radius))
+                    using (var brush = new SolidBrush(control.Parent.BackColor))
+                    {
+                        var outside = control.ClientRectangle;
+                        outside.Inflate(2, 2);
+                        corners.AddRectangle(outside);
+                        corners.FillMode = FillMode.Alternate;
+                        graphics.FillPath(brush, corners);
+                    }
+                }
+
+                if (cards.Contains(control))
+                {
+                    float width = Math.Max(1, control.LogicalToDeviceUnits(1));
+                    var bounds = (RectangleF)control.ClientRectangle;
+                    bounds.Inflate(-width / 2, -width / 2);
+                    if (bounds.Width > 0 && bounds.Height > 0)
+                    {
+                        using (var outline = Outline(bounds, Math.Max(0.5f, radius - width / 2)))
+                        using (var pen = new Pen(CardBorderColor, width))
+                            graphics.DrawPath(pen, outline);
+                    }
                 }
             }
             finally

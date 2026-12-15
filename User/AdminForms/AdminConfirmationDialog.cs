@@ -7,8 +7,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         public AdminConfirmationDialog()
         {
             InitializeComponent();
-            roundedCorners.SetCornerRadius(this, 16);
-            roundedCorners.SetCornerRadius(detail, 8);
+            roundedCorners.SetCardBorder(this, 16);
+            roundedCorners.SetCardBorder(detail, 8);
             roundedCorners.SetCornerRadius(backButton, 8);
         }
 

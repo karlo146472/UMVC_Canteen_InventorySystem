@@ -183,7 +183,7 @@
             rowStyle.Font = new System.Drawing.Font("Poppins", 10F);
             rowStyle.SelectionBackColor = System.Drawing.Color.FromArgb(255, 242, 207);
             rowStyle.SelectionForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            productStyle.Font = new System.Drawing.Font("Poppins SemiBold", 10F);
+            productStyle.Font = new System.Drawing.Font("Poppins", 10F);
             priceStyle.Format = "C2";
             priceStyle.FormatProvider = UMVC_Canteen_InventorySystem.Utilities.Peso.Culture;
             //
@@ -263,7 +263,7 @@
             this.tlpSections.ColumnCount = 1;
             this.tlpSections.RowCount = 9;
             this.tlpSections.Size = new System.Drawing.Size(1159, 752);
-            this.tlpSections.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tlpSections.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpSections.Margin = new System.Windows.Forms.Padding(0);
             this.tlpSections.Name = "tlpSections";
             this.tlpSections.Controls.Add(this.pnlPageHeading, 0, 0);
@@ -279,7 +279,7 @@
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 16F));
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 92F));
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
-            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 325F));
+            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tlpSections.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             //
             // pnlPageHeading

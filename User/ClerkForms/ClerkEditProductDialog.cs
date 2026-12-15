@@ -22,10 +22,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         internal int? SelectedSupplierId => cmbSupplier.SelectedItem is KeyValuePair<int, string> supplier && supplier.Key > 0
             ? (int?)supplier.Key : null;
 
-        internal bool GenerateProductCode { get; private set; }
-
-        internal int? UpdatedCriticalStockLevel { get; private set; }
-
         public ClerkEditProductDialog()
         {
             InitializeComponent();
@@ -86,9 +82,10 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             }
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
-            if (!SelectedSupplierId.HasValue)
+            int? supplierId = SelectedSupplierId;
+            if (!supplierId.HasValue)
             {
                 ShowError(cmbSupplier, "Select a supplier.");
                 return;
@@ -161,21 +158,30 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return;
             }
 
-            // Apply edits only after every field passes validation.
-            var product = item.Product;
-            UpdatedCriticalStockLevel = threshold != product.CriticalStockLevel ? (int?)threshold : null;
-            product.UnitOfMeasurement = selectedUnit;
-            product.ProductCode = code;
-            product.Barcode = barcode;
-            product.ProductName = name;
-            product.Description = txtDescription.Text.Trim();
-            product.SellingPrice = sellingPrice;
-            product.CostPrice = costPrice;
-            product.ProductImage = imagePath;
-            GenerateProductCode = categoryChanged;
-            product.CategoryID = category.CategoryID;
-            item.Category = category.CategoryName;
-            DialogResult = DialogResult.OK;
+            var product = new Product
+            {
+                ProductID = item.Product.ProductID, ProductName = name, ProductCode = code,
+                CategoryID = category.CategoryID, Barcode = barcode, Description = txtDescription.Text.Trim(),
+                UnitOfMeasurement = selectedUnit, SellingPrice = sellingPrice, CostPrice = costPrice,
+                ProductImage = imagePath, StockQuantity = item.Product.StockQuantity
+            };
+            int? updatedThreshold = threshold != item.Product.CriticalStockLevel ? (int?)threshold : null;
+            try
+            {
+                bool saved = await ButtonLoading.RunAsync(btnSave, "Saving…",
+                    () => CanteenStore.TrySaveProduct(product, supplierId, categoryChanged, updatedThreshold));
+                if (!saved)
+                {
+                    ShowError(txtBarcode, CanteenStore.DuplicateProductBarcodeMessage);
+                    txtBarcode.SelectAll();
+                    return;
+                }
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Save product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void ShowError(Control field, string message)

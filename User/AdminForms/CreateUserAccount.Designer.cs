@@ -322,13 +322,13 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.roleHint.Name = "roleHint";
             this.roleHint.TextAlign = ContentAlignment.MiddleLeft;
             this.footer.TabIndex = 16;
-            this.footer.Location = new Point(0, 471);
-            this.footer.Size = new Size(478, 78);
+            this.footer.Location = new Point(1, 471);
+            this.footer.Size = new Size(476, 77);
             this.footer.BackColor = UiTheme.MainBackground;
             this.footer.Name = "footer";
             this.footerRule.TabIndex = 0;
             this.footerRule.Location = new Point(0, 0);
-            this.footerRule.Size = new Size(478, 1);
+            this.footerRule.Size = new Size(476, 1);
             this.footerRule.BackColor = UiTheme.InputBorder;
             this.footerRule.Name = "footerRule";
             this.cancel.TabIndex = 1;
@@ -406,7 +406,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.ShowInTaskbar = false;
             this.StartPosition = FormStartPosition.CenterParent;
             this.Text = "Create user";
-            this.roundedCorners.SetCornerRadius(this, 15);
+            this.roundedCorners.SetCardBorder(this, 15);
             this.footer.ResumeLayout(false);
             this.roleBox.ResumeLayout(false);
             this.roleOutline.ResumeLayout(false);

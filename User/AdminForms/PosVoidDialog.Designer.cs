@@ -72,7 +72,7 @@
             this.reasonLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.reasonLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // reasonBox
-            this.roundedCorners.SetCornerRadius(this.reasonBox, 8);
+            this.roundedCorners.SetCardBorder(this.reasonBox, 8);
             this.reasonBox.Name = "reasonBox";
             this.reasonBox.Location = new System.Drawing.Point(26, 177);
             this.reasonBox.Size = new System.Drawing.Size(448, 45);
@@ -96,7 +96,7 @@
             this.pinLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.pinLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             // pinBox
-            this.roundedCorners.SetCornerRadius(this.pinBox, 8);
+            this.roundedCorners.SetCardBorder(this.pinBox, 8);
             this.pinBox.Name = "pinBox";
             this.pinBox.Location = new System.Drawing.Point(26, 263);
             this.pinBox.Size = new System.Drawing.Size(448, 45);
@@ -153,9 +153,8 @@
             this.productSummary.Size = new System.Drawing.Size(448, 64);
             this.productSummary.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.productSummary.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
-            this.productSummary.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.productSummary.Visible = false;
-            this.roundedCorners.SetCornerRadius(this.productSummary, 8);
+            this.roundedCorners.SetCardBorder(this.productSummary, 8);
             this.Controls.Add(this.productSummary);
             this.productName.Name = "productName";
             this.productName.Location = new System.Drawing.Point(12, 9);

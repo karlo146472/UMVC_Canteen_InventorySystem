@@ -75,7 +75,7 @@ namespace UMVC_Canteen_InventorySystem.Utilities
             DataGridViewColumn price, DataGridViewColumn stock)
         {
             TransactionTableStyle.Apply(grid, card, SelectedRowColor);
-            product.DefaultCellStyle.Font = TransactionTableStyle.BoldText;
+            product.DefaultCellStyle.Font = grid.DefaultCellStyle.Font;
             product.DefaultCellStyle.ForeColor = ProductColor;
             product.FillWeight += category.FillWeight;
             product.DefaultCellStyle.WrapMode = DataGridViewTriState.True;

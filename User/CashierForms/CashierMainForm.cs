@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.UserControls;
 using UMVC_Canteen_InventorySystem.UserControls.Admin;
+using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms
 {
@@ -23,7 +24,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
         private void MainForm_Load(object sender, EventArgs e)
         {
             ApplyRoundedCorners();
-            LoadPOSUserControl(new ucPointOfSalePreview(posRegister));
+            btnPOS_Click(sender, e);
         }
 
         private void ApplyRoundedCorners()
@@ -36,17 +37,13 @@ namespace UMVC_Canteen_InventorySystem.Forms
             runtimeRoundedCorners.SetCornerRadius(pnlProfile, 10);
         }
 
-        private void LoadPOSUserControl(UserControl uc)
+        private void LoadPOSUserControl(UserControl uc, string title, PageLayout layout)
         {
             SetNavigationState(btnPOS, uc is ucPointOfSalePreview);
             SetNavigationState(btnInventory, uc is ucInventory);
             SetNavigationState(btnHistory, uc is ucHistory);
 
-            pnlContent.Controls.Clear();
-            uc.Dock = DockStyle.Fill;
-            pnlContent.Controls.Add(uc);
-            Utilities.ContentOverflow.EnableFor(uc);
-            uc.BringToFront();
+            PageLoading.Show(pnlContent, uc, title, layout);
         }
 
         private static void SetNavigationState(Button button, bool isActive)
@@ -61,17 +58,17 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void btnInventory_Click(object sender, EventArgs e)
         {
-            LoadPOSUserControl(new ucInventory());
+            LoadPOSUserControl(new ucInventory(), "Inventory", PageLayout.Inventory);
         }
 
         private void btnPOS_Click(object sender, EventArgs e)
         {
-            LoadPOSUserControl(new ucPointOfSalePreview(posRegister));
+            LoadPOSUserControl(new ucPointOfSalePreview(posRegister), "Point of Sale", PageLayout.Register);
         }
 
         private void btnHistory_Click(object sender, EventArgs e)
         {
-            LoadPOSUserControl(new ucHistory());
+            LoadPOSUserControl(new ucHistory(), "Transaction History", PageLayout.Table);
         }
 
         private void OpenProfileMenu(object sender, EventArgs e)

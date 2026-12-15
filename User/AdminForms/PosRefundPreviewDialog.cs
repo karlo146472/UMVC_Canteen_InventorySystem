@@ -1,6 +1,8 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Models;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
@@ -25,6 +27,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 refundMethod.Text = "Manager approval required";
                 refundAmount.Text = "Continue to review the sale and approve the refund.";
                 confirmRefund.Text = "Find receipt";
+                confirmRefund.DialogResult = DialogResult.None;
+                confirmRefund.Click += FindReceipt;
             }
             receiptBox.TabIndex = 0;
             reasonBox.TabIndex = 1;
@@ -44,6 +48,31 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 
         internal string ReceiptNumber => receiptNumber.Text.Trim();
         internal string SelectedReason => Convert.ToString(reason.SelectedItem);
+        internal PosSaleReceipt RefundableReceipt { get; private set; }
+
+        private async void FindReceipt(object sender, EventArgs e)
+        {
+            string number = ReceiptNumber;
+            try
+            {
+                var result = await ButtonLoading.RunAsync(confirmRefund, "Finding receipt…",
+                    () => CanteenStore.FindRefundableReceipt(number));
+                if (result.Error != null)
+                {
+                    MessageBox.Show(this, result.Error, "Refund", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    receiptNumber.SelectAll();
+                    receiptNumber.Focus();
+                    return;
+                }
+                RefundableReceipt = result.Receipt;
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Refund", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                receiptNumber.Focus();
+            }
+        }
 
         private void RefundFieldsChanged(object sender, EventArgs e)
         {

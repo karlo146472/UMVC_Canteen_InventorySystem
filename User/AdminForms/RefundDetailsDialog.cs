@@ -39,7 +39,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             ClientSize = new Size(500, 363);
 
             var corners = new RoundedCorners(components);
-            corners.SetCornerRadius(this, 16);
+            corners.SetCardBorder(this, 16);
             AddLabel(Text, 23, 39, 21f, FontStyle.Bold);
             var summary = new TextBox
             {
@@ -70,7 +70,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             };
             otherField.Controls.Add(otherReason);
             Controls.Add(otherField);
-            corners.SetCornerRadius(otherField, 8);
+            corners.SetCardBorder(otherField, 8);
 
             stockLabel = AddLabel("Returned items", 232, 21, 10f, FontStyle.Bold);
             stock = AddChoice("Returned items", 256, 2, "Choose how to handle stock",

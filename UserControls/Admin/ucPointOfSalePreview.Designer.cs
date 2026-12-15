@@ -221,6 +221,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.cartItem6QuantityPlus = new System.Windows.Forms.Button();
             this.cartItem6Remove = new System.Windows.Forms.Button();
             this.SuspendLayout();
+            var registerSurface = new System.Windows.Forms.Panel();
+            registerSurface.SuspendLayout();
             this.header.SuspendLayout();
             this.workspace.SuspendLayout();
             this.catalog.SuspendLayout();
@@ -333,9 +335,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.results.Name = "results";
             this.results.Padding = new System.Windows.Forms.Padding(1);
             this.results.Location = new System.Drawing.Point(0, 234);
-            this.results.Size = new System.Drawing.Size(702, 384);
+            this.results.Size = new System.Drawing.Size(702, 544);
             this.results.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.results.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.results.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom |
+                System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // columnHeadings
             this.columnHeadings.Name = "columnHeadings";
             this.columnHeadings.Location = new System.Drawing.Point(0, 0);
@@ -425,9 +428,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // btnPayment
             // btnVoid
             // voidKey
-            this.Controls.Add(this.header);
+            registerSurface.Controls.Add(this.header);
             this.header.Controls.Add(this.breadcrumb);
-            this.Controls.Add(this.workspace);
+            registerSurface.Controls.Add(this.workspace);
             this.workspace.Controls.Add(this.catalog, 0, 0);
             this.workspace.Controls.Add(this.sale, 1, 0);
             this.catalog.Controls.Add(this.title);
@@ -476,9 +479,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.productCount.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             this.catalog.Controls.Add(this.productCount);
             this.searchShortcut.Name = "searchShortcut";
-            this.searchShortcut.Location = new System.Drawing.Point(0, 634);
+            this.searchShortcut.Location = new System.Drawing.Point(0, 794);
             this.searchShortcut.Size = new System.Drawing.Size(140, 38);
-            this.searchShortcut.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.searchShortcut.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             this.searchShortcut.Text = "F2  Search";
             this.searchShortcut.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
             this.searchShortcut.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -487,9 +490,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchShortcut.UseVisualStyleBackColor = false;
             this.catalog.Controls.Add(this.searchShortcut);
             this.scanShortcut.Name = "scanShortcut";
-            this.scanShortcut.Location = new System.Drawing.Point(156, 634);
+            this.scanShortcut.Location = new System.Drawing.Point(156, 794);
             this.scanShortcut.Size = new System.Drawing.Size(124, 38);
-            this.scanShortcut.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.scanShortcut.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             this.scanShortcut.Text = "F4  Scan";
             this.scanShortcut.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
             this.scanShortcut.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -497,10 +500,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.scanShortcut.BackColor = System.Drawing.Color.White;
             this.scanShortcut.UseVisualStyleBackColor = false;
             this.catalog.Controls.Add(this.scanShortcut);
-            this.roundedCorners.SetCornerRadius(this.search, 9);
+            this.roundedCorners.SetCardBorder(this.search, 9);
             this.roundedCorners.SetCornerRadius(this.searchKey, 6);
-            this.roundedCorners.SetCornerRadius(this.results, 12);
-            this.roundedCorners.SetCornerRadius(this.sale, 14);
+            this.roundedCorners.SetCardBorder(this.results, 12);
+            this.roundedCorners.SetCardBorder(this.sale, 14);
             this.cartItems.Name = "cartItems";
             this.cartItems.Location = new System.Drawing.Point(22, 68);
             this.cartItems.Size = new System.Drawing.Size(388, 477);
@@ -1262,6 +1265,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.AutoScroll = true;
             this.AutoScrollMinSize = new System.Drawing.Size(820, 800);
             this.Size = new System.Drawing.Size(1214, 960);
+            registerSurface.Name = "registerSurface";
+            registerSurface.Dock = System.Windows.Forms.DockStyle.Fill;
+            registerSurface.Size = new System.Drawing.Size(1214, 960);
+            this.Controls.Add(registerSurface);
             this.BackColor = System.Drawing.Color.FromArgb(245, 243, 238);
             this.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
             this.Name = "ucPointOfSalePreview";
@@ -1272,6 +1279,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.catalog.ResumeLayout(false);
             this.workspace.ResumeLayout(false);
             this.header.ResumeLayout(false);
+            registerSurface.ResumeLayout(false);
             this.ResumeLayout(false);
         }
 

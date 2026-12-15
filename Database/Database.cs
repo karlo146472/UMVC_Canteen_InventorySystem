@@ -11,7 +11,7 @@ namespace UMVC_Canteen_InventorySystem
             "port=3306;" +
             "database=umvc_canteen_inventory_system;" +
             "uid=root;" +
-            "pwd=password123;";
+            "pwd=NewPassword123;";
 
         public IDbConnection GetConnection()
         {

@@ -70,13 +70,13 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.closeDialog.AccessibleName = "Close refund confirmation";
             this.closeDialog.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.refundBody.Name = "refundBody";
-            this.refundBody.Location = new System.Drawing.Point(0, 98);
-            this.refundBody.Size = new System.Drawing.Size(520, 126);
+            this.refundBody.Location = new System.Drawing.Point(1, 98);
+            this.refundBody.Size = new System.Drawing.Size(518, 126);
             this.Controls.Add(this.refundBody);
             this.refundBody.BackColor = System.Drawing.Color.FromArgb(244, 242, 237);
             this.headerDivider.Name = "headerDivider";
             this.headerDivider.Location = new System.Drawing.Point(0, 0);
-            this.headerDivider.Size = new System.Drawing.Size(520, 1);
+            this.headerDivider.Size = new System.Drawing.Size(518, 1);
             this.refundBody.Controls.Add(this.headerDivider);
             this.headerDivider.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
             this.refundInfoBorder.Name = "refundInfoBorder";
@@ -106,8 +106,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.refundMessage.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Regular);
             this.refundInfo.Controls.Add(this.refundMessage);
             this.footerDivider.Name = "footerDivider";
-            this.footerDivider.Location = new System.Drawing.Point(0, 224);
-            this.footerDivider.Size = new System.Drawing.Size(520, 1);
+            this.footerDivider.Location = new System.Drawing.Point(1, 224);
+            this.footerDivider.Size = new System.Drawing.Size(518, 1);
             this.Controls.Add(this.footerDivider);
             this.footerDivider.BackColor = System.Drawing.Color.FromArgb(224, 221, 214);
             this.backToRegister.Name = "backToRegister";
@@ -143,7 +143,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.ShowInTaskbar = false;
             this.Name = "PosRefundCompleteDialog";
             this.Text = "Refund complete";
-            this.roundedCorners.SetCornerRadius(this, 16);
+            this.roundedCorners.SetCardBorder(this, 16);
             this.ResumeLayout(false);
         }
     }

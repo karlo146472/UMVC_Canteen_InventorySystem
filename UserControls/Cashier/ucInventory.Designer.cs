@@ -377,7 +377,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.productsFrame.Location = new System.Drawing.Point(28, 446);
             this.productsFrame.Name = "productsFrame";
             this.productsFrame.Size = new System.Drawing.Size(1158, Utilities.TransactionTableStyle.CardHeight);
-            this.productsFrame.MinimumSize = new System.Drawing.Size(0, Utilities.TransactionTableStyle.CardHeight);
+            this.productsFrame.MinimumSize = new System.Drawing.Size(0, 240);
             this.productsFrame.TabIndex = 8;
             this.productsFrame.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // products
@@ -463,17 +463,22 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoScroll = true;
-            this.AutoScrollMinSize = new System.Drawing.Size(760, 446 + Utilities.TransactionTableStyle.CardHeight + 28);
+            this.AutoScrollMinSize = new System.Drawing.Size(760, 446 + 240 + 28);
             this.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
-            this.Controls.Add(this.header);
-            this.Controls.Add(this.heading);
-            this.Controls.Add(this.subtitle);
-            this.Controls.Add(this.metrics);
-            this.Controls.Add(this.alertBanner);
-            this.Controls.Add(this.searchBox);
-            this.Controls.Add(this.categoryBox);
-            this.Controls.Add(this.stockBox);
-            this.Controls.Add(this.productsFrame);
+            var surface = new System.Windows.Forms.Panel { Name = "surface" };
+            surface.SuspendLayout();
+            surface.Controls.Add(this.header);
+            surface.Controls.Add(this.heading);
+            surface.Controls.Add(this.subtitle);
+            surface.Controls.Add(this.metrics);
+            surface.Controls.Add(this.alertBanner);
+            surface.Controls.Add(this.searchBox);
+            surface.Controls.Add(this.categoryBox);
+            surface.Controls.Add(this.stockBox);
+            surface.Controls.Add(this.productsFrame);
+            surface.Size = new System.Drawing.Size(1214, 446 + Utilities.TransactionTableStyle.CardHeight + 28);
+            surface.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Controls.Add(surface);
             this.Name = "ucInventory";
             this.Size = new System.Drawing.Size(1214, 446 + Utilities.TransactionTableStyle.CardHeight + 28);
             this.header.ResumeLayout(false);
@@ -489,6 +494,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.stockBox.ResumeLayout(false);
             this.productsFrame.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.products)).EndInit();
+            surface.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
         }

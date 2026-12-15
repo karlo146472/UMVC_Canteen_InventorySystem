@@ -5,13 +5,14 @@ using System.Drawing;
 using System.Data;
 using UMVC_Canteen_InventorySystem.Repositories;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
 using UMVC_Canteen_InventorySystem.Forms.AdminForms;
 
 namespace UMVC_Canteen_InventorySystem.UserControls
 {
-    public partial class ucHistory : UserControl
+    public partial class ucHistory : UserControl, IPageLoading
     {
         private RoundedCorners roundedCorners;
         private bool updatingRows;
@@ -23,8 +24,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
 
             TransactionTableStyle.Apply(dgvTransactionHistory, transactionTableCard, TransactionTableStyle.SelectedRowColor);
-            pageBody.ClientSizeChanged += ResizeHistoryContent;
-            ResizeHistoryContent(pageBody, EventArgs.Empty);
+            dgvTransactionHistory.RowTemplate.MinimumHeight = dgvTransactionHistory.RowTemplate.Height;
+            Load += (sender, args) =>
+                pageBody.AutoScrollMinSize = new Size(LogicalToDeviceUnits(1010), authorizationCard.Bottom + LogicalToDeviceUnits(28));
 
             roundedCorners = new RoundedCorners(components);
             roundedCorners.SetCornerRadius(transactionTableCard, 13);
@@ -56,7 +58,15 @@ namespace UMVC_Canteen_InventorySystem.UserControls
                 if (args.Button == MouseButtons.Right && args.RowIndex >= 0)
                     dgvTransactionHistory.CurrentCell = dgvTransactionHistory.Rows[args.RowIndex].Cells[0];
             };
-            ReloadTransactions();
+        }
+
+        async Task IPageLoading.LoadPageAsync()
+        {
+            int userId = CanteenStore.CurrentUser.Id;
+            var loaded = await Task.Run(() => ReadTransactions(userId));
+            if (IsDisposed) return;
+            transactions = loaded;
+            RenderTransactions();
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -69,22 +79,20 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             return true;
         }
 
-        private void ResizeHistoryContent(object sender, EventArgs e)
-        {
-            historyContent.Width = Math.Max(historyContent.MinimumSize.Width, pageBody.ClientSize.Width);
-        }
-
         private void SearchBox_TextChanged(object sender, EventArgs e) => RenderTransactions();
 
         private void ReloadTransactions()
         {
-            transactions = CanteenStore.Sales(CanteenStore.CurrentUser.Id).Rows.Cast<DataRow>().Select(row =>
+            transactions = ReadTransactions(CanteenStore.CurrentUser.Id);
+            RenderTransactions();
+        }
+
+        private static List<CashierTransactionRecord> ReadTransactions(int userId) =>
+            CanteenStore.Sales(userId).Rows.Cast<DataRow>().Select(row =>
                 new CashierTransactionRecord((int)row["SaleID"], (string)row["ReceiptNumber"],
                     CanteenStore.LocalDate(row["SaleDate"]).ToString("g"), Convert.ToString(row["Tender"]),
                     (string)row["Status"] == "Completed" ? "Paid" : (string)row["Status"] == "PartiallyRefunded" ? "Partially refunded" : (string)row["Status"],
                     (string)row["Status"] == "Voided" ? (decimal?)null : (decimal)row["TotalAmount"])).ToList();
-            RenderTransactions();
-        }
 
         private void RenderTransactions()
         {

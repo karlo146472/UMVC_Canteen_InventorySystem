@@ -8,6 +8,7 @@
         private System.Windows.Forms.Panel pnlContent;
         private System.Windows.Forms.Panel pnlLogo;
         private System.Windows.Forms.PictureBox picLogo;
+        private System.Windows.Forms.FlowLayoutPanel flpBrandText;
         private System.Windows.Forms.Label lblSystemName;
         private System.Windows.Forms.Label lblSystemDescription;
         private System.Windows.Forms.Label lblWorkspace;
@@ -38,6 +39,7 @@
             this.pnlContent = new System.Windows.Forms.Panel();
             this.pnlLogo = new System.Windows.Forms.Panel();
             this.picLogo = new System.Windows.Forms.PictureBox();
+            this.flpBrandText = new System.Windows.Forms.FlowLayoutPanel();
             this.lblSystemName = new System.Windows.Forms.Label();
             this.lblSystemDescription = new System.Windows.Forms.Label();
             this.lblWorkspace = new System.Windows.Forms.Label();
@@ -52,6 +54,7 @@
             this.pnlSidebar.SuspendLayout();
             this.pnlLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
+            this.flpBrandText.SuspendLayout();
             this.flpNavigation.SuspendLayout();
             this.pnlClerkProfile.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picUserIcon)).BeginInit();
@@ -60,8 +63,7 @@
             // pnlSidebar
             //
             this.pnlSidebar.Controls.Add(this.pnlLogo);
-            this.pnlSidebar.Controls.Add(this.lblSystemName);
-            this.pnlSidebar.Controls.Add(this.lblSystemDescription);
+            this.pnlSidebar.Controls.Add(this.flpBrandText);
             this.pnlSidebar.Controls.Add(this.lblWorkspace);
             this.pnlSidebar.Controls.Add(this.flpNavigation);
             this.pnlSidebar.Controls.Add(this.pnlClerkProfile);
@@ -88,12 +90,23 @@
             this.picLogo.TabStop = false;
             this.picLogo.Name = "picLogo";
             //
+            // flpBrandText
+            //
+            this.flpBrandText.AutoSize = true;
+            this.flpBrandText.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flpBrandText.Controls.Add(this.lblSystemName);
+            this.flpBrandText.Controls.Add(this.lblSystemDescription);
+            this.flpBrandText.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flpBrandText.Location = new System.Drawing.Point(69, 32);
+            this.flpBrandText.Name = "flpBrandText";
+            this.flpBrandText.WrapContents = false;
+            //
             // lblSystemName
             //
             this.lblSystemName.AutoSize = true;
             this.lblSystemName.Font = new System.Drawing.Font("Poppins", 15F, System.Drawing.FontStyle.Bold);
             this.lblSystemName.ForeColor = System.Drawing.Color.FromArgb(253, 249, 242);
-            this.lblSystemName.Location = new System.Drawing.Point(69, 35);
+            this.lblSystemName.Margin = System.Windows.Forms.Padding.Empty;
             this.lblSystemName.Text = "UMVC";
             this.lblSystemName.UseCompatibleTextRendering = true;
             this.lblSystemName.Name = "lblSystemName";
@@ -103,7 +116,7 @@
             this.lblSystemDescription.AutoSize = true;
             this.lblSystemDescription.Font = new System.Drawing.Font("Poppins", 8.5F);
             this.lblSystemDescription.ForeColor = System.Drawing.Color.FromArgb(201, 191, 179);
-            this.lblSystemDescription.Location = new System.Drawing.Point(69, 58);
+            this.lblSystemDescription.Margin = new System.Windows.Forms.Padding(0, 1, 0, 0);
             this.lblSystemDescription.Text = "Canteen Management";
             this.lblSystemDescription.UseCompatibleTextRendering = true;
             this.lblSystemDescription.Name = "lblSystemDescription";
@@ -269,6 +282,8 @@
             this.roundedCorners.SetCornerRadius(this.btnStockLevels, 10);
             this.roundedCorners.SetCornerRadius(this.btnReports, 10);
             this.roundedCorners.SetCornerRadius(this.pnlClerkProfile, 10);
+            this.flpBrandText.ResumeLayout(false);
+            this.flpBrandText.PerformLayout();
             this.pnlSidebar.ResumeLayout(false);
             this.pnlSidebar.PerformLayout();
             this.pnlLogo.ResumeLayout(false);

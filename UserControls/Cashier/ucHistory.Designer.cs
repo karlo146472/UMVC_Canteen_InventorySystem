@@ -85,7 +85,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             // historyContent
             this.historyContent.Name = "historyContent";
             this.historyContent.Size = new System.Drawing.Size(1214, 766);
-            this.historyContent.MinimumSize = new System.Drawing.Size(1214, 766);
+            this.historyContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.historyContent.Controls.Add(this.titleLabel);
             this.historyContent.Controls.Add(this.subtitleLabel);
             this.historyContent.Controls.Add(this.searchBar);
@@ -125,7 +125,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.transactionTableCard.Location = new System.Drawing.Point(28, 176);
             this.transactionTableCard.Name = "transactionTableCard";
             this.transactionTableCard.Padding = new System.Windows.Forms.Padding(1);
-            this.transactionTableCard.Size = new System.Drawing.Size(702, 469);
+            this.transactionTableCard.Size = new System.Drawing.Size(702, 562);
             this.transactionTableCard.TabIndex = 3;
             // dgvTransactionHistory
             this.dgvTransactionHistory.AllowUserToAddRows = false;
@@ -206,7 +206,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F); this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font; this.BackColor = System.Drawing.Color.FromArgb(247, 245, 240);
             this.Controls.Add(this.pageBody); this.Controls.Add(this.pageHeader); this.Name = "ucHistory"; this.Size = new System.Drawing.Size(1214, 844);
             this.searchBar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            this.transactionTableCard.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.transactionTableCard.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom |
+                System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.summaryCard.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.authorizationCard.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.historyContent.ResumeLayout(false);

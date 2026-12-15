@@ -124,7 +124,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         }
 
         private void BackClick(object sender, EventArgs e) => BackRequested?.Invoke(this, e);
-        private void CompleteClick(object sender, EventArgs e)
+        private async void CompleteClick(object sender, EventArgs e)
         {
             if (previewOnly)
             {
@@ -136,7 +136,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 decimal tendered = ReadCashAmount();
 
-                CompletedReceipt = CanteenStore.FinishSale(saleReference, cartItems, "Cash", tendered);
+                CompletedReceipt = await ButtonLoading.RunAsync(complete, "Completing sale…",
+                    () => CanteenStore.FinishSale(saleReference, cartItems, "Cash", tendered));
                 ReceiptRequested?.Invoke(this, e);
             }
             catch (Exception ex)
@@ -283,9 +284,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private static string Money(decimal amount) => amount.ToString("C2", Peso.Culture);
         private void ApplyCornerRadiusSettings()
         {
-            roundedCorners.SetCornerRadius(entry, 16);
+            roundedCorners.SetCardBorder(entry, 16);
             roundedCorners.SetCornerRadius(cash, 9);
-            roundedCorners.SetCornerRadius(amount, 10);
+            roundedCorners.SetCardBorder(amount, 10);
             roundedCorners.SetCornerRadius(presetKey0, 9);
             roundedCorners.SetCornerRadius(presetKey1, 9);
             roundedCorners.SetCornerRadius(presetKey2, 9);
@@ -303,8 +304,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             roundedCorners.SetCornerRadius(fourthKey1, 9);
             roundedCorners.SetCornerRadius(fourthKey2, 9);
             roundedCorners.SetCornerRadius(back, 9);
-            roundedCorners.SetCornerRadius(summary, 16);
-            roundedCorners.SetCornerRadius(change, 16);
+            roundedCorners.SetCardBorder(summary, 16);
+            roundedCorners.SetCardBorder(change, 16);
             roundedCorners.SetCornerRadius(complete, 9);
         }
     }

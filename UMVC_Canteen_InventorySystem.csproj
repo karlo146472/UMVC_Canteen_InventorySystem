@@ -110,6 +110,9 @@
     <Compile Include="User\AdminForms\AdminMainForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="User\AdminForms\ManagerUsernameInput.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="User\AdminForms\ManagerPinDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -341,6 +344,8 @@
       <DependentUpon>ucPOSReceipt.cs</DependentUpon>
     </Compile>
     <Compile Include="Utilities\BarcodeHelper.cs" />
+    <Compile Include="Utilities\ButtonLoading.cs" />
+    <Compile Include="Utilities\PageLoading.cs" />
     <Compile Include="Utilities\ProductUnits.cs" />
     <Compile Include="Utilities\ProductCatalogStyle.cs" />
     <Compile Include="Utilities\TransactionTableStyle.cs" />
@@ -427,6 +432,13 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
     <Compile Include="Utilities\ReceiptPrinter.cs" />
+    <Compile Include="Utilities\PrintReview.cs" />
+    <Compile Include="Utilities\SalesReceiptDocument.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Utilities\SalesReportDocument.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Utilities\SessionManager.cs" />
     <Compile Include="Utilities\RoundedCorners.cs">
       <SubType>Component</SubType>

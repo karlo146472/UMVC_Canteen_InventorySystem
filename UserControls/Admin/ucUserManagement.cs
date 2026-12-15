@@ -4,13 +4,14 @@ using System.Drawing;
 using System.Data;
 using UMVC_Canteen_InventorySystem.Repositories;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Forms.AdminForms;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
-    public partial class ucUserManagement : UserControl
+    public partial class ucUserManagement : UserControl, IPageLoading
     {
         private List<UserAccountView> accounts = new List<UserAccountView>();
 
@@ -43,20 +44,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             });
             users.CellContentClick += OpenEditUser;
-            LoadUsers();
-            RefreshUsers();
-            ResizeSurface(this, EventArgs.Empty);
+            Load += (sender, args) =>
+                viewport.AutoScrollMinSize = new Size(LogicalToDeviceUnits(960), LogicalToDeviceUnits(840));
         }
 
-        private void ResizeSurface(object sender, EventArgs e)
+        async Task IPageLoading.LoadPageAsync()
         {
-            int availableWidth = viewport.Width;
-            if (surface.Height > viewport.Height)
-                availableWidth -= SystemInformation.VerticalScrollBarWidth;
-
-            surface.Width = Math.Max(1080, availableWidth);
-            if (viewport.IsHandleCreated)
-                viewport.BeginInvoke((MethodInvoker)viewport.PerformLayout);
+            var loaded = await Task.Run(ReadUsers);
+            if (IsDisposed) return;
+            accounts = loaded;
+            RefreshUsers();
         }
 
         private void OpenCreateUser(object sender, EventArgs e)
@@ -81,27 +78,20 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
             using (var dialog = new CreateUserAccount())
             {
-                dialog.ConfigureNameEdit(account.Name, account.FirstName, account.MiddleName, account.LastName);
-                if (UMVC_Canteen_InventorySystem.Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, dialog) != DialogResult.OK)
-                    return;
-
-                try
-                {
-                    CanteenStore.UpdateUserName(account.Id, dialog.FirstName, dialog.MiddleName, dialog.LastName);
-                }
-                catch (Exception exception)
-                {
-                    MessageBox.Show(owner, exception.Message, "Edit user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
+                dialog.ConfigureNameEdit(account.Id, account.Name, account.FirstName, account.MiddleName, account.LastName);
+                if (Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, dialog) != DialogResult.OK) return;
             }
+
             LoadUsers();
             RefreshUsers();
         }
 
-        private void LoadUsers()
+        private void LoadUsers() => accounts = ReadUsers();
+
+        private static List<UserAccountView> ReadUsers()
         {
-            accounts = CanteenStore.Read(@"SELECT UserID,FullName,FirstName,MiddleName,LastName,Username,RoleName,IsActive FROM users JOIN roles USING (RoleID)
+            return CanteenStore.Read(@"SELECT UserID,FullName,FirstName,MiddleName,LastName,Username,RoleName,IsActive
+                FROM users JOIN roles USING (RoleID)
                 ORDER BY FullName").Rows.Cast<DataRow>().Select(row => new UserAccountView(
                     (int)row["UserID"], (string)row["FullName"], row.Field<string>("FirstName"),
                     row.Field<string>("MiddleName"), row.Field<string>("LastName"), (string)row["Username"],
@@ -167,11 +157,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void ApplyCornerRadiusSettings()
         {
             roundedCorners.SetCornerRadius(createUser, 8);
-            roundedCorners.SetCornerRadius(searchBox, 8);
-            roundedCorners.SetCornerRadius(roleFilterBox, 8);
-            roundedCorners.SetCornerRadius(statusFilterBox, 8);
+            roundedCorners.SetCardBorder(searchBox, 8);
+            roundedCorners.SetCardBorder(roleFilterBox, 8);
+            roundedCorners.SetCardBorder(statusFilterBox, 8);
             roundedCorners.SetCornerRadius(users, 12);
             roundedCorners.SetCornerRadius(permissions, 12);
+            roundedCorners.SetCardBorder(usersCard, 12);
+            roundedCorners.SetCardBorder(permissionsCard, 12);
         }
     }
 }

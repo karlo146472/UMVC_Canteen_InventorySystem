@@ -14,7 +14,7 @@ using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
-    public partial class ucPointOfSalePreview : UserControl
+    public partial class ucPointOfSalePreview : UserControl, IPageLoading
     {
         private int itemCount;
         private readonly List<RegisterItem> cart = new List<RegisterItem>();
@@ -23,7 +23,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private readonly TableLayoutPanel products = new TableLayoutPanel();
         private Timer catalogTimer;
         private bool checkingCatalog;
-        private bool paymentOpen;
+        private bool registerDialogOpen;
         private int catalogRefreshVersion;
 
         internal sealed class RegisterState
@@ -44,22 +44,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             defaultCartTop = cartItems.Top;
             saleHeading.Text = "Current sale";
             saleHeading.AccessibleDescription = register.SaleReference;
-            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
-                return;
+        }
 
-            IList<Product> catalogProducts = Array.Empty<Product>();
-            IList<ProductCategory> categories = Array.Empty<ProductCategory>();
-            try
-            {
-                categories = CanteenStore.Catalog.GetCategories();
-                catalogProducts = CanteenStore.Catalog.GetProducts();
-            }
-            catch (DbException exception)
-            {
-                MessageBox.Show(exception.Message, "Catalog unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-
-            InitializeRegister(catalogProducts, categories);
+        async Task IPageLoading.LoadPageAsync()
+        {
+            var catalog = await Task.Run(() => (Categories: CanteenStore.Catalog.GetCategories(), Products: CanteenStore.Catalog.GetProducts()));
+            if (!IsDisposed) InitializeRegister(catalog.Products, catalog.Categories);
         }
 
         private void InitializeRegister(IEnumerable<Product> catalogProducts, IEnumerable<ProductCategory> categories)
@@ -70,8 +60,20 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             products.BackColor = UiTheme.InputBorder;
             products.Margin = Padding.Empty;
             products.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            var headingsHost = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = columnHeadings.Height,
+                BackColor = columnHeadings.BackColor
+            };
+            headingsHost.Controls.Add(columnHeadings);
+            columnHeadings.Dock = DockStyle.Fill;
+
             var catalogViewport = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
+            catalogViewport.ClientSizeChanged += (sender, e) =>
+                headingsHost.Padding = new Padding(0, 0, catalogViewport.Width - catalogViewport.ClientSize.Width, 0);
             catalogViewport.Controls.Add(products);
+            results.Controls.Add(headingsHost);
             results.Controls.Add(catalogViewport);
             catalogViewport.BringToFront();
 
@@ -107,15 +109,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 RefreshCart();
             };
 
-            search.Paint += PaintCardBorder;
-            results.Paint += PaintCardBorder;
             Disposed += (sender, e) =>
             {
                 foreach (var item in cart)
                     if (item.CatalogRow.Parent == null)
                         item.CatalogRow.Dispose();
             };
-            sale.Paint += PaintCardBorder;
             refund.Click += OpenRefundReview;
             takePayment.Click += OpenPaymentPreview;
             voidSale.Click += OpenVoidSale;
@@ -163,6 +162,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             var unit = CreateCartLabel(cartItem1Unit, row.Width);
             var total = CreateCartLabel(cartItem1Total, row.Width);
             var count = CreateCartLabel(cartItem1QuantityValue, cartItem1.Width);
+            count.AutoEllipsis = false;
+            count.AccessibleName = "Quantity";
             var stepper = new Panel
             {
                 Bounds = cartItem1Quantity.Bounds,
@@ -255,7 +256,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private async void RefreshCatalogOnTimer(object sender, EventArgs e)
         {
-            if (checkingCatalog || paymentOpen)
+            if (checkingCatalog || registerDialogOpen)
                 return;
 
             checkingCatalog = true;
@@ -292,7 +293,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         }
 
         private bool CanApplyCatalogRefresh(int version) =>
-            !IsDisposed && Visible && Parent != null && !paymentOpen && version == catalogRefreshVersion;
+            !IsDisposed && Visible && Parent != null && !registerDialogOpen && version == catalogRefreshVersion;
 
         private void AddNewCatalogProducts(IList<Product> newProducts, IEnumerable<ProductCategory> categories)
         {
@@ -383,16 +384,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             return quantityChanged;
         }
 
-        private void OpenPaymentPreview(object sender, EventArgs e)
+        private async void OpenPaymentPreview(object sender, EventArgs e)
         {
-            if (itemCount == 0 || paymentOpen)
+            if (itemCount == 0 || registerDialogOpen)
                 return;
 
-            paymentOpen = true;
+            registerDialogOpen = true;
             catalogRefreshVersion++;
             try
             {
-                if (ApplyCatalogAvailability(CanteenStore.RegisterAvailability()))
+                var availability = await ButtonLoading.RunAsync(takePayment, "Checking stock…", CanteenStore.RegisterAvailability);
+                if (ApplyCatalogAvailability(availability))
                 {
                     MessageBox.Show(FindForm(), "Available stock has changed. Review the updated cart before taking payment.",
                         "Stock changed", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -407,7 +409,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             }
             finally
             {
-                paymentOpen = false;
+                registerDialogOpen = false;
             }
         }
 
@@ -423,6 +425,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 Text = "Take payment",
                 FormBorderStyle = FormBorderStyle.None,
+                BackColor = UiTheme.MainBackground,
+                Padding = new Padding(LogicalToDeviceUnits(1)),
                 StartPosition = FormStartPosition.CenterParent,
                 ShowInTaskbar = false,
                 ClientSize = new Size(System.Math.Min(1020, workArea.Width - 24),
@@ -437,7 +441,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 dialog.Controls.Add(payment);
                 payment.BackRequested += (source, args) => dialog.Close();
                 payment.ReceiptRequested += (source, args) => dialog.DialogResult = DialogResult.OK;
-                roundedCorners.SetCornerRadius(dialog, 16);
+                roundedCorners.SetCardBorder(dialog, 16);
                 if (Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, dialog) != DialogResult.OK)
                     return;
 
@@ -454,6 +458,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 Text = "Sale complete",
                 FormBorderStyle = FormBorderStyle.None,
+                BackColor = UiTheme.MainBackground,
+                Padding = new Padding(LogicalToDeviceUnits(1)),
                 StartPosition = FormStartPosition.CenterParent,
                 ShowInTaskbar = false,
                 ClientSize = new Size(System.Math.Min(1020, workArea.Width - 24),
@@ -463,7 +469,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 var receipt = new PosReceiptPanel(savedReceipt) { Dock = DockStyle.Fill };
                 dialog.Controls.Add(receipt);
                 receipt.NextSaleRequested += (source, args) => dialog.DialogResult = DialogResult.OK;
-                roundedCorners.SetCornerRadius(dialog, 16);
+                roundedCorners.SetCardBorder(dialog, 16);
                 Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, dialog);
             }
         }
@@ -481,16 +487,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
                 try
                 {
-                    PosSaleReceipt receipt = CanteenStore.FindRefundableReceipt(review.ReceiptNumber);
+                    PosSaleReceipt receipt = review.RefundableReceipt;
                     var restock = MessageBox.Show(owner, "Return all refunded items to sellable stock?", "Refund stock",
                         MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                     if (restock == DialogResult.Cancel)
                         return;
 
+                    string refundReason = review.SelectedReason;
                     using (var approval = new ManagerPinDialog("Approve refund",
                         $"Full refund of {receipt.Total.ToString("C2", Peso.Culture)} for {receipt.ReceiptNumber}.",
                         "Approve refund", (manager, pin) => CanteenStore.RefundSale(receipt.SaleID,
-                            review.SelectedReason, manager, pin, restock == DialogResult.Yes)))
+                            refundReason, manager, pin, restock == DialogResult.Yes)))
                     {
                         if (Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, approval) != DialogResult.OK)
                             return;
@@ -518,13 +525,27 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             using (var dialog = new PosVoidDialog(reference, itemCount))
             {
                 dialog.Authorize = (reason, manager, pin) =>
-                    CanteenStore.FinishSale(reference, GetCartLines(), null, 0m, reason, manager, pin);
-                if (Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) != DialogResult.Yes)
+                    CanteenStore.VoidSale(reference, GetCartLines(), reason, manager, pin);
+                if (!ShowVoidApproval(dialog))
                     return;
             }
 
             ShowVoidNotice($"Sale {reference} voided", "No payment was taken.");
             CloseCurrentSale();
+        }
+
+        private bool ShowVoidApproval(PosVoidDialog dialog)
+        {
+            registerDialogOpen = true;
+            catalogRefreshVersion++;
+            try
+            {
+                return Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.Yes;
+            }
+            finally
+            {
+                registerDialogOpen = false;
+            }
         }
 
         private void RefreshCatalogStock()
@@ -591,7 +612,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 dialog.Authorize = (reason, manager, pin) =>
                     CanteenStore.RecordItemVoid(register.SaleReference, item.Product, item.Quantity, reason, manager, pin);
-                if (Forms.ClerkForms.ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) != DialogResult.Yes)
+                if (!ShowVoidApproval(dialog))
                     return;
             }
 
@@ -868,6 +889,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 Row.Visible = Quantity > 0;
                 quantityLabel.Text = Quantity.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                int quantityWidth = Math.Max(Minus.Width + Minus.Width / 2,
+                    quantityLabel.GetPreferredSize(Size.Empty).Width);
+                int widthChange = quantityWidth - quantityLabel.Width;
+                if (widthChange != 0)
+                {
+                    Control stepper = quantityLabel.Parent;
+                    stepper.SetBounds(stepper.Left - widthChange, stepper.Top,
+                        stepper.Width + widthChange, stepper.Height);
+                    quantityLabel.Width = quantityWidth;
+                    Plus.Left = quantityLabel.Right;
+                }
                 unitLabel.Text = Price.ToString("C2", Peso.Culture) +
                     (ProductUnits.IsValid(Product.UnitOfMeasurement) ? " / " + Product.UnitOfMeasurement : " each");
                 totalLabel.Text = LineTotal.ToString("C2", Peso.Culture);
@@ -892,17 +924,5 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             };
         }
 
-        private void PaintCardBorder(object sender, PaintEventArgs e)
-        {
-            var card = (Control)sender;
-            if (card.Width < 2 || card.Height < 2)
-                return;
-
-            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            using (var outline = RoundedCorners.Outline(new RectangleF(0.5f, 0.5f, card.Width - 1, card.Height - 1),
-                roundedCorners.GetCornerRadius(card)))
-            using (var pen = new Pen(Color.FromArgb(224, 221, 214)))
-                e.Graphics.DrawPath(pen, outline);
-        }
     }
 }

@@ -868,7 +868,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             this.lblBreadcrumbCurrent.Name = "lblBreadcrumbCurrent";
             this.lblBreadcrumbCurrent.Size = new System.Drawing.Size(77, 24);
             this.lblBreadcrumbCurrent.TabIndex = 2;
-            this.lblBreadcrumbCurrent.Text = "Inventory";
+            this.lblBreadcrumbCurrent.Text = "Stock Level";
             this.lblBreadcrumbCurrent.UseCompatibleTextRendering = true;
             // 
             // pnlHeaderDivider
@@ -904,7 +904,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             this.tlpSections.Controls.Add(this.pnlFilters, 0, 4);
             this.tlpSections.Controls.Add(this.pnlStockTable, 0, 6);
             this.tlpSections.Controls.Add(this.pnlRecentStockMovements, 0, 8);
-            this.tlpSections.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tlpSections.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tlpSections.Location = new System.Drawing.Point(35, 35);
             this.tlpSections.Margin = new System.Windows.Forms.Padding(0);
             this.tlpSections.Name = "tlpSections";
@@ -915,9 +915,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 55F));
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
-            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 406F));
+            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 60F));
             this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 230F));
+            this.tlpSections.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 40F));
             this.tlpSections.Size = new System.Drawing.Size(1055, 998);
             this.tlpSections.TabIndex = 0;
             // 

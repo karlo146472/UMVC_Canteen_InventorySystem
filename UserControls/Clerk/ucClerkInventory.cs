@@ -4,53 +4,53 @@ using System.Drawing;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Repositories;
 using System.Linq;
+using System.Threading.Tasks;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.Models;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
 {
-    public partial class ucClerkInventory : UserControl
+    public partial class ucClerkInventory : UserControl, IPageLoading
     {
         private List<ClerkInventoryItem> items;
-        private bool dataLoaded;
 
         public ucClerkInventory()
         {
             InitializeComponent();
             ProductCatalogStyle.Apply(dgvProducts, pnlProductTable, colProductName, colCategory, colSellingPrice, colStockQuantity);
+            Load += (sender, args) => TransactionTableStyle.FitScrollableSections(pnlInventoryContent, tlpSections, 240);
             cmbCategoryFilter.SelectedIndex = 0;
             cmbStockLevelFilter.SelectedIndex = 0;
         }
 
-        protected override void OnLoad(EventArgs e)
+        async Task IPageLoading.LoadPageAsync()
         {
-            if (!DesignMode && !dataLoaded)
-            {
-                InventoryInputHint.Set(txtSearchProduct, "Search by name, SKU, or barcode", true);
-                if (FindForm() is ClerkMainForm clerk)
-                    clerk.ApplyPoppins(btnAddProduct, "Poppins Medium", FontStyle.Regular);
+            var data = await Task.Run(() => (Items: LoadItems(), Categories: ReadCategoryNames()));
+            if (IsDisposed) return;
+            InventoryInputHint.Set(txtSearchProduct, "Search by name, SKU, or barcode", true);
+            if (FindForm() is ClerkMainForm clerk)
+                clerk.ApplyPoppins(btnAddProduct, "Poppins Medium", FontStyle.Regular);
 
-                LoadProducts();
-                dataLoaded = true;
-                txtSearchProduct.TextChanged += (sender, args) => RenderRows();
-                cmbCategoryFilter.SelectedIndexChanged += (sender, args) => RenderRows();
-                cmbStockLevelFilter.SelectedIndexChanged += (sender, args) => RenderRows();
-            }
-
-            base.OnLoad(e);
+            items = data.Items;
+            LoadProducts(data.Categories);
+            txtSearchProduct.TextChanged += (sender, args) => RenderRows();
+            cmbCategoryFilter.SelectedIndexChanged += (sender, args) => RenderRows();
+            cmbStockLevelFilter.SelectedIndexChanged += (sender, args) => RenderRows();
         }
 
         internal static List<ClerkInventoryItem> LoadItems() =>
             CanteenStore.Catalog.GetProducts().Select(product => new ClerkInventoryItem(product)).ToList();
 
-        private void LoadProducts()
+        internal static object[] ReadCategoryNames() => CanteenStore.Catalog.GetCategories()
+            .Select(category => (object)category.CategoryName).ToArray();
+
+        private void LoadProducts(object[] categoryNames)
         {
-            if (items == null) items = LoadItems();
             dgvProducts.Rows.Clear();
             cmbCategoryFilter.Items.Clear();
             cmbCategoryFilter.Items.Add("All categories");
-            cmbCategoryFilter.Items.AddRange(CanteenStore.Catalog.GetCategories().Select(c => c.CategoryName).Cast<object>().ToArray());
+            cmbCategoryFilter.Items.AddRange(categoryNames);
             cmbCategoryFilter.SelectedIndex = 0;
 
             RenderRows();
@@ -59,16 +59,20 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             dgvProducts.ClearSelection();
         }
 
-        private void btnAddProduct_Click(object sender, EventArgs e)
+        private async void btnAddProduct_Click(object sender, EventArgs e)
         {
-            var suppliers = CanteenStore.Suppliers().Rows.Cast<System.Data.DataRow>()
-                .Select(row => new KeyValuePair<int, string>((int)row["SupplierID"], (string)row["SupplierName"]));
-            using (var dialog = new frmClerkAddProduct(CanteenStore.Catalog.GetCategories(), suppliers))
+            try
             {
-                if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) != DialogResult.OK)
-                    return;
-
-                SaveItem(dialog.CreatedProduct, generateCode: true, supplierId: dialog.SelectedSupplierId);
+                var options = await ButtonLoading.RunAsync(btnAddProduct, "Loading…", () =>
+                    (Categories: CanteenStore.Catalog.GetCategories(), Suppliers: CanteenStore.Suppliers().Rows.Cast<System.Data.DataRow>()
+                        .Select(row => new KeyValuePair<int, string>((int)row["SupplierID"], (string)row["SupplierName"])).ToArray()));
+                using (var dialog = new frmClerkAddProduct(options.Categories, options.Suppliers))
+                    if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK)
+                        ReloadProducts();
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Add product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -88,26 +92,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
                 if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) != DialogResult.OK)
                     return;
 
-                SaveItem(item, generateCode: dialog.GenerateProductCode, supplierId: dialog.SelectedSupplierId,
-                    updatedThreshold: dialog.UpdatedCriticalStockLevel);
+                ReloadProducts();
             }
         }
 
-        private void SaveItem(ClerkInventoryItem item, bool generateCode = false, int? supplierId = null,
-            int? updatedThreshold = null)
+        private void ReloadProducts()
         {
-            try
-            {
-                CanteenStore.SaveProduct(item.Product, supplierId, generateCode, updatedThreshold);
-            }
-            catch (Exception exception)
-            {
-                MessageBox.Show(this, exception.Message, "Save product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
             var current = LoadItems();
             items.Clear();
             items.AddRange(current);
-            LoadProducts();
+            LoadProducts(ReadCategoryNames());
         }
 
         private void RenderRows()

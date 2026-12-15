@@ -1,6 +1,8 @@
 using System;
 using System.Data;
+using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Utilities;
@@ -8,11 +10,13 @@ using UMVC_Canteen_InventorySystem.Forms.AdminForms;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
-    public partial class ucTransactionHistory : UserControl
+    public partial class ucTransactionHistory : UserControl, IPageLoading
     {
         private EndOfDayReport report;
         private DataRow selected;
         private DataTable history;
+        private bool renderingSales;
+        private int selectionVersion;
 
         public ucTransactionHistory()
         {
@@ -22,43 +26,57 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             registerFilter.SelectedIndex = 0;
             statusFilter.Items.Add("Partially refunded");
             statusFilter.SelectedIndex = 0;
-            ResizeSurface(this, EventArgs.Empty);
+            Load += (sender, args) =>
+            {
+                viewport.AutoScrollMinSize = new Size(LogicalToDeviceUnits(1010), LogicalToDeviceUnits(875));
+                LayoutTables(this, EventArgs.Empty);
+            };
+            surface.SizeChanged += LayoutTables;
             if (!(System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime)) return;
             businessDate.Value = DateTime.Today;
             search.TextChanged += (sender, args) => Render();
             statusFilter.SelectedIndexChanged += (sender, args) => Render();
             registerFilter.SelectedIndexChanged += (sender, args) => Render();
             businessDate.ValueChanged += (sender, args) => Reload();
-            sales.SelectionChanged += (sender, args) => ShowSale();
+            sales.SelectionChanged += async (sender, args) => await ShowSale();
             nextPage.Visible = false;
             viewReceipt.Click += (sender, args) => OpenReceipt();
             requestRefund.Click += (sender, args) => Refund();
-            Reload();
         }
 
-        private void Reload()
+        async Task IPageLoading.LoadPageAsync()
         {
-            history = CanteenStore.Sales();
+            DateTime date = businessDate.Value.Date;
+            var data = await Task.Run(() => ReadHistory(date));
+            if (IsDisposed) return;
+            RenderHistory(data, loadSelection: false);
+            await ShowSale();
+        }
+
+        private static (DataTable Sales, DataRow Totals, DataTable Approvals) ReadHistory(DateTime date) =>
+            (CanteenStore.Sales(), CanteenStore.Totals(date, date.AddDays(1)), CanteenStore.SaleApprovals(date));
+
+        private void Reload() => RenderHistory(ReadHistory(businessDate.Value.Date));
+
+        private void RenderHistory((DataTable Sales, DataRow Totals, DataTable Approvals) data, bool loadSelection = true)
+        {
+            history = data.Sales;
+            renderingSales = true;
             var current = registerFilter.SelectedItem;
             registerFilter.Items.Clear();
             registerFilter.Items.Add("All operators");
             foreach (string operatorName in history.Rows.Cast<DataRow>().Select(row => (string)row["FullName"]).Distinct())
                 registerFilter.Items.Add(operatorName);
             registerFilter.SelectedItem = current != null && registerFilter.Items.Contains(current) ? current : "All operators";
-            var totals = CanteenStore.Totals(businessDate.Value.Date, businessDate.Value.Date.AddDays(1));
+            renderingSales = false;
+            var totals = data.Totals;
             netSalesValue.Text = (Convert.ToDecimal(totals["Gross"]) - Convert.ToDecimal(totals["RefundAmount"])).ToString("C2", Peso.Culture);
             completedSalesValue.Text = Convert.ToString(totals["Completed"]);
             refundCountValue.Text = Convert.ToString(totals["RefundCount"]);
             voidCountValue.Text = Convert.ToString(totals["Voids"]);
-            Render();
-            ReloadAuditLog();
-        }
-
-        private void ReloadAuditLog()
-        {
-            var approvals = CanteenStore.SaleApprovals(businessDate.Value);
+            Render(loadSelection);
             audit.Rows.Clear();
-            foreach (DataRow approval in approvals.Rows)
+            foreach (DataRow approval in data.Approvals.Rows)
             {
                 int index = audit.Rows.Add(approval["SaleNumber"], approval["RequestType"],
                     CanteenStore.LocalDate(approval["RequestedAt"]).ToString("g"), approval["Reason"],
@@ -67,9 +85,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             }
         }
 
-        private void Render()
+        private void Render(bool loadSelection = true)
         {
-            if (history == null) return;
+            if (history == null || renderingSales) return;
+            renderingSales = true;
             sales.Rows.Clear();
             foreach (DataRow row in history.Rows)
             {
@@ -85,12 +104,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 sales.Rows[index].Tag = row;
                 sales.Rows[index].Cells[salesSale.Index].ToolTipText = (string)row["ReceiptNumber"];
             }
-            records.Text = sales.Rows.Count + " transactions";
-            ShowSale();
+            int count = sales.Rows.Count;
+            records.Text = count == 1 ? "1 transaction" : $"{count:N0} transactions";
+            renderingSales = false;
+            if (loadSelection) _ = ShowSale();
         }
 
-        private void ShowSale()
+        private async Task ShowSale()
         {
+            if (renderingSales) return;
+            int version = ++selectionVersion;
             selected = sales.CurrentRow?.Tag as DataRow;
             saleItems.Rows.Clear();
             viewReceipt.Enabled = selected != null && (string)selected["Status"] != "Voided";
@@ -101,20 +124,40 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 subtotalValue.Text = cashTotalValue.Text = "—";
                 return;
             }
-            var receipt = CanteenStore.Receipt((int)selected["SaleID"]);
-            detailsHint.Text = receipt.ReceiptNumber + " · " + receipt.CashierName;
-            foreach (var item in receipt.Items)
-                saleItems.Rows.Add(ProductUnits.FormatQuantity(item.Quantity, item.Product.UnitOfMeasurement) + " × " + item.Product.ProductName, item.LineTotal.ToString("C2", Peso.Culture));
-            subtotalValue.Text = receipt.Subtotal.ToString("C2", Peso.Culture);
-            cashTotalValue.Text = receipt.Total.ToString("C2", Peso.Culture);
+            int saleId = (int)selected["SaleID"];
+            detailsHint.Text = "Loading transaction…";
+            subtotalValue.Text = cashTotalValue.Text = "—";
+            try
+            {
+                var receipt = await Task.Run(() => CanteenStore.Receipt(saleId));
+                if (IsDisposed || version != selectionVersion) return;
+                detailsHint.Text = receipt.ReceiptNumber + " · " + receipt.CashierName;
+                foreach (var item in receipt.Items)
+                    saleItems.Rows.Add(ProductUnits.FormatQuantity(item.Quantity, item.Product.UnitOfMeasurement) + " × " + item.Product.ProductName, item.LineTotal.ToString("C2", Peso.Culture));
+                subtotalValue.Text = receipt.Subtotal.ToString("C2", Peso.Culture);
+                cashTotalValue.Text = receipt.Total.ToString("C2", Peso.Culture);
+            }
+            catch (Exception)
+            {
+                if (!IsDisposed && version == selectionVersion)
+                    detailsHint.Text = "Transaction details could not be loaded.";
+            }
         }
 
-        private void OpenReceipt()
+        private async void OpenReceipt()
         {
             if (selected == null) return;
-            var receipt = CanteenStore.Receipt((int)selected["SaleID"]);
-            using (var window = new ReceiptPreviewDialog(receipt))
-                window.ShowDialog(this);
+            int saleId = (int)selected["SaleID"];
+            try
+            {
+                var receipt = await ButtonLoading.RunAsync(viewReceipt, "Loading…", () => CanteenStore.Receipt(saleId));
+                using (var window = new ReceiptPreviewDialog(receipt))
+                    window.ShowDialog(this);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Receipt unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void Refund()
@@ -126,29 +169,46 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             using (var details = new RefundDetailsDialog(number, amount))
             {
                 if (details.ShowDialog(this) != DialogResult.OK) return;
+                string refundReason = details.SelectedReason;
+                bool restock = details.Restock;
                 using (var manager = new ManagerPinDialog("Approve refund", "Full refund of " + amount + " for " + number + ".",
-                    "Approve refund", (username, pin) => CanteenStore.RefundSale(saleId, details.SelectedReason,
-                        username, pin, details.Restock)))
+                    "Approve refund", (username, pin) => CanteenStore.RefundSale(saleId, refundReason,
+                        username, pin, restock)))
                 {
                     if (manager.ShowDialog(this) == DialogResult.OK) Reload();
                 }
             }
         }
 
-        private void ResizeSurface(object sender, EventArgs e)
+        private void LayoutTables(object sender, EventArgs e)
         {
-            int availableWidth = viewport.Width;
-            if (surface.Height > viewport.Height)
-                availableWidth -= SystemInformation.VerticalScrollBarWidth;
-
-            surface.Width = Math.Max(1010, availableWidth);
-            if (viewport.IsHandleCreated)
-                viewport.BeginInvoke((MethodInvoker)viewport.PerformLayout);
+            int extraHeight = Math.Max(0, surface.ClientSize.Height - LogicalToDeviceUnits(875));
+            int saleHeightGrowth = extraHeight * 2 / 3;
+            surface.SuspendLayout();
+            details.Height = LogicalToDeviceUnits(338) + saleHeightGrowth;
+            salesCard.Height = details.Bottom - salesCard.Top;
+            searchBox.Width = Math.Max(0, Math.Min(LogicalToDeviceUnits(350),
+                records.Left - searchBox.Left - LogicalToDeviceUnits(12)));
+            logHeading.Top = logSubtitle.Top = details.Bottom + LogicalToDeviceUnits(9);
+            auditCard.Top = logHeading.Bottom + LogicalToDeviceUnits(10);
+            auditCard.Height = LogicalToDeviceUnits(112) + extraHeight - saleHeightGrowth;
+            surface.ResumeLayout();
         }
 
-        private void OpenReport(object sender, EventArgs e)
+        private async void OpenReport(object sender, EventArgs e)
         {
-            report = new EndOfDayReport(businessDate.Value) { Dock = DockStyle.Fill };
+            DateTime date = businessDate.Value.Date;
+            try
+            {
+                var data = await ButtonLoading.RunAsync(showReport, "Loading report…", () =>
+                    (Totals: CanteenStore.Totals(date, date.AddDays(1)), Payments: CanteenStore.PaymentTotals(date)));
+                report = new EndOfDayReport(date, data.Totals, data.Payments) { Dock = DockStyle.Fill };
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Report unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             report.BackRequested += CloseReport;
             viewport.Hide();
             Controls.Add(report);
@@ -165,21 +225,24 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void ApplyCornerRadiusSettings()
         {
             roundedCorners.SetCornerRadius(showReport, 8);
-            roundedCorners.SetCornerRadius(netSalesCard, 14);
-            roundedCorners.SetCornerRadius(completedSalesCard, 14);
-            roundedCorners.SetCornerRadius(refundCountCard, 14);
-            roundedCorners.SetCornerRadius(voidCountCard, 14);
-            roundedCorners.SetCornerRadius(searchBox, 8);
-            roundedCorners.SetCornerRadius(dateBox, 8);
-            roundedCorners.SetCornerRadius(registerBox, 8);
-            roundedCorners.SetCornerRadius(statusBox, 8);
+            roundedCorners.SetCardBorder(netSalesCard, 14);
+            roundedCorners.SetCardBorder(completedSalesCard, 14);
+            roundedCorners.SetCardBorder(refundCountCard, 14);
+            roundedCorners.SetCardBorder(voidCountCard, 14);
+            roundedCorners.SetCardBorder(searchBox, 8);
+            roundedCorners.SetCardBorder(dateBox, 8);
+            roundedCorners.SetCardBorder(registerBox, 8);
+            roundedCorners.SetCardBorder(statusBox, 8);
             roundedCorners.SetCornerRadius(sales, 10);
             roundedCorners.SetCornerRadius(nextPage, 8);
-            roundedCorners.SetCornerRadius(details, 14);
+            roundedCorners.SetCardBorder(details, 14);
             roundedCorners.SetCornerRadius(saleItems, 10);
             roundedCorners.SetCornerRadius(viewReceipt, 8);
             roundedCorners.SetCornerRadius(requestRefund, 8);
             roundedCorners.SetCornerRadius(audit, 10);
+            roundedCorners.SetCardBorder(salesCard, 12);
+            roundedCorners.SetCardBorder(saleItemsCard, 12);
+            roundedCorners.SetCardBorder(auditCard, 12);
         }
     }
 }

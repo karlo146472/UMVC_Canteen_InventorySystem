@@ -1,4 +1,5 @@
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace UMVC_Canteen_InventorySystem.Utilities
@@ -14,6 +15,14 @@ namespace UMVC_Canteen_InventorySystem.Utilities
         private static readonly Font BodyText = new Font("Segoe UI", 10F);
         private static readonly Color TextColor = Color.FromArgb(108, 99, 90);
         private static readonly Padding CellPadding = new Padding(10, 0, 0, 0);
+
+        internal static void FitScrollableSections(Panel viewport, TableLayoutPanel sections, int minimumGridHeight)
+        {
+            int fixedHeight = sections.RowStyles.Cast<RowStyle>()
+                .Where(row => row.SizeType == SizeType.Absolute).Sum(row => (int)row.Height);
+            viewport.AutoScrollMinSize = new Size(viewport.LogicalToDeviceUnits(600),
+                fixedHeight + viewport.LogicalToDeviceUnits(minimumGridHeight) + viewport.Padding.Vertical);
+        }
 
         internal static void Apply(DataGridView grid, Panel card, Color selectionColor)
         {

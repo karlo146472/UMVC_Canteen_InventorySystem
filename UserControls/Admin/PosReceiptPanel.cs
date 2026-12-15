@@ -66,7 +66,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public PosReceiptPanel(PosSaleReceipt receipt) : this()
         {
             if (receipt == null) throw new ArgumentNullException(nameof(receipt));
-            print.Click += (sender, args) => ReceiptPrinter.PrintReceipt(this, receipt);
+            print.Click += async (sender, args) =>
+            {
+                try
+                {
+                    await ReceiptPrinter.PrintReceiptAsync(print, receipt);
+                }
+                catch (Exception exception)
+                {
+                    MessageBox.Show(this, exception.Message, "Could not print receipt", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            };
             breadcrumb.Hide();
             closeReceipt.Show();
             receiptId.Text = "Receipt";
@@ -151,11 +161,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         }
         private void ApplyCornerRadiusSettings()
         {
-            roundedCorners.SetCornerRadius(confirmation, 16);
+            roundedCorners.SetCardBorder(confirmation, 16);
             roundedCorners.SetCornerRadius(successTile, 10);
             roundedCorners.SetCornerRadius(print, 9);
             roundedCorners.SetCornerRadius(next, 9);
-            roundedCorners.SetCornerRadius(paper, 16);
+            roundedCorners.SetCardBorder(paper, 16);
         }
     }
 }

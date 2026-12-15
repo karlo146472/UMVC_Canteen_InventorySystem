@@ -31,7 +31,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             ClientSize = new Size(500, 357);
 
             var corners = new RoundedCorners(components);
-            corners.SetCornerRadius(this, 16);
+            corners.SetCardBorder(this, 16);
             Controls.Add(LabelAt("PRODUCT CATALOG", 23, 21, 9f, FontStyle.Bold, UiTheme.AccentBrown));
             Controls.Add(LabelAt(Text, 45, 40, 21f, FontStyle.Bold, UiTheme.PrimaryDark));
             categoryName = AddField(corners, "Category name", 104, 43, 100, 0, false);
@@ -53,11 +53,13 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             ActiveControl = categoryName;
         }
 
-        private void SaveCategory(object sender, EventArgs args)
+        private async void SaveCategory(object sender, EventArgs args)
         {
             try
             {
-                CategoryId = CanteenStore.CreateCategory(categoryName.Text, description.Text);
+                string name = categoryName.Text;
+                string details = description.Text;
+                CategoryId = await ButtonLoading.RunAsync((Button)sender, "Saving…", () => CanteenStore.CreateCategory(name, details));
                 DialogResult = DialogResult.OK;
             }
             catch (ArgumentException exception)
@@ -86,7 +88,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 MaxLength = maxLength, Multiline = multiline };
             panel.Controls.Add(input);
             Controls.Add(panel);
-            corners.SetCornerRadius(panel, 8);
+            corners.SetCardBorder(panel, 8);
             return input;
         }
 

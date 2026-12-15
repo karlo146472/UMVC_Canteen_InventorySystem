@@ -130,7 +130,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             result.Text = "New quantity after save: " + ProductUnits.FormatStockQuantity(Math.Max(0, currentStock + variance), unit);
         }
 
-        private void RecordMovement(object sender, EventArgs e)
+        private async void RecordMovement(object sender, EventArgs e)
         {
             StockProduct selectedProduct = product.SelectedItem as StockProduct;
             int amount;
@@ -162,9 +162,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             try
             {
                 var supplier = source.SelectedItem as SupplierChoice;
-                selectedProduct.StockQuantity = CanteenStore.PostStock(selectedProduct.Id, selected.ToString(),
-                    amount, supplier?.Id, reference.Text.Trim(),
-                    selected == Operation.StockIn ? notes.Text.Trim() : Convert.ToString(source.SelectedItem) + " · " + notes.Text.Trim());
+                string movement = selected.ToString();
+                string referenceText = reference.Text.Trim();
+                string note = selected == Operation.StockIn ? notes.Text.Trim() : Convert.ToString(source.SelectedItem) + " · " + notes.Text.Trim();
+                selectedProduct.StockQuantity = await ButtonLoading.RunAsync(record, "Recording…",
+                    () => CanteenStore.PostStock(selectedProduct.Id, movement, amount, supplier?.Id, referenceText, note));
                 quantity.Clear();
                 reference.Clear();
                 notes.Clear();
@@ -215,17 +217,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             roundedCorners.SetCornerRadius(stockIn, 9);
             roundedCorners.SetCornerRadius(stockOut, 9);
             roundedCorners.SetCornerRadius(adjust, 9);
-            roundedCorners.SetCornerRadius(entry, 15);
-            roundedCorners.SetCornerRadius(productBox, 8);
-            roundedCorners.SetCornerRadius(quantityBox, 8);
-            roundedCorners.SetCornerRadius(sourceBox, 8);
-            roundedCorners.SetCornerRadius(referenceBox, 8);
-            roundedCorners.SetCornerRadius(notesBox, 8);
+            roundedCorners.SetCardBorder(entry, 15);
+            roundedCorners.SetCardBorder(productBox, 8);
+            roundedCorners.SetCardBorder(quantityBox, 8);
+            roundedCorners.SetCardBorder(sourceBox, 8);
+            roundedCorners.SetCardBorder(referenceBox, 8);
+            roundedCorners.SetCardBorder(notesBox, 8);
             roundedCorners.SetCornerRadius(cancel, 9);
             roundedCorners.SetCornerRadius(record, 9);
-            roundedCorners.SetCornerRadius(impact, 15);
-            roundedCorners.SetCornerRadius(guidance, 15);
-            roundedCorners.SetCornerRadius(historyFrame, 13);
+            roundedCorners.SetCardBorder(impact, 15);
+            roundedCorners.SetCardBorder(guidance, 15);
+            roundedCorners.SetCardBorder(historyFrame, 13);
         }
     }
 }

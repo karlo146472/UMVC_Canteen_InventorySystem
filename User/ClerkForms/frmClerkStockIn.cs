@@ -107,14 +107,18 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 ? ProductUnits.FormatStockQuantity((long)current.Value + received, unit) : "—";
         }
 
-        private void SaveMovement(object sender, EventArgs args)
+        private async void SaveMovement(object sender, EventArgs args)
         {
             if (cmbProduct.SelectedIndex < 0) return;
             try
             {
-                var selectedProduct = products[cmbProduct.SelectedIndex].Product;
-                CanteenStore.PostStock(selectedProduct.ProductID, "StockIn", (int)nudQuantityReceived.Value,
-                    cmbSupplier.SelectedValue is int ? (int?)cmbSupplier.SelectedValue : null, txtSupplierReference.Text.Trim(), txtNotes.Text.Trim());
+                int productId = products[cmbProduct.SelectedIndex].Product.ProductID;
+                int quantity = (int)nudQuantityReceived.Value;
+                int? supplierId = cmbSupplier.SelectedValue is int id ? (int?)id : null;
+                string reference = txtSupplierReference.Text.Trim();
+                string notes = txtNotes.Text.Trim();
+                await ButtonLoading.RunAsync(btnRecordStockIn, "Recording…",
+                    () => CanteenStore.PostStock(productId, "StockIn", quantity, supplierId, reference, notes));
                 DialogResult = DialogResult.OK;
             }
             catch (Exception exception)

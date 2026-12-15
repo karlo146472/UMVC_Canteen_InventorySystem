@@ -41,7 +41,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             ClientSize = new Size(548, 535);
 
             var corners = new RoundedCorners(components);
-            corners.SetCornerRadius(this, 16);
+            corners.SetCardBorder(this, 16);
             Controls.Add(LabelAt("PURCHASE ORDER", 26, 23, 496, 21, 9f, FontStyle.Bold, UiTheme.AccentBrown));
             Controls.Add(LabelAt(Text, 26, 45, 496, 40, 21f, FontStyle.Bold, UiTheme.PrimaryDark));
             search = AddInput(corners, "Find product", 26, 96, 496, 0);
@@ -205,7 +205,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             };
             panel.Controls.Add(input);
             Controls.Add(panel);
-            corners.SetCornerRadius(panel, 8);
+            corners.SetCardBorder(panel, 8);
             return input;
         }
 

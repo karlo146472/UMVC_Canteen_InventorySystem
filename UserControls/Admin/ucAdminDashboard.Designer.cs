@@ -51,6 +51,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.quickAccess = new System.Windows.Forms.FlowLayoutPanel();
             this.quickTitle = new System.Windows.Forms.Label();
             this.detailRow = new System.Windows.Forms.TableLayoutPanel();
+            this.dashboardSurface = new System.Windows.Forms.Panel();
             this.netSalesCard.SuspendLayout();
             this.completedSalesCard.SuspendLayout();
             this.productStockCard.SuspendLayout();
@@ -62,6 +63,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.metrics.SuspendLayout();
             this.quickAccess.SuspendLayout();
             this.detailRow.SuspendLayout();
+            this.dashboardSurface.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnCreateUser
@@ -359,6 +361,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.btnViewOrders.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.btnViewOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnViewOrders.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnViewOrders.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             this.btnViewOrders.Location = new System.Drawing.Point(18, 184);
             this.btnViewOrders.Name = "btnViewOrders";
             this.btnViewOrders.Size = new System.Drawing.Size(166, 43);
@@ -368,8 +371,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // 
             // lowStockPanel
             // 
-            this.lowStockPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lowStockPanel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left |
+                System.Windows.Forms.AnchorStyles.Right;
             this.lowStockPanel.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(244)))), ((int)(((byte)(206)))));
             this.lowStockPanel.Controls.Add(this.lowStockTitle);
             this.lowStockPanel.Controls.Add(this.btnCreateOrder);
@@ -498,8 +501,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             // 
             // detailRow
             // 
-            this.detailRow.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.detailRow.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left |
+                System.Windows.Forms.AnchorStyles.Right | System.Windows.Forms.AnchorStyles.Bottom;
             this.detailRow.ColumnCount = 2;
             this.detailRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60F));
             this.detailRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
@@ -513,20 +516,29 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.detailRow.Size = new System.Drawing.Size(1158, 246);
             this.detailRow.TabIndex = 6;
             // 
+            // dashboardSurface
+            //
+            this.dashboardSurface.Controls.Add(this.header);
+            this.dashboardSurface.Controls.Add(this.heading);
+            this.dashboardSurface.Controls.Add(this.subtitle);
+            this.dashboardSurface.Controls.Add(this.btnCreateUser);
+            this.dashboardSurface.Controls.Add(this.metrics);
+            this.dashboardSurface.Controls.Add(this.quickAccess);
+            this.dashboardSurface.Controls.Add(this.detailRow);
+            this.dashboardSurface.Controls.Add(this.lowStockPanel);
+            this.dashboardSurface.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dashboardSurface.Location = System.Drawing.Point.Empty;
+            this.dashboardSurface.Margin = System.Windows.Forms.Padding.Empty;
+            this.dashboardSurface.Name = "dashboardSurface";
+            this.dashboardSurface.Size = new System.Drawing.Size(1214, 760);
+            //
             // ucAdminDashboard
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
             this.AutoScroll = true;
-            this.AutoScrollMinSize = new System.Drawing.Size(760, 760);
+            this.AutoScrollMinSize = new System.Drawing.Size(784, 760);
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(240)))));
-            this.Controls.Add(this.header);
-            this.Controls.Add(this.heading);
-            this.Controls.Add(this.subtitle);
-            this.Controls.Add(this.btnCreateUser);
-            this.Controls.Add(this.metrics);
-            this.Controls.Add(this.quickAccess);
-            this.Controls.Add(this.detailRow);
-            this.Controls.Add(this.lowStockPanel);
+            this.Controls.Add(this.dashboardSurface);
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
             this.Name = "ucAdminDashboard";
             this.Size = new System.Drawing.Size(1214, 960);
@@ -541,10 +553,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.metrics.ResumeLayout(false);
             this.quickAccess.ResumeLayout(false);
             this.detailRow.ResumeLayout(false);
+            this.dashboardSurface.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
+        private System.Windows.Forms.Panel dashboardSurface;
         private System.Windows.Forms.Panel header;
         private System.Windows.Forms.Label breadcrumb;
         private System.Windows.Forms.Label heading;

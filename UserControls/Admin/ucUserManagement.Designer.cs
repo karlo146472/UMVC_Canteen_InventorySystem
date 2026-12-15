@@ -91,10 +91,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.viewport.Name = "viewport";
             this.viewport.Dock = DockStyle.Fill;
             this.viewport.AutoScroll = true;
-            this.viewport.ClientSizeChanged += new System.EventHandler(this.ResizeSurface);
             this.surface.TabIndex = 0;
             this.surface.Location = new Point(0, 0);
             this.surface.Size = new Size(1214, 880);
+            this.surface.Dock = DockStyle.Fill;
             this.surface.BackColor = UiTheme.MainBackground;
             this.surface.Name = "surface";
             this.header.TabIndex = 0;
@@ -255,10 +255,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.usersStatus.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.usersStatus.Name = "usersStatus";
             this.users.Columns.AddRange(new DataGridViewColumn[] { this.usersName, this.usersWorkemail, this.usersRole, this.usersStatus });
-            this.usersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.usersCard.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             this.usersCard.BackColor = UiTheme.MainBackground;
             this.permissionsHeading.TabIndex = 8;
             this.permissionsHeading.Location = new Point(28, 484);
+            this.permissionsHeading.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             this.permissionsHeading.Size = new Size(490, 39);
             this.permissionsHeading.Text = "Role permissions";
             this.permissionsHeading.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
@@ -329,7 +330,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.permissionsInventoryClerk.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.permissionsInventoryClerk.Name = "permissionsInventoryClerk";
             this.permissions.Columns.AddRange(new DataGridViewColumn[] { this.permissionsPermission, this.permissionsAdminManager, this.permissionsCashier, this.permissionsInventoryClerk });
-            this.permissionsCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.permissionsCard.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             this.permissionsCard.BackColor = UiTheme.MainBackground;
             this.permissions.RowTemplate.Height = 40;
             this.permissions.TabStop = false;

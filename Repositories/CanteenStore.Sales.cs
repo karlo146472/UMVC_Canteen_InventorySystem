@@ -12,16 +12,30 @@ namespace UMVC_Canteen_InventorySystem.Repositories
         internal const decimal TaxRate = .08m;
         internal static decimal SaleTax(decimal subtotal) => Math.Round(subtotal * TaxRate, 2, MidpointRounding.AwayFromZero);
 
-        internal static PosSaleReceipt FinishSale(string number, IList<PosCartLine> items, string method,
-            decimal tendered, string voidReason = null, string manager = null, string pin = null)
+        internal static PosSaleReceipt FinishSale(string number, IList<PosCartLine> items, string method, decimal tendered) =>
+            RecordSale(number, items, method, tendered, null, null, null).Receipt;
+
+        internal static string VoidSale(string number, IList<PosCartLine> items, string reason, ManagerIdentity manager, string pin)
+        {
+            if (string.IsNullOrWhiteSpace(reason)) return "Select a reason for the void.";
+            return RecordSale(number, items, null, 0m, reason, manager, pin).Error;
+        }
+
+        private static (PosSaleReceipt Receipt, string Error) RecordSale(string number, IList<PosCartLine> items, string method,
+            decimal tendered, string voidReason, ManagerIdentity manager, string pin)
         {
             if (items.Count == 0 || items.Any(item => item.Quantity <= 0))
                 throw new InvalidOperationException("Add items to the sale first.");
             bool isVoid = voidReason != null;
-            return Transaction((connection, transaction) =>
+            return Transaction<(PosSaleReceipt Receipt, string Error)>((connection, transaction) =>
             {
                 int actor = Actor(connection, transaction, Admin, Cashier);
-                int approver = isVoid ? VerifyManager(connection, transaction, manager, pin) : 0;
+                int approver = 0;
+                if (isVoid)
+                {
+                    string error = ManagerApprovalError(connection, transaction, manager, pin, out approver);
+                    if (error != null) return (null, error);
+                }
                 var existing = Read(connection, transaction, @"SELECT SaleID,Status FROM sales
                     WHERE SaleNumber=@p0 AND CashierUserID=@p1 FOR UPDATE", number, actor);
                 string status = isVoid ? "Voided" : "Paid";
@@ -29,7 +43,7 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                 {
                     if (!string.Equals(Convert.ToString(existing.Rows[0]["Status"]), status, StringComparison.Ordinal))
                         throw new InvalidOperationException("This sale has already been recorded in a different state.");
-                    return ReadReceipt(connection, transaction, (int)existing.Rows[0]["SaleID"]);
+                    return (ReadReceipt(connection, transaction, (int)existing.Rows[0]["SaleID"]), null);
                 }
 
                 decimal subtotal = items.Sum(item => item.LineTotal);
@@ -69,26 +83,27 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                     Execute(connection, transaction, @"INSERT INTO payments (SaleID,Method,Amount,CashTendered)
                         VALUES (@p0,@p1,@p2,@p3)", saleId, method, total, method == "Cash" ? (decimal?)tendered : null);
                 Audit(connection, transaction, isVoid ? approver : actor, isVoid ? "Sale voided" : "Sale completed", number);
-                return ReadReceipt(connection, transaction, saleId);
+                return (ReadReceipt(connection, transaction, saleId), null);
             });
         }
 
-        internal static void RecordItemVoid(string saleReference, Product product, int quantity,
-            string reason, string manager, string pin)
+        internal static string RecordItemVoid(string saleReference, Product product, int quantity,
+            string reason, ManagerIdentity manager, string pin)
         {
             if (quantity <= 0 || string.IsNullOrWhiteSpace(reason))
-                throw new InvalidOperationException("Select a product and enter a void reason.");
+                return "Select a product and enter a void reason.";
 
-            Transaction((connection, transaction) =>
+            return Transaction((connection, transaction) =>
             {
                 int actor = Actor(connection, transaction, Admin, Cashier);
-                int approver = VerifyManager(connection, transaction, manager, pin);
+                string error = ManagerApprovalError(connection, transaction, manager, pin, out int approver);
+                if (error != null) return error;
                 Execute(connection, transaction, @"INSERT INTO audit_logs (ActorUserID,Action,TargetType,TargetID,Details)
                     VALUES (@p0,'Sale item voided','Product',@p1,
                         JSON_OBJECT('message',@p2,'requestedBy',@p3,'saleReference',@p4,'quantity',@p5,'reason',@p6))",
                     approver, product.ProductID, $"{quantity} × {product.ProductName} removed from {saleReference}. Reason: {reason}",
                     actor, saleReference, quantity, reason);
-                return true;
+                return null;
             });
         }
 
@@ -135,54 +150,65 @@ namespace UMVC_Canteen_InventorySystem.Repositories
             WHERE s.Status IN ('Paid','Voided') AND (@p0 IS NULL OR s.CashierUserID=@p0)
             ORDER BY s.SaleID DESC", cashier);
 
-        internal static PosSaleReceipt FindRefundableReceipt(string number)
+        private const string RefundSaleLookup = @"SELECT SaleID,CashierUserID,Status,SaleNumber,
+            EXISTS (SELECT 1 FROM sale_items WHERE sale_items.SaleID=sales.SaleID) AS HasItems FROM sales";
+
+        internal static (PosSaleReceipt Receipt, string Error) FindRefundableReceipt(string number)
         {
-            return Transaction((connection, transaction) =>
+            return Transaction<(PosSaleReceipt Receipt, string Error)>((connection, transaction) =>
             {
                 int actor = Actor(connection, transaction, Admin, Cashier);
-                var sale = Read(connection, transaction, @"SELECT SaleID,CashierUserID,Status FROM sales
-                    WHERE SaleNumber=@p0 AND NOT EXISTS (
-                        SELECT 1 FROM refunds r WHERE r.SaleID=sales.SaleID AND r.Status='Completed')", number);
-                VerifyRefundableSale(sale, actor);
-                return ReadReceipt(connection, transaction, (int)sale.Rows[0]["SaleID"]);
+                var sales = Read(connection, transaction, RefundSaleLookup + " WHERE SaleNumber=@p0 FOR SHARE", number);
+                string error = RefundEligibilityError(sales, actor);
+                if (error != null) return (null, error);
+
+                int sale = (int)sales.Rows[0]["SaleID"];
+                error = FullRefundError(ExistingRefunds(connection, transaction, sale, lockRows: false));
+                if (error != null) return (null, error);
+                return (ReadReceipt(connection, transaction, sale), null);
             });
         }
 
-        internal static void RequestRefund(string number, string reason)
+        internal static string RequestRefund(string number, string reason)
         {
-            if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("Enter a reason for the refund.");
-            Transaction((connection, transaction) =>
+            if (string.IsNullOrWhiteSpace(reason)) return "Enter a reason for the refund.";
+            return Transaction((connection, transaction) =>
             {
                 int actor = Actor(connection, transaction, Admin, Cashier);
-                var sales = Read(connection, transaction, @"SELECT SaleID,CashierUserID,Status FROM sales
-                    WHERE SaleNumber=@p0 FOR UPDATE", number);
-                VerifyRefundableSale(sales, actor);
+                var sales = Read(connection, transaction, RefundSaleLookup + " WHERE SaleNumber=@p0 FOR UPDATE", number);
+                string error = RefundEligibilityError(sales, actor);
+                if (error != null) return error;
+
                 int sale = (int)sales.Rows[0]["SaleID"];
                 var previous = ExistingRefunds(connection, transaction, sale);
+                error = FullRefundError(previous);
+                if (error != null) return error;
                 if (previous.Rows.Count > 0)
-                    throw new InvalidOperationException("This sale already has a pending, approved, or completed refund.");
+                    return "This sale already has a refund request. A manager can continue it.";
                 int refund = Insert(connection, transaction, @"INSERT INTO refunds
                     (RequestKey,SaleID,RequestedByUserID,Reason) VALUES (@p0,@p1,@p2,@p3)",
                     Guid.NewGuid().ToString(), sale, actor, reason);
                 SaveRefundLines(connection, transaction, refund, sale, restock: false);
                 Audit(connection, transaction, actor, "Refund requested", number);
-                return refund;
+                return null;
             });
         }
 
-        internal static void RefundSale(int sale, string reason, string manager, string pin, bool restock)
+        internal static string RefundSale(int sale, string reason, ManagerIdentity manager, string pin, bool restock)
         {
-            if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("Enter a reason for the refund.");
-            Transaction((connection, transaction) =>
+            if (string.IsNullOrWhiteSpace(reason)) return "Enter a reason for the refund.";
+            return Transaction((connection, transaction) =>
             {
                 int actor = Actor(connection, transaction, Admin, Cashier);
-                int approver = VerifyManager(connection, transaction, manager, pin);
-                var sales = Read(connection, transaction, @"SELECT Status,CashierUserID,SaleNumber
-                    FROM sales WHERE SaleID=@p0 FOR UPDATE", sale);
-                VerifyRefundableSale(sales, actor);
+                string error = ManagerApprovalError(connection, transaction, manager, pin, out int approver);
+                if (error != null) return error;
+                var sales = Read(connection, transaction, RefundSaleLookup + " WHERE SaleID=@p0 FOR UPDATE", sale);
+                error = RefundEligibilityError(sales, actor);
+                if (error != null) return error;
+
                 var existing = ExistingRefunds(connection, transaction, sale);
-                if (existing.Rows.Count > 1 || existing.Rows.Cast<DataRow>().Any(row => (string)row["Status"] == "Completed"))
-                    throw new InvalidOperationException("This sale already has refund activity that prevents a full refund.");
+                error = FullRefundError(existing);
+                if (error != null) return error;
 
                 int refund;
                 if (existing.Rows.Count == 0)
@@ -222,20 +248,37 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                     Status='Completed',DecidedAt=UTC_TIMESTAMP(6),CompletedAt=UTC_TIMESTAMP(6) WHERE RefundID=@p2",
                     approver, actor, refund);
                 Audit(connection, transaction, approver, "Refund processed", number);
-                return refund;
+                return null;
             });
         }
 
-        private static void VerifyRefundableSale(DataTable sales, int actor)
+        private static string RefundEligibilityError(DataTable sales, int actor)
         {
-            if (sales.Rows.Count != 1 || (string)sales.Rows[0]["Status"] != "Paid" ||
-                (CurrentUser.Role == Cashier && (int)sales.Rows[0]["CashierUserID"] != actor))
-                throw new InvalidOperationException("Only an eligible paid sale can receive a refund.");
+            if (sales.Rows.Count != 1 || (CurrentUser.Role == Cashier && (int)sales.Rows[0]["CashierUserID"] != actor))
+                return CurrentUser.Role == Cashier
+                    ? "No matching receipt was found in your sales. Check the receipt number or ask a manager."
+                    : "No matching receipt was found. Check the receipt number.";
+
+            DataRow sale = sales.Rows[0];
+            string status = (string)sale["Status"];
+            if (status == "Voided") return "This sale was voided. No refund is due.";
+            if (status != "Paid") return "The sale must be paid before it can be refunded.";
+            if (!Convert.ToBoolean(sale["HasItems"])) return "This sale has no refundable items.";
+            return null;
         }
 
-        private static DataTable ExistingRefunds(MySqlConnection connection, MySqlTransaction transaction, int sale) =>
+        private static string FullRefundError(DataTable refunds)
+        {
+            if (refunds.Rows.Cast<DataRow>().Any(row => (string)row["Status"] == "Completed"))
+                return "A refund has already been processed for this sale.";
+            if (refunds.Rows.Count > 1)
+                return "This sale has multiple refund requests. Review them in transaction history.";
+            return null;
+        }
+
+        private static DataTable ExistingRefunds(MySqlConnection connection, MySqlTransaction transaction, int sale, bool lockRows = true) =>
             Read(connection, transaction, @"SELECT RefundID,Status FROM refunds WHERE SaleID=@p0
-                AND Status IN ('Pending','Approved','Completed') FOR UPDATE", sale);
+                AND Status IN ('Pending','Approved','Completed')" + (lockRows ? " FOR UPDATE" : ""), sale);
 
         private static void SaveRefundLines(MySqlConnection connection, MySqlTransaction transaction, int refund, int sale, bool restock)
         {

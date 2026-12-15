@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Linq;
 using MySql.Data.MySqlClient;
 using UMVC_Canteen_InventorySystem.Models;
 using UMVC_Canteen_InventorySystem.Utilities;
@@ -90,33 +91,76 @@ namespace UMVC_Canteen_InventorySystem.Repositories
             return name;
         }
 
-        internal static void SetManagerPin(string password, string pin)
+        internal enum ManagerPinUpdateResult
+        {
+            Saved,
+            IncorrectPassword,
+            SamePin
+        }
+
+        internal static ManagerPinUpdateResult UpdateManagerPin(string password, string pin)
         {
             if (!PasswordHelper.IsManagerPin(pin))
                 throw new ArgumentException("Enter a six-digit PIN.");
-            string hash = PasswordHelper.Hash(pin);
-            Transaction((connection, transaction) =>
+            return Transaction((connection, transaction) =>
             {
                 int actor = Actor(connection, transaction, Admin);
-                var rows = Read(connection, transaction, "SELECT PasswordHash FROM users WHERE UserID=@p0 FOR UPDATE", actor);
-                if (!PasswordHelper.Verify(password, Convert.ToString(rows.Rows[0][0])))
-                    throw new InvalidOperationException("The password is incorrect.");
+                var credentials = Read(connection, transaction,
+                    "SELECT PasswordHash,ManagerPinHash FROM users WHERE UserID=@p0 FOR UPDATE", actor).Rows[0];
+                if (!PasswordHelper.Verify(password, credentials.Field<string>("PasswordHash")))
+                    return ManagerPinUpdateResult.IncorrectPassword;
+                if (PasswordHelper.Verify(pin, credentials.Field<string>("ManagerPinHash")))
+                    return ManagerPinUpdateResult.SamePin;
+                string hash = PasswordHelper.Hash(pin);
                 Execute(connection, transaction, "UPDATE users SET ManagerPinHash=@p0 WHERE UserID=@p1", hash, actor);
                 Audit(connection, transaction, actor, "Manager PIN updated", null);
-                return actor;
+                return ManagerPinUpdateResult.Saved;
             });
         }
 
-        private static int VerifyManager(MySqlConnection connection, MySqlTransaction transaction, string username, string pin)
+        internal sealed class ManagerIdentity
         {
-            if (string.IsNullOrWhiteSpace(username) || !PasswordHelper.IsManagerPin(pin))
-                throw new InvalidOperationException("Enter a manager username and a six-digit PIN.");
+            internal ManagerIdentity(int userId, string username)
+            {
+                UserId = userId;
+                Username = username;
+            }
+
+            internal int UserId { get; }
+            internal string Username { get; }
+        }
+
+        internal static ManagerIdentity[] ActiveManagers() => Read(@"SELECT UserID,Username FROM users JOIN roles USING (RoleID)
+            WHERE RoleName=@p0 AND IsActive=1 ORDER BY Username", Admin)
+            .AsEnumerable().Select(row => new ManagerIdentity(row.Field<int>("UserID"), row.Field<string>("Username"))).ToArray();
+
+        internal static ManagerIdentity FindManager(string input)
+        {
+            string identifier = input?.Trim();
+            if (string.IsNullOrEmpty(identifier) || identifier.Length > 80 || identifier.Any(char.IsControl))
+                return null;
+            var managers = Read(@"SELECT UserID,Username FROM users JOIN roles USING (RoleID)
+                WHERE Username=@p0 AND RoleName=@p1 AND IsActive=1", identifier, Admin);
+            if (managers.Rows.Count == 0)
+                return null;
+            var manager = managers.Rows[0];
+            return new ManagerIdentity((int)manager["UserID"], (string)manager["Username"]);
+        }
+
+        private static string ManagerApprovalError(MySqlConnection connection, MySqlTransaction transaction,
+            ManagerIdentity manager, string pin, out int approver)
+        {
+            approver = 0;
+            if (manager == null || !PasswordHelper.IsManagerPin(pin))
+                return "Choose a manager and enter a six-digit PIN.";
 
             var rows = Read(connection, transaction, @"SELECT UserID,ManagerPinHash FROM users JOIN roles USING (RoleID)
-                WHERE Username=@p0 AND RoleName=@p1 AND IsActive=1 FOR SHARE", username, Admin);
+                WHERE UserID=@p0 AND Username=@p1 AND RoleName=@p2 AND IsActive=1 FOR SHARE",
+                manager.UserId, manager.Username, Admin);
             if (rows.Rows.Count != 1 || !PasswordHelper.Verify(pin, Convert.ToString(rows.Rows[0]["ManagerPinHash"])))
-                throw new InvalidOperationException("Manager username or PIN is incorrect.");
-            return (int)rows.Rows[0]["UserID"];
+                return "The manager or PIN could not be verified. Check both and try again.";
+            approver = (int)rows.Rows[0]["UserID"];
+            return null;
         }
     }
 }

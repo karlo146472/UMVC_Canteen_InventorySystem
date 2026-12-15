@@ -32,9 +32,6 @@ namespace UMVC_Canteen_InventorySystem
                     using (var dialog = new CreateUserAccount(true))
                     {
                         if (dialog.ShowDialog() != DialogResult.OK) return;
-                        CanteenStore.CreateAccount(dialog.FirstName, dialog.MiddleName, dialog.LastName,
-                            dialog.WorkEmail, CanteenStore.Admin,
-                            dialog.InitialPassword, firstAdmin: true);
                     }
                 }
                 catch (Exception exception)

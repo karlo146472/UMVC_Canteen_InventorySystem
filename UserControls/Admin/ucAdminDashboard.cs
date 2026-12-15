@@ -13,7 +13,7 @@ using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
-    public partial class ucAdminDashboard : UserControl
+    public partial class ucAdminDashboard : UserControl, IPageLoading
     {
         public event EventHandler CreateUserRequested;
         public event EventHandler AddProductRequested;
@@ -27,7 +27,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             InitializeComponent();
             ApplyCornerRadiusSettings();
             this.Dock = DockStyle.Fill;
-            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime) ReadDashboard();
             btnCreateUser.Click += (s, e) => CreateUserRequested?.Invoke(this, EventArgs.Empty);
             btnAddProduct.Click += (s, e) => AddProductRequested?.Invoke(this, EventArgs.Empty);
             btnStockIn.Click += (s, e) => StockInRequested?.Invoke(this, EventArgs.Empty);
@@ -36,35 +35,52 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             btnViewOrders.Click += (s, e) => ViewPurchaseOrdersRequested?.Invoke(this, EventArgs.Empty);
             btnReports.Click += (s, e) => ReportsRequested?.Invoke(this, EventArgs.Empty);
         }
-        private void ReadDashboard()
+        async Task IPageLoading.LoadPageAsync()
         {
             DateTime start = DateTime.Today;
-            var totals = CanteenStore.Totals(start, start.AddDays(1));
+            var data = await Task.Run(() => (Totals: CanteenStore.Totals(start, start.AddDays(1)),
+                Catalog: CanteenStore.Catalog.GetProducts(), Orders: CanteenStore.Orders(), Sales: CanteenStore.Sales()));
+            if (IsDisposed) return;
+
+            var totals = data.Totals;
             netSalesValue.Text = (Convert.ToDecimal(totals["Gross"]) - Convert.ToDecimal(totals["RefundAmount"])).ToString("C2", Peso.Culture);
             completedSalesValue.Text = Convert.ToString(totals["Completed"]);
-            var catalog = CanteenStore.Catalog.GetProducts();
+            var catalog = data.Catalog;
             productStockValue.Text = catalog.Sum(p => (long)p.StockQuantity).ToString("N0");
             var low = catalog.Where(p => p.StockQuantity <= p.CriticalStockLevel).ToList();
             lowStockTitle.Text = low.Count == 0 ? "No products at critical stock" :
                 low.Count + " products at critical stock · " + string.Join(", ", low.Take(3).Select(p => p.ProductName));
-            var pending = CanteenStore.Orders().Rows.Cast<DataRow>()
+            var pending = data.Orders.Rows.Cast<DataRow>()
                 .Where(row => (string)row["Status"] == "Ordered").ToList();
             pendingPurchasesValue.Text = pending.Count.ToString();
-            var orders = new ListBox { Location = new Point(18, 62), Size = new Size(pendingOrdersPanel.Width - 36, 112),
-                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, BorderStyle = BorderStyle.None };
-            orders.Items.AddRange(pending.Take(5).Select(row => (object)(row["OrderNumber"] + " · " + row["SupplierName"])).ToArray());
+            int inset = orderDivider.Left;
+            int listTop = orderDivider.Bottom + LogicalToDeviceUnits(5);
+            var orders = new ListBox
+            {
+                AccessibleName = "Pending purchase orders",
+                Location = new Point(inset, listTop),
+                Size = new Size(orderDivider.Width, btnViewOrders.Top - listTop - LogicalToDeviceUnits(10)),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom,
+                BorderStyle = BorderStyle.None,
+                IntegralHeight = false,
+                HorizontalScrollbar = true
+            };
+            orders.Items.AddRange(pending.Select(row => (object)(row["OrderNumber"] + " · " + row["SupplierName"])).ToArray());
             if (orders.Items.Count == 0) orders.Items.Add("No outstanding purchase orders");
             pendingOrdersPanel.Controls.Add(orders);
             orders.BringToFront();
 
-            var chart = new Chart { Location = new Point(18, 62), Size = new Size(hourlySalesPanel.Width - 36, 170),
+            int chartTop = hourlySalesHeading.Bottom + LogicalToDeviceUnits(14);
+            var chart = new Chart { Location = new Point(hourlySalesHeading.Left, chartTop),
+                Size = new Size(hourlySalesPanel.ClientSize.Width - hourlySalesHeading.Left * 2,
+                    hourlySalesPanel.ClientSize.Height - chartTop - LogicalToDeviceUnits(14)),
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom, BackColor = Color.White };
             var area = new ChartArea();
             area.AxisX.Interval = 3;
             area.AxisX.MajorGrid.Enabled = false;
             chart.ChartAreas.Add(area);
             var series = new Series("Sales") { ChartType = SeriesChartType.Column, Color = Utilities.UiTheme.PrimaryYellow };
-            var amounts = CanteenStore.Sales().Rows.Cast<DataRow>().Where(row =>
+            var amounts = data.Sales.Rows.Cast<DataRow>().Where(row =>
                 (string)row["Status"] != "Voided" && CanteenStore.LocalDate(row["SaleDate"]).Date == start)
                 .GroupBy(row => CanteenStore.LocalDate(row["SaleDate"]).Hour)
                 .ToDictionary(group => group.Key, group => group.Sum(row => (decimal)row["TotalAmount"]));
@@ -78,19 +94,19 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void ApplyCornerRadiusSettings()
         {
             roundedCorners.SetCornerRadius(btnCreateUser, 9);
-            roundedCorners.SetCornerRadius(netSalesCard, 14);
-            roundedCorners.SetCornerRadius(completedSalesCard, 14);
-            roundedCorners.SetCornerRadius(productStockCard, 14);
-            roundedCorners.SetCornerRadius(pendingPurchasesCard, 14);
+            roundedCorners.SetCardBorder(netSalesCard, 14);
+            roundedCorners.SetCardBorder(completedSalesCard, 14);
+            roundedCorners.SetCardBorder(productStockCard, 14);
+            roundedCorners.SetCardBorder(pendingPurchasesCard, 14);
             roundedCorners.SetCornerRadius(btnAddProduct, 9);
             roundedCorners.SetCornerRadius(btnStockIn, 9);
             roundedCorners.SetCornerRadius(btnNewOrder, 9);
             roundedCorners.SetCornerRadius(btnReports, 9);
-            roundedCorners.SetCornerRadius(hourlySalesPanel, 14);
+            roundedCorners.SetCardBorder(hourlySalesPanel, 14);
             roundedCorners.SetCornerRadius(chartMeasure, 7);
-            roundedCorners.SetCornerRadius(pendingOrdersPanel, 14);
+            roundedCorners.SetCardBorder(pendingOrdersPanel, 14);
             roundedCorners.SetCornerRadius(btnViewOrders, 9);
-            roundedCorners.SetCornerRadius(lowStockPanel, 14);
+            roundedCorners.SetCardBorder(lowStockPanel, 14);
             roundedCorners.SetCornerRadius(btnCreateOrder, 9);
         }
     }

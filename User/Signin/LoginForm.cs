@@ -102,7 +102,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             btnTogglePassword.Text = showingPassword ? "Hide" : "Show";
         }
 
-        private void btnSignIn_Click(object sender, EventArgs e)
+        private async void btnSignIn_Click(object sender, EventArgs e)
         {
             bool emailEmpty = string.IsNullOrWhiteSpace(txtEmail.Text) || txtEmail.Text == EmailPlaceholder;
             bool passwordEmpty = string.IsNullOrWhiteSpace(txtPassword.Text) || txtPassword.Text == PasswordPlaceholder;
@@ -126,7 +126,9 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
             try
             {
-                var account = CanteenStore.SignIn(txtEmail.Text.Trim(), txtPassword.Text);
+                string email = txtEmail.Text.Trim();
+                string password = txtPassword.Text;
+                var account = await ButtonLoading.RunAsync(btnSignIn, "Signing in…", () => CanteenStore.SignIn(email, password));
                 if (account == null)
                 {
                     MessageBox.Show(this, "The username or password is incorrect, or the account is inactive.",

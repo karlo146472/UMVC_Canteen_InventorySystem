@@ -114,9 +114,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.totalCard.Dock = DockStyle.Fill;
             this.totalCard.Margin = new Padding(0, 0, 12, 0);
             this.totalCard.BackColor = Color.White;
-            this.totalCard.BorderStyle = BorderStyle.FixedSingle;
             this.metrics.Controls.Add(this.totalCard, 0, 0);
-            this.roundedCorners.SetCornerRadius(this.totalCard, 10);
+            this.roundedCorners.SetCardBorder(this.totalCard, 10);
             this.totalIcon = new Label();
             this.totalCard.Controls.Add(this.totalIcon);
             this.totalIcon.Name = "totalIcon";
@@ -148,9 +147,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.todayCard.Dock = DockStyle.Fill;
             this.todayCard.Margin = new Padding(0, 0, 12, 0);
             this.todayCard.BackColor = Color.White;
-            this.todayCard.BorderStyle = BorderStyle.FixedSingle;
             this.metrics.Controls.Add(this.todayCard, 1, 0);
-            this.roundedCorners.SetCornerRadius(this.todayCard, 10);
+            this.roundedCorners.SetCardBorder(this.todayCard, 10);
             this.todayIcon = new Label();
             this.todayCard.Controls.Add(this.todayIcon);
             this.todayIcon.Name = "todayIcon";
@@ -182,9 +180,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.activeCard.Dock = DockStyle.Fill;
             this.activeCard.Margin = new Padding(0, 0, 12, 0);
             this.activeCard.BackColor = Color.White;
-            this.activeCard.BorderStyle = BorderStyle.FixedSingle;
             this.metrics.Controls.Add(this.activeCard, 2, 0);
-            this.roundedCorners.SetCornerRadius(this.activeCard, 10);
+            this.roundedCorners.SetCardBorder(this.activeCard, 10);
             this.activeIcon = new Label();
             this.activeCard.Controls.Add(this.activeIcon);
             this.activeIcon.Name = "activeIcon";
@@ -216,9 +213,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.criticalCard.Dock = DockStyle.Fill;
             this.criticalCard.Margin = new Padding(0, 0, 0, 0);
             this.criticalCard.BackColor = Color.White;
-            this.criticalCard.BorderStyle = BorderStyle.FixedSingle;
             this.metrics.Controls.Add(this.criticalCard, 3, 0);
-            this.roundedCorners.SetCornerRadius(this.criticalCard, 10);
+            this.roundedCorners.SetCardBorder(this.criticalCard, 10);
             this.criticalIcon = new Label();
             this.criticalCard.Controls.Add(this.criticalIcon);
             this.criticalIcon.Name = "criticalIcon";
@@ -252,8 +248,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.filterCard.Size = new Size(1082, 132);
             this.filterCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.filterCard.BackColor = Color.White;
-            this.filterCard.BorderStyle = BorderStyle.FixedSingle;
-            this.roundedCorners.SetCornerRadius(this.filterCard, 10);
+            this.roundedCorners.SetCardBorder(this.filterCard, 10);
             this.searchInput = new TextBox();
             this.filterCard.Controls.Add(this.searchInput);
             this.searchInput.Name = "searchInput";
@@ -351,9 +346,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.tableCard.Size = new Size(1082, 330);
             this.tableCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
             this.tableCard.BackColor = Color.White;
-            this.tableCard.BorderStyle = BorderStyle.FixedSingle;
             this.tableCard.Padding = new Padding(1);
-            this.roundedCorners.SetCornerRadius(this.tableCard, 10);
+            this.roundedCorners.SetCardBorder(this.tableCard, 10);
             this.tableBody = new Panel();
             this.tableBody.Name = "tableBody";
             this.tableBody.Dock = DockStyle.Fill;

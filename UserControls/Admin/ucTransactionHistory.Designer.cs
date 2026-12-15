@@ -172,10 +172,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.viewport.Name = "viewport";
             this.viewport.Dock = DockStyle.Fill;
             this.viewport.AutoScroll = true;
-            this.viewport.ClientSizeChanged += new System.EventHandler(this.ResizeSurface);
             this.surface.TabIndex = 0;
             this.surface.Location = new Point(0, 0);
             this.surface.Size = new Size(1214, 875);
+            this.surface.Dock = DockStyle.Fill;
             this.surface.BackColor = UiTheme.MainBackground;
             this.surface.Name = "surface";
             this.header.TabIndex = 0;
@@ -385,7 +385,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.statusFilter.Items.AddRange(new object[] { "All statuses", "Paid", "Refunded", "Voided" });
             this.salesCard.TabIndex = 9;
             this.salesCard.Location = new Point(28, 342);
-            this.salesCard.Size = new Size(660, 275);
+            this.salesCard.Size = new Size(660, 338);
             this.salesCard.Name = "salesCard";
             this.salesCard.Padding = new Padding(1);
             this.sales.TabIndex = 0;
@@ -461,13 +461,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.salesCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.salesCard.BackColor = UiTheme.MainBackground;
             this.records.TabIndex = 10;
-            this.records.Location = new Point(28, 628);
-            this.records.Size = new Size(375, 40);
-            this.records.Text = "Recent records";
+            this.records.Location = new Point(556, 284);
+            this.records.Size = new Size(132, 42);
+            this.records.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.records.Text = "0 transactions";
             this.records.Font = new Font("Segoe UI", 10F);
             this.records.ForeColor = UiTheme.MutedBrown;
             this.records.Name = "records";
-            this.records.TextAlign = ContentAlignment.MiddleLeft;
+            this.records.TextAlign = ContentAlignment.MiddleRight;
             this.nextPage.TabIndex = 11;
             this.nextPage.Location = new Point(571, 628);
             this.nextPage.Size = new Size(117, 40);
@@ -557,13 +558,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.saleItemsAmount.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.saleItemsAmount.Name = "saleItemsAmount";
             this.saleItems.Columns.AddRange(new DataGridViewColumn[] { this.saleItemsDescription, this.saleItemsAmount });
-            this.saleItemsCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.saleItemsCard.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             this.saleItemsCard.BackColor = Color.White;
             this.totalsRule.TabIndex = 3;
             this.totalsRule.Location = new Point(16, 230);
             this.totalsRule.Size = new Size(450, 1);
             this.totalsRule.BackColor = UiTheme.InputBorder;
             this.totalsRule.Name = "totalsRule";
+            this.totalsRule.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             this.subtotalLabel.TabIndex = 4;
             this.subtotalLabel.Location = new Point(16, 234);
             this.subtotalLabel.Size = new Size(180, 30);
@@ -572,6 +574,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.subtotalLabel.Font = new Font("Segoe UI", 10F);
             this.subtotalLabel.ForeColor = UiTheme.PrimaryDark;
             this.subtotalLabel.Name = "subtotalLabel";
+            this.subtotalLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             this.subtotalValue.TabIndex = 5;
             this.subtotalValue.Location = new Point(356, 234);
             this.subtotalValue.Size = new Size(110, 30);
@@ -580,7 +583,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.subtotalValue.ForeColor = UiTheme.PrimaryDark;
             this.subtotalValue.Name = "subtotalValue";
             this.subtotalValue.TextAlign = ContentAlignment.MiddleRight;
-            this.subtotalValue.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.subtotalValue.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             this.cashTotalLabel.TabIndex = 6;
             this.cashTotalLabel.Location = new Point(16, 260);
             this.cashTotalLabel.Size = new Size(180, 30);
@@ -589,6 +592,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.cashTotalLabel.Font = new Font("Segoe UI", 10F);
             this.cashTotalLabel.ForeColor = UiTheme.PrimaryDark;
             this.cashTotalLabel.Name = "cashTotalLabel";
+            this.cashTotalLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             this.cashTotalValue.TabIndex = 7;
             this.cashTotalValue.Location = new Point(356, 260);
             this.cashTotalValue.Size = new Size(110, 30);
@@ -597,7 +601,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.cashTotalValue.ForeColor = UiTheme.PrimaryDark;
             this.cashTotalValue.Name = "cashTotalValue";
             this.cashTotalValue.TextAlign = ContentAlignment.MiddleRight;
-            this.cashTotalValue.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.cashTotalValue.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             this.viewReceipt.TabIndex = 8;
             this.viewReceipt.Location = new Point(16, 290);
             this.viewReceipt.Size = new Size(107, 36);
@@ -609,6 +613,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.viewReceipt.UseVisualStyleBackColor = false;
             this.viewReceipt.Cursor = Cursors.Hand;
             this.viewReceipt.Name = "viewReceipt";
+            this.viewReceipt.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             this.viewReceipt.FlatAppearance.BorderSize = 1;
             this.viewReceipt.FlatAppearance.BorderColor = UiTheme.InputBorder;
             this.viewReceipt.Enabled = false;
@@ -623,6 +628,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.requestRefund.UseVisualStyleBackColor = false;
             this.requestRefund.Cursor = Cursors.Hand;
             this.requestRefund.Name = "requestRefund";
+            this.requestRefund.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             this.requestRefund.FlatAppearance.BorderSize = 1;
             this.requestRefund.FlatAppearance.BorderColor = UiTheme.InputBorder;
             this.requestRefund.Enabled = false;

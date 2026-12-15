@@ -125,6 +125,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.heading.Location = new Point(28, 100);
             this.heading.Size = new Size(600, 49);
             this.heading.Text = "Suppliers and purchase orders";
+            this.heading.AutoEllipsis = true;
             this.heading.Font = new Font("Segoe UI", 27F, FontStyle.Bold);
             this.heading.ForeColor = UiTheme.PrimaryDark;
             this.heading.Name = "heading";
@@ -149,7 +150,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.addSupplier.FlatAppearance.BorderSize = 1;
             this.addSupplier.FlatAppearance.BorderColor = UiTheme.InputBorder;
             this.addSupplier.Click += new System.EventHandler(this.OpenAddSupplier);
-            this.addSupplier.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.addSupplier.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             this.createOrder.TabIndex = 4;
             this.createOrder.Location = new Point(1012, 115);
             this.createOrder.Size = new Size(174, 42);
@@ -165,7 +166,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.createOrder.FlatAppearance.BorderSize = 0;
             this.createOrder.FlatAppearance.BorderColor = UiTheme.InputBorder;
             this.createOrder.Click += new System.EventHandler(this.OpenPurchaseOrder);
-            this.createOrder.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.createOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             this.searchBox.TabIndex = 5;
             this.searchBox.Location = new Point(28, 191);
             this.searchBox.Size = new Size(380, 42);
@@ -187,7 +188,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.supplierFilterBox.Size = new Size(124, 42);
             this.supplierFilterBox.BackColor = Color.White;
             this.supplierFilterBox.Name = "supplierFilterBox";
-            this.supplierFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.supplierFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             this.supplierFilter.TabIndex = 0;
             this.supplierFilter.Location = new Point(8, 8);
             this.supplierFilter.Size = new Size(108, 30);
@@ -223,7 +224,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.suppliers.GridColor = UiTheme.InputBorder;
             this.suppliers.ColumnHeadersHeight = 36;
             this.suppliers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.suppliers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.suppliers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             this.suppliers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             this.suppliers.Name = "suppliers";
             DataGridViewCellStyle suppliersHeaderStyle = new DataGridViewCellStyle();
@@ -273,7 +274,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.suppliersId.ReadOnly = true;
             this.suppliersId.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.suppliers.Columns.AddRange(new DataGridViewColumn[] { this.suppliersId, this.suppliersSupplier, this.suppliersContact, this.suppliersAddress, this.suppliersEmail, this.suppliersPhone });
-            this.suppliersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.suppliersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             this.ordersHeading.TabIndex = 8;
             this.ordersHeading.Location = new Point(28, 430);
             this.ordersHeading.Size = new Size(340, 40);
@@ -287,7 +288,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.orderFilterBox.Size = new Size(124, 42);
             this.orderFilterBox.BackColor = Color.White;
             this.orderFilterBox.Name = "orderFilterBox";
-            this.orderFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.orderFilterBox.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             this.orderFilter.TabIndex = 0;
             this.orderFilter.Location = new Point(8, 8);
             this.orderFilter.Size = new Size(108, 30);
@@ -324,7 +325,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.orders.GridColor = UiTheme.InputBorder;
             this.orders.ColumnHeadersHeight = 36;
             this.orders.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.orders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.orders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             this.orders.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             this.orders.Name = "orders";
             DataGridViewCellStyle ordersHeaderStyle = new DataGridViewCellStyle();
@@ -373,7 +374,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.ordersTotal.SortMode = DataGridViewColumnSortMode.NotSortable;
             this.ordersTotal.Name = "ordersTotal";
             this.orders.Columns.AddRange(new DataGridViewColumn[] { this.ordersOrder, this.ordersSupplier, this.ordersCreated, this.ordersExpected, this.ordersStatus, this.ordersTotal });
-            this.ordersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.ordersCard.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             this.Controls.Add(this.viewport);
             this.viewport.Controls.Add(this.surface);
             this.surface.Controls.Add(this.header);

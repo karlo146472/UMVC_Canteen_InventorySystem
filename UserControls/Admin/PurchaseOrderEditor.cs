@@ -48,6 +48,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 Text = "Create purchase order",
                 FormBorderStyle = FormBorderStyle.None,
+                BackColor = UiTheme.MainBackground,
+                Padding = new Padding(owner.LogicalToDeviceUnits(1)),
                 StartPosition = FormStartPosition.CenterParent,
                 ShowInTaskbar = false,
                 ClientSize = new Size(Math.Min(1214, workArea.Width - 24), Math.Min(780, workArea.Height - 24))
@@ -56,7 +58,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 var editor = new PurchaseOrderEditor { Dock = DockStyle.Fill };
                 dialog.Controls.Add(editor);
-                corners.SetCornerRadius(dialog, 16);
+                corners.SetCardBorder(dialog, 16);
 
                 PurchaseOrderSavedEventArgs saved = null;
                 editor.CancelRequested += (sender, e) => dialog.DialogResult = DialogResult.Cancel;
@@ -251,7 +253,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             UpdateSummary();
         }
 
-        private void SaveOrder(bool isDraft)
+        private async void SaveOrder(bool isDraft)
         {
             if (!(supplier.SelectedValue is int supplierId))
             {
@@ -276,7 +278,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             DateTime expected = expectedDelivery.Checked ? expectedDelivery.Value.Date : DateTime.Today.AddDays(7);
             try
             {
-                CanteenStore.CreateOrder(number, supplierId, expected, notes.Text.Trim(), lines, isDraft);
+                string orderNotes = notes.Text.Trim();
+                await ButtonLoading.RunAsync(isDraft ? saveDraft : send, isDraft ? "Saving…" : "Sending…",
+                    () => CanteenStore.CreateOrder(number, supplierId, expected, orderNotes, lines, isDraft));
             }
             catch (Exception exception)
             {
@@ -299,17 +303,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             roundedCorners.SetCornerRadius(cancel, 8);
             roundedCorners.SetCornerRadius(saveDraft, 8);
             roundedCorners.SetCornerRadius(send, 8);
-            roundedCorners.SetCornerRadius(orderInformation, 14);
-            roundedCorners.SetCornerRadius(supplierBox, 8);
-            roundedCorners.SetCornerRadius(expectedDeliveryBox, 8);
-            roundedCorners.SetCornerRadius(draftNumberBox, 8);
+            roundedCorners.SetCardBorder(orderInformation, 14);
+            roundedCorners.SetCardBorder(supplierBox, 8);
+            roundedCorners.SetCardBorder(expectedDeliveryBox, 8);
+            roundedCorners.SetCardBorder(draftNumberBox, 8);
             roundedCorners.SetCornerRadius(copyOrderNumber, 5);
-            roundedCorners.SetCornerRadius(sendToBox, 8);
-            roundedCorners.SetCornerRadius(summary, 14);
-            roundedCorners.SetCornerRadius(itemInformation, 14);
+            roundedCorners.SetCardBorder(sendToBox, 8);
+            roundedCorners.SetCardBorder(summary, 14);
+            roundedCorners.SetCardBorder(itemInformation, 14);
             roundedCorners.SetCornerRadius(addItem, 8);
-            roundedCorners.SetCornerRadius(notesCard, 14);
-            roundedCorners.SetCornerRadius(notesBox, 8);
+            roundedCorners.SetCardBorder(notesCard, 14);
+            roundedCorners.SetCardBorder(notesBox, 8);
         }
     }
 

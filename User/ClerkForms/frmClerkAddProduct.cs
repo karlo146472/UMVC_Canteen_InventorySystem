@@ -17,9 +17,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
     {
         private string selectedImagePath;
 
-        internal ClerkInventoryItem CreatedProduct { get; private set; }
-        internal int SelectedSupplierId { get; private set; }
-
         public frmClerkAddProduct()
         {
             InitializeComponent();
@@ -75,7 +72,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             base.OnLoad(e);
         }
 
-        private void btnCreateProduct_Click(object sender, EventArgs e)
+        private async void btnCreateProduct_Click(object sender, EventArgs e)
         {
             string code = txtProductCode.Text.Trim();
             string name = txtProductName.Text.Trim();
@@ -145,7 +142,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return;
             }
 
-            CreatedProduct = new ClerkInventoryItem(name, code, category.CategoryName,
+            var createdProduct = new ClerkInventoryItem(name, code, category.CategoryName,
                 sellingPrice, costPrice, openingStock)
             {
                 Product =
@@ -158,8 +155,22 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                     CriticalStockLevel = threshold
                 }
             };
-            SelectedSupplierId = supplier.Key;
-            DialogResult = DialogResult.OK;
+            try
+            {
+                bool saved = await ButtonLoading.RunAsync(btnCreateProduct, "Creating…",
+                    () => CanteenStore.TrySaveProduct(createdProduct.Product, supplier.Key, generateCode: true));
+                if (!saved)
+                {
+                    ShowValidation(txtBarcode, CanteenStore.DuplicateProductBarcodeMessage);
+                    txtBarcode.SelectAll();
+                    return;
+                }
+                DialogResult = DialogResult.OK;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Create product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void btnUploadImage_Click(object sender, EventArgs e)

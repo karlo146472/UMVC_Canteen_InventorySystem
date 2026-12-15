@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls
 {
-    public partial class ucInventory : UserControl
+    public partial class ucInventory : UserControl, IPageLoading
     {
         private readonly List<InventoryProduct> catalog = new List<InventoryProduct>();
         private RoundedCorners roundedCorners;
@@ -31,11 +32,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             roundedCorners.SetCornerRadius(productsFrame, 13);
 
             PosSearchStyle.Apply(searchBox, search, roundedCorners, "Search by name, SKU, or barcode");
+        }
 
-            catalog.AddRange(CanteenStore.Catalog.GetProducts().Select(p => new InventoryProduct(p.ProductName, p.ProductCode, p.Barcode,
+        async Task IPageLoading.LoadPageAsync()
+        {
+            var data = await Task.Run(() => (Products: CanteenStore.Catalog.GetProducts(), Categories: CanteenStore.Catalog.GetCategories()));
+            if (IsDisposed) return;
+            catalog.AddRange(data.Products.Select(p => new InventoryProduct(p.ProductName, p.ProductCode, p.Barcode,
                 p.CategoryName, p.SellingPrice, p.CostPrice, p.StockQuantity, p.CriticalStockLevel, "", p.UnitOfMeasurement)));
             categoryFilter.Items.Add("All categories");
-            categoryFilter.Items.AddRange(CanteenStore.Catalog.GetCategories().Select(c => c.CategoryName).Cast<object>().ToArray());
+            categoryFilter.Items.AddRange(data.Categories.Select(c => c.CategoryName).Cast<object>().ToArray());
             categoryFilter.SelectedIndex = 0;
             stockFilter.Items.AddRange(new object[] { "All stock levels", "In stock", "Low stock", "Out of stock" });
             stockFilter.SelectedIndex = 0;
@@ -74,6 +80,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls
                 alertTitle.Text = criticalProduct.Name + " reached the critical stock level";
                 alertDetail.Text = criticalProduct.OnHand + " units on hand  ·  threshold " +
                     criticalProduct.CriticalLevel + "  ·  " + criticalProduct.Supplier;
+            }
+            else
+            {
+                int removedHeight = searchBox.Top - alertBanner.Top;
+                searchBox.Top -= removedHeight;
+                categoryBox.Top -= removedHeight;
+                stockBox.Top -= removedHeight;
+                productsFrame.SetBounds(productsFrame.Left, productsFrame.Top - removedHeight,
+                    productsFrame.Width, productsFrame.Height + removedHeight);
+                AutoScrollMinSize = new Size(AutoScrollMinSize.Width, AutoScrollMinSize.Height - removedHeight);
             }
         }
 

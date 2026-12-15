@@ -72,6 +72,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.historyFrame = new System.Windows.Forms.Panel();
             this.history = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.SuspendLayout();
+            var surface = new System.Windows.Forms.Panel { Name = "surface" };
+            surface.SuspendLayout();
             this.header.SuspendLayout();
             this.stockColumns.SuspendLayout();
             this.entryColumn.SuspendLayout();
@@ -479,7 +481,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.historyFrame.Location = new System.Drawing.Point(28, 674);
             this.historyFrame.Size = new System.Drawing.Size(1158, 179);
             this.historyFrame.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.historyFrame.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.historyFrame.Padding = new System.Windows.Forms.Padding(1);
+            this.historyFrame.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom |
+                System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // history
             this.historyTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.historyTime.Name = "historyTime";
@@ -532,14 +536,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.history.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             this.history.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Regular);
             this.history.ColumnHeadersDefaultCellStyle.Padding = new System.Windows.Forms.Padding(6, 0, 0, 0);
-            this.Controls.Add(this.header);
+            surface.Controls.Add(this.header);
             this.header.Controls.Add(this.breadcrumb);
-            this.Controls.Add(this.heading);
-            this.Controls.Add(this.subtitle);
-            this.Controls.Add(this.stockIn);
-            this.Controls.Add(this.stockOut);
-            this.Controls.Add(this.adjust);
-            this.Controls.Add(this.stockColumns);
+            surface.Controls.Add(this.heading);
+            surface.Controls.Add(this.subtitle);
+            surface.Controls.Add(this.stockIn);
+            surface.Controls.Add(this.stockOut);
+            surface.Controls.Add(this.adjust);
+            surface.Controls.Add(this.stockColumns);
             this.stockColumns.Controls.Add(this.entryColumn, 0, 0);
             this.stockColumns.Controls.Add(this.impactColumn, 1, 0);
             this.entryColumn.Controls.Add(this.entry);
@@ -585,8 +589,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.impactColumn.Controls.Add(this.guidance);
             this.guidance.Controls.Add(this.guideTitle);
             this.guidance.Controls.Add(this.guideText);
-            this.Controls.Add(this.historyTitle);
-            this.Controls.Add(this.historyFrame);
+            surface.Controls.Add(this.historyTitle);
+            surface.Controls.Add(this.historyFrame);
             this.historyFrame.Controls.Add(this.history);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
@@ -595,6 +599,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.Size = new System.Drawing.Size(1214, 960);
             this.AutoScroll = true;
             this.AutoScrollMinSize = new System.Drawing.Size(755, 875);
+            surface.Size = new System.Drawing.Size(1214, 875);
+            surface.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Controls.Add(surface);
+            surface.ResumeLayout(false);
             this.historyFrame.ResumeLayout(false);
             this.guidance.ResumeLayout(false);
             this.divider.ResumeLayout(false);

@@ -1,9 +1,9 @@
 using System;
 using System.Data.Common;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
@@ -11,9 +11,9 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
     public partial class PosVoidDialog : Form
     {
         private readonly bool previewOnly;
-        private readonly TextBox username;
+        private readonly ManagerUsernameInput managerUsername;
         private readonly Label approvalError;
-        internal Action<string, string, string> Authorize { get; set; }
+        internal Func<string, CanteenStore.ManagerIdentity, string, string> Authorize { get; set; }
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SendMessage(IntPtr handle, int message, IntPtr parameter, string text);
@@ -26,6 +26,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         {
             this.previewOnly = previewOnly;
             InitializeComponent();
+            roundedCorners.SetCardBorder(this, 16);
 
             if (previewOnly)
             {
@@ -33,7 +34,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 return;
             }
 
-            username = AddManagerUsername();
+            managerUsername = AddManagerUsername(out var usernameCaption);
             approvalError = new Label
             {
                 Location = new Point(pinBox.Left, pinBox.Bottom + 5),
@@ -59,9 +60,9 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             reason.SelectedIndex = 0;
             reason.SelectedIndexChanged += ApprovalFields_Changed;
             pin.TextChanged += ApprovalFields_Changed;
-            username.TextChanged += ApprovalFields_Changed;
             AcceptButton = approve;
-            ActiveControl = reason;
+            managerUsername.Connect(usernameCaption, approvalError, pin, UpdateApprovalState);
+            ActiveControl = managerUsername;
             approve.Click += Approve_Click;
             UpdateApprovalState();
         }
@@ -161,23 +162,24 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             }
         }
 
-        private TextBox AddManagerUsername()
+        private ManagerUsernameInput AddManagerUsername(out LinkLabel caption)
         {
             const int fieldHeight = 70;
             const int errorHeight = 30;
-            var label = new Label
+            caption = new LinkLabel
             {
-                Text = "Manager username", Location = pinLabel.Location, Size = pinLabel.Size,
-                ForeColor = pinLabel.ForeColor, Font = pinLabel.Font, UseCompatibleTextRendering = true
+                Location = pinLabel.Location, Size = new Size(pinBox.Width, pinLabel.Height),
+                ForeColor = pinLabel.ForeColor, LinkColor = UiTheme.AccentBrown, Font = pinLabel.Font,
+                UseCompatibleTextRendering = true
             };
             var field = new Panel
             {
                 Location = pinBox.Location, Size = pinBox.Size, BackColor = pinBox.BackColor, TabIndex = 1
             };
-            var input = new TextBox
+            var input = new ManagerUsernameInput
             {
-                AccessibleName = "Manager username", MaxLength = 80, Location = pin.Location, Size = pin.Size,
-                BackColor = pin.BackColor, BorderStyle = BorderStyle.None, Font = pin.Font
+                Location = pin.Location, Size = pin.Size,
+                BackColor = pin.BackColor, Font = pin.Font
             };
             field.Controls.Add(input);
             ClientSize = new Size(ClientSize.Width, ClientSize.Height + fieldHeight + errorHeight);
@@ -187,11 +189,12 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             approve.Top += fieldHeight + errorHeight;
             reasonBox.TabIndex = 0;
             pinBox.TabIndex = 2;
-            keepSale.TabIndex = 3;
-            approve.TabIndex = 4;
-            Controls.Add(label);
+            caption.TabIndex = 3;
+            keepSale.TabIndex = 4;
+            approve.TabIndex = 5;
+            Controls.Add(caption);
             Controls.Add(field);
-            roundedCorners.SetCornerRadius(field, 8);
+            roundedCorners.SetCardBorder(field, 8);
             return input;
         }
 
@@ -230,7 +233,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         {
             bool ready = reason.SelectedIndex > 0 && (previewOnly
                 ? !string.IsNullOrWhiteSpace(pin.Text)
-                : !string.IsNullOrWhiteSpace(username.Text) && PasswordHelper.IsManagerPin(pin.Text));
+                : managerUsername.MatchedManager != null && PasswordHelper.IsManagerPin(pin.Text));
             approve.Enabled = ready;
             approve.BackColor = ready
                 ? System.Drawing.Color.FromArgb(255, 216, 95)
@@ -240,12 +243,26 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 : System.Drawing.Color.FromArgb(109, 100, 91);
         }
 
-        private void Approve_Click(object sender, EventArgs e)
+        private async void Approve_Click(object sender, EventArgs e)
         {
             if (!approve.Enabled) return;
             try
             {
-                Authorize?.Invoke(SelectedReason, username.Text.Trim(), pin.Text);
+                var authorize = Authorize;
+                if (authorize != null)
+                {
+                    string selectedReason = SelectedReason;
+                    var manager = managerUsername.MatchedManager;
+                    string managerPin = pin.Text;
+                    string error = await ButtonLoading.RunAsync(approve, "Approving…", () => authorize(selectedReason, manager, managerPin));
+                    if (error != null)
+                    {
+                        approvalError.Text = error;
+                        pin.SelectAll();
+                        pin.Focus();
+                        return;
+                    }
+                }
                 DialogResult = DialogResult.Yes;
             }
             catch (InvalidOperationException exception)
@@ -260,20 +277,5 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             }
         }
 
-        protected override void OnSizeChanged(EventArgs e)
-        {
-            base.OnSizeChanged(e);
-            int diameter = Math.Min(Math.Min(Width, Height), 32 * DeviceDpi / 96);
-            if (diameter < 1) return;
-            using (var path = new GraphicsPath())
-            {
-                path.AddArc(0, 0, diameter, diameter, 180, 90);
-                path.AddArc(Width - diameter, 0, diameter, diameter, 270, 90);
-                path.AddArc(Width - diameter, Height - diameter, diameter, diameter, 0, 90);
-                path.AddArc(0, Height - diameter, diameter, diameter, 90, 90);
-                path.CloseFigure();
-                Region = new Region(path);
-            }
-        }
     }
 }

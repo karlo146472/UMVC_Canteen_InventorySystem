@@ -97,7 +97,10 @@ namespace UMVC_Canteen_InventorySystem.Repositories
             return prefix + "-" + checked(lastNumber + 1).ToString("D3", CultureInfo.InvariantCulture);
         }
 
-        internal static void SaveProduct(Product product, int? supplierId = null, bool generateCode = false,
+        internal const string DuplicateProductBarcodeMessage = "That barcode is already assigned to another product. Enter or scan a different barcode.";
+
+        // A duplicate barcode is a validation result. Other save failures still propagate to the caller.
+        internal static bool TrySaveProduct(Product product, int? supplierId = null, bool generateCode = false,
             int? updatedThreshold = null)
         {
             if (string.IsNullOrWhiteSpace(product.ProductName) || (!generateCode && string.IsNullOrWhiteSpace(product.ProductCode)))
@@ -128,7 +131,7 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                     throw new ArgumentException("Enter nonnegative prices with up to two decimal places within the supported range.");
                 if (barcode != null && Read(connection, transaction,
                     "SELECT ProductID FROM products WHERE Barcode=@p0 AND ProductID<>@p1", barcode, product.ProductID).Rows.Count > 0)
-                    throw new ArgumentException("That barcode is already assigned to another product.");
+                    return 0;
                 if (product.ProductID == 0)
                 {
                     int newId;
@@ -144,6 +147,10 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                                 barcode, product.ProductName.Trim(), product.Description, product.CostPrice, product.SellingPrice, product.ProductImage,
                                 product.CriticalStockLevel, product.UnitOfMeasurement);
                             break;
+                        }
+                        catch (MySqlException exception) when (IsDuplicateProductBarcode(exception))
+                        {
+                            return 0;
                         }
                         catch (MySqlException exception) when (generateCode && attempt < 2 && exception.Number == 1062 &&
                             exception.Message.IndexOf("uq_products_ProductCode", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -182,6 +189,10 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                             product.Description, cost, newPrice, product.ProductImage, product.ProductID, updatedThreshold, product.UnitOfMeasurement, supplierId);
                         break;
                     }
+                    catch (MySqlException exception) when (IsDuplicateProductBarcode(exception))
+                    {
+                        return 0;
+                    }
                     catch (MySqlException exception) when (generateCode && categoryChanged && attempt < 2 && exception.Number == 1062 &&
                         exception.Message.IndexOf("uq_products_ProductCode", StringComparison.OrdinalIgnoreCase) >= 0)
                     {
@@ -196,12 +207,17 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                 Audit(connection, transaction, actor, "Product updated", savedCode);
                 return product.ProductID;
             });
+            if (id == 0) return false;
             product.ProductID = id;
             if (generateCode) product.ProductCode = savedCode;
             product.Barcode = barcode;
             if (supplierId.HasValue) product.SupplierID = supplierId;
             if (updatedThreshold.HasValue) product.CriticalStockLevel = updatedThreshold.Value;
+            return true;
         }
+
+        private static bool IsDuplicateProductBarcode(MySqlException exception) => exception.Number == 1062 &&
+            exception.Message.IndexOf("uq_products_Barcode", StringComparison.OrdinalIgnoreCase) >= 0;
 
         private static DataRow LockProduct(MySqlConnection connection, MySqlTransaction transaction, int product)
         {

@@ -109,7 +109,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             descriptionField.TabIndex = 4;
             supplierLabel.Text = "Supplier name (required)";
             subtitle.Text = "Choose an active supplier registered in Suppliers for this product.";
-            roundedCorners.SetCornerRadius(supplierBox, 8);
+            roundedCorners.SetCardBorder(supplierBox, 8);
             supplierField.Show();
         }
 
@@ -210,7 +210,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             InitializeComponent();
             ProductUnits.Populate(unitPicker);
-            roundedCorners.SetCornerRadius(unitBox, 8);
+            roundedCorners.SetCardBorder(unitBox, 8);
             ApplyCornerRadiusSettings();
             Resize += (sender, args) => { if (runtimeLayoutEnabled) ApplyResponsiveLayout(); };
             Load += (sender, args) => { runtimeLayoutEnabled = true; ApplyResponsiveLayout(); };
@@ -274,21 +274,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             roundedCorners.SetCornerRadius(cancel, 9);
             roundedCorners.SetCornerRadius(save, 9);
-            roundedCorners.SetCornerRadius(info, 15);
-            roundedCorners.SetCornerRadius(codeBox, 8);
-            roundedCorners.SetCornerRadius(productNameBox, 8);
-            roundedCorners.SetCornerRadius(categoryBox, 8);
-            roundedCorners.SetCornerRadius(barcodeBox, 8);
-            roundedCorners.SetCornerRadius(descriptionBox, 8);
-            roundedCorners.SetCornerRadius(imageCard, 15);
+            roundedCorners.SetCardBorder(info, 15);
+            roundedCorners.SetCardBorder(codeBox, 8);
+            roundedCorners.SetCardBorder(productNameBox, 8);
+            roundedCorners.SetCardBorder(categoryBox, 8);
+            roundedCorners.SetCardBorder(barcodeBox, 8);
+            roundedCorners.SetCardBorder(descriptionBox, 8);
+            roundedCorners.SetCardBorder(imageCard, 15);
             roundedCorners.SetCornerRadius(upload, 9);
-            roundedCorners.SetCornerRadius(pricing, 15);
-            roundedCorners.SetCornerRadius(unitPriceBox, 8);
-            roundedCorners.SetCornerRadius(costPriceBox, 8);
-            roundedCorners.SetCornerRadius(settings, 15);
-            roundedCorners.SetCornerRadius(openingStockBox, 8);
-            roundedCorners.SetCornerRadius(thresholdBox, 8);
-            roundedCorners.SetCornerRadius(afterCreation, 15);
+            roundedCorners.SetCardBorder(pricing, 15);
+            roundedCorners.SetCardBorder(unitPriceBox, 8);
+            roundedCorners.SetCardBorder(costPriceBox, 8);
+            roundedCorners.SetCardBorder(settings, 15);
+            roundedCorners.SetCardBorder(openingStockBox, 8);
+            roundedCorners.SetCardBorder(thresholdBox, 8);
+            roundedCorners.SetCardBorder(afterCreation, 15);
             roundedCorners.SetCornerRadius(viewStock, 9);
         }
 
@@ -391,7 +391,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             ShowEditMode();
         }
 
-        private void SaveProduct(object sender, EventArgs e)
+        private async void SaveProduct(object sender, EventArgs e)
         {
             int? supplierId = supplierPicker.SelectedItem is KeyValuePair<int, string> supplier && supplier.Key > 0
                 ? (int?)supplier.Key : null;
@@ -451,27 +451,36 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 return;
             }
 
-            Product product = editingProduct ?? new Product
+            var product = new Product
             {
-                StockQuantity = openingQuantity,
-                CriticalStockLevel = threshold,
-                IsActive = true
+                ProductID = editingProduct?.ProductID ?? 0,
+                StockQuantity = editingProduct?.StockQuantity ?? openingQuantity,
+                CriticalStockLevel = editingProduct?.CriticalStockLevel ?? threshold,
+                IsActive = editingProduct?.IsActive ?? true,
+                UnitOfMeasurement = selectedUnit,
+                ProductCode = code.Text,
+                Barcode = barcode.Text,
+                ProductName = productName.Text,
+                CategoryID = category.SelectedValue is int categoryId ? categoryId : 0,
+                Description = description.Text,
+                SellingPrice = sellingPrice,
+                CostPrice = cost,
+                ProductImage = selectedImagePath
             };
-            product.UnitOfMeasurement = selectedUnit;
-            product.ProductCode = code.Text;
-            product.Barcode = barcode.Text;
-            product.ProductName = productName.Text;
-            product.CategoryID = category.SelectedValue is int ? (int)category.SelectedValue : 0;
-            product.Description = description.Text;
-            product.SellingPrice = sellingPrice;
-            product.CostPrice = cost;
-            product.ProductImage = selectedImagePath;
             try
             {
                 int? updatedThreshold = editingProduct != null && threshold != editingProduct.CriticalStockLevel
                     ? (int?)threshold : null;
-                CanteenStore.SaveProduct(product, supplierId, generateCode: completeModalSave != null || (editingProduct != null && product.CategoryID != originalCategoryId),
-                    updatedThreshold: updatedThreshold);
+                bool generateCode = completeModalSave != null || (editingProduct != null && product.CategoryID != originalCategoryId);
+                bool saved = await ButtonLoading.RunAsync(save, "Saving…", () => CanteenStore.TrySaveProduct(product, supplierId,
+                    generateCode: generateCode, updatedThreshold: updatedThreshold));
+                if (!saved)
+                {
+                    MessageBox.Show(this, CanteenStore.DuplicateProductBarcodeMessage, "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    barcode.Focus();
+                    barcode.SelectAll();
+                    return;
+                }
             }
             catch (ArgumentException exception)
             {

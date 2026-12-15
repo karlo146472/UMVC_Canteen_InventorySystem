@@ -1,5 +1,6 @@
 using System;
 using System.Net.Mail;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Utilities;
 using UMVC_Canteen_InventorySystem.Repositories;
@@ -8,12 +9,14 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     public partial class CreateUserAccount : Form
     {
-        private bool editingName;
+        private readonly bool firstAdmin;
+        private int? editingUserId;
 
         public CreateUserAccount() : this(false) { }
 
         internal CreateUserAccount(bool firstAdmin)
         {
+            this.firstAdmin = firstAdmin;
             InitializeComponent();
             InventoryInputHint.Set(middleName, "Optional", showWhileFocused: true);
             InventoryInputHint.Set(workEmail, "name@umvc.example");
@@ -42,20 +45,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 if (ClerkForms.ClerkMainForm.ShowDimmedDialog(owner, dialog) != DialogResult.OK)
                     return false;
 
-                try
-                {
-                    string selected = dialog.UserRole;
-                    string role = selected == "Admin / Manager" ? CanteenStore.Admin :
-                        selected == "Inventory Clerk" ? CanteenStore.Clerk : selected;
-                    CanteenStore.CreateAccount(dialog.FirstName, dialog.MiddleName, dialog.LastName,
-                        dialog.WorkEmail, role, dialog.InitialPassword);
-                }
-                catch (Exception exception)
-                {
-                    MessageBox.Show(owner, exception.Message, "Create user", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return false;
-                }
-
                 using (var confirmation = new AdminConfirmationDialog("User account created",
                     "The user account was saved successfully.", dialog.FullName, returnButtonText))
                 {
@@ -65,9 +54,9 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             }
         }
 
-        internal void ConfigureNameEdit(string name, string savedFirstName, string savedMiddleName, string savedLastName)
+        internal void ConfigureNameEdit(int userId, string name, string savedFirstName, string savedMiddleName, string savedLastName)
         {
-            editingName = true;
+            editingUserId = userId;
             Text = heading.Text = "Edit user";
             subtitle.Text = "Update the name on this staff account.";
             submit.Text = "Save changes";
@@ -77,7 +66,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             roleLabel.Visible = roleOutline.Visible = roleHint.Visible = false;
 
             footer.Top = firstNameOutline.Bottom + 24;
-            ClientSize = new System.Drawing.Size(ClientSize.Width, footer.Bottom);
+            ClientSize = new System.Drawing.Size(ClientSize.Width, footer.Bottom + LogicalToDeviceUnits(1));
 
             if (savedFirstName != null && savedLastName != null)
             {
@@ -113,7 +102,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         public string UserRole => Convert.ToString(role.SelectedItem);
         internal string InitialPassword => password.Text;
 
-        private void SubmitUser(object sender, EventArgs e)
+        private async void SubmitUser(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(firstName.Text))
             {
@@ -133,10 +122,12 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 firstName.Focus();
                 return;
             }
-            if (editingName)
+            string first = FirstName;
+            string middle = MiddleName;
+            string last = LastName;
+            if (editingUserId is int userId)
             {
-                DialogResult = DialogResult.OK;
-                Close();
+                await SaveUser(() => CanteenStore.UpdateUserName(userId, first, middle, last));
                 return;
             }
             try
@@ -163,8 +154,26 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 return;
             }
 
-            DialogResult = DialogResult.OK;
-            Close();
+            string email = WorkEmail;
+            string initialPassword = InitialPassword;
+            string selected = UserRole;
+            string accountRole = selected == "Admin / Manager" ? CanteenStore.Admin :
+                selected == "Inventory Clerk" ? CanteenStore.Clerk : selected;
+            await SaveUser(() => CanteenStore.CreateAccount(first, middle, last, email, accountRole, initialPassword, firstAdmin));
+        }
+
+        private async Task SaveUser(Action work)
+        {
+            try
+            {
+                await ButtonLoading.RunAsync(submit, "Saving…", work);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }

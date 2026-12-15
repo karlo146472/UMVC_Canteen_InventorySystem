@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
@@ -8,43 +10,40 @@ using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
 {
-    public partial class ucClerkStockLevels : UserControl
+    public partial class ucClerkStockLevels : UserControl, IPageLoading
     {
         private List<ClerkInventoryItem> products;
-        private bool dataLoaded;
         private int headingRowHeight;
         private int actionTop;
 
         public ucClerkStockLevels()
         {
             InitializeComponent();
+            Load += (sender, args) => TransactionTableStyle.FitScrollableSections(pnlStockLevelsContent, tlpSections, 320);
             cmbCategoryFilter.SelectedIndex = 0;
             cmbStockLevelFilter.SelectedIndex = 0;
         }
 
-        protected override void OnLoad(EventArgs e)
+        async Task IPageLoading.LoadPageAsync()
         {
-            if (!DesignMode && !dataLoaded)
-            {
-                InventoryInputHint.Set(txtSearchProduct, "Search by name, SKU, or barcode", true);
-                ApplyPageFonts();
-                headingRowHeight = (int)tlpSections.RowStyles[0].Height;
-                actionTop = flpStockActions.Top;
-                pnlPageHeading.SizeChanged += QueueHeadingResize;
-                ResizeHeading();
-                cmbCategoryFilter.Items.Clear();
-                cmbCategoryFilter.Items.Add("All categories");
-                cmbCategoryFilter.Items.AddRange(CanteenStore.Catalog.GetCategories().Select(c => c.CategoryName).Cast<object>().ToArray());
-                cmbCategoryFilter.SelectedIndex = 0;
-                LoadStockLevels();
-                cmbCategoryFilter.SelectedIndexChanged += (sender, args) => LoadStockLevels();
-                cmbStockLevelFilter.SelectedIndexChanged += (sender, args) => LoadStockLevels();
-                txtSearchProduct.TextChanged += (sender, args) => LoadStockLevels();
-                LoadStockMovements();
-                dataLoaded = true;
-            }
-
-            base.OnLoad(e);
+            var data = await Task.Run(() => (Products: ucClerkInventory.LoadItems(), Categories: ucClerkInventory.ReadCategoryNames(), Movements: CanteenStore.Movements()));
+            if (IsDisposed) return;
+            products = data.Products;
+            InventoryInputHint.Set(txtSearchProduct, "Search by name, SKU, or barcode", true);
+            ApplyPageFonts();
+            headingRowHeight = (int)tlpSections.RowStyles[0].Height;
+            actionTop = flpStockActions.Top;
+            pnlPageHeading.SizeChanged += QueueHeadingResize;
+            ResizeHeading();
+            cmbCategoryFilter.Items.Clear();
+            cmbCategoryFilter.Items.Add("All categories");
+            cmbCategoryFilter.Items.AddRange(data.Categories);
+            cmbCategoryFilter.SelectedIndex = 0;
+            LoadStockLevels();
+            cmbCategoryFilter.SelectedIndexChanged += (sender, args) => LoadStockLevels();
+            cmbStockLevelFilter.SelectedIndexChanged += (sender, args) => LoadStockLevels();
+            txtSearchProduct.TextChanged += (sender, args) => LoadStockLevels();
+            LoadStockMovements(data.Movements);
         }
 
         private void QueueHeadingResize(object sender, EventArgs e)
@@ -72,10 +71,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             if (row.Height == height)
                 return;
 
-            int difference = height - (int)row.Height;
             tlpSections.SuspendLayout();
             row.Height = height;
-            tlpSections.Height += difference;
+            TransactionTableStyle.FitScrollableSections(pnlStockLevelsContent, tlpSections, 320);
             tlpSections.ResumeLayout(true);
         }
 
@@ -107,8 +105,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
         // Read the same temporary catalog as Inventory so newly added products appear here too.
         private void LoadStockLevels()
         {
-            if (products == null)
-                products = ucClerkInventory.LoadItems();
             dgvStockLevels.Rows.Clear();
             foreach (var item in products)
             {
@@ -132,10 +128,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             dgvStockLevels.ClearSelection();
         }
 
-        private void LoadStockMovements()
+        private void LoadStockMovements(DataTable movements)
         {
             dgvStockMovements.Rows.Clear();
-            foreach (System.Data.DataRow row in CanteenStore.Movements().Rows)
+            foreach (DataRow row in movements.Rows)
                 dgvStockMovements.Rows.Add(CanteenStore.LocalDate(row[0]).ToString("g"), row[1], row[2], ProductUnits.FormatStockQuantity(Convert.ToInt64(row[3]), row["UnitOfMeasurement"] as string), row[4], row[5]);
             dgvStockMovements.ClearSelection();
         }
@@ -146,7 +142,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             products.Clear();
             products.AddRange(updated);
             LoadStockLevels();
-            LoadStockMovements();
+            LoadStockMovements(CanteenStore.Movements());
         }
 
         private void dgvStockLevels_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)

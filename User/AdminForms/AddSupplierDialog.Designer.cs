@@ -115,7 +115,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.supplierNameBox.Size = new Size(502, 42);
             this.supplierNameBox.BackColor = UiTheme.MainBackground;
             this.supplierNameBox.Name = "supplierNameBox";
-            this.roundedCorners.SetCornerRadius(this.supplierNameBox, 8);
+            this.roundedCorners.SetCardBorder(this.supplierNameBox, 8);
             this.supplierName.TabIndex = 0;
             this.supplierName.Location = new Point(12, 10);
             this.supplierName.Size = new Size(478, 22);
@@ -139,7 +139,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.contactPersonBox.Size = new Size(502, 42);
             this.contactPersonBox.BackColor = UiTheme.MainBackground;
             this.contactPersonBox.Name = "contactPersonBox";
-            this.roundedCorners.SetCornerRadius(this.contactPersonBox, 8);
+            this.roundedCorners.SetCardBorder(this.contactPersonBox, 8);
             this.contactPerson.TabIndex = 0;
             this.contactPerson.Location = new Point(12, 10);
             this.contactPerson.Size = new Size(478, 22);
@@ -163,7 +163,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.emailBox.Size = new Size(250, 42);
             this.emailBox.BackColor = UiTheme.MainBackground;
             this.emailBox.Name = "emailBox";
-            this.roundedCorners.SetCornerRadius(this.emailBox, 8);
+            this.roundedCorners.SetCardBorder(this.emailBox, 8);
             this.email.TabIndex = 0;
             this.email.Location = new Point(12, 10);
             this.email.Size = new Size(226, 22);
@@ -187,7 +187,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.contactNumberBox.Size = new Size(240, 42);
             this.contactNumberBox.BackColor = UiTheme.MainBackground;
             this.contactNumberBox.Name = "contactNumberBox";
-            this.roundedCorners.SetCornerRadius(this.contactNumberBox, 8);
+            this.roundedCorners.SetCardBorder(this.contactNumberBox, 8);
             this.contactNumber.TabIndex = 0;
             this.contactNumber.Location = new Point(12, 10);
             this.contactNumber.Size = new Size(216, 22);
@@ -211,7 +211,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.addressBox.Size = new Size(502, 42);
             this.addressBox.BackColor = UiTheme.MainBackground;
             this.addressBox.Name = "addressBox";
-            this.roundedCorners.SetCornerRadius(this.addressBox, 8);
+            this.roundedCorners.SetCardBorder(this.addressBox, 8);
             this.address.TabIndex = 0;
             this.address.Location = new Point(12, 10);
             this.address.Size = new Size(478, 22);
@@ -305,7 +305,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.ShowInTaskbar = false;
             this.StartPosition = FormStartPosition.CenterParent;
             this.Text = "Add supplier";
-            this.roundedCorners.SetCornerRadius(this, 14);
+            this.roundedCorners.SetCardBorder(this, 14);
             this.addressBox.ResumeLayout(false);
             this.contactNumberBox.ResumeLayout(false);
             this.emailBox.ResumeLayout(false);

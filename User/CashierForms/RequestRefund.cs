@@ -46,11 +46,18 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private async void button1_Click(object sender, EventArgs e)
         {
             try
             {
-                CanteenStore.RequestRefund(txtTransactionNumber.Text.Trim(), txtRequestReason.Text.Trim());
+                string number = txtTransactionNumber.Text.Trim();
+                string reason = txtRequestReason.Text.Trim();
+                string error = await ButtonLoading.RunAsync(button1, "Submitting…", () => CanteenStore.RequestRefund(number, reason));
+                if (error != null)
+                {
+                    MessageBox.Show(this, error, "Request refund", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 DialogResult = DialogResult.OK;
             }
             catch (Exception exception)
