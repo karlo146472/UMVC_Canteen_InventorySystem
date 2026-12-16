@@ -357,7 +357,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 var prompt = new Label
                 {
                     Text = outstanding.Count == 0 ? "There are no outstanding items." :
-                        "Enter the actual quantity received for each item. Leave other items at zero.",
+                        "Enter a received quantity greater than zero for at least one item.",
                     Dock = DockStyle.Top, Height = 40
                 };
                 var buttons = OrderButtons();

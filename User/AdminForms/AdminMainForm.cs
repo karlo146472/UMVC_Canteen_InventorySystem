@@ -150,9 +150,18 @@ namespace UMVC_Canteen_InventorySystem.Forms
             }
         }
 
-        private void btnPointOfSale_Click(object sender, EventArgs e)
+        private async void btnPointOfSale_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new ucPointOfSalePreview(posRegister), "Point of Sale", PageLayout.Register);
+            try
+            {
+                if (await posRegister.EnsureOpeningFloatAsync(this, btnPointOfSale))
+                    LoadUserControl(new ucPointOfSalePreview(posRegister), "Point of Sale", PageLayout.Register);
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Opening float unavailable",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)

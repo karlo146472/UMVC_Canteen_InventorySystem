@@ -274,7 +274,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlCountedQuantityBorder.Controls.Add(this.pnlCountedQuantityInput);
             // lblCountedQuantity
             this.lblCountedQuantity.Name = "lblCountedQuantity";
-            this.lblCountedQuantity.Text = "Counted quantity";
+            this.lblCountedQuantity.Text = "Counted quantity *";
             this.lblCountedQuantity.UseCompatibleTextRendering = true;
             this.lblCountedQuantity.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblCountedQuantity.Size = new System.Drawing.Size(332, 23);
@@ -323,7 +323,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlReasonBorder.Controls.Add(this.pnlReasonInput);
             // lblReason
             this.lblReason.Name = "lblReason";
-            this.lblReason.Text = "Reason";
+            this.lblReason.Text = "Reason *";
             this.lblReason.UseCompatibleTextRendering = true;
             this.lblReason.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblReason.Size = new System.Drawing.Size(332, 23);
@@ -405,7 +405,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlNotesBorder.Controls.Add(this.pnlNotesInput);
             // lblNotes
             this.lblNotes.Name = "lblNotes";
-            this.lblNotes.Text = "Notes";
+            this.lblNotes.Text = "Notes (required when the reason is Other)";
             this.lblNotes.UseCompatibleTextRendering = true;
             this.lblNotes.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblNotes.Size = new System.Drawing.Size(699, 23);

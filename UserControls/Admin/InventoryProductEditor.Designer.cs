@@ -266,7 +266,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.productNameLabel.Name = "productNameLabel";
             this.productNameLabel.Location = new System.Drawing.Point(0, 0);
             this.productNameLabel.Size = new System.Drawing.Size(329, 22);
-            this.productNameLabel.Text = "Product name";
+            this.productNameLabel.Text = "Product name *";
             this.productNameLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.productNameLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.productNameLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -314,7 +314,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.categoryLabel.Name = "categoryLabel";
             this.categoryLabel.Location = new System.Drawing.Point(0, 0);
             this.categoryLabel.Size = new System.Drawing.Size(82, 22);
-            this.categoryLabel.Text = "Category";
+            this.categoryLabel.Text = "Category *";
             this.categoryLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.categoryLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.categoryLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -475,7 +475,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.unitPriceLabel.Name = "unitPriceLabel";
             this.unitPriceLabel.Location = new System.Drawing.Point(0, 0);
             this.unitPriceLabel.Size = new System.Drawing.Size(190, 22);
-            this.unitPriceLabel.Text = "Unit price (₱)";
+            this.unitPriceLabel.Text = "Unit price (₱) *";
             this.unitPriceLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.unitPriceLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.unitPriceLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -498,7 +498,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.costPriceLabel.Name = "costPriceLabel";
             this.costPriceLabel.Location = new System.Drawing.Point(0, 0);
             this.costPriceLabel.Size = new System.Drawing.Size(190, 22);
-            this.costPriceLabel.Text = "Cost price (₱)";
+            this.costPriceLabel.Text = "Cost price (₱) *";
             this.costPriceLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.costPriceLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.costPriceLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -535,7 +535,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.stockLabel.Name = "stockLabel";
             this.stockLabel.Location = new System.Drawing.Point(20, 57);
             this.stockLabel.Size = new System.Drawing.Size(260, 27);
-            this.stockLabel.Text = "Stock on hand (units)";
+            this.stockLabel.Text = "Stock on hand (units) *";
             this.stockLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.stockLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.stockLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -565,7 +565,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.thresholdLabel.Name = "thresholdLabel";
             this.thresholdLabel.Location = new System.Drawing.Point(0, 0);
             this.thresholdLabel.Size = new System.Drawing.Size(392, 22);
-            this.thresholdLabel.Text = "Critical stock level";
+            this.thresholdLabel.Text = "Critical stock level *";
             this.thresholdLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.thresholdLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.thresholdLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -638,7 +638,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.supplierField.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.supplierField.Visible = false;
             this.supplierLabel.Name = "supplierLabel";
-            this.supplierLabel.Text = "Supplier name (required)";
+            this.supplierLabel.Text = "Supplier name *";
             this.supplierLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.supplierLabel.Location = new System.Drawing.Point(0, 0);
             this.supplierLabel.Size = new System.Drawing.Size(200, 22);
@@ -666,7 +666,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.measurementField.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.measurementField.TabIndex = 8;
             this.unitLabel.Name = "unitLabel";
-            this.unitLabel.Text = "Unit of Measurement";
+            this.unitLabel.Text = "Unit of Measurement *";
             this.unitLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.unitLabel.Location = new System.Drawing.Point(0, 0);
             this.unitLabel.Size = new System.Drawing.Size(200, 22);

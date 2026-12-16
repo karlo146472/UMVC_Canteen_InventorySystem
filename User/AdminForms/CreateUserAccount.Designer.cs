@@ -135,7 +135,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.firstNameLabel.TabIndex = 3;
             this.firstNameLabel.Location = new Point(24, 99);
             this.firstNameLabel.Size = new Size(136, 24);
-            this.firstNameLabel.Text = "First name";
+            this.firstNameLabel.Text = "First name *";
             this.firstNameLabel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             this.firstNameLabel.ForeColor = UiTheme.PrimaryDark;
             this.firstNameLabel.Name = "firstNameLabel";
@@ -195,7 +195,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.lastNameLabel.TabIndex = 7;
             this.lastNameLabel.Location = new Point(318, 99);
             this.lastNameLabel.Size = new Size(136, 24);
-            this.lastNameLabel.Text = "Last name";
+            this.lastNameLabel.Text = "Last name *";
             this.lastNameLabel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             this.lastNameLabel.ForeColor = UiTheme.PrimaryDark;
             this.lastNameLabel.Name = "lastNameLabel";
@@ -225,7 +225,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.workEmailLabel.TabIndex = 9;
             this.workEmailLabel.Location = new Point(24, 183);
             this.workEmailLabel.Size = new Size(405, 24);
-            this.workEmailLabel.Text = "Work email";
+            this.workEmailLabel.Text = "Work email *";
             this.workEmailLabel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             this.workEmailLabel.ForeColor = UiTheme.PrimaryDark;
             this.workEmailLabel.Name = "workEmailLabel";
@@ -255,7 +255,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.passwordLabel.TabIndex = 11;
             this.passwordLabel.Location = new Point(24, 267);
             this.passwordLabel.Size = new Size(405, 24);
-            this.passwordLabel.Text = "Password";
+            this.passwordLabel.Text = "Password *";
             this.passwordLabel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
             this.passwordLabel.ForeColor = UiTheme.PrimaryDark;
             this.passwordLabel.Name = "passwordLabel";

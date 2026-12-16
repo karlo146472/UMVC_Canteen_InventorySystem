@@ -180,7 +180,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblProductName.Name = "lblProductName";
             this.lblProductName.Location = new System.Drawing.Point(255, 56);
             this.lblProductName.Size = new System.Drawing.Size(227, 21);
-            this.lblProductName.Text = "Product name";
+            this.lblProductName.Text = "Product name *";
             this.lblProductName.UseCompatibleTextRendering = true;
             this.lblProductName.TabIndex = 2;
             // txtProductName
@@ -198,7 +198,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblCategory.Name = "lblCategory";
             this.lblCategory.Location = new System.Drawing.Point(16, 149);
             this.lblCategory.Size = new System.Drawing.Size(225, 21);
-            this.lblCategory.Text = "Category";
+            this.lblCategory.Text = "Category *";
             this.lblCategory.UseCompatibleTextRendering = true;
             this.lblCategory.TabIndex = 4;
             // cmbCategory
@@ -215,7 +215,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblUnit.Name = "lblUnit";
             this.lblUnit.Location = new System.Drawing.Point(16, 150);
             this.lblUnit.Size = new System.Drawing.Size(225, 21);
-            this.lblUnit.Text = "Unit of Measurement";
+            this.lblUnit.Text = "Unit of Measurement *";
             this.lblUnit.UseCompatibleTextRendering = true;
             this.lblUnit.TabIndex = 6;
             // cmbUnit
@@ -359,7 +359,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblSellingPrice.Name = "lblSellingPrice";
             this.lblSellingPrice.Location = new System.Drawing.Point(16, 56);
             this.lblSellingPrice.Size = new System.Drawing.Size(144, 21);
-            this.lblSellingPrice.Text = "Unit price (₱)";
+            this.lblSellingPrice.Text = "Unit price (₱) *";
             this.lblSellingPrice.UseCompatibleTextRendering = true;
             this.lblSellingPrice.TabIndex = 0;
             // txtSellingPrice
@@ -376,7 +376,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblCostPrice.Name = "lblCostPrice";
             this.lblCostPrice.Location = new System.Drawing.Point(173, 56);
             this.lblCostPrice.Size = new System.Drawing.Size(144, 21);
-            this.lblCostPrice.Text = "Cost price (₱)";
+            this.lblCostPrice.Text = "Cost price (₱) *";
             this.lblCostPrice.UseCompatibleTextRendering = true;
             this.lblCostPrice.TabIndex = 2;
             // txtCostPrice
@@ -432,7 +432,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblCriticalStock.Name = "lblCriticalStock";
             this.lblCriticalStock.Location = new System.Drawing.Point(16, 86);
             this.lblCriticalStock.Size = new System.Drawing.Size(301, 21);
-            this.lblCriticalStock.Text = "Critical stock level";
+            this.lblCriticalStock.Text = "Critical stock level *";
             this.lblCriticalStock.UseCompatibleTextRendering = true;
             this.lblCriticalStock.TabIndex = 0;
             // txtCriticalStockValue

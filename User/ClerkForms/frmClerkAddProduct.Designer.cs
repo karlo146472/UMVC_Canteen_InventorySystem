@@ -452,7 +452,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlSupplierInput.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
             this.pnlSupplierInput.Padding = new System.Windows.Forms.Padding(10, 8, 10, 7);
             this.lblSupplierName.Name = "lblSupplierName";
-            this.lblSupplierName.Text = "Supplier name (required)";
+            this.lblSupplierName.Text = "Supplier name *";
             this.lblSupplierName.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblSupplierName.Size = new System.Drawing.Size(487, 22);
             this.lblSupplierName.Font = new System.Drawing.Font("Poppins Medium", 9F);
@@ -543,7 +543,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlProductNameBorder.Controls.Add(this.pnlProductNameInput);
             // lblProductName
             this.lblProductName.Name = "lblProductName";
-            this.lblProductName.Text = "Product name";
+            this.lblProductName.Text = "Product name *";
             this.lblProductName.UseCompatibleTextRendering = true;
             this.lblProductName.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblProductName.Size = new System.Drawing.Size(230, 22);
@@ -584,7 +584,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlCategoryBorder.Controls.Add(this.pnlCategoryInput);
             // lblCategory
             this.lblCategory.Name = "lblCategory";
-            this.lblCategory.Text = "Category";
+            this.lblCategory.Text = "Category *";
             this.lblCategory.UseCompatibleTextRendering = true;
             this.lblCategory.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblCategory.Size = new System.Drawing.Size(230, 22);
@@ -624,7 +624,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlUnitBorder.Controls.Add(this.pnlUnitInput);
             // lblUnit
             this.lblUnit.Name = "lblUnit";
-            this.lblUnit.Text = "Unit of Measurement";
+            this.lblUnit.Text = "Unit of Measurement *";
             this.lblUnit.UseCompatibleTextRendering = true;
             this.lblUnit.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblUnit.Size = new System.Drawing.Size(230, 22);
@@ -665,7 +665,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlBarcodeBorder.Controls.Add(this.pnlBarcodeInput);
             // lblBarcode
             this.lblBarcode.Name = "lblBarcode";
-            this.lblBarcode.Text = "Barcode (required)";
+            this.lblBarcode.Text = "Barcode *";
             this.lblBarcode.UseCompatibleTextRendering = true;
             this.lblBarcode.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblBarcode.Size = new System.Drawing.Size(230, 22);
@@ -750,7 +750,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlUnitPriceBorder.Controls.Add(this.pnlUnitPriceInput);
             // lblUnitPrice
             this.lblUnitPrice.Name = "lblUnitPrice";
-            this.lblUnitPrice.Text = "Unit price";
+            this.lblUnitPrice.Text = "Unit price *";
             this.lblUnitPrice.UseCompatibleTextRendering = true;
             this.lblUnitPrice.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblUnitPrice.Size = new System.Drawing.Size(160, 22);
@@ -802,7 +802,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlCostPriceBorder.Controls.Add(this.pnlCostPriceInput);
             // lblCostPrice
             this.lblCostPrice.Name = "lblCostPrice";
-            this.lblCostPrice.Text = "Cost price";
+            this.lblCostPrice.Text = "Cost price *";
             this.lblCostPrice.UseCompatibleTextRendering = true;
             this.lblCostPrice.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblCostPrice.Size = new System.Drawing.Size(160, 22);
@@ -854,7 +854,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlCriticalStockLevelBorder.Controls.Add(this.pnlCriticalStockLevelInput);
             // lblCriticalStockLevel
             this.lblCriticalStockLevel.Name = "lblCriticalStockLevel";
-            this.lblCriticalStockLevel.Text = "Critical stock level";
+            this.lblCriticalStockLevel.Text = "Critical stock level *";
             this.lblCriticalStockLevel.UseCompatibleTextRendering = true;
             this.lblCriticalStockLevel.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblCriticalStockLevel.Size = new System.Drawing.Size(340, 22);
@@ -878,7 +878,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlOpeningStock.TabIndex = 0;
             // lblOpeningStock
             this.lblOpeningStock.Name = "lblOpeningStock";
-            this.lblOpeningStock.Text = "Opening stock";
+            this.lblOpeningStock.Text = "Opening stock *";
             this.lblOpeningStock.UseCompatibleTextRendering = true;
             this.lblOpeningStock.Dock = System.Windows.Forms.DockStyle.Left;
             this.lblOpeningStock.Size = new System.Drawing.Size(180, 33);

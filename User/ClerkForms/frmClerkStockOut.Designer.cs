@@ -274,7 +274,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlQuantityRemovedBorder.Controls.Add(this.pnlQuantityRemovedInput);
             // lblQuantityRemoved
             this.lblQuantityRemoved.Name = "lblQuantityRemoved";
-            this.lblQuantityRemoved.Text = "Quantity removed";
+            this.lblQuantityRemoved.Text = "Quantity removed *";
             this.lblQuantityRemoved.UseCompatibleTextRendering = true;
             this.lblQuantityRemoved.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblQuantityRemoved.Size = new System.Drawing.Size(332, 23);
@@ -324,7 +324,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlReasonBorder.Controls.Add(this.pnlReasonInput);
             // lblReason
             this.lblReason.Name = "lblReason";
-            this.lblReason.Text = "Reason";
+            this.lblReason.Text = "Reason *";
             this.lblReason.UseCompatibleTextRendering = true;
             this.lblReason.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblReason.Size = new System.Drawing.Size(332, 23);

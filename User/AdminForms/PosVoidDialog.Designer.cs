@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
+namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
     partial class PosVoidDialog
     {
@@ -67,7 +67,7 @@
             this.reasonLabel.Name = "reasonLabel";
             this.reasonLabel.Location = new System.Drawing.Point(26, 151);
             this.reasonLabel.Size = new System.Drawing.Size(200, 24);
-            this.reasonLabel.Text = "Reason";
+            this.reasonLabel.Text = "Reason *";
             this.reasonLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.reasonLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.reasonLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -91,7 +91,7 @@
             this.pinLabel.Name = "pinLabel";
             this.pinLabel.Location = new System.Drawing.Point(26, 238);
             this.pinLabel.Size = new System.Drawing.Size(190, 23);
-            this.pinLabel.Text = "Manager PIN";
+            this.pinLabel.Text = "Manager PIN *";
             this.pinLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.pinLabel.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.pinLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);

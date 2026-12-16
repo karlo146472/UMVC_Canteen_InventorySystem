@@ -109,7 +109,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.receiptLabel.Name = "receiptLabel";
             this.receiptLabel.Location = new System.Drawing.Point(24, 22);
             this.receiptLabel.Size = new System.Drawing.Size(512, 22);
-            this.receiptLabel.Text = "Receipt number";
+            this.receiptLabel.Text = "Receipt number *";
             this.receiptLabel.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
             this.refundBody.Controls.Add(this.receiptLabel);
             this.receiptBoxBorder.Name = "receiptBoxBorder";
@@ -144,7 +144,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.reasonLabel.Name = "reasonLabel";
             this.reasonLabel.Location = new System.Drawing.Point(24, 101);
             this.reasonLabel.Size = new System.Drawing.Size(512, 23);
-            this.reasonLabel.Text = "Reason";
+            this.reasonLabel.Text = "Reason *";
             this.reasonLabel.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
             this.refundBody.Controls.Add(this.reasonLabel);
             this.reasonBoxBorder.Name = "reasonBoxBorder";
@@ -171,7 +171,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.pinLabel.Name = "pinLabel";
             this.pinLabel.Location = new System.Drawing.Point(24, 180);
             this.pinLabel.Size = new System.Drawing.Size(512, 23);
-            this.pinLabel.Text = "Manager PIN";
+            this.pinLabel.Text = "Manager PIN *";
             this.pinLabel.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
             this.refundBody.Controls.Add(this.pinLabel);
             this.pinBoxBorder.Name = "pinBoxBorder";

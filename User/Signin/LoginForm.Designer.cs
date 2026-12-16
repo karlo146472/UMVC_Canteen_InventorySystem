@@ -278,7 +278,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblEmail.Name = "lblEmail";
             this.lblEmail.Size = new System.Drawing.Size(87, 19);
             this.lblEmail.TabIndex = 2;
-            this.lblEmail.Text = "Work email";
+            this.lblEmail.Text = "Work email *";
             // 
             // pnlEmailInput
             // 
@@ -316,7 +316,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(73, 19);
             this.lblPassword.TabIndex = 4;
-            this.lblPassword.Text = "Password";
+            this.lblPassword.Text = "Password *";
             // 
             // pnlPasswordInput
             // 

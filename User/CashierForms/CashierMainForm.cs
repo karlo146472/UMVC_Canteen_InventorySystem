@@ -67,7 +67,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             {
                 if (await posRegister.EnsureOpeningFloatAsync(this, btnPOS))
                 {
-                    LoadPOSUserControl(new ucPointOfSalePreview(posRegister), "Point of Sale", PageLayout.Register);
+                    LoadPOSUserControl(new ucPointOfSalePreview(posRegister, useCashierCardStyle: true), "Point of Sale", PageLayout.Register);
                     return;
                 }
             }

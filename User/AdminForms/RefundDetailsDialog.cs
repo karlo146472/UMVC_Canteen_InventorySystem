@@ -52,12 +52,12 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             var note = AddLabel("Return the payment to the customer before approving the refund.", 126, 27, 9.5f);
             note.ForeColor = UiTheme.MutedBrown;
 
-            AddLabel("Refund reason", 165, 21, 10f, FontStyle.Bold);
+            AddLabel("Refund reason *", 165, 21, 10f, FontStyle.Bold);
             reason = AddChoice("Refund reason", 190, 0, "Select a reason",
                 "Customer changed mind", "Wrong item sold", "Duplicate sale", "Pricing error",
                 "Damaged or expired item", OtherReason);
 
-            otherLabel = AddLabel("Specify the reason", 232, 21, 10f, FontStyle.Bold);
+            otherLabel = AddLabel("Specify the reason *", 232, 21, 10f, FontStyle.Bold);
             otherField = new Panel
             {
                 Location = new Point(26, 256), Size = new Size(448, 36),

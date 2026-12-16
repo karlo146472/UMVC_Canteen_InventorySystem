@@ -52,8 +52,8 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                 if (!isVoid && method == "Cash" && tendered < total) throw new ArgumentException("Cash received is below the amount due.");
 
                 var recordedAt = DateTime.UtcNow;
-                if (!isVoid && CurrentUser.Role == Cashier &&
-                    !ReadOpeningFloat(Read(connection, transaction, OpeningFloatQuery, recordedAt.ToLocalTime().Date)).HasValue)
+                if (!isVoid &&
+                    !ReadOpeningFloat(Read(connection, transaction, OpeningFloatQuery, recordedAt.ToLocalTime().Date, actor)).HasValue)
                     throw new InvalidOperationException("Enter today's opening float in Point of Sale before taking payment.");
 
                 int saleId = Insert(connection, transaction, @"INSERT INTO sales

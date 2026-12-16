@@ -35,7 +35,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.CashierForms
             };
             var caption = new Label
             {
-                Text = "Opening float (₱)",
+                Text = "Opening float (₱) *",
                 Bounds = new Rectangle(24, 84, 422, 23)
             };
             var field = new Panel

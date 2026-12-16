@@ -53,10 +53,11 @@ CREATE TABLE users (
 ) ENGINE = InnoDB;
 
 CREATE TABLE register_opening_floats (
-    BusinessDate DATE NOT NULL PRIMARY KEY,
+    BusinessDate DATE NOT NULL,
     Amount DECIMAL(14,2) NOT NULL,
     RecordedByUserID INT NOT NULL,
     RecordedAt DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (BusinessDate, RecordedByUserID),
     CONSTRAINT fk_opening_float_user FOREIGN KEY (RecordedByUserID) REFERENCES users (UserID),
     CONSTRAINT ck_opening_float_amount CHECK (Amount >= 0)
 ) ENGINE = InnoDB;

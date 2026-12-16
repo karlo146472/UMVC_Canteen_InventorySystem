@@ -155,7 +155,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.amountLabel.Name = "amountLabel";
             this.amountLabel.Size = new System.Drawing.Size(230, 22);
             this.amountLabel.TabIndex = 0;
-            this.amountLabel.Text = "Cash received";
+            this.amountLabel.Text = "Cash received *";
             this.amountLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // amountInput

@@ -22,14 +22,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             ProductCatalogStyle.Apply(products, productsFrame, productsProduct, productsCategory, productsUnitPrice, productsOnHand);
 
             roundedCorners = new RoundedCorners(components);
-            roundedCorners.SetCardBorder(activeCard, 14);
-            roundedCorners.SetCardBorder(unitsCard, 14);
-            roundedCorners.SetCardBorder(criticalCard, 14);
-            roundedCorners.SetCardBorder(emptyCard, 14);
+            roundedCorners.SetCardBorder(activeCard, 12);
+            roundedCorners.SetCardBorder(unitsCard, 12);
+            roundedCorners.SetCardBorder(criticalCard, 12);
+            roundedCorners.SetCardBorder(emptyCard, 12);
             roundedCorners.SetCardBorder(alertBanner, 12);
             roundedCorners.SetCardBorder(categoryBox, 8);
             roundedCorners.SetCardBorder(stockBox, 8);
-            roundedCorners.SetCardBorder(productsFrame, 13);
+            roundedCorners.SetCardBorder(productsFrame, 12);
 
             PosSearchStyle.Apply(searchBox, search, roundedCorners, "Search by name, SKU, or barcode");
         }

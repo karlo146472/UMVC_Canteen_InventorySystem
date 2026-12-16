@@ -40,6 +40,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 .FirstOrDefault(category => category.CategoryID == product.CategoryID);
             cmbCategory.SelectedIndexChanged += (sender, args) => PreviewEditedProductCode();
             txtBarcode.Text = product.Barcode;
+            if (!string.IsNullOrWhiteSpace(product.Barcode)) lblBarcode.Text = "Barcode *";
             txtDescription.Text = product.Description;
             txtSellingPrice.Text = product.SellingPrice.ToString("C2", Peso.Culture);
             txtCostPrice.Text = product.CostPrice.ToString("0.00", Peso.Culture);

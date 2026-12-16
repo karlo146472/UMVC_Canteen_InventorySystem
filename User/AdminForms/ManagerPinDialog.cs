@@ -107,7 +107,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 
         private TextBox AddInput(RoundedCorners corners, string label, int top, int tabIndex, bool masked, bool numeric)
         {
-            Controls.Add(NewLabel(label, top, 23, 10f, FontStyle.Bold, UiTheme.PrimaryDark));
+            Controls.Add(NewLabel(label + " *", top, 23, 10f, FontStyle.Bold, UiTheme.PrimaryDark));
             var input = new TextBox
             {
                 AccessibleName = label, BorderStyle = BorderStyle.None,

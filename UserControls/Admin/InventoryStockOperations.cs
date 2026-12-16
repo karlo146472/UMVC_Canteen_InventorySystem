@@ -58,8 +58,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 case Operation.StockOut:
                     entryTitle.Text = record.Text = "Record stock out";
-                    quantityLabel.Text = "Quantity removed";
-                    sourceLabel.Text = "Reason";
+                    quantityLabel.Text = "Quantity removed *";
+                    sourceLabel.Text = "Reason *";
                     source.Items.AddRange(new object[] { "Damaged", "Expired" });
                     referenceLabel.Text = "Batch reference";
                     difference.Text = "Removed quantity";
@@ -69,8 +69,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 case Operation.Adjustment:
                     entryTitle.Text = "Record stock adjustment";
                     record.Text = "Save adjustment";
-                    quantityLabel.Text = "Counted quantity";
-                    sourceLabel.Text = "Reason";
+                    quantityLabel.Text = "Counted quantity *";
+                    sourceLabel.Text = "Reason *";
                     source.Items.Add("Physical count correction");
                     referenceLabel.Text = "Count reference";
                     difference.Text = "Quantity variance";
@@ -79,8 +79,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     break;
                 default:
                     entryTitle.Text = record.Text = "Record stock in";
-                    quantityLabel.Text = "Quantity received";
-                    sourceLabel.Text = "Supplier";
+                    quantityLabel.Text = "Quantity received *";
+                    sourceLabel.Text = "Supplier *";
                     referenceLabel.Text = "Supplier reference";
                     difference.Text = "Incoming quantity";
                     guideTitle.Text = "When to use each type";

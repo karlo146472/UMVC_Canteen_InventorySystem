@@ -232,7 +232,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.productLabel.Name = "productLabel";
             this.productLabel.Location = new System.Drawing.Point(0, 0);
             this.productLabel.Size = new System.Drawing.Size(326, 22);
-            this.productLabel.Text = "Product";
+            this.productLabel.Text = "Product *";
             this.productLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.productLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.productLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -256,7 +256,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.quantityLabel.Name = "quantityLabel";
             this.quantityLabel.Location = new System.Drawing.Point(0, 0);
             this.quantityLabel.Size = new System.Drawing.Size(326, 22);
-            this.quantityLabel.Text = "Quantity received";
+            this.quantityLabel.Text = "Quantity received *";
             this.quantityLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.quantityLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.quantityLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
@@ -304,7 +304,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.sourceLabel.Name = "sourceLabel";
             this.sourceLabel.Location = new System.Drawing.Point(0, 0);
             this.sourceLabel.Size = new System.Drawing.Size(326, 22);
-            this.sourceLabel.Text = "Supplier";
+            this.sourceLabel.Text = "Supplier *";
             this.sourceLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.sourceLabel.Font = new System.Drawing.Font("Segoe UI", 9.25F, System.Drawing.FontStyle.Bold);
             this.sourceLabel.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);

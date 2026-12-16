@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.Models;
+using UMVC_Canteen_InventorySystem.UserControls.Admin;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
@@ -48,10 +49,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
         private void LoadProducts(object[] categoryNames)
         {
             dgvProducts.Rows.Clear();
+            var selectedCategory = cmbCategoryFilter.SelectedItem;
             cmbCategoryFilter.Items.Clear();
             cmbCategoryFilter.Items.Add("All categories");
             cmbCategoryFilter.Items.AddRange(categoryNames);
-            cmbCategoryFilter.SelectedIndex = 0;
+            cmbCategoryFilter.SelectedIndex = Math.Max(0, cmbCategoryFilter.Items.IndexOf(selectedCategory ?? string.Empty));
 
             RenderRows();
 
@@ -59,43 +61,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             dgvProducts.ClearSelection();
         }
 
-        private async void btnAddProduct_Click(object sender, EventArgs e)
+        private void btnAddProduct_Click(object sender, EventArgs e)
         {
-            try
-            {
-                var options = await ButtonLoading.RunAsync(btnAddProduct, "Loading…", () =>
-                    (Categories: CanteenStore.Catalog.GetCategories(), Suppliers: CanteenStore.Suppliers().Rows.Cast<System.Data.DataRow>()
-                        .Select(row => new KeyValuePair<int, string>((int)row["SupplierID"], (string)row["SupplierName"])).ToArray()));
-                using (var dialog = new frmClerkAddProduct(options.Categories, options.Suppliers))
-                    if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK)
-                        ReloadProducts();
-            }
-            catch (Exception exception)
-            {
-                MessageBox.Show(this, exception.Message, "Add product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+            var owner = FindForm();
+            if (owner != null && InventoryProductEditor.ShowAddModal(owner, "Back to Inventory"))
+                ReloadProducts();
         }
 
         private void EditProduct(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex != colEdit.Index ||
-                !(dgvProducts.Rows[e.RowIndex].Tag is ClerkInventoryItem item))
+                !(dgvProducts.Rows[e.RowIndex].Tag is ClerkInventoryItem item) || FindForm() == null)
                 return;
 
-            try
-            {
-                var categories = CanteenStore.Catalog.GetCategories();
-                using (var dialog = new ClerkEditProductDialog(item, categories, code => items.Any(other =>
-                    other != item && string.Equals(other.Product.ProductCode, code, StringComparison.OrdinalIgnoreCase))))
-                {
-                    if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK)
-                        ReloadProducts();
-                }
-            }
-            catch (Exception exception)
-            {
-                MessageBox.Show(this, exception.Message, "Edit product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+            if (InventoryProductEditor.ShowEditModal(FindForm(), item.Product))
+                ReloadProducts();
         }
 
         private void ReloadProducts()

@@ -28,7 +28,7 @@ namespace UMVC_Canteen_InventorySystem.Repositories
         internal static bool NeedsAdministrator() => Read(@"SELECT 1 FROM users JOIN roles USING (RoleID)
             WHERE RoleName=@p0 AND IsActive=1 LIMIT 1", Admin).Rows.Count == 0;
 
-        internal static void CreateAccount(string firstName, string middleName, string lastName,
+        internal static bool TryCreateAccount(string firstName, string middleName, string lastName,
             string username, string role, string password, bool firstAdmin = false)
         {
             string name = FormatUserName(firstName, middleName, lastName);
@@ -36,7 +36,7 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                 throw new ArgumentException("Enter a name of up to 100 characters and a username of up to 50 characters.");
             if (password.Length < 12) throw new ArgumentException("Use a password with at least 12 characters.");
             string hash = PasswordHelper.Hash(password);
-            Transaction((connection, transaction) =>
+            return Transaction((connection, transaction) =>
             {
                 var roles = Read(connection, transaction, "SELECT RoleID FROM roles WHERE RoleName=@p0 FOR UPDATE", role);
                 if (roles.Rows.Count != 1) throw new InvalidOperationException("The selected role is missing.");
@@ -49,10 +49,23 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                         throw new InvalidOperationException("An active administrator already exists.");
                 }
                 else actor = Actor(connection, transaction, Admin);
-                int id = Insert(connection, transaction, @"INSERT INTO users (RoleID,FullName,FirstName,MiddleName,LastName,Username,PasswordHash,IsActive)
-                    VALUES (@p0,@p1,@p2,@p3,@p4,@p5,@p6,1)", roleId, name, firstName, middleName, lastName, username, hash);
+                if (Read(connection, transaction, "SELECT UserID FROM users WHERE Username=@p0", username).Rows.Count != 0)
+                    return false;
+
+                int id;
+                try
+                {
+                    id = Insert(connection, transaction, @"INSERT INTO users (RoleID,FullName,FirstName,MiddleName,LastName,Username,PasswordHash,IsActive)
+                        VALUES (@p0,@p1,@p2,@p3,@p4,@p5,@p6,1)", roleId, name, firstName, middleName, lastName, username, hash);
+                }
+                catch (MySqlException exception) when (exception.Number == 1062 &&
+                    exception.Message.IndexOf("uq_users_Username", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    return false;
+                }
+
                 Audit(connection, transaction, firstAdmin ? id : actor, "User created", username);
-                return id;
+                return true;
             });
         }
 

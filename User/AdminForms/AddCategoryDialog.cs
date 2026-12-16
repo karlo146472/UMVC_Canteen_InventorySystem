@@ -34,7 +34,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             corners.SetCardBorder(this, 16);
             Controls.Add(LabelAt("PRODUCT CATALOG", 23, 21, 9f, FontStyle.Bold, UiTheme.AccentBrown));
             Controls.Add(LabelAt(Text, 45, 40, 21f, FontStyle.Bold, UiTheme.PrimaryDark));
-            categoryName = AddField(corners, "Category name", 104, 43, 100, 0, false);
+            categoryName = AddField(corners, "Category name *", 104, 43, 100, 0, false);
             InventoryInputHint.Set(categoryName, "e.g. Breakfast Meals", true);
             description = AddField(corners, "Description (optional)", 184, 65, 255, 1, true);
 

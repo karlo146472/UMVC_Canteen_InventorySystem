@@ -127,7 +127,11 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             string last = LastName;
             if (editingUserId is int userId)
             {
-                await SaveUser(() => CanteenStore.UpdateUserName(userId, first, middle, last));
+                await SaveUser(() =>
+                {
+                    CanteenStore.UpdateUserName(userId, first, middle, last);
+                    return true;
+                });
                 return;
             }
             try
@@ -159,14 +163,21 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             string selected = UserRole;
             string accountRole = selected == "Admin / Manager" ? CanteenStore.Admin :
                 selected == "Inventory Clerk" ? CanteenStore.Clerk : selected;
-            await SaveUser(() => CanteenStore.CreateAccount(first, middle, last, email, accountRole, initialPassword, firstAdmin));
+            await SaveUser(() => CanteenStore.TryCreateAccount(first, middle, last, email, accountRole, initialPassword, firstAdmin));
         }
 
-        private async Task SaveUser(Action work)
+        private async Task SaveUser(Func<bool> work)
         {
             try
             {
-                await ButtonLoading.RunAsync(submit, "Saving…", work);
+                if (!await ButtonLoading.RunAsync(submit, "Saving…", work))
+                {
+                    MessageBox.Show(this, "This work email is already registered. Enter a different email address.",
+                        Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    workEmail.Focus();
+                    workEmail.SelectAll();
+                    return;
+                }
                 DialogResult = DialogResult.OK;
                 Close();
             }

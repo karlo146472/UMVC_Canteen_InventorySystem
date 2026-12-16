@@ -62,8 +62,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 FontStyle.Regular, UiTheme.MutedBrown);
             Controls.Add(stock);
 
-            quantity = AddInput(corners, "Quantity to order", 26, 333, 240, 2);
-            unitCost = AddInput(corners, "Unit cost (₱)", 282, 333, 240, 3);
+            quantity = AddInput(corners, "Quantity to order *", 26, 333, 240, 2);
+            unitCost = AddInput(corners, "Unit cost (₱) *", 282, 333, 240, 3);
             quantity.Text = "1";
             total = LabelAt("Line total   —", 26, 404, 496, 25, 12f, FontStyle.Bold, UiTheme.PrimaryDark);
             error = LabelAt(string.Empty, 26, 435, 496, 24, 9.5f, FontStyle.Regular, Color.FromArgb(145, 52, 43));

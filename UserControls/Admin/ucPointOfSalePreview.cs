@@ -45,18 +45,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             internal string VoidDescription;
             private DateTime openingFloatDate;
 
-            internal bool NeedsOpeningFloat => CanteenStore.CurrentUser?.Role == CanteenStore.Cashier &&
-                openingFloatDate != DateTime.Today;
+            private int openingFloatAccountId;
+
+            internal bool NeedsOpeningFloat => CanteenStore.CurrentUser != null &&
+                (openingFloatDate != DateTime.Today || openingFloatAccountId != CanteenStore.CurrentUser.Id);
 
             internal async Task<bool> EnsureOpeningFloatAsync(Form owner, Button loadingButton = null)
             {
                 if (!NeedsOpeningFloat) return true;
 
                 DateTime date = DateTime.Today;
+                int accountId = CanteenStore.CurrentUser.Id;
                 decimal? existing = loadingButton == null
-                    ? await Task.Run(() => CanteenStore.OpeningFloat(date))
-                    : await ButtonLoading.RunAsync(loadingButton, "Checking…", () => CanteenStore.OpeningFloat(date));
-                if (owner == null || owner.IsDisposed || date != DateTime.Today) return false;
+                    ? await Task.Run(() => CanteenStore.AccountOpeningFloat(date, accountId))
+                    : await ButtonLoading.RunAsync(loadingButton, "Checking…", () => CanteenStore.AccountOpeningFloat(date, accountId));
+                if (owner == null || owner.IsDisposed || date != DateTime.Today || CanteenStore.CurrentUser?.Id != accountId) return false;
 
                 if (!existing.HasValue)
                 {
@@ -66,6 +69,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 }
 
                 openingFloatDate = date;
+                openingFloatAccountId = accountId;
                 return !NeedsOpeningFloat;
             }
         }
@@ -73,10 +77,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         public ucPointOfSalePreview() : this(new RegisterState()) { }
 
-        internal ucPointOfSalePreview(RegisterState register)
+        internal ucPointOfSalePreview(RegisterState register, bool useCashierCardStyle = false)
         {
             this.register = register;
             InitializeComponent();
+            if (useCashierCardStyle) roundedCorners.SetCardBorder(sale, 12);
             defaultCartTop = cartItems.Top;
             saleHeading.Text = "Current sale";
             saleHeading.AccessibleDescription = register.SaleReference;

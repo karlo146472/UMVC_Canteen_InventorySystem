@@ -60,6 +60,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 };
                 dialog.Controls.Add(editor);
                 editor.afterCreation.Visible = false;
+                if (owner is ClerkMainForm) editor.addCategory.Visible = false;
                 if (existingProduct == null) editor.ConfigureAddProductFields();
                 editor.completeModalSave = product =>
                 {
@@ -80,7 +81,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             var codeMargin = codeField.Margin;
             codeField.Margin = barcodeField.Margin;
             barcodeField.Margin = codeMargin;
-            barcodeLabel.Text = "Barcode (required)";
+            barcodeLabel.Text = "Barcode *";
             barcode.AccessibleName = barcodeLabel.Text;
             barcodeField.TabIndex = 0;
             productNameField.TabIndex = 1;
@@ -117,7 +118,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             identifiers.TabIndex = 2;
             sources.TabIndex = 3;
             descriptionField.TabIndex = 4;
-            supplierLabel.Text = "Supplier name (required)";
+            supplierLabel.Text = "Supplier name *";
             subtitle.Text = "Choose an active supplier registered in Suppliers for this product.";
             roundedCorners.SetCardBorder(supplierBox, 8);
             supplierField.Show();
@@ -391,6 +392,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             });
             code.Text = product.ProductCode;
             barcode.Text = product.Barcode;
+            if (!string.IsNullOrWhiteSpace(product.Barcode)) barcodeLabel.Text = "Barcode *";
             productName.Text = product.ProductName;
             description.Text = product.Description;
             unitPrice.Text = product.SellingPrice.ToString("0.00", Peso.Culture);
@@ -407,6 +409,33 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private async void SaveProduct(object sender, EventArgs e)
         {
+            string name = productName.Text.Trim();
+            if (name.Length == 0)
+            {
+                MessageBox.Show(this, "Enter a product name.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                productName.Focus();
+                return;
+            }
+
+            if (!(category.SelectedValue is int categoryId) || categoryId <= 0)
+            {
+                MessageBox.Show(this, "Select a category.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                category.Focus();
+                return;
+            }
+
+            bool generateCode = editingProduct == null ? completeModalSave != null : categoryId != originalCategoryId;
+            string productCode = editingProduct != null && !generateCode ? originalProductCode : code.Text.Trim();
+            if (!generateCode && string.IsNullOrWhiteSpace(productCode))
+            {
+                MessageBox.Show(this, editingProduct == null ? "Enter a product code." :
+                    "Select a different category to generate a code for this product.",
+                    "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if (editingProduct == null) code.Focus();
+                else category.Focus();
+                return;
+            }
+
             int? supplierId = editingProduct == null && supplierPicker.SelectedItem is KeyValuePair<int, string> supplier && supplier.Key > 0
                 ? (int?)supplier.Key : null;
             if (editingProduct == null && completeModalSave != null && !supplierId.HasValue)
@@ -473,10 +502,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 CriticalStockLevel = editingProduct?.CriticalStockLevel ?? threshold,
                 IsActive = editingProduct?.IsActive ?? true,
                 UnitOfMeasurement = selectedUnit,
-                ProductCode = code.Text,
+                ProductCode = productCode,
                 Barcode = barcode.Text,
-                ProductName = productName.Text,
-                CategoryID = category.SelectedValue is int categoryId ? categoryId : 0,
+                ProductName = name,
+                CategoryID = categoryId,
                 Description = description.Text,
                 SellingPrice = sellingPrice,
                 CostPrice = cost,
@@ -486,7 +515,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 int? updatedThreshold = editingProduct != null && threshold != editingProduct.CriticalStockLevel
                     ? (int?)threshold : null;
-                bool generateCode = editingProduct == null ? completeModalSave != null : product.CategoryID != originalCategoryId;
                 bool saved = await ButtonLoading.RunAsync(save, "Saving…", () => CanteenStore.TrySaveProduct(product, supplierId,
                     generateCode: generateCode, updatedThreshold: updatedThreshold));
                 if (!saved)

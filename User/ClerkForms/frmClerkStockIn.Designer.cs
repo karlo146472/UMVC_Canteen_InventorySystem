@@ -272,7 +272,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlQuantityReceivedBorder.Controls.Add(this.pnlQuantityReceivedInput);
             // lblQuantityReceived
             this.lblQuantityReceived.Name = "lblQuantityReceived";
-            this.lblQuantityReceived.Text = "Quantity received";
+            this.lblQuantityReceived.Text = "Quantity received *";
             this.lblQuantityReceived.UseCompatibleTextRendering = true;
             this.lblQuantityReceived.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblQuantityReceived.Size = new System.Drawing.Size(332, 23);

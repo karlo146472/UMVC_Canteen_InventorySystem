@@ -106,7 +106,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.supplierNameLabel.TabIndex = 3;
             this.supplierNameLabel.Location = new Point(24, 91);
             this.supplierNameLabel.Size = new Size(502, 23);
-            this.supplierNameLabel.Text = "Supplier name";
+            this.supplierNameLabel.Text = "Supplier name *";
             this.supplierNameLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             this.supplierNameLabel.ForeColor = UiTheme.PrimaryDark;
             this.supplierNameLabel.Name = "supplierNameLabel";

@@ -243,7 +243,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.supplierLabel.TabIndex = 0;
             this.supplierLabel.Location = new Point(0, 1);
             this.supplierLabel.Size = new Size(300, 21);
-            this.supplierLabel.Text = "Supplier";
+            this.supplierLabel.Text = "Supplier *";
             this.supplierLabel.Font = new Font("Poppins", 10F, FontStyle.Bold);
             this.supplierLabel.ForeColor = UiTheme.PrimaryDark;
             this.supplierLabel.Name = "supplierLabel";
@@ -505,7 +505,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.itemInformationTitle.Size = new Size(300, 31);
             this.itemInformationTitle.Font = new Font("Poppins", 16F, FontStyle.Bold);
             this.productLabel.Name = "productLabel";
-            this.productLabel.Text = "Product";
+            this.productLabel.Text = "Product *";
             this.productLabel.Location = new Point(20, 49);
             this.productLabel.Size = new Size(463, 23);
             this.productLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -519,7 +519,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.productPicker.FlatStyle = FlatStyle.Flat;
             this.productPicker.BackColor = UiTheme.MainBackground;
             this.unitCostLabel.Name = "unitCostLabel";
-            this.unitCostLabel.Text = "Unit cost";
+            this.unitCostLabel.Text = "Unit cost *";
             this.unitCostLabel.Location = new Point(500, 49);
             this.unitCostLabel.Size = new Size(210, 23);
             this.unitCostLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -531,7 +531,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.unitCostInput.BackColor = UiTheme.MainBackground;
             this.unitCostInput.BorderStyle = BorderStyle.FixedSingle;
             this.orderQtyLabel.Name = "orderQtyLabel";
-            this.orderQtyLabel.Text = "Order quantity (stock updates on receipt)";
+            this.orderQtyLabel.Text = "Order quantity * (stock updates on receipt)";
             this.orderQtyLabel.Location = new Point(20, 110);
             this.orderQtyLabel.Size = new Size(400, 23);
             this.orderQtyInput.Name = "orderQtyInput";

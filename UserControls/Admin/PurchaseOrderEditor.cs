@@ -109,7 +109,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 : Array.Empty<Product>();
             productPicker.DataSource = products;
             productPicker.Enabled = addItem.Enabled = products.Count > 0;
-            productLabel.Text = products.Count > 0 ? "Product" : supplier.SelectedIndex < 0
+            productLabel.Text = products.Count > 0 ? "Product *" : supplier.SelectedIndex < 0
                 ? "Select a supplier first" : "No products assigned to this supplier";
             FillUnitCost();
         }
@@ -118,7 +118,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             var product = productPicker.SelectedItem as Product;
             if (product != null)
-                productLabel.Text = "Product · " + product.ProductCode + " · " +
+                productLabel.Text = "Product * · " + product.ProductCode + " · " +
                     ProductUnits.FormatStockQuantity(product.StockQuantity, product.UnitOfMeasurement) + " on hand";
             unitCostInput.Text = product?.CostPrice.ToString("C2", Peso.Culture) ?? string.Empty;
             string unit = product?.UnitOfMeasurement;

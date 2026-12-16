@@ -1,4 +1,4 @@
-﻿namespace UMVC_Canteen_InventorySystem.Forms
+namespace UMVC_Canteen_InventorySystem.Forms
 {
     partial class RequestRefund
     {
@@ -98,7 +98,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(115, 13);
             this.label5.TabIndex = 37;
-            this.label5.Text = "Reason for request";
+            this.label5.Text = "Reason for request *";
             this.label5.Click += new System.EventHandler(this.label5_Click);
             // 
             // rdVoid

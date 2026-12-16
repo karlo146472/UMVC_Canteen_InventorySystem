@@ -29,9 +29,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls
                 pageBody.AutoScrollMinSize = new Size(LogicalToDeviceUnits(1010), authorizationCard.Bottom + LogicalToDeviceUnits(28));
 
             roundedCorners = new RoundedCorners(components);
-            roundedCorners.SetCardBorder(transactionTableCard, 13);
-            roundedCorners.SetCardBorder(summaryCard, 13);
-            roundedCorners.SetCardBorder(authorizationCard, 13);
+            roundedCorners.SetCardBorder(transactionTableCard, 12);
+            roundedCorners.SetCardBorder(summaryCard, 12);
+            roundedCorners.SetCardBorder(authorizationCard, 12);
             roundedCorners.SetCardBorder(approvalNotice, 9);
             roundedCorners.SetCornerRadius(paidBadge, 7);
             roundedCorners.SetCornerRadius(cancelButton, 8);

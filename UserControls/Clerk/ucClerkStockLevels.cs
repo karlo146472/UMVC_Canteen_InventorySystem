@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
+using UMVC_Canteen_InventorySystem.UserControls.Admin;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -59,13 +61,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             if (IsDisposed || Disposing)
                 return;
 
-            int gap = (int)Math.Round(8 * DeviceDpi / 96f);
-            lblPageDescription.MaximumSize = new System.Drawing.Size(pnlPageHeading.ClientSize.Width, 0);
-            bool stackActions = lblPageTitle.Right + gap + flpStockActions.Width > pnlPageHeading.ClientSize.Width;
-            int top = stackActions ? lblPageDescription.Bottom + gap : actionTop;
-            int height = Math.Max(headingRowHeight, stackActions
-                ? top + flpStockActions.Height : lblPageDescription.Bottom);
-            flpStockActions.Top = top;
+            int gap = LogicalToDeviceUnits(8);
+            int width = pnlPageHeading.ClientSize.Width;
+            lblPageDescription.MaximumSize = new Size(Math.Max(1, width), 0);
+            int actionsWidth = flpStockActions.PreferredSize.Width;
+            bool stackActions = Math.Max(lblPageTitle.Right, lblPageDescription.Right) + gap + actionsWidth > width;
+            flpStockActions.Left = Math.Max(0, width - actionsWidth);
+            flpStockActions.Top = stackActions ? lblPageDescription.Bottom + gap : actionTop;
+            int height = Math.Max(headingRowHeight, Math.Max(lblPageDescription.Bottom, flpStockActions.Bottom) + gap);
 
             var row = tlpSections.RowStyles[0];
             if (row.Height == height)
@@ -86,7 +89,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             clerk.ApplyPoppins(lblPageDescription, "Poppins", System.Drawing.FontStyle.Regular);
             clerk.ApplyPoppins(lblBreadcrumbHome, "Poppins", System.Drawing.FontStyle.Regular);
             clerk.ApplyPoppins(lblBreadcrumbSeparator, "Poppins", System.Drawing.FontStyle.Regular);
-            foreach (Control control in new Control[] { lblRecentStockMovements, lblBreadcrumbCurrent, btnStockIn, btnStockOut })
+            foreach (Control control in new Control[] { lblRecentStockMovements, lblBreadcrumbCurrent, btnStockIn, btnStockOut, btnAdjustStock })
                 clerk.ApplyPoppins(control, "Poppins SemiBold", System.Drawing.FontStyle.Bold);
 
             foreach (Control control in new Control[]
@@ -102,9 +105,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
                 clerk.ApplyPoppins(control, "Poppins", System.Drawing.FontStyle.Bold);
         }
 
-        // Read the same temporary catalog as Inventory so newly added products appear here too.
+        private void btnAdjustStock_Click(object sender, EventArgs e) =>
+            ShowStockMovement(item => new frmClerkAdjustStock(item), "Adjust stock");
+
         private void LoadStockLevels()
         {
+            int? selectedProductId = SelectedStockItem()?.Product.ProductID;
             dgvStockLevels.Rows.Clear();
             foreach (var item in products)
             {
@@ -126,6 +132,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
                 item.StockStatus == "Low stock").ToString();
             lblOutOfStockValue.Text = products.Count(item => item.Product.StockQuantity == 0).ToString();
             dgvStockLevels.ClearSelection();
+            if (selectedProductId.HasValue)
+            {
+                foreach (DataGridViewRow row in dgvStockLevels.Rows)
+                {
+                    if (!(row.Tag is ClerkInventoryItem item) || item.Product.ProductID != selectedProductId.Value) continue;
+                    dgvStockLevels.CurrentCell = row.Cells[colProductName.Index];
+                    row.Selected = true;
+                    break;
+                }
+            }
         }
 
         private void LoadStockMovements(DataTable movements)
@@ -175,10 +191,13 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
         private void btnStockOut_Click(object sender, EventArgs e) =>
             ShowStockMovement(item => new frmClerkStockOut(item), "Stock out");
 
+        private ClerkInventoryItem SelectedStockItem() => dgvStockLevels.SelectedRows.Count == 1
+            ? dgvStockLevels.SelectedRows[0].Tag as ClerkInventoryItem : null;
+
         private void ShowStockMovement(Func<ClerkInventoryItem, Form> createDialog, string title)
         {
-            if (dgvStockLevels.SelectedRows.Count != 1 ||
-                !(dgvStockLevels.SelectedRows[0].Tag is ClerkInventoryItem item))
+            var item = SelectedStockItem();
+            if (item == null)
             {
                 MessageBox.Show(this, "Select a product in the table first.", title,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -186,20 +205,29 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
                 return;
             }
 
-            using (var dialog = createDialog(item))
-                if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK) Reload();
+            try
+            {
+                using (var dialog = createDialog(item))
+                    if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK) Reload();
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void dgvStockLevels_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.RowIndex >= dgvStockLevels.Rows.Count || e.ColumnIndex != colAction.Index)
+            if (e.RowIndex < 0 || e.RowIndex >= dgvStockLevels.Rows.Count)
                 return;
 
             if (!(dgvStockLevels.Rows[e.RowIndex].Tag is ClerkInventoryItem item))
                 return;
 
-            using (var dialog = new frmClerkAdjustStock(item))
-                if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK) Reload();
+            if (e.ColumnIndex == colEdit.Index && FindForm() is Form owner)
+            {
+                if (InventoryProductEditor.ShowEditModal(owner, item.Product)) Reload();
+            }
         }
 
         private void dgvStockMovements_CellContentClick(object sender, DataGridViewCellEventArgs e)
