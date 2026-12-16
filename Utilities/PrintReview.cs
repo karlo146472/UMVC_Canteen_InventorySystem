@@ -8,21 +8,25 @@ namespace UMVC_Canteen_InventorySystem.Utilities
 {
     internal static class PrintReview
     {
-        internal static async Task<bool> PrintAsync(Button button, PrintDocument document)
+        internal static async Task<bool> PrintAsync(Button button, PrintDocument document, Func<string> preparePaper = null)
         {
             using (var settings = new PrintDialog { Document = document, UseEXDialog = true })
             {
                 if (settings.ShowDialog(button) != DialogResult.OK) return false;
             }
 
-            var pages = await ButtonLoading.RunAsync(button, "Preparing preview…", () => RenderPages(document));
+            var preview = await ButtonLoading.RunAsync(button, "Preparing preview…", () =>
+            {
+                string paperNotice = preparePaper?.Invoke();
+                return (Pages: RenderPages(document), Notice: paperNotice);
+            });
             try
             {
-                if (!Confirm(button, document.PrinterSettings.PrinterName, pages)) return false;
+                if (!Confirm(button, document.PrinterSettings.PrinterName, preview.Pages, preview.Notice)) return false;
             }
             finally
             {
-                DisposePages(pages);
+                DisposePages(preview.Pages);
             }
 
             document.PrintController = new StandardPrintController();
@@ -54,7 +58,7 @@ namespace UMVC_Canteen_InventorySystem.Utilities
             }
         }
 
-        private static bool Confirm(IWin32Window owner, string printer, PreviewPageInfo[] pages)
+        private static bool Confirm(IWin32Window owner, string printer, PreviewPageInfo[] pages, string paperNotice)
         {
             using (var dialog = new Form
             {
@@ -78,6 +82,17 @@ namespace UMVC_Canteen_InventorySystem.Utilities
                 var pageImage = new PictureBox { SizeMode = PictureBoxSizeMode.StretchImage, BackColor = Color.White };
                 viewport.Controls.Add(pageImage);
                 dialog.Controls.Add(viewport);
+                if (!string.IsNullOrEmpty(paperNotice))
+                {
+                    dialog.Controls.Add(new Label
+                    {
+                        Text = paperNotice,
+                        Dock = DockStyle.Bottom,
+                        Height = dialog.LogicalToDeviceUnits(34),
+                        Padding = new Padding(dialog.LogicalToDeviceUnits(12), 0, 0, 0),
+                        TextAlign = ContentAlignment.MiddleLeft
+                    });
+                }
                 dialog.Controls.Add(toolbar);
                 dialog.CancelButton = cancel;
 

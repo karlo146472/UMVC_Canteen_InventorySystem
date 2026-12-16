@@ -42,9 +42,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.Panel pnlSearchContainer;
         private System.Windows.Forms.TextBox txtSearchProduct;
         private System.Windows.Forms.Panel pnlCategoryContainer;
-        private System.Windows.Forms.ComboBox cmbCategoryFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbCategoryFilter;
         private System.Windows.Forms.Panel pnlStockContainer;
-        private System.Windows.Forms.ComboBox cmbStockLevelFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbStockLevelFilter;
         private System.Windows.Forms.Panel pnlStockTable;
         private System.Windows.Forms.Panel pnlRecentStockMovements;
         private System.Windows.Forms.Label lblRecentStockMovements;
@@ -57,7 +57,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.DataGridViewTextBoxColumn colStockQuantity;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCriticalStock;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStockStatus;
-        private System.Windows.Forms.DataGridViewButtonColumn colAction;
+        private System.Windows.Forms.DataGridViewButtonColumn colEdit;
         private System.Windows.Forms.DataGridView dgvStockMovements;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMovementTime;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMovementProduct;
@@ -93,9 +93,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.pnlSearchContainer = new System.Windows.Forms.Panel();
             this.txtSearchProduct = new System.Windows.Forms.TextBox();
             this.pnlCategoryContainer = new System.Windows.Forms.Panel();
-            this.cmbCategoryFilter = new System.Windows.Forms.ComboBox();
+            this.cmbCategoryFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.pnlStockContainer = new System.Windows.Forms.Panel();
-            this.cmbStockLevelFilter = new System.Windows.Forms.ComboBox();
+            this.cmbStockLevelFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.pnlStockTable = new System.Windows.Forms.Panel();
             this.dgvStockLevels = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -105,7 +105,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.colStockQuantity = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colCriticalStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colStockStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAction = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.colEdit = new System.Windows.Forms.DataGridViewButtonColumn();
             this.pnlStockMovementsTable = new System.Windows.Forms.Panel();
             this.dgvStockMovements = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.colMovementTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -358,7 +358,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.colStockQuantity,
             this.colCriticalStock,
             this.colStockStatus,
-            this.colAction});
+            this.colEdit});
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Poppins", 10F);
@@ -382,6 +382,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.dgvStockLevels.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvStockLevels.Size = new System.Drawing.Size(1053, 404);
             this.dgvStockLevels.TabIndex = 0;
+            this.dgvStockLevels.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.EditProduct);
             this.dgvStockLevels.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.dgvStockLevels_CellFormatting);
             this.dgvStockLevels.CellPainting += new System.Windows.Forms.DataGridViewCellPaintingEventHandler(this.dgvStockLevels_CellPainting);
             //
@@ -445,18 +446,15 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.colStockStatus.MinimumWidth = 100;
             this.colStockStatus.Name = "colStockStatus";
             this.colStockStatus.ReadOnly = true;
+            this.colEdit.Name = "colEdit";
+            this.colEdit.HeaderText = "Action";
+            this.colEdit.Text = "Edit";
+            this.colEdit.UseColumnTextForButtonValue = true;
+            this.colEdit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.colEdit.FillWeight = 9F;
+            this.colEdit.MinimumWidth = 65;
+            this.colEdit.ReadOnly = true;
             this.colStockStatus.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            //
-            // colAction
-            //
-            this.colAction.FillWeight = 12F;
-            this.colAction.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.colAction.HeaderText = "Action";
-            this.colAction.MinimumWidth = 115;
-            this.colAction.Name = "colAction";
-            this.colAction.ReadOnly = true;
-            this.colAction.Text = "Edit";
-            this.colAction.UseColumnTextForButtonValue = true;
             //
             // pnlStockMovementsTable
             //

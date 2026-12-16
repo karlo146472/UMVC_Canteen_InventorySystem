@@ -13,7 +13,8 @@ namespace UMVC_Canteen_InventorySystem.Utilities
         internal static async Task PrintReceiptAsync(Button button, PosSaleReceipt receipt)
         {
             using (var document = new SalesReceiptDocument(receipt))
-                await PrintReview.PrintAsync(button, document);
+                await PrintReview.PrintAsync(button, document, () => document.FitPaperToReceipt()
+                    ? null : "This printer uses fixed paper sizes. Longer receipts continue on another page.");
         }
 
         internal static void ExportGrid(IWin32Window owner, string name, DataGridView grid)

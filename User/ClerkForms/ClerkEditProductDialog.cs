@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Data;
 using UMVC_Canteen_InventorySystem.Repositories;
 using System.Drawing;
 using System.Globalization;
@@ -18,9 +17,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private ClerkInventoryItem item;
         private Func<string, bool> isDuplicateCode;
         private string imagePath;
-
-        internal int? SelectedSupplierId => cmbSupplier.SelectedItem is KeyValuePair<int, string> supplier && supplier.Key > 0
-            ? (int?)supplier.Key : null;
 
         public ClerkEditProductDialog()
         {
@@ -48,16 +44,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             txtSellingPrice.Text = product.SellingPrice.ToString("C2", Peso.Culture);
             txtCostPrice.Text = product.CostPrice.ToString("0.00", Peso.Culture);
             ProductUnits.Select(cmbUnit, product.UnitOfMeasurement);
-            cmbSupplier.DisplayMember = nameof(KeyValuePair<int, string>.Value);
-            cmbSupplier.Items.Add(new KeyValuePair<int, string>(0, "Select a supplier"));
-            cmbSupplier.SelectedIndex = 0;
-            foreach (DataRow supplier in CanteenStore.Suppliers().Rows)
-            {
-                int supplierId = (int)supplier["SupplierID"];
-                int index = cmbSupplier.Items.Add(new KeyValuePair<int, string>(supplierId, (string)supplier["SupplierName"]));
-                if (supplierId == product.SupplierID)
-                    cmbSupplier.SelectedIndex = index;
-            }
+            txtSupplier.Text = string.IsNullOrWhiteSpace(product.SupplierName) ? "Unassigned" : product.SupplierName;
             lblOnHandValue.Text = ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement);
             txtCriticalStockValue.Text = product.CriticalStockLevel.ToString(CultureInfo.InvariantCulture);
             SetImagePath(product.ProductImage);
@@ -84,12 +71,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
         private async void btnSave_Click(object sender, EventArgs e)
         {
-            int? supplierId = SelectedSupplierId;
-            if (!supplierId.HasValue)
-            {
-                ShowError(cmbSupplier, "Select a supplier.");
-                return;
-            }
+            if (item == null) return;
 
             string code = txtProductCode.Text.Trim();
             string name = txtProductName.Text.Trim();
@@ -134,7 +116,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
                 return;
             }
 
-            if (barcode == null)
+            if (barcode == null && !string.IsNullOrWhiteSpace(item.Product.Barcode))
             {
                 ShowError(txtBarcode, "Enter or scan a barcode.");
                 return;
@@ -169,7 +151,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             try
             {
                 bool saved = await ButtonLoading.RunAsync(btnSave, "Saving…",
-                    () => CanteenStore.TrySaveProduct(product, supplierId, categoryChanged, updatedThreshold));
+                    () => CanteenStore.TrySaveProduct(product, generateCode: categoryChanged, updatedThreshold: updatedThreshold));
                 if (!saved)
                 {
                     ShowError(txtBarcode, CanteenStore.DuplicateProductBarcodeMessage);

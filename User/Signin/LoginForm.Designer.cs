@@ -24,8 +24,6 @@ namespace UMVC_Canteen_InventorySystem.Forms
         private System.Windows.Forms.Panel pnlPasswordInput;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Button btnTogglePassword;
-        private System.Windows.Forms.CheckBox chkKeepSignedIn;
-        private System.Windows.Forms.LinkLabel lnkForgotPassword;
         private System.Windows.Forms.Button btnSignIn;
         private System.Windows.Forms.Panel pnlDivider;
         private System.Windows.Forms.Label lblVersion;
@@ -52,6 +50,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblSystemName = new System.Windows.Forms.Label();
             this.lblBrandHeadline = new System.Windows.Forms.Label();
             this.lblBrandDescription = new System.Windows.Forms.Label();
+            this.lblVersion = new System.Windows.Forms.Label();
             this.pnlLogin = new System.Windows.Forms.Panel();
             this.pnlLoginForm = new System.Windows.Forms.Panel();
             this.lblSignInTitle = new System.Windows.Forms.Label();
@@ -61,14 +60,11 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
             this.pnlPasswordInput = new System.Windows.Forms.Panel();
+            this.lblPasswordPlaceholder = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.btnTogglePassword = new System.Windows.Forms.Button();
-            this.chkKeepSignedIn = new System.Windows.Forms.CheckBox();
-            this.lnkForgotPassword = new System.Windows.Forms.LinkLabel();
             this.btnSignIn = new System.Windows.Forms.Button();
             this.pnlDivider = new System.Windows.Forms.Panel();
-            this.lblVersion = new System.Windows.Forms.Label();
-            this.lblPasswordPlaceholder = new System.Windows.Forms.Label();
             this.tlpMain.SuspendLayout();
             this.pnlBranding.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -103,13 +99,6 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.pnlBranding.Controls.Add(this.lblUniversityName);
             this.pnlBranding.Controls.Add(this.pnlBrandMessage);
             this.pnlBranding.Controls.Add(this.lblVersion);
-            this.lblVersion.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            this.lblVersion.Location = new System.Drawing.Point(54, 782);
-            this.lblVersion.Size = new System.Drawing.Size(260, 24);
-            this.lblVersion.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblVersion.ForeColor = System.Drawing.Color.FromArgb(210, 205, 198);
-            this.lblVersion.Name = "lblVersion";
-            this.lblVersion.Text = "UMVC Version";
             this.pnlBranding.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlBranding.Location = new System.Drawing.Point(0, 0);
             this.pnlBranding.Margin = new System.Windows.Forms.Padding(0);
@@ -136,18 +125,18 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblBrandName.Location = new System.Drawing.Point(105, 55);
             this.lblBrandName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblBrandName.Name = "lblBrandName";
-            this.lblBrandName.Size = new System.Drawing.Size(107, 41);
+            this.lblBrandName.Size = new System.Drawing.Size(58, 21);
             this.lblBrandName.TabIndex = 1;
             this.lblBrandName.Text = "UMVC";
             // 
             // lblUniversityName
             // 
-            this.lblUniversityName.AutoSize = false;
+            this.lblUniversityName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUniversityName.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblUniversityName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(205)))), ((int)(((byte)(198)))));
             this.lblUniversityName.Location = new System.Drawing.Point(106, 80);
             this.lblUniversityName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblUniversityName.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.lblUniversityName.Name = "lblUniversityName";
             this.lblUniversityName.Size = new System.Drawing.Size(354, 31);
             this.lblUniversityName.TabIndex = 2;
@@ -155,7 +144,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             // pnlBrandMessage
             // 
-            this.pnlBrandMessage.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlBrandMessage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlBrandMessage.Controls.Add(this.pnlAccentLine);
             this.pnlBrandMessage.Controls.Add(this.lblSystemName);
             this.pnlBrandMessage.Controls.Add(this.lblBrandHeadline);
@@ -177,12 +166,12 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             // lblSystemName
             // 
-            this.lblSystemName.AutoSize = false;
+            this.lblSystemName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSystemName.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblSystemName.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(216)))), ((int)(((byte)(95)))));
             this.lblSystemName.Location = new System.Drawing.Point(0, 20);
             this.lblSystemName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblSystemName.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.lblSystemName.Name = "lblSystemName";
             this.lblSystemName.Size = new System.Drawing.Size(415, 24);
             this.lblSystemName.TabIndex = 1;
@@ -190,11 +179,12 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             // lblBrandHeadline
             // 
+            this.lblBrandHeadline.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblBrandHeadline.Font = new System.Drawing.Font("Segoe UI", 32F, System.Drawing.FontStyle.Bold);
             this.lblBrandHeadline.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(245)))), ((int)(((byte)(239)))));
             this.lblBrandHeadline.Location = new System.Drawing.Point(0, 58);
             this.lblBrandHeadline.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblBrandHeadline.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.lblBrandHeadline.Name = "lblBrandHeadline";
             this.lblBrandHeadline.Size = new System.Drawing.Size(415, 124);
             this.lblBrandHeadline.TabIndex = 2;
@@ -202,19 +192,31 @@ namespace UMVC_Canteen_InventorySystem.Forms
             // 
             // lblBrandDescription
             // 
+            this.lblBrandDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblBrandDescription.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.lblBrandDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(205)))), ((int)(((byte)(198)))));
             this.lblBrandDescription.Location = new System.Drawing.Point(0, 188);
             this.lblBrandDescription.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblBrandDescription.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.lblBrandDescription.Name = "lblBrandDescription";
             this.lblBrandDescription.Size = new System.Drawing.Size(415, 47);
             this.lblBrandDescription.TabIndex = 3;
             this.lblBrandDescription.Text = "Ring up sales, track inventory, and manage your team in one workspace.";
             // 
+            // lblVersion
+            // 
+            this.lblVersion.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblVersion.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblVersion.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(210)))), ((int)(((byte)(205)))), ((int)(((byte)(198)))));
+            this.lblVersion.Location = new System.Drawing.Point(54, 782);
+            this.lblVersion.Name = "lblVersion";
+            this.lblVersion.Size = new System.Drawing.Size(260, 24);
+            this.lblVersion.TabIndex = 4;
+            this.lblVersion.Text = "UMVC Version";
+            // 
             // pnlLogin
             // 
-            this.pnlLogin.BackColor = System.Drawing.Color.FromArgb(253, 249, 242);
+            this.pnlLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(249)))), ((int)(((byte)(242)))));
             this.pnlLogin.Controls.Add(this.pnlLoginForm);
             this.pnlLogin.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlLogin.Location = new System.Drawing.Point(499, 0);
@@ -232,16 +234,14 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.pnlLoginForm.Controls.Add(this.pnlEmailInput);
             this.pnlLoginForm.Controls.Add(this.lblPassword);
             this.pnlLoginForm.Controls.Add(this.pnlPasswordInput);
-            this.pnlLoginForm.Controls.Add(this.chkKeepSignedIn);
-            this.pnlLoginForm.Controls.Add(this.lnkForgotPassword);
             this.pnlLoginForm.Controls.Add(this.btnSignIn);
             this.pnlLoginForm.Controls.Add(this.pnlDivider);
             this.pnlLoginForm.Location = new System.Drawing.Point(185, 266);
             this.pnlLoginForm.Margin = new System.Windows.Forms.Padding(4);
             this.pnlLoginForm.Name = "pnlLoginForm";
-            this.pnlLoginForm.Padding = new System.Windows.Forms.Padding(0);
             this.pnlLoginForm.Size = new System.Drawing.Size(410, 376);
             this.pnlLoginForm.TabIndex = 0;
+            this.pnlLoginForm.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlLoginForm_Paint);
             // 
             // lblSignInTitle
             // 
@@ -251,18 +251,18 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblSignInTitle.Location = new System.Drawing.Point(0, 0);
             this.lblSignInTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSignInTitle.Name = "lblSignInTitle";
-            this.lblSignInTitle.Size = new System.Drawing.Size(204, 72);
+            this.lblSignInTitle.Size = new System.Drawing.Size(151, 54);
             this.lblSignInTitle.TabIndex = 0;
             this.lblSignInTitle.Text = "Sign in";
             // 
             // lblSignInDescription
             // 
-            this.lblSignInDescription.AutoSize = false;
+            this.lblSignInDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSignInDescription.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblSignInDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
             this.lblSignInDescription.Location = new System.Drawing.Point(0, 61);
             this.lblSignInDescription.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblSignInDescription.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.lblSignInDescription.Name = "lblSignInDescription";
             this.lblSignInDescription.Size = new System.Drawing.Size(410, 43);
             this.lblSignInDescription.TabIndex = 1;
@@ -276,37 +276,35 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblEmail.Location = new System.Drawing.Point(0, 100);
             this.lblEmail.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(103, 23);
+            this.lblEmail.Size = new System.Drawing.Size(87, 19);
             this.lblEmail.TabIndex = 2;
             this.lblEmail.Text = "Work email";
             // 
             // pnlEmailInput
             // 
+            this.pnlEmailInput.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlEmailInput.BackColor = System.Drawing.Color.White;
             this.pnlEmailInput.Controls.Add(this.txtEmail);
             this.pnlEmailInput.Location = new System.Drawing.Point(0, 125);
             this.pnlEmailInput.Margin = new System.Windows.Forms.Padding(4);
-            this.pnlEmailInput.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.pnlEmailInput.Name = "pnlEmailInput";
             this.pnlEmailInput.Size = new System.Drawing.Size(410, 44);
             this.pnlEmailInput.TabIndex = 1;
-            this.pnlEmailInput.Paint += new System.Windows.Forms.PaintEventHandler(this.RoundedInput_Paint);
             // 
             // txtEmail
             // 
+            this.txtEmail.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtEmail.BackColor = System.Drawing.Color.White;
             this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
+            this.txtEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
             this.txtEmail.Location = new System.Drawing.Point(12, 11);
             this.txtEmail.Margin = new System.Windows.Forms.Padding(4);
-            this.txtEmail.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(386, 23);
+            this.txtEmail.Size = new System.Drawing.Size(386, 18);
             this.txtEmail.TabIndex = 0;
-            this.txtEmail.TextChanged += new System.EventHandler(this.txtEmail_TextChanged);
-            this.txtEmail.Enter += new System.EventHandler(this.TextBox_Enter);
-            this.txtEmail.Leave += new System.EventHandler(this.TextBox_Leave);
             // 
             // lblPassword
             // 
@@ -316,54 +314,59 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.lblPassword.Location = new System.Drawing.Point(0, 188);
             this.lblPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(85, 23);
+            this.lblPassword.Size = new System.Drawing.Size(73, 19);
             this.lblPassword.TabIndex = 4;
             this.lblPassword.Text = "Password";
             // 
             // pnlPasswordInput
             // 
+            this.pnlPasswordInput.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlPasswordInput.BackColor = System.Drawing.Color.White;
             this.pnlPasswordInput.Controls.Add(this.lblPasswordPlaceholder);
             this.pnlPasswordInput.Controls.Add(this.txtPassword);
-            this.lblPasswordPlaceholder.Location = new System.Drawing.Point(12, 10);
-            this.lblPasswordPlaceholder.Size = new System.Drawing.Size(270, 24);
-            this.lblPasswordPlaceholder.BackColor = System.Drawing.Color.White;
-            this.lblPasswordPlaceholder.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
-            this.lblPasswordPlaceholder.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.lblPasswordPlaceholder.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblPasswordPlaceholder.UseCompatibleTextRendering = true;
-            this.lblPasswordPlaceholder.Name = "lblPasswordPlaceholder";
-            this.lblPasswordPlaceholder.Text = "Enter your password";
-            this.lblPasswordPlaceholder.Visible = false;
-            this.lblPasswordPlaceholder.Click += new System.EventHandler(this.lblPasswordPlaceholder_Click);
             this.pnlPasswordInput.Controls.Add(this.btnTogglePassword);
             this.pnlPasswordInput.Location = new System.Drawing.Point(0, 213);
             this.pnlPasswordInput.Margin = new System.Windows.Forms.Padding(4);
-            this.pnlPasswordInput.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.pnlPasswordInput.Name = "pnlPasswordInput";
             this.pnlPasswordInput.Size = new System.Drawing.Size(410, 44);
-            this.pnlPasswordInput.TabIndex = 5;
-            this.pnlPasswordInput.Paint += new System.Windows.Forms.PaintEventHandler(this.RoundedInput_Paint);
+            this.pnlPasswordInput.TabIndex = 2;
+            // 
+            // lblPasswordPlaceholder
+            // 
+            this.lblPasswordPlaceholder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblPasswordPlaceholder.BackColor = System.Drawing.Color.White;
+            this.lblPasswordPlaceholder.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblPasswordPlaceholder.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
+            this.lblPasswordPlaceholder.Location = new System.Drawing.Point(12, 10);
+            this.lblPasswordPlaceholder.Name = "lblPasswordPlaceholder";
+            this.lblPasswordPlaceholder.Size = new System.Drawing.Size(318, 24);
+            this.lblPasswordPlaceholder.TabIndex = 2;
+            this.lblPasswordPlaceholder.Text = "Enter your password";
+            this.lblPasswordPlaceholder.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblPasswordPlaceholder.UseCompatibleTextRendering = true;
+            this.lblPasswordPlaceholder.Click += new System.EventHandler(this.lblPasswordPlaceholder_Click);
             // 
             // txtPassword
             // 
+            this.txtPassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtPassword.BackColor = System.Drawing.Color.White;
             this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(109)))), ((int)(((byte)(100)))), ((int)(((byte)(91)))));
+            this.txtPassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
             this.txtPassword.Location = new System.Drawing.Point(12, 11);
             this.txtPassword.Margin = new System.Windows.Forms.Padding(4);
-            this.txtPassword.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(318, 23);
+            this.txtPassword.Size = new System.Drawing.Size(318, 18);
             this.txtPassword.TabIndex = 2;
             this.txtPassword.UseSystemPasswordChar = true;
-            this.txtPassword.TextChanged += new System.EventHandler(this.txtPassword_TextChanged);
-            this.txtPassword.Enter += new System.EventHandler(this.TextBox_Enter);
-            this.txtPassword.Leave += new System.EventHandler(this.TextBox_Leave);
+            this.txtPassword.TextChanged += new System.EventHandler(this.UpdatePasswordHint);
             // 
             // btnTogglePassword
             // 
+            this.btnTogglePassword.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnTogglePassword.BackColor = System.Drawing.Color.White;
             this.btnTogglePassword.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnTogglePassword.FlatAppearance.BorderSize = 0;
@@ -372,7 +375,6 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnTogglePassword.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(69)))), ((int)(((byte)(28)))));
             this.btnTogglePassword.Location = new System.Drawing.Point(338, 3);
             this.btnTogglePassword.Margin = new System.Windows.Forms.Padding(4);
-            this.btnTogglePassword.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnTogglePassword.Name = "btnTogglePassword";
             this.btnTogglePassword.Size = new System.Drawing.Size(67, 38);
             this.btnTogglePassword.TabIndex = 3;
@@ -380,39 +382,10 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnTogglePassword.UseVisualStyleBackColor = false;
             this.btnTogglePassword.Click += new System.EventHandler(this.btnTogglePassword_Click);
             // 
-            // chkKeepSignedIn
-            // 
-            this.chkKeepSignedIn.AutoSize = true;
-            this.chkKeepSignedIn.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.chkKeepSignedIn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
-            this.chkKeepSignedIn.Location = new System.Drawing.Point(38, 342);
-            this.chkKeepSignedIn.Margin = new System.Windows.Forms.Padding(4);
-            this.chkKeepSignedIn.Visible = false;
-            this.chkKeepSignedIn.Name = "chkKeepSignedIn";
-            this.chkKeepSignedIn.Size = new System.Drawing.Size(173, 27);
-            this.chkKeepSignedIn.TabIndex = 3;
-            this.chkKeepSignedIn.Text = "Keep me signed in";
-            this.chkKeepSignedIn.UseVisualStyleBackColor = true;
-            // 
-            // lnkForgotPassword
-            // 
-            this.lnkForgotPassword.ActiveLinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(69)))), ((int)(((byte)(28)))));
-            this.lnkForgotPassword.AutoSize = true;
-            this.lnkForgotPassword.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lnkForgotPassword.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lnkForgotPassword.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline;
-            this.lnkForgotPassword.LinkColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(69)))), ((int)(((byte)(28)))));
-            this.lnkForgotPassword.Location = new System.Drawing.Point(0, 351);
-            this.lnkForgotPassword.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lnkForgotPassword.Name = "lnkForgotPassword";
-            this.lnkForgotPassword.Size = new System.Drawing.Size(152, 23);
-            this.lnkForgotPassword.TabIndex = 4;
-            this.lnkForgotPassword.TabStop = true;
-            this.lnkForgotPassword.Text = "Forgot password?";
-            this.lnkForgotPassword.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkForgotPassword_LinkClicked);
-            // 
             // btnSignIn
             // 
+            this.btnSignIn.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.btnSignIn.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(216)))), ((int)(((byte)(95)))));
             this.btnSignIn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSignIn.FlatAppearance.BorderSize = 0;
@@ -421,7 +394,6 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnSignIn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(41)))), ((int)(((byte)(37)))), ((int)(((byte)(34)))));
             this.btnSignIn.Location = new System.Drawing.Point(0, 274);
             this.btnSignIn.Margin = new System.Windows.Forms.Padding(4);
-            this.btnSignIn.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.btnSignIn.Name = "btnSignIn";
             this.btnSignIn.Size = new System.Drawing.Size(410, 45);
             this.btnSignIn.TabIndex = 4;
@@ -430,14 +402,14 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.btnSignIn.Click += new System.EventHandler(this.btnSignIn_Click);
             this.btnSignIn.MouseEnter += new System.EventHandler(this.btnSignIn_MouseEnter);
             this.btnSignIn.MouseLeave += new System.EventHandler(this.btnSignIn_MouseLeave);
-            this.btnSignIn.Resize += new System.EventHandler(this.btnSignIn_Resize);
             // 
             // pnlDivider
             // 
+            this.pnlDivider.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlDivider.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(218)))), ((int)(((byte)(212)))));
             this.pnlDivider.Location = new System.Drawing.Point(0, 337);
             this.pnlDivider.Margin = new System.Windows.Forms.Padding(4);
-            this.pnlDivider.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.pnlDivider.Name = "pnlDivider";
             this.pnlDivider.Size = new System.Drawing.Size(410, 1);
             this.pnlDivider.TabIndex = 6;
@@ -447,7 +419,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.AcceptButton = this.btnSignIn;
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.BackColor = System.Drawing.Color.FromArgb(253, 249, 242);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(253)))), ((int)(((byte)(249)))), ((int)(((byte)(242)))));
             this.ClientSize = new System.Drawing.Size(1280, 850);
             this.Controls.Add(this.tlpMain);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
@@ -461,7 +433,6 @@ namespace UMVC_Canteen_InventorySystem.Forms
             this.pnlBranding.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.pnlBrandMessage.ResumeLayout(false);
-            this.pnlBrandMessage.PerformLayout();
             this.pnlLogin.ResumeLayout(false);
             this.pnlLoginForm.ResumeLayout(false);
             this.pnlLoginForm.PerformLayout();

@@ -51,7 +51,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             SetTab(adjust, operation == Operation.Adjustment);
             source.Items.Clear();
             quantity.Clear();
-            reference.Clear();
+            ResetReference();
             notes.Clear();
 
             switch (operation)
@@ -61,7 +61,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     quantityLabel.Text = "Quantity removed";
                     sourceLabel.Text = "Reason";
                     source.Items.AddRange(new object[] { "Damaged", "Expired" });
-                    referenceLabel.Text = "Batch reference (optional)";
+                    referenceLabel.Text = "Batch reference";
                     difference.Text = "Removed quantity";
                     guideTitle.Text = "Stock out guidance";
                     guideText.Text = "Choose Damaged or Expired so the removal can be reconciled.\r\nUse Adjustment instead when a physical count differs from the system.";
@@ -72,7 +72,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     quantityLabel.Text = "Counted quantity";
                     sourceLabel.Text = "Reason";
                     source.Items.Add("Physical count correction");
-                    referenceLabel.Text = "Count reference (optional)";
+                    referenceLabel.Text = "Count reference";
                     difference.Text = "Quantity variance";
                     guideTitle.Text = "Adjustment guidance";
                     guideText.Text = "Use a verified count, not a delivery or disposal quantity.\r\nRecord why the count changed. The variance is saved in movement history.";
@@ -107,6 +107,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void QuantityChanged(object sender, EventArgs e)
         {
             if (!initializing) UpdateImpact();
+        }
+
+        private void ResetReference()
+        {
+            reference.ReadOnly = selected != Operation.StockIn;
+            reference.Text = reference.ReadOnly
+                ? CanteenStore.NewReference(selected == Operation.StockOut ? "BATCH" : "COUNT")
+                : string.Empty;
         }
 
         private void UpdateImpact()
@@ -168,7 +176,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 selectedProduct.StockQuantity = await ButtonLoading.RunAsync(record, "Recording…",
                     () => CanteenStore.PostStock(selectedProduct.Id, movement, amount, supplier?.Id, referenceText, note));
                 quantity.Clear();
-                reference.Clear();
+                ResetReference();
                 notes.Clear();
                 UpdateImpact();
                 LoadHistory();

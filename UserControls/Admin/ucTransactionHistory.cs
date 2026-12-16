@@ -201,8 +201,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             try
             {
                 var data = await ButtonLoading.RunAsync(showReport, "Loading report…", () =>
-                    (Totals: CanteenStore.Totals(date, date.AddDays(1)), Payments: CanteenStore.PaymentTotals(date)));
-                report = new EndOfDayReport(date, data.Totals, data.Payments) { Dock = DockStyle.Fill };
+                    (Totals: CanteenStore.Totals(date, date.AddDays(1)), Payments: CanteenStore.PaymentTotals(date),
+                    OpeningFloat: CanteenStore.OpeningFloat(date), CashRefunds: CanteenStore.CashRefunds(date)));
+                report = new EndOfDayReport(date, data.Totals, data.Payments, data.OpeningFloat, data.CashRefunds) { Dock = DockStyle.Fill };
             }
             catch (Exception exception)
             {

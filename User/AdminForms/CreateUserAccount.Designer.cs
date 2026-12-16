@@ -35,7 +35,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         private Label roleLabel;
         private Panel roleOutline;
         private Panel roleBox;
-        private ComboBox role;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox role;
         private Label roleHint;
         private Panel footer;
         private Panel footerRule;
@@ -79,7 +79,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.roleLabel = new Label();
             this.roleOutline = new Panel();
             this.roleBox = new Panel();
-            this.role = new ComboBox();
+            this.role = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.roleHint = new Label();
             this.footer = new Panel();
             this.footerRule = new Panel();
@@ -332,7 +332,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.footerRule.BackColor = UiTheme.InputBorder;
             this.footerRule.Name = "footerRule";
             this.cancel.TabIndex = 1;
-            this.cancel.Location = new Point(262, 17);
+            this.cancel.Location = new Point(236, 17);
             this.cancel.Size = new Size(78, 43);
             this.cancel.Text = "Cancel";
             this.cancel.Font = new Font("Segoe UI", 10F);
@@ -347,8 +347,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.roundedCorners.SetCornerRadius(this.cancel, 8);
             this.cancel.DialogResult = DialogResult.Cancel;
             this.submit.TabIndex = 2;
-            this.submit.Location = new Point(348, 17);
-            this.submit.Size = new Size(106, 43);
+            this.submit.Location = new Point(322, 17);
+            this.submit.Size = new Size(132, 43);
             this.submit.Text = "Create user";
             this.submit.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             this.submit.FlatStyle = FlatStyle.Flat;

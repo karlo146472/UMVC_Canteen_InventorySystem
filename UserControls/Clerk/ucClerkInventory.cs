@@ -76,23 +76,25 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             }
         }
 
-        private void dgvProducts_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void EditProduct(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex != colAction.Index)
+            if (e.RowIndex < 0 || e.ColumnIndex != colEdit.Index ||
+                !(dgvProducts.Rows[e.RowIndex].Tag is ClerkInventoryItem item))
                 return;
 
-            var row = dgvProducts.Rows[e.RowIndex];
-            if (!(row.Tag is ClerkInventoryItem item))
-                return;
-
-            var categories = CanteenStore.Catalog.GetCategories();
-            using (var dialog = new ClerkEditProductDialog(item, categories, code => items.Any(other =>
-                other != item && string.Equals(other.Product.ProductCode, code, StringComparison.OrdinalIgnoreCase))))
+            try
             {
-                if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) != DialogResult.OK)
-                    return;
-
-                ReloadProducts();
+                var categories = CanteenStore.Catalog.GetCategories();
+                using (var dialog = new ClerkEditProductDialog(item, categories, code => items.Any(other =>
+                    other != item && string.Equals(other.Product.ProductCode, code, StringComparison.OrdinalIgnoreCase))))
+                {
+                    if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK)
+                        ReloadProducts();
+                }
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Edit product", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -127,7 +129,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             return index;
         }
 
-        // Refresh the edited row without disturbing the other products or scroll position.
         private static void RefreshProductRow(DataGridViewRow row, ClerkInventoryItem item)
         {
             var product = item.Product;

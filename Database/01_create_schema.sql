@@ -52,6 +52,15 @@ CREATE TABLE users (
     CONSTRAINT ck_users_active CHECK (IsActive IN (0, 1))
 ) ENGINE = InnoDB;
 
+CREATE TABLE register_opening_floats (
+    BusinessDate DATE NOT NULL PRIMARY KEY,
+    Amount DECIMAL(14,2) NOT NULL,
+    RecordedByUserID INT NOT NULL,
+    RecordedAt DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    CONSTRAINT fk_opening_float_user FOREIGN KEY (RecordedByUserID) REFERENCES users (UserID),
+    CONSTRAINT ck_opening_float_amount CHECK (Amount >= 0)
+) ENGINE = InnoDB;
+
 CREATE TABLE categories (
     CategoryID INT NOT NULL AUTO_INCREMENT,
     CategoryName VARCHAR(100) NOT NULL,

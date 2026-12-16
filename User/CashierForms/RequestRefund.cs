@@ -17,11 +17,30 @@ namespace UMVC_Canteen_InventorySystem.Forms
         public RequestRefund()
         {
             InitializeComponent();
+            if (components == null) components = new Container();
+            var corners = new RoundedCorners(components);
+            corners.SetCardBorder(panel3, 12);
+            StyleField(txtTransactionNumber, corners);
+            StyleField(txtAmount, corners);
+            StyleField(txtRequestReason, corners);
             Text = "Request full refund";
             rdRefund.Checked = true;
             rdVoid.Enabled = false;
             txtAmount.ReadOnly = true;
             txtTransactionNumber.Mask = string.Empty;
+        }
+
+        private void StyleField(TextBoxBase input, RoundedCorners corners)
+        {
+            var frame = new Panel { Bounds = input.Bounds, BackColor = UiTheme.InputBackground, TabIndex = input.TabIndex };
+            input.BorderStyle = BorderStyle.None;
+            input.BackColor = frame.BackColor;
+            frame.Controls.Add(input);
+            int inset = LogicalToDeviceUnits(6);
+            int top = input.Multiline ? LogicalToDeviceUnits(4) : (frame.ClientSize.Height - input.Height) / 2;
+            input.SetBounds(inset, top, frame.ClientSize.Width - inset * 2, frame.ClientSize.Height - top * 2);
+            Controls.Add(frame);
+            corners.SetCardBorder(frame, 8);
         }
 
         internal RequestRefund(string number, decimal amount) : this()

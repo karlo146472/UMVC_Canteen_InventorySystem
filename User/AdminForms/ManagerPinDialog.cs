@@ -80,10 +80,10 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             error.AccessibleName = "Validation message";
             Controls.Add(error);
 
-            var cancel = NewButton("Cancel", 252, 86, false);
+            var cancel = NewButton("Cancel", 222, 86, false);
             cancel.DialogResult = DialogResult.Cancel;
             cancel.TabIndex = 3;
-            submitButton = NewButton(buttonText, 348, 126, true);
+            submitButton = NewButton(buttonText, 318, 156, true);
             submitButton.TabIndex = 4;
             submitButton.Click += Submit;
             foreach (var button in new[] { cancel, submitButton })

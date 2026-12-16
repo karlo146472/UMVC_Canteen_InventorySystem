@@ -1,8 +1,8 @@
 using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Models;
 using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.UserControls.Clerk;
 using UMVC_Canteen_InventorySystem.Utilities;
@@ -11,59 +11,33 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 {
     public partial class frmClerkAdjustStock : Form
     {
-        private List<ClerkInventoryItem> products;
-        private readonly ClerkInventoryItem initialProduct;
-        private bool previewLoaded;
-        private readonly bool isAdminPreview;
+        private readonly Product product;
 
         public frmClerkAdjustStock()
         {
             InitializeComponent();
             btnSaveAdjustment.Click += SaveMovement;
+            btnSaveAdjustment.Enabled = false;
         }
 
-        internal frmClerkAdjustStock(List<ClerkInventoryItem> products, ClerkInventoryItem initialProduct) : this()
+        internal frmClerkAdjustStock(ClerkInventoryItem item) : this()
         {
-            this.products = products;
-            this.initialProduct = initialProduct;
-        }
-
-        internal frmClerkAdjustStock(string product, int quantity) : this()
-        {
-            isAdminPreview = true;
-            btnSaveAdjustment.Click -= SaveMovement;
-            cmbProduct.Visible = false;
-            txtPreviewProduct.Text = product;
-            txtPreviewProduct.Visible = true;
-            lblCurrentQuantityValue.Text = $"{quantity} units";
-            cmbReason.Items.Clear();
-            cmbReason.Items.AddRange(new object[]
-            {
-                "Physical count correction", "Damaged stock correction", "Missing stock correction",
-                "Receiving discrepancy", "Other"
-            });
-            cmbReason.SelectedIndex = 0;
-            nudCountedQuantity.Visible = false;
-            txtPreviewCountedQuantity.Text = $"{quantity + 1} units";
-            txtPreviewCountedQuantity.Visible = true;
-            lblNewQuantityValue.Text = $"{quantity + 1} units";
+            product = item.Product;
+            txtProduct.Text = product.ProductName;
+            txtCountReference.Text = CanteenStore.NewReference("COUNT");
         }
 
         protected override void OnLoad(EventArgs e)
         {
-            if (!DesignMode && !previewLoaded && !isAdminPreview)
+            if (!DesignMode)
             {
-                InventoryInputHint.Set(txtCountReference, "Enter count reference", true);
                 if (Owner is ClerkMainForm clerk)
                     ApplyClerkFonts(clerk);
 
-                LoadProducts();
                 cmbReason.SelectedIndex = 1;
-                previewLoaded = true;
-                if (initialProduct != null)
+                if (product != null)
                 {
-                    ResetCountToRecordedStock();
-                    txtCountReference.Clear();
+                    nudCountedQuantity.Text = product.StockQuantity.ToString(CultureInfo.CurrentCulture);
                     txtNotes.Clear();
                 }
 
@@ -73,78 +47,39 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             base.OnLoad(e);
         }
 
-        private void LoadProducts()
-        {
-            if (products == null)
-                products = ucClerkInventory.LoadItems();
-
-            foreach (var item in products)
-                cmbProduct.Items.Add(BarcodeHelper.ProductChoice(item.Product));
-
-            if (products.Count > 0) cmbProduct.SelectedIndex = Math.Max(0, products.IndexOf(initialProduct));
-        }
-
-        private void cmbProduct_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (!previewLoaded)
-                return;
-
-            ResetCountToRecordedStock();
-            UpdateStockImpact();
-        }
-
         private void nudCountedQuantity_ValueChanged(object sender, EventArgs e)
         {
             UpdateStockImpact();
         }
 
-        private void AdjustmentInputChanged(object sender, EventArgs e)
+        private void MovementInputChanged(object sender, EventArgs e)
         {
             UpdateStockImpact();
-        }
-
-        private int? GetRecordedQuantity()
-        {
-            int index = cmbProduct.SelectedIndex;
-            return index >= 0 && index < products.Count
-                ? (int?)products[index].Product.StockQuantity : null;
-        }
-
-        // A new product selection starts from its own recorded quantity.
-        private void ResetCountToRecordedStock()
-        {
-            int? current = GetRecordedQuantity();
-            nudCountedQuantity.Text = current?.ToString(CultureInfo.CurrentCulture) ?? string.Empty;
         }
 
         // Show the physical count and its signed difference without changing inventory.
         private void UpdateStockImpact()
         {
-            if (!previewLoaded)
+            if (product == null)
                 return;
 
-            int index = cmbProduct.SelectedIndex;
-            bool hasProduct = index >= 0 && index < products.Count;
-            string unit = hasProduct ? products[index].Product.UnitOfMeasurement : null;
-            lblQuantityUnit.Text = ProductUnits.IsValid(unit) ? unit : hasProduct ? "units" : string.Empty;
-            nudCountedQuantity.AccessibleName = "Counted quantity" +
-                (lblQuantityUnit.Text.Length == 0 ? string.Empty : " (" + lblQuantityUnit.Text + ")");
-            int? current = GetRecordedQuantity();
+            string unit = product.UnitOfMeasurement;
+            lblQuantityUnit.Text = ProductUnits.IsValid(unit) ? unit : "units";
+            nudCountedQuantity.AccessibleName = "Counted quantity (" + lblQuantityUnit.Text + ")";
+            int current = product.StockQuantity;
             bool validCount = int.TryParse(nudCountedQuantity.Text, NumberStyles.None,
                 CultureInfo.CurrentCulture, out int counted) &&
                 counted >= nudCountedQuantity.Minimum && counted <= nudCountedQuantity.Maximum;
 
-            lblCurrentQuantityValue.Text = current.HasValue ? ProductUnits.FormatStockQuantity(current.Value, unit) : "—";
+            lblCurrentQuantityValue.Text = ProductUnits.FormatStockQuantity(current, unit);
             lblQuantityVarianceValue.Text = "—";
             lblNewQuantityValue.Text = "—";
 
-            if (!current.HasValue)
-                lblValidation.Text = "Select a product.";
-            else if (!validCount)
+            if (!validCount)
                 lblValidation.Text = "Enter a whole count from 0 to 100,000.";
             else
             {
-                long variance = (long)counted - current.Value;
+                long variance = (long)counted - current;
                 lblQuantityVarianceValue.Text = (variance > 0 ? "+" : string.Empty) + ProductUnits.FormatStockQuantity(variance, unit);
                 lblNewQuantityValue.Text = ProductUnits.FormatStockQuantity(counted, unit);
                 lblValidation.Text = GetAdjustmentMessage(variance);
@@ -170,15 +105,14 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
         private async void SaveMovement(object sender, EventArgs args)
         {
-            if (cmbProduct.SelectedIndex < 0) return;
+            if (product == null) return;
             try
             {
-                int productId = products[cmbProduct.SelectedIndex].Product.ProductID;
                 int quantity = (int)nudCountedQuantity.Value;
                 string reference = txtCountReference.Text.Trim();
                 string notes = string.Join(" · ", new[] { Convert.ToString(cmbReason.SelectedItem), txtNotes.Text.Trim() }).Trim();
                 await ButtonLoading.RunAsync(btnSaveAdjustment, "Saving…",
-                    () => CanteenStore.PostStock(productId, "Adjustment", quantity, null, reference, notes));
+                    () => CanteenStore.PostStock(product.ProductID, "Adjustment", quantity, null, reference, notes));
                 DialogResult = DialogResult.OK;
             }
             catch (Exception exception)

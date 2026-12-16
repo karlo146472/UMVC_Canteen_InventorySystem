@@ -40,9 +40,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
         private System.Windows.Forms.Panel pnlSearchContainer;
         private System.Windows.Forms.TextBox txtSearchProduct;
         private System.Windows.Forms.Panel pnlCategoryContainer;
-        private System.Windows.Forms.ComboBox cmbCategoryFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbCategoryFilter;
         private System.Windows.Forms.Panel pnlStockContainer;
-        private System.Windows.Forms.ComboBox cmbStockLevelFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbStockLevelFilter;
         private System.Windows.Forms.Panel pnlStockTable;
         private System.Windows.Forms.Panel pnlRecentStockMovements;
         private System.Windows.Forms.Label lblRecentStockMovements;
@@ -90,9 +90,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             this.pnlSearchContainer = new System.Windows.Forms.Panel();
             this.txtSearchProduct = new System.Windows.Forms.TextBox();
             this.pnlCategoryContainer = new System.Windows.Forms.Panel();
-            this.cmbCategoryFilter = new System.Windows.Forms.ComboBox();
+            this.cmbCategoryFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.pnlStockContainer = new System.Windows.Forms.Panel();
-            this.cmbStockLevelFilter = new System.Windows.Forms.ComboBox();
+            this.cmbStockLevelFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.pnlStockTable = new System.Windows.Forms.Panel();
             this.dgvStockLevels = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();

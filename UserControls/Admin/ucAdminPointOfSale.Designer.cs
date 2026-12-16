@@ -28,7 +28,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchInput = new System.Windows.Forms.TextBox();
             this.searchKey = new System.Windows.Forms.Label();
             this.categoryPickerBox = new System.Windows.Forms.Panel();
-            this.categoryPicker = new System.Windows.Forms.ComboBox();
+            this.categoryPicker = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.catalogHeading = new System.Windows.Forms.Label();
             this.results = new System.Windows.Forms.Panel();
             this.columnHeadings = new System.Windows.Forms.TableLayoutPanel();
@@ -426,7 +426,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.TextBox searchInput;
         private System.Windows.Forms.Label searchKey;
         private System.Windows.Forms.Panel categoryPickerBox;
-        private System.Windows.Forms.ComboBox categoryPicker;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox categoryPicker;
         private System.Windows.Forms.Label catalogHeading;
         private System.Windows.Forms.Panel results;
         private System.Windows.Forms.TableLayoutPanel columnHeadings;

@@ -112,7 +112,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.breadcrumb = new System.Windows.Forms.Label();
             this.workspace = new System.Windows.Forms.TableLayoutPanel();
             this.catalog = new System.Windows.Forms.Panel();
-            this.categoryFilter = new System.Windows.Forms.ComboBox();
+            this.categoryFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.dismissVoidNotice = new System.Windows.Forms.Button();
             this.sale = new System.Windows.Forms.Panel();
             this.title = new System.Windows.Forms.Label();
@@ -1287,7 +1287,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.Label breadcrumb;
         private System.Windows.Forms.TableLayoutPanel workspace;
         private System.Windows.Forms.Panel catalog;
-        private System.Windows.Forms.ComboBox categoryFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox categoryFilter;
         private System.Windows.Forms.Button dismissVoidNotice;
         private System.Windows.Forms.Panel sale;
         private System.Windows.Forms.Label title;

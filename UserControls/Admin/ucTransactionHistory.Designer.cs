@@ -34,9 +34,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Panel dateBox;
         private DateTimePicker businessDate;
         private Panel registerBox;
-        private ComboBox registerFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox registerFilter;
         private Panel statusBox;
-        private ComboBox statusFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox statusFilter;
         private Panel salesCard;
         private DataGridView sales;
         private DataGridViewTextBoxColumn salesSale;
@@ -108,9 +108,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.dateBox = new Panel();
             this.businessDate = new DateTimePicker();
             this.registerBox = new Panel();
-            this.registerFilter = new ComboBox();
+            this.registerFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.statusBox = new Panel();
-            this.statusFilter = new ComboBox();
+            this.statusFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.salesCard = new Panel();
             this.sales = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.salesSale = new DataGridViewTextBoxColumn();

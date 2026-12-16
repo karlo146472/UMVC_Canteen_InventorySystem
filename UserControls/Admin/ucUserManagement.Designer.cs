@@ -19,9 +19,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Panel searchBox;
         private TextBox search;
         private Panel roleFilterBox;
-        private ComboBox roleFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox roleFilter;
         private Panel statusFilterBox;
-        private ComboBox statusFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox statusFilter;
         private Panel usersCard;
         private DataGridView users;
         private DataGridViewTextBoxColumn usersName;
@@ -57,9 +57,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchBox = new Panel();
             this.search = new TextBox();
             this.roleFilterBox = new Panel();
-            this.roleFilter = new ComboBox();
+            this.roleFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.statusFilterBox = new Panel();
-            this.statusFilter = new ComboBox();
+            this.statusFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.usersCard = new Panel();
             this.users = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.usersName = new DataGridViewTextBoxColumn();

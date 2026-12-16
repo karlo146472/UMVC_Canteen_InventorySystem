@@ -30,18 +30,19 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             exportCsv.Click += ExportCsv;
         }
 
-        internal EndOfDayReport(DateTime date, DataRow totals, DataTable payments) : this(date)
+        internal EndOfDayReport(DateTime date, DataRow totals, DataTable payments, decimal? openingFloat, decimal cashRefunds) : this(date)
         {
-            RenderTotals(totals, payments);
+            RenderTotals(totals, payments, openingFloat, cashRefunds);
         }
 
         private void RefreshTotals()
         {
             DateTime date = businessDate.Value.Date;
-            RenderTotals(CanteenStore.Totals(date, date.AddDays(1)), CanteenStore.PaymentTotals(date));
+            RenderTotals(CanteenStore.Totals(date, date.AddDays(1)), CanteenStore.PaymentTotals(date),
+                CanteenStore.OpeningFloat(date), CanteenStore.CashRefunds(date));
         }
 
-        private void RenderTotals(DataRow totals, DataTable payments)
+        private void RenderTotals(DataRow totals, DataTable payments, decimal? openingFloat, decimal cashRefunds)
         {
             decimal gross = Convert.ToDecimal(totals["Gross"]);
             decimal refunds = Convert.ToDecimal(totals["RefundAmount"]);
@@ -64,7 +65,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             cardShare.Text = (collected == 0 ? 0m : other / collected).ToString("P0");
             totalPaymentsValue.Text = collected.ToString("C2", Peso.Culture);
             registers.Rows.Clear();
-            registers.Rows.Add("Canteen", net.ToString("C2", Peso.Culture), "—", cash.ToString("C2", Peso.Culture), "—", "—");
+            decimal expectedCash = (openingFloat ?? 0m) + cash - cashRefunds;
+            registers.Rows.Add("Canteen", net.ToString("C2", Peso.Culture),
+                openingFloat?.ToString("C2", Peso.Culture) ?? "—", expectedCash.ToString("C2", Peso.Culture), "—", "—");
             exportCsv.Enabled = true;
         }
 

@@ -24,7 +24,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Panel rightFields;
         private Label supplierLabel;
         private Panel supplierBox;
-        private ComboBox supplier;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox supplier;
         private Label expectedDeliveryLabel;
         private Panel expectedDeliveryBox;
         private DateTimePicker expectedDelivery;
@@ -60,7 +60,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Panel itemInformation;
         private Label itemInformationTitle;
         private Label productLabel;
-        private ComboBox productPicker;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox productPicker;
         private Label unitCostLabel;
         private TextBox unitCostInput;
         private Label orderQtyLabel;
@@ -88,7 +88,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.rightFields = new Panel();
             this.supplierLabel = new Label();
             this.supplierBox = new Panel();
-            this.supplier = new ComboBox();
+            this.supplier = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.expectedDeliveryLabel = new Label();
             this.expectedDeliveryBox = new Panel();
             this.expectedDelivery = new DateTimePicker();
@@ -117,7 +117,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.itemInformation = new Panel();
             this.itemInformationTitle = new Label();
             this.productLabel = new Label();
-            this.productPicker = new ComboBox();
+            this.productPicker = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.unitCostLabel = new Label();
             this.unitCostInput = new TextBox();
             this.orderQtyLabel = new Label();

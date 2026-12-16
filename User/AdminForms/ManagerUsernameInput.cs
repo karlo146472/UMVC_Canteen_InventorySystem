@@ -5,10 +5,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Repositories;
+using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 {
-    internal sealed class ManagerUsernameInput : ComboBox
+    internal sealed class ManagerUsernameInput : SearchableComboBox
     {
         private LinkLabel caption;
         private Label feedback;
@@ -122,6 +123,15 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (keyData != Keys.Enter || DroppedDown) return base.ProcessCmdKey(ref msg, keyData);
+            if (IsSearching)
+            {
+                if (CommitChoice())
+                {
+                    if (MatchedManager != null) pin.Focus();
+                    return true;
+                }
+                CloseSearch(false);
+            }
             if (MatchedManager != null)
                 pin.Focus();
             else if (!lookingUp)

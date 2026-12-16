@@ -41,6 +41,13 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                 date.Date.ToUniversalTime(), date.Date.AddDays(1).ToUniversalTime());
         }
 
+        internal static decimal CashRefunds(DateTime date) => Read(@"SELECT
+            COALESCE(SUM(i.RefundSubtotal+i.RefundTax),0) AS Total
+            FROM refunds r JOIN refund_items i USING (RefundID)
+            WHERE r.Status='Completed' AND r.CompletedAt>=@p0 AND r.CompletedAt<@p1
+                AND EXISTS (SELECT 1 FROM payments p WHERE p.SaleID=r.SaleID AND p.Method='Cash')",
+            date.Date.ToUniversalTime(), date.Date.AddDays(1).ToUniversalTime()).Rows[0].Field<decimal>("Total");
+
         internal static DataTable Activity() => Read(@"SELECT l.AuditLogID,l.ActorUserID,l.OccurredAt AS LoggedAt,
             u.FullName AS Name,u.Username,r.RoleName,l.Action,l.TargetType,l.TargetID,
             COALESCE(JSON_UNQUOTE(JSON_EXTRACT(l.Details,'$.message')),CAST(l.Details AS CHAR)) AS Details

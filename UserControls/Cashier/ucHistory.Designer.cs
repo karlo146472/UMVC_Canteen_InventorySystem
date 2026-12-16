@@ -41,7 +41,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.authorizationTitleLabel = new System.Windows.Forms.Label();
             this.authorizationInfoLabel = new System.Windows.Forms.Label();
             this.reasonLabel = new System.Windows.Forms.Label();
-            this.reasonComboBox = new System.Windows.Forms.ComboBox();
+            this.reasonComboBox = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.approvalNotice = new System.Windows.Forms.Panel();
             this.approvalNoticeTitle = new System.Windows.Forms.Label();
             this.approvalNoticeText = new System.Windows.Forms.Label();
@@ -222,7 +222,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls
         private System.Windows.Forms.TextBox summaryTitleLabel;
         private System.Windows.Forms.DataGridView dgvTransactionHistory;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSale, colTime, colTender, colStatus, colTotal;
-        private System.Windows.Forms.ComboBox reasonComboBox;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox reasonComboBox;
         private System.Windows.Forms.Button cancelButton, approveRefundButton;
     }
 }

@@ -1,9 +1,8 @@
 using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
-using System.Linq;
 using System.Windows.Forms;
+using UMVC_Canteen_InventorySystem.Models;
 using UMVC_Canteen_InventorySystem.Repositories;
 using UMVC_Canteen_InventorySystem.UserControls.Clerk;
 using UMVC_Canteen_InventorySystem.Utilities;
@@ -12,72 +11,35 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 {
     public partial class frmClerkStockIn : Form
     {
-        private List<ClerkInventoryItem> products;
-        private bool previewLoaded;
-        private readonly bool isAdminPreview;
+        private readonly Product product;
 
         public frmClerkStockIn()
         {
             InitializeComponent();
             btnRecordStockIn.Click += SaveMovement;
+            btnRecordStockIn.Enabled = false;
         }
 
-        internal frmClerkStockIn(List<ClerkInventoryItem> products) : this()
+        internal frmClerkStockIn(ClerkInventoryItem item) : this()
         {
-            this.products = products;
-        }
-
-        internal frmClerkStockIn(string product, int quantity) : this()
-        {
-            isAdminPreview = true;
-            btnRecordStockIn.Click -= SaveMovement;
-            cmbProduct.Visible = false;
-            txtPreviewProduct.Text = product;
-            txtPreviewProduct.Visible = true;
-            lblCurrentQuantityValue.Text = $"{quantity} units";
-            cmbSupplier.Items.AddRange(new object[] { "Harvest Bakery Co.", "Northline Foods" });
-            cmbSupplier.SelectedIndex = 0;
-            lblNewQuantityValue.Text = $"{quantity + 24} units";
+            product = item.Product;
+            txtProduct.Text = product.ProductName;
+            txtSupplier.Text = string.IsNullOrWhiteSpace(product.SupplierName) ? "Unassigned" : product.SupplierName;
+            btnRecordStockIn.Enabled = true;
         }
 
         protected override void OnLoad(EventArgs e)
         {
-            if (!DesignMode && !previewLoaded && !isAdminPreview)
+            if (!DesignMode)
             {
                 InventoryInputHint.Set(txtSupplierReference, "Enter supplier reference", true);
                 if (Owner is ClerkMainForm clerk)
                     ApplyClerkFonts(clerk);
 
-                LoadProducts();
-                LoadSuppliers();
-                previewLoaded = true;
                 UpdateStockImpact();
             }
 
             base.OnLoad(e);
-        }
-
-        private void LoadProducts()
-        {
-            if (products == null)
-                products = ucClerkInventory.LoadItems();
-
-            foreach (var item in products)
-                cmbProduct.Items.Add(BarcodeHelper.ProductChoice(item.Product));
-
-            if (products.Count > 0) cmbProduct.SelectedIndex = 0;
-        }
-
-        private void LoadSuppliers()
-        {
-            cmbSupplier.DisplayMember = "SupplierName";
-            cmbSupplier.ValueMember = "SupplierID";
-            cmbSupplier.DataSource = CanteenStore.Suppliers();
-        }
-
-        private void cmbProduct_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            UpdateStockImpact();
         }
 
         private void nudQuantityReceived_ValueChanged(object sender, EventArgs e)
@@ -87,38 +49,32 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
 
         private void UpdateStockImpact()
         {
-            if (!previewLoaded)
+            if (product == null)
                 return;
 
-            int index = cmbProduct.SelectedIndex;
-            bool hasProduct = index >= 0 && index < products.Count;
-            string unit = hasProduct ? products[index].Product.UnitOfMeasurement : null;
-            lblQuantityUnit.Text = ProductUnits.IsValid(unit) ? unit : hasProduct ? "units" : string.Empty;
-            nudQuantityReceived.AccessibleName = "Quantity received" +
-                (lblQuantityUnit.Text.Length == 0 ? string.Empty : " (" + lblQuantityUnit.Text + ")");
-            int? current = index >= 0 && index < products.Count ? (int?)products[index].Product.StockQuantity : null;
+            string unit = product.UnitOfMeasurement;
+            lblQuantityUnit.Text = ProductUnits.IsValid(unit) ? unit : "units";
+            nudQuantityReceived.AccessibleName = "Quantity received (" + lblQuantityUnit.Text + ")";
             bool validQuantity = int.TryParse(nudQuantityReceived.Text, NumberStyles.None,
                 CultureInfo.CurrentCulture, out int received) &&
                 received >= nudQuantityReceived.Minimum && received <= nudQuantityReceived.Maximum;
 
-            lblCurrentQuantityValue.Text = current.HasValue ? ProductUnits.FormatStockQuantity(current.Value, unit) : "—";
+            lblCurrentQuantityValue.Text = ProductUnits.FormatStockQuantity(product.StockQuantity, unit);
             lblIncomingQuantityValue.Text = validQuantity ? "+" + ProductUnits.FormatStockQuantity(received, unit) : "—";
-            lblNewQuantityValue.Text = current.HasValue && validQuantity
-                ? ProductUnits.FormatStockQuantity((long)current.Value + received, unit) : "—";
+            lblNewQuantityValue.Text = validQuantity
+                ? ProductUnits.FormatStockQuantity((long)product.StockQuantity + received, unit) : "—";
         }
 
         private async void SaveMovement(object sender, EventArgs args)
         {
-            if (cmbProduct.SelectedIndex < 0) return;
+            if (product == null) return;
             try
             {
-                int productId = products[cmbProduct.SelectedIndex].Product.ProductID;
                 int quantity = (int)nudQuantityReceived.Value;
-                int? supplierId = cmbSupplier.SelectedValue is int id ? (int?)id : null;
                 string reference = txtSupplierReference.Text.Trim();
                 string notes = txtNotes.Text.Trim();
                 await ButtonLoading.RunAsync(btnRecordStockIn, "Recording…",
-                    () => CanteenStore.PostStock(productId, "StockIn", quantity, supplierId, reference, notes));
+                    () => CanteenStore.PostStock(product.ProductID, "StockIn", quantity, product.SupplierID, reference, notes));
                 DialogResult = DialogResult.OK;
             }
             catch (Exception exception)

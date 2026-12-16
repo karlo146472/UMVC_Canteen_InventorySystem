@@ -40,7 +40,7 @@
         private System.Windows.Forms.Label lblReportType;
         private System.Windows.Forms.Panel pnlReportTypeBorder;
         private System.Windows.Forms.Panel pnlReportTypeInput;
-        private System.Windows.Forms.ComboBox cmbReportType;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbReportType;
         private System.Windows.Forms.Label lblSnapshotDate;
         private System.Windows.Forms.Panel pnlSnapshotDateBorder;
         private System.Windows.Forms.Panel pnlSnapshotDateInput;
@@ -48,7 +48,7 @@
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.Panel pnlCategoryBorder;
         private System.Windows.Forms.Panel pnlCategoryInput;
-        private System.Windows.Forms.ComboBox cmbCategory;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbCategory;
         private System.Windows.Forms.Panel pnlReportPreviewHeader;
         private System.Windows.Forms.Label lblReportPreview;
         private System.Windows.Forms.Button btnDownloadCSV;
@@ -118,7 +118,7 @@
             this.lblReportType = new System.Windows.Forms.Label();
             this.pnlReportTypeBorder = new System.Windows.Forms.Panel();
             this.pnlReportTypeInput = new System.Windows.Forms.Panel();
-            this.cmbReportType = new System.Windows.Forms.ComboBox();
+            this.cmbReportType = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.lblSnapshotDate = new System.Windows.Forms.Label();
             this.pnlSnapshotDateBorder = new System.Windows.Forms.Panel();
             this.pnlSnapshotDateInput = new System.Windows.Forms.Panel();
@@ -126,7 +126,7 @@
             this.lblCategory = new System.Windows.Forms.Label();
             this.pnlCategoryBorder = new System.Windows.Forms.Panel();
             this.pnlCategoryInput = new System.Windows.Forms.Panel();
-            this.cmbCategory = new System.Windows.Forms.ComboBox();
+            this.cmbCategory = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.pnlReportPreviewHeader = new System.Windows.Forms.Panel();
             this.lblReportPreview = new System.Windows.Forms.Label();
             this.btnDownloadCSV = new System.Windows.Forms.Button();
@@ -321,8 +321,8 @@
             this.btnGenerateReport.FlatAppearance.BorderSize = 0;
             this.btnGenerateReport.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnGenerateReport.Font = new System.Drawing.Font("Poppins SemiBold", 10F);
-            this.btnGenerateReport.Location = new System.Drawing.Point(1034, 13);
-            this.btnGenerateReport.Size = new System.Drawing.Size(125, 42);
+            this.btnGenerateReport.Location = new System.Drawing.Point(1009, 13);
+            this.btnGenerateReport.Size = new System.Drawing.Size(150, 42);
             this.btnGenerateReport.Text = "Generate report";
             this.btnGenerateReport.UseCompatibleTextRendering = true;
             this.btnGenerateReport.UseVisualStyleBackColor = false;

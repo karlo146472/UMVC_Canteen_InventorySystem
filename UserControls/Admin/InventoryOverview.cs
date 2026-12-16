@@ -188,7 +188,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                     product.SupplierName ?? "Unassigned",
                     product.SellingPrice.ToString("C2", Peso.Culture),
                     product.CostPrice.ToString("C2", Peso.Culture),
-                    ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement), product.CriticalStockLevel, productService.GetStockStatus(product), "Adjust stock");
+                    ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement), product.CriticalStockLevel, productService.GetStockStatus(product));
                 DataGridViewRow row = products.Rows[rowIndex];
                 row.Tag = product;
                 row.Cells[productsSupplier.Index].ToolTipText = product.SupplierName;
@@ -230,15 +230,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 LoadProducts();
         }
 
-        private void OpenEdit(object sender, EventArgs e)
+        private void EditProduct(object sender, DataGridViewCellEventArgs e)
         {
-            Product product = products.SelectedRows.Count > 0 ? products.SelectedRows[0].Tag as Product : null;
-            if (product == null)
-            {
-                MessageBox.Show(this, "Select a product to edit.", "Product", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (e.RowIndex < 0 || e.ColumnIndex != productsAction.Index ||
+                !(products.Rows[e.RowIndex].Tag is Product product) || FindForm() == null)
                 return;
-            }
-            (FindForm() as AdminMainForm)?.OpenInventoryEditor(product, database, productService);
+
+            if (InventoryProductEditor.ShowEditModal(FindForm(), product))
+                LoadProducts();
         }
 
         private void OpenStock(object sender, EventArgs e) => (FindForm() as AdminMainForm)?.OpenInventoryStock();
@@ -253,7 +252,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             roundedCorners.SetCardBorder(categoryFilterBox, 8);
             roundedCorners.SetCardBorder(stockFilterBox, 8);
             roundedCorners.SetCardBorder(productsFrame, 13);
-            roundedCorners.SetCornerRadius(editProduct, 9);
             roundedCorners.SetCornerRadius(stockOperations, 9);
         }
     }

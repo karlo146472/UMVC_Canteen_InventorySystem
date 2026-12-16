@@ -61,9 +61,24 @@ namespace UMVC_Canteen_InventorySystem.Forms
             LoadPOSUserControl(new ucInventory(), "Inventory", PageLayout.Inventory);
         }
 
-        private void btnPOS_Click(object sender, EventArgs e)
+        private async void btnPOS_Click(object sender, EventArgs e)
         {
-            LoadPOSUserControl(new ucPointOfSalePreview(posRegister), "Point of Sale", PageLayout.Register);
+            try
+            {
+                if (await posRegister.EnsureOpeningFloatAsync(this, btnPOS))
+                {
+                    LoadPOSUserControl(new ucPointOfSalePreview(posRegister), "Point of Sale", PageLayout.Register);
+                    return;
+                }
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(this, exception.Message, "Opening float unavailable",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+
+            if (!IsDisposed && pnlContent.Controls.Count == 0)
+                btnInventory_Click(sender, e);
         }
 
         private void btnHistory_Click(object sender, EventArgs e)

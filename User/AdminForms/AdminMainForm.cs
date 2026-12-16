@@ -12,8 +12,6 @@ using UMVC_Canteen_InventorySystem.Forms.AdminForms;
 using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.UserControls;
 using UMVC_Canteen_InventorySystem.UserControls.Admin;
-using UMVC_Canteen_InventorySystem.Interfaces;
-using UMVC_Canteen_InventorySystem.Models;
 using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.Forms
@@ -67,7 +65,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
 
         private void LoadUserControl(UserControl uc, string title = null, PageLayout layout = PageLayout.Table)
         {
-            bool inventoryActive = uc is ucAdminInventoryPreview || uc is InventoryOverview || uc is InventoryProductEditor || uc is InventoryStockOperations;
+            bool inventoryActive = uc is ucAdminInventoryPreview || uc is InventoryOverview || uc is InventoryStockOperations;
             btnInventoryManagement.BackColor = inventoryActive ? Utilities.UiTheme.PrimaryYellow : Utilities.UiTheme.PrimaryDark;
             btnInventoryManagement.ForeColor = inventoryActive ? Utilities.UiTheme.PrimaryDark : Color.FromArgb(253, 249, 242);
             btnInventoryManagement.Image = inventoryActive ? Properties.Resources.InventorySelected : Properties.Resources.AdminInventory;
@@ -103,12 +101,6 @@ namespace UMVC_Canteen_InventorySystem.Forms
         internal void OpenInventory()
         {
             LoadUserControl(new InventoryOverview(), "Inventory", PageLayout.Inventory);
-        }
-
-        internal void OpenInventoryEditor(Product product, IDatabaseConnection database, IProductService productService)
-        {
-            var editor = new InventoryProductEditor(database, productService, product);
-            LoadUserControl(editor);
         }
 
         internal void OpenInventoryStock() => LoadUserControl(new InventoryStockOperations());

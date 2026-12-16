@@ -30,10 +30,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         internal static bool ShowAddModal(Form owner, string returnButtonText)
         {
+            var product = ShowProductModal(owner, null);
+            if (product == null) return false;
+
+            ShowCreatedConfirmation(owner, product, returnButtonText);
+            return true;
+        }
+
+        internal static bool ShowEditModal(Form owner, Product product) => ShowProductModal(owner, product) != null;
+
+        private static Product ShowProductModal(Form owner, Product existingProduct)
+        {
             var workArea = Screen.FromControl(owner).WorkingArea;
             using (var dialog = new Form
             {
-                Text = "Add product",
+                Text = existingProduct == null ? "Add product" : "Edit product",
                 StartPosition = FormStartPosition.CenterParent,
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 MinimizeBox = false,
@@ -43,21 +54,20 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             })
             {
                 Product savedProduct = null;
-                var editor = new InventoryProductEditor { Dock = DockStyle.Fill };
+                var editor = new InventoryProductEditor(CreateDatabase(), CreateProductService(), existingProduct)
+                {
+                    Dock = DockStyle.Fill
+                };
                 dialog.Controls.Add(editor);
                 editor.afterCreation.Visible = false;
-                editor.ConfigureAddProductFields();
+                if (existingProduct == null) editor.ConfigureAddProductFields();
                 editor.completeModalSave = product =>
                 {
                     savedProduct = product;
                     dialog.DialogResult = DialogResult.OK;
                 };
 
-                if (ClerkMainForm.ShowDimmedDialog(owner, dialog) != DialogResult.OK || savedProduct == null)
-                    return false;
-
-                ShowCreatedConfirmation(owner, savedProduct, returnButtonText);
-                return true;
+                return ClerkMainForm.ShowDimmedDialog(owner, dialog) == DialogResult.OK ? savedProduct : null;
             }
         }
 
@@ -125,7 +135,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             codeCategoryNote.Show();
         }
 
-        private void LoadSuppliers(int? currentSupplierId = null)
+        private void LoadSuppliers()
         {
             supplierPicker.DisplayMember = nameof(KeyValuePair<int, string>.Value);
             supplierPicker.Items.Add(new KeyValuePair<int, string>(0, "Select a supplier"));
@@ -142,15 +152,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 supplierPicker.Items[0] = new KeyValuePair<int, string>(0, "Suppliers unavailable");
             }
             supplierPicker.SelectedIndex = 0;
-            if (currentSupplierId.HasValue)
-            {
-                foreach (KeyValuePair<int, string> choice in supplierPicker.Items)
-                {
-                    if (choice.Key != currentSupplierId.Value) continue;
-                    supplierPicker.SelectedItem = choice;
-                    break;
-                }
-            }
         }
 
         private int originalCategoryId;
@@ -356,7 +357,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         public void ShowEditMode()
         {
             heading.Text = "Edit product";
-            subtitle.Text = "Choose an active supplier registered in Suppliers for this product.";
+            subtitle.Text = "Update catalog details and critical stock settings for this product.";
             save.Text = "Save changes";
             stockLabel.Text = editingProduct == null ? "Current stock" : "Stock on hand: " + ProductUnits.FormatQuantity(editingProduct.StockQuantity, editingProduct.UnitOfMeasurement);
             openingStockBox.Visible = false;
@@ -373,8 +374,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             code.ReadOnly = true;
             ShowSupplierField();
             ShowCodeCategoryNote(identifiers);
-            supplierLabel.Text = supplierPicker.AccessibleName = "Supplier name (required)";
-            LoadSuppliers(product.SupplierID);
+            supplierLabel.Text = "Supplier name";
+            supplierPicker.Hide();
+            supplierBox.Controls.Add(new TextBox
+            {
+                AccessibleName = supplierLabel.Text,
+                Text = string.IsNullOrWhiteSpace(product.SupplierName) ? "Unassigned" : product.SupplierName,
+                ReadOnly = true,
+                TabStop = false,
+                BackColor = supplierBox.BackColor,
+                BorderStyle = BorderStyle.None,
+                Font = supplierPicker.Font,
+                Location = supplierPicker.Location,
+                Width = supplierPicker.Width,
+                Anchor = supplierPicker.Anchor
+            });
             code.Text = product.ProductCode;
             barcode.Text = product.Barcode;
             productName.Text = product.ProductName;
@@ -393,16 +407,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
         private async void SaveProduct(object sender, EventArgs e)
         {
-            int? supplierId = supplierPicker.SelectedItem is KeyValuePair<int, string> supplier && supplier.Key > 0
+            int? supplierId = editingProduct == null && supplierPicker.SelectedItem is KeyValuePair<int, string> supplier && supplier.Key > 0
                 ? (int?)supplier.Key : null;
-            if ((editingProduct != null || completeModalSave != null) && !supplierId.HasValue)
+            if (editingProduct == null && completeModalSave != null && !supplierId.HasValue)
             {
                 MessageBox.Show(this, "Select a supplier.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 supplierPicker.Focus();
                 return;
             }
 
-            if ((editingProduct != null || completeModalSave != null) && string.IsNullOrWhiteSpace(barcode.Text))
+            if (string.IsNullOrWhiteSpace(barcode.Text) &&
+                (editingProduct == null ? completeModalSave != null : !string.IsNullOrWhiteSpace(editingProduct.Barcode)))
             {
                 MessageBox.Show(this, "Enter or scan a barcode.", "Product details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 barcode.Focus();
@@ -471,7 +486,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             {
                 int? updatedThreshold = editingProduct != null && threshold != editingProduct.CriticalStockLevel
                     ? (int?)threshold : null;
-                bool generateCode = completeModalSave != null || (editingProduct != null && product.CategoryID != originalCategoryId);
+                bool generateCode = editingProduct == null ? completeModalSave != null : product.CategoryID != originalCategoryId;
                 bool saved = await ButtonLoading.RunAsync(save, "Saving…", () => CanteenStore.TrySaveProduct(product, supplierId,
                     generateCode: generateCode, updatedThreshold: updatedThreshold));
                 if (!saved)

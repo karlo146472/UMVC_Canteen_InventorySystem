@@ -28,7 +28,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         private Panel addressBox;
         private TextBox address;
         private Panel footerRule;
-        private ComboBox supplierStatus;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox supplierStatus;
         private Label supplierStatusLabel;
         private Button cancel;
         private Button save;
@@ -63,7 +63,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.addressBox = new Panel();
             this.address = new TextBox();
             this.footerRule = new Panel();
-            this.supplierStatus = new ComboBox();
+            this.supplierStatus = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.supplierStatusLabel = new Label();
             this.cancel = new Button();
             this.save = new Button();
@@ -243,7 +243,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.footerRule.BackColor = UiTheme.InputBorder;
             this.footerRule.Name = "footerRule";
             this.cancel.TabIndex = 16;
-            this.cancel.Location = new Point(345, 502);
+            this.cancel.Location = new Point(314, 502);
             this.cancel.Size = new Size(72, 42);
             this.cancel.Text = "Cancel";
             this.cancel.Font = new Font("Segoe UI", 10F);
@@ -258,8 +258,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.roundedCorners.SetCornerRadius(this.cancel, 8);
             this.cancel.DialogResult = DialogResult.Cancel;
             this.save.TabIndex = 17;
-            this.save.Location = new Point(425, 502);
-            this.save.Size = new Size(101, 42);
+            this.save.Location = new Point(394, 502);
+            this.save.Size = new Size(132, 42);
             this.save.Text = "Add supplier";
             this.save.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             this.save.FlatStyle = FlatStyle.Flat;

@@ -37,8 +37,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.unitLabel = new System.Windows.Forms.Label();
             this.supplierBox = new System.Windows.Forms.Panel();
             this.unitBox = new System.Windows.Forms.Panel();
-            this.supplierPicker = new System.Windows.Forms.ComboBox();
-            this.unitPicker = new System.Windows.Forms.ComboBox();
+            this.supplierPicker = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
+            this.unitPicker = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.identifiers = new System.Windows.Forms.TableLayoutPanel();
             this.codeField = new System.Windows.Forms.Panel();
             this.codeCategoryNote = new System.Windows.Forms.Label();
@@ -55,7 +55,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.categoryLabel = new System.Windows.Forms.Label();
             this.addCategory = new System.Windows.Forms.Button();
             this.categoryBox = new System.Windows.Forms.Panel();
-            this.category = new System.Windows.Forms.ComboBox();
+            this.category = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.barcodeLabel = new System.Windows.Forms.Label();
             this.barcodeBox = new System.Windows.Forms.Panel();
             this.barcode = new System.Windows.Forms.TextBox();
@@ -817,8 +817,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.Label unitLabel;
         private System.Windows.Forms.Panel supplierBox;
         private System.Windows.Forms.Panel unitBox;
-        private System.Windows.Forms.ComboBox supplierPicker;
-        private System.Windows.Forms.ComboBox unitPicker;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox supplierPicker;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox unitPicker;
         private System.Windows.Forms.TableLayoutPanel identifiers;
         private System.Windows.Forms.Panel codeField;
         private System.Windows.Forms.Label codeCategoryNote;
@@ -835,7 +835,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.Label categoryLabel;
         private System.Windows.Forms.Button addCategory;
         private System.Windows.Forms.Panel categoryBox;
-        private System.Windows.Forms.ComboBox category;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox category;
         private System.Windows.Forms.Label barcodeLabel;
         private System.Windows.Forms.Panel barcodeBox;
         private System.Windows.Forms.TextBox barcode;

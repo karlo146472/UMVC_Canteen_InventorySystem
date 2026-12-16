@@ -17,9 +17,9 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.Label lblSupplier;
         private System.Windows.Forms.Label lblUnit;
-        private System.Windows.Forms.ComboBox cmbCategory;
-        private System.Windows.Forms.ComboBox cmbSupplier;
-        private System.Windows.Forms.ComboBox cmbUnit;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbCategory;
+        private System.Windows.Forms.TextBox txtSupplier;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbUnit;
         private System.Windows.Forms.Label lblBarcode;
         private System.Windows.Forms.TextBox txtBarcode;
         private System.Windows.Forms.Label lblDescription;
@@ -74,9 +74,9 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblCategory = new System.Windows.Forms.Label();
             this.lblSupplier = new System.Windows.Forms.Label();
             this.lblUnit = new System.Windows.Forms.Label();
-            this.cmbCategory = new System.Windows.Forms.ComboBox();
-            this.cmbSupplier = new System.Windows.Forms.ComboBox();
-            this.cmbUnit = new System.Windows.Forms.ComboBox();
+            this.cmbCategory = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
+            this.txtSupplier = new System.Windows.Forms.TextBox();
+            this.cmbUnit = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.lblBarcode = new System.Windows.Forms.Label();
             this.txtBarcode = new System.Windows.Forms.TextBox();
             this.lblDescription = new System.Windows.Forms.Label();
@@ -234,21 +234,22 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblSupplier.Name = "lblSupplier";
             this.lblSupplier.Location = new System.Drawing.Point(16, 216);
             this.lblSupplier.Size = new System.Drawing.Size(296, 21);
-            this.lblSupplier.Text = "Supplier name (required)";
+            this.lblSupplier.Text = "Supplier name";
             this.lblSupplier.UseCompatibleTextRendering = true;
             this.lblSupplier.TabIndex = 8;
-            // cmbSupplier
-            this.cmbSupplier.Name = "cmbSupplier";
-            this.cmbSupplier.Location = new System.Drawing.Point(16, 239);
-            this.cmbSupplier.Size = new System.Drawing.Size(296, 29);
-            this.cmbSupplier.AccessibleName = "Supplier name (required)";
-            this.cmbSupplier.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.cmbSupplier.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.cmbSupplier.TabIndex = 9;
-            this.cmbSupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            // txtSupplier
+            this.txtSupplier.Name = "txtSupplier";
+            this.txtSupplier.Location = new System.Drawing.Point(16, 239);
+            this.txtSupplier.Size = new System.Drawing.Size(296, 29);
+            this.txtSupplier.AccessibleName = "Supplier name";
+            this.txtSupplier.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtSupplier.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtSupplier.TabIndex = 9;
+            this.txtSupplier.ReadOnly = true;
+            this.txtSupplier.TabStop = false;
+            this.txtSupplier.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.pnlStockSurface.Controls.Add(this.lblSupplier);
-            this.pnlStockSurface.Controls.Add(this.cmbSupplier);
+            this.pnlStockSurface.Controls.Add(this.txtSupplier);
             // lblBarcode
             this.pnlInformationSurface.Controls.Add(this.lblBarcode);
             this.lblBarcode.Name = "lblBarcode";

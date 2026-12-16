@@ -184,7 +184,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.print.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.print.Location = new System.Drawing.Point(0, 354);
             this.print.Name = "print";
-            this.print.Size = new System.Drawing.Size(112, 47);
+            this.print.Size = new System.Drawing.Size(180, 47);
             this.print.TabIndex = 3;
             this.print.Text = "Print receipt";
             this.print.UseVisualStyleBackColor = false;
@@ -195,7 +195,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.next.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(224)))), ((int)(((byte)(214)))));
             this.next.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.next.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.next.Location = new System.Drawing.Point(124, 353);
+            this.next.Location = new System.Drawing.Point(192, 353);
             this.next.Name = "next";
             this.next.Size = new System.Drawing.Size(129, 49);
             this.next.TabIndex = 4;

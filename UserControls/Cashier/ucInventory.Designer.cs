@@ -30,9 +30,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls
         private System.Windows.Forms.Panel searchBox;
         private System.Windows.Forms.TextBox search;
         private System.Windows.Forms.Panel categoryBox;
-        private System.Windows.Forms.ComboBox categoryFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox categoryFilter;
         private System.Windows.Forms.Panel stockBox;
-        private System.Windows.Forms.ComboBox stockFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox stockFilter;
         private System.Windows.Forms.Panel productsFrame;
         private System.Windows.Forms.DataGridView products;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsProduct;
@@ -83,9 +83,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.searchBox = new System.Windows.Forms.Panel();
             this.search = new System.Windows.Forms.TextBox();
             this.categoryBox = new System.Windows.Forms.Panel();
-            this.categoryFilter = new System.Windows.Forms.ComboBox();
+            this.categoryFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.stockBox = new System.Windows.Forms.Panel();
-            this.stockFilter = new System.Windows.Forms.ComboBox();
+            this.stockFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.productsFrame = new System.Windows.Forms.Panel();
             this.products = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.productsProduct = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -324,7 +324,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.alertDetail.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             // searchBox
             this.searchBox.BackColor = System.Drawing.Color.White;
-            this.searchBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.searchBox.Controls.Add(this.search);
             this.searchBox.Location = new System.Drawing.Point(28, 389);
             this.searchBox.Name = "searchBox";
@@ -340,7 +339,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.search.TabIndex = 0;
             // categoryBox
             this.categoryBox.BackColor = System.Drawing.Color.White;
-            this.categoryBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.categoryBox.Controls.Add(this.categoryFilter);
             this.categoryBox.Location = new System.Drawing.Point(920, 389);
             this.categoryBox.Name = "categoryBox";
@@ -356,7 +354,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls
             this.categoryFilter.TabIndex = 0;
             // stockBox
             this.stockBox.BackColor = System.Drawing.Color.White;
-            this.stockBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.stockBox.Controls.Add(this.stockFilter);
             this.stockBox.Location = new System.Drawing.Point(1052, 389);
             this.stockBox.Name = "stockBox";

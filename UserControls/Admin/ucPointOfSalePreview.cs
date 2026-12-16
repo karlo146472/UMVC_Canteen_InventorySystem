@@ -3,8 +3,11 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data.Common;
 using System.Data;
+using System.Text;
 using System.Threading.Tasks;
 using UMVC_Canteen_InventorySystem.Forms.AdminForms;
+using UMVC_Canteen_InventorySystem.Forms.CashierForms;
+using UMVC_Canteen_InventorySystem.Forms.ClerkForms;
 using UMVC_Canteen_InventorySystem.Models;
 using UMVC_Canteen_InventorySystem.Repositories;
 using System.Linq;
@@ -14,13 +17,21 @@ using UMVC_Canteen_InventorySystem.Utilities;
 
 namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 {
-    public partial class ucPointOfSalePreview : UserControl, IPageLoading
+    public partial class ucPointOfSalePreview : UserControl, IPageLoading, IMessageFilter
     {
+        private const int ScanIdleTimeout = 700;
+        private const int KeyDownMessage = 0x0100;
+        private const int CharacterMessage = 0x0102;
         private int itemCount;
         private readonly List<RegisterItem> cart = new List<RegisterItem>();
+        private readonly Dictionary<int, Product> catalogById = new Dictionary<int, Product>();
         private readonly int defaultCartTop;
         private readonly RegisterState register;
         private readonly TableLayoutPanel products = new TableLayoutPanel();
+        private readonly Label catalogNotice = new Label();
+        private readonly StringBuilder scanBuffer = new StringBuilder(BarcodeHelper.MaxLength + 1);
+        private int lastScanCharacter;
+        private IntPtr scanTarget;
         private Timer catalogTimer;
         private bool checkingCatalog;
         private bool registerDialogOpen;
@@ -32,6 +43,31 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             internal string SaleReference = CanteenStore.NewReference("POS");
             internal string VoidTitle;
             internal string VoidDescription;
+            private DateTime openingFloatDate;
+
+            internal bool NeedsOpeningFloat => CanteenStore.CurrentUser?.Role == CanteenStore.Cashier &&
+                openingFloatDate != DateTime.Today;
+
+            internal async Task<bool> EnsureOpeningFloatAsync(Form owner, Button loadingButton = null)
+            {
+                if (!NeedsOpeningFloat) return true;
+
+                DateTime date = DateTime.Today;
+                decimal? existing = loadingButton == null
+                    ? await Task.Run(() => CanteenStore.OpeningFloat(date))
+                    : await ButtonLoading.RunAsync(loadingButton, "Checking…", () => CanteenStore.OpeningFloat(date));
+                if (owner == null || owner.IsDisposed || date != DateTime.Today) return false;
+
+                if (!existing.HasValue)
+                {
+                    using (var dialog = new OpeningFloatDialog(date))
+                        if (ClerkMainForm.ShowDimmedDialog(owner, dialog) != DialogResult.OK)
+                            return false;
+                }
+
+                openingFloatDate = date;
+                return !NeedsOpeningFloat;
+            }
         }
 
 
@@ -73,6 +109,16 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             catalogViewport.ClientSizeChanged += (sender, e) =>
                 headingsHost.Padding = new Padding(0, 0, catalogViewport.Width - catalogViewport.ClientSize.Width, 0);
             catalogViewport.Controls.Add(products);
+            catalogNotice.Name = "catalogNotice";
+            catalogNotice.Dock = DockStyle.Top;
+            catalogNotice.Height = LogicalToDeviceUnits(46);
+            catalogNotice.Padding = new Padding(LogicalToDeviceUnits(12), 0, LogicalToDeviceUnits(12), 0);
+            catalogNotice.TextAlign = ContentAlignment.MiddleLeft;
+            catalogNotice.BackColor = Color.FromArgb(255, 244, 206);
+            catalogNotice.ForeColor = UiTheme.PrimaryDark;
+            catalogNotice.AccessibleRole = AccessibleRole.Alert;
+            catalogNotice.Visible = false;
+            catalogViewport.Controls.Add(catalogNotice);
             results.Controls.Add(headingsHost);
             results.Controls.Add(catalogViewport);
             catalogViewport.BringToFront();
@@ -84,22 +130,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             categoryFilter.SelectedIndex = 0;
             InventoryInputHint.Set(searchInput, "Scan barcode or search by product name or code", true);
             searchInput.TextChanged += (sender, e) => ApplyCategoryFilter();
-            searchInput.KeyDown += (sender, e) =>
-            {
-                if (e.KeyCode != Keys.Enter || string.IsNullOrWhiteSpace(searchInput.Text))
-                    return;
-
-                e.SuppressKeyPress = true;
-                var matches = BarcodeHelper.FindMatches(cart.Select(line => line.Product), searchInput.Text);
-                if (matches.Count != 1)
-                    return;
-
-                var item = cart.First(line => line.Product.ProductID == matches[0].ProductID);
-                int previous = item.Quantity;
-                ChangeQuantity(item, 1);
-                if (item.Quantity != previous)
-                    searchInput.Clear();
-            };
+            searchInput.KeyDown += SubmitCatalogSearch;
 
             if (register.VoidTitle != null)
                 ShowVoidNotice(register.VoidTitle, register.VoidDescription);
@@ -111,6 +142,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
 
             Disposed += (sender, e) =>
             {
+                Application.RemoveMessageFilter(this);
                 foreach (var item in cart)
                     if (item.CatalogRow.Parent == null)
                         item.CatalogRow.Dispose();
@@ -124,6 +156,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             VisibleChanged += UpdateCatalogTimer;
             UpdateCatalogTimer(this, EventArgs.Empty);
             RefreshCart();
+            Application.AddMessageFilter(this);
         }
 
         private void LoadActiveCatalog(IEnumerable<Product> catalogProducts)
@@ -135,12 +168,18 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             cartItem5.Hide();
             cartItem6.Hide();
 
-            foreach (var product in catalogProducts.Where(product => product.IsActive))
-                AddCatalogProduct(product);
+            foreach (var product in catalogProducts)
+            {
+                if (product.IsActive)
+                    AddCatalogProduct(product);
+                else
+                    catalogById[product.ProductID] = product;
+            }
         }
 
         private void AddCatalogProduct(Product product)
         {
+            catalogById[product.ProductID] = product;
             var item = CreateCartItem(product);
 
             string stock = ProductUnits.FormatQuantity(product.StockQuantity, product.UnitOfMeasurement);
@@ -224,16 +263,21 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             products.SuspendLayout();
             products.Controls.Clear();
             products.RowStyles.Clear();
+            string query = searchInput.Text.Trim();
             int index = 0;
+            bool hasStock = false;
+            bool canAdd = false;
             foreach (var item in cart)
             {
                 bool matches = categoryFilter.SelectedIndex == 0 ||
                     (categoryFilter.SelectedItem is ProductCategory category
                         ? item.Product.CategoryID == category.CategoryID
                         : string.Equals(item.Product.CategoryName, categoryFilter.SelectedItem as string, StringComparison.Ordinal));
-                if (!matches || !BarcodeHelper.MatchesSearch(item.Product, searchInput.Text.Trim()))
+                if (!item.Product.IsActive || !matches || !BarcodeHelper.MatchesSearch(item.Product, query))
                     continue;
 
+                hasStock |= item.Stock > 0;
+                canAdd |= item.Quantity < item.QuantityLimit;
                 products.RowStyles.Add(new RowStyle(SizeType.Absolute, LogicalToDeviceUnits(58)));
                 products.Controls.Add(item.CatalogRow, 0, index++);
             }
@@ -244,6 +288,127 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 FitCatalogBarcode(item);
             viewport.AutoScrollPosition = new Point(0, scrollTop);
             productCount.Text = index == 1 ? "1 product shown" : $"{index} products shown";
+            ShowCatalogNotice(SearchMessage(query, index, hasStock, canAdd));
+        }
+
+        private string SearchMessage(string query, int count, bool hasStock, bool canAdd)
+        {
+            if (query.Length == 0 || canAdd)
+                return null;
+            if (count > 0)
+                return hasStock ? "The matching items’ available stock is already in this sale."
+                    : "The matching items are out of stock.";
+
+            var matches = catalogById.Values.Where(product => BarcodeHelper.MatchesSearch(product, query));
+            if (matches.Any(product => product.IsActive))
+                return "No matching items in this category.";
+            return matches.Any() ? "The matching items are currently unavailable."
+                : "No item found. Check the name, SKU, or barcode.";
+        }
+
+        private void SubmitCatalogSearch(object sender, KeyEventArgs e)
+        {
+            string query = searchInput.Text.Trim();
+            if (e.KeyCode != Keys.Enter || query.Length == 0)
+                return;
+
+            e.SuppressKeyPress = true;
+            if (SubmitCatalogQuery(query, backgroundScan: false))
+                searchInput.Clear();
+            else
+                searchInput.SelectAll();
+        }
+
+        private bool SubmitCatalogQuery(string query, bool backgroundScan)
+        {
+            var matches = BarcodeHelper.FindMatches(catalogById.Values, query, includeInactive: true);
+            if (matches.Count != 1)
+            {
+                if (backgroundScan)
+                    ShowCatalogNotice(matches.Count == 0 ? "No item found for this barcode or SKU."
+                        : "This scan matches more than one item. Search by product name.");
+                else if (products.Controls.Count > 0 && catalogNotice.Text.Length == 0)
+                    ShowCatalogNotice("No unique barcode or SKU match. Choose an item from the results.");
+                return false;
+            }
+
+            var product = matches[0];
+            var item = cart.FirstOrDefault(line => line.Product.ProductID == product.ProductID);
+            if (!product.IsActive || item == null)
+                ShowCatalogNotice("This item is currently unavailable.");
+            else if (item.Stock == 0)
+                ShowCatalogNotice("This item is out of stock.");
+            else if (item.Quantity >= item.QuantityLimit)
+                ShowCatalogNotice("All available stock for this item is already in the sale.");
+            else
+            {
+                ChangeQuantity(item, 1);
+                ShowCatalogNotice(null);
+                return true;
+            }
+
+            return false;
+        }
+
+        bool IMessageFilter.PreFilterMessage(ref Message message)
+        {
+            if (message.Msg != KeyDownMessage && message.Msg != CharacterMessage)
+                return false;
+
+            var target = Control.FromChildHandle(message.HWnd);
+            var form = FindForm();
+            if (!Visible || !Enabled || registerDialogOpen || form == null || target?.FindForm() != form ||
+                target is TextBoxBase || target is ComboBox)
+            {
+                scanBuffer.Clear();
+                return false;
+            }
+
+            int now = Environment.TickCount;
+            if (scanTarget != message.HWnd || unchecked(now - lastScanCharacter) >= ScanIdleTimeout)
+                scanBuffer.Clear();
+            scanTarget = message.HWnd;
+
+            int key = message.WParam.ToInt32();
+            if (key == (int)Keys.Enter && scanBuffer.Length > 0)
+            {
+                string query = scanBuffer.ToString().Trim();
+                scanBuffer.Clear();
+                SubmitCatalogQuery(query, backgroundScan: true);
+                return true;
+            }
+
+            if (message.Msg == KeyDownMessage)
+            {
+                if (key == (int)Keys.Space && scanBuffer.Length > 0)
+                {
+                    AppendScanCharacter(' ', now);
+                    return true;
+                }
+                if (key == (int)Keys.Tab || key == (int)Keys.Escape || (key >= (int)Keys.F1 && key <= (int)Keys.F24))
+                    scanBuffer.Clear();
+                return false;
+            }
+
+            char character = (char)key;
+            if (char.IsControl(character) || (char.IsWhiteSpace(character) && scanBuffer.Length == 0))
+                return false;
+
+            AppendScanCharacter(character, now);
+            return true;
+        }
+
+        private void AppendScanCharacter(char character, int timestamp)
+        {
+            if (scanBuffer.Length <= BarcodeHelper.MaxLength)
+                scanBuffer.Append(character);
+            lastScanCharacter = timestamp;
+        }
+
+        private void ShowCatalogNotice(string message)
+        {
+            catalogNotice.Text = message ?? string.Empty;
+            catalogNotice.Visible = message != null;
         }
 
         private void UpdateCatalogTimer(object sender, EventArgs e)
@@ -327,15 +492,19 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             bool refreshCart = false;
             bool identifiersChanged = false;
             bool quantityChanged = false;
+            bool availabilityChanged = false;
             var updatedCategories = new List<ProductCategory>();
             foreach (var item in cart)
             {
                 byProduct.TryGetValue(item.Product.ProductID, out DataRow row);
+                availabilityChanged |= item.Product.IsActive != (row != null);
+                item.Product.IsActive = row != null;
                 int stock = row == null ? 0 : (int)row["StockQuantity"];
                 bool unitChanged = row != null && item.Product.UnitOfMeasurement != row.Field<string>("UnitOfMeasurement");
                 if (unitChanged) item.Product.UnitOfMeasurement = row.Field<string>("UnitOfMeasurement");
                 if (item.Stock != stock || unitChanged)
                 {
+                    availabilityChanged = true;
                     int previousQuantity = item.Quantity;
                     UpdateCatalogStock(item, stock);
                     quantityChanged |= item.Quantity != previousQuantity;
@@ -376,7 +545,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 AddMissingCategories(updatedCategories);
                 cart.Sort((left, right) => StringComparer.CurrentCultureIgnoreCase.Compare(left.Name, right.Name));
             }
-            if (identifiersChanged || updatedCategories.Count != 0)
+            if (identifiersChanged || updatedCategories.Count != 0 || availabilityChanged)
                 ApplyCategoryFilter(keepScroll: true);
             if (refreshCart || updatedCategories.Count != 0)
                 RefreshCart();
@@ -393,6 +562,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             catalogRefreshVersion++;
             try
             {
+                if (!await register.EnsureOpeningFloatAsync(FindForm(), takePayment)) return;
                 var availability = await ButtonLoading.RunAsync(takePayment, "Checking stock…", CanteenStore.RegisterAvailability);
                 if (ApplyCatalogAvailability(availability))
                 {
@@ -631,8 +801,28 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             RefreshCart();
         }
 
-        private void ChangeQuantity(RegisterItem item, int change)
+        private async void ChangeQuantity(RegisterItem item, int change)
         {
+            if (registerDialogOpen) return;
+            if (change > 0 && register.NeedsOpeningFloat)
+            {
+                registerDialogOpen = true;
+                try
+                {
+                    if (!await register.EnsureOpeningFloatAsync(FindForm()) || IsDisposed) return;
+                }
+                catch (DbException exception)
+                {
+                    MessageBox.Show(FindForm(), exception.Message, "Opening float unavailable",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                finally
+                {
+                    registerDialogOpen = false;
+                }
+            }
+
             if (change > 0 && item.Quantity >= item.QuantityLimit)
                 return;
 

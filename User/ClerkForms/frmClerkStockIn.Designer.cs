@@ -15,8 +15,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private System.Windows.Forms.Panel pnlProductBorder;
         private System.Windows.Forms.Panel pnlProductInput;
         private System.Windows.Forms.Label lblProduct;
-        private System.Windows.Forms.ComboBox cmbProduct;
-        private System.Windows.Forms.TextBox txtPreviewProduct;
+        private System.Windows.Forms.TextBox txtProduct;
         private System.Windows.Forms.Panel pnlQuantityReceivedField;
         private System.Windows.Forms.Panel pnlQuantityReceivedBorder;
         private System.Windows.Forms.Panel pnlQuantityReceivedInput;
@@ -27,7 +26,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private System.Windows.Forms.Panel pnlSupplierBorder;
         private System.Windows.Forms.Panel pnlSupplierInput;
         private System.Windows.Forms.Label lblSupplier;
-        private System.Windows.Forms.ComboBox cmbSupplier;
+        private System.Windows.Forms.TextBox txtSupplier;
         private System.Windows.Forms.Panel pnlSupplierReferenceField;
         private System.Windows.Forms.Panel pnlSupplierReferenceBorder;
         private System.Windows.Forms.Panel pnlSupplierReferenceInput;
@@ -76,8 +75,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlProductBorder = new System.Windows.Forms.Panel();
             this.pnlProductInput = new System.Windows.Forms.Panel();
             this.lblProduct = new System.Windows.Forms.Label();
-            this.cmbProduct = new System.Windows.Forms.ComboBox();
-            this.txtPreviewProduct = new System.Windows.Forms.TextBox();
+            this.txtProduct = new System.Windows.Forms.TextBox();
             this.pnlQuantityReceivedField = new System.Windows.Forms.Panel();
             this.pnlQuantityReceivedBorder = new System.Windows.Forms.Panel();
             this.pnlQuantityReceivedInput = new System.Windows.Forms.Panel();
@@ -88,7 +86,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlSupplierBorder = new System.Windows.Forms.Panel();
             this.pnlSupplierInput = new System.Windows.Forms.Panel();
             this.lblSupplier = new System.Windows.Forms.Label();
-            this.cmbSupplier = new System.Windows.Forms.ComboBox();
+            this.txtSupplier = new System.Windows.Forms.TextBox();
             this.pnlSupplierReferenceField = new System.Windows.Forms.Panel();
             this.pnlSupplierReferenceBorder = new System.Windows.Forms.Panel();
             this.pnlSupplierReferenceInput = new System.Windows.Forms.Panel();
@@ -238,27 +236,17 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblProduct.Size = new System.Drawing.Size(332, 23);
             this.lblProduct.Font = new System.Drawing.Font("Poppins Medium", 9F);
             this.lblProduct.TabIndex = 0;
-            // cmbProduct
-            this.cmbProduct.Name = "cmbProduct";
-            this.cmbProduct.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.cmbProduct.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.cmbProduct.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.cmbProduct.Font = new System.Drawing.Font("Poppins", 10F);
-            this.cmbProduct.AccessibleName = "Product";
-            this.cmbProduct.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.pnlProductInput.Controls.Add(this.cmbProduct);
-            this.txtPreviewProduct.Name = "txtPreviewProduct";
-            this.txtPreviewProduct.AccessibleName = "Product";
-            this.txtPreviewProduct.ReadOnly = true;
-            this.txtPreviewProduct.TabStop = false;
-            this.txtPreviewProduct.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.txtPreviewProduct.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.txtPreviewProduct.Font = new System.Drawing.Font("Poppins", 10F);
-            this.txtPreviewProduct.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.txtPreviewProduct.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtPreviewProduct.Visible = false;
-            this.pnlProductInput.Controls.Add(this.txtPreviewProduct);
+            // txtProduct
+            this.txtProduct.Name = "txtProduct";
+            this.txtProduct.AccessibleName = "Product";
+            this.txtProduct.ReadOnly = true;
+            this.txtProduct.TabStop = false;
+            this.txtProduct.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtProduct.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtProduct.Font = new System.Drawing.Font("Poppins", 10F);
+            this.txtProduct.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtProduct.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlProductInput.Controls.Add(this.txtProduct);
             this.pnlProductField.Controls.Add(this.pnlProductBorder);
             this.pnlProductField.Controls.Add(this.lblProduct);
             this.tlpStockInFields.Controls.Add(this.pnlProductField, 0, 0);
@@ -340,16 +328,17 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblSupplier.Size = new System.Drawing.Size(332, 23);
             this.lblSupplier.Font = new System.Drawing.Font("Poppins Medium", 9F);
             this.lblSupplier.TabIndex = 0;
-            // cmbSupplier
-            this.cmbSupplier.Name = "cmbSupplier";
-            this.cmbSupplier.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.cmbSupplier.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
-            this.cmbSupplier.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
-            this.cmbSupplier.Font = new System.Drawing.Font("Poppins", 10F);
-            this.cmbSupplier.AccessibleName = "Supplier";
-            this.cmbSupplier.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbSupplier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.pnlSupplierInput.Controls.Add(this.cmbSupplier);
+            // txtSupplier
+            this.txtSupplier.Name = "txtSupplier";
+            this.txtSupplier.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtSupplier.BackColor = System.Drawing.Color.FromArgb(246, 244, 238);
+            this.txtSupplier.ForeColor = System.Drawing.Color.FromArgb(41, 37, 34);
+            this.txtSupplier.Font = new System.Drawing.Font("Poppins", 10F);
+            this.txtSupplier.AccessibleName = "Supplier";
+            this.txtSupplier.ReadOnly = true;
+            this.txtSupplier.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.txtSupplier.TabStop = false;
+            this.pnlSupplierInput.Controls.Add(this.txtSupplier);
             this.pnlSupplierField.Controls.Add(this.pnlSupplierBorder);
             this.pnlSupplierField.Controls.Add(this.lblSupplier);
             this.tlpStockInFields.Controls.Add(this.pnlSupplierField, 0, 1);
@@ -573,7 +562,6 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.lblNewQuantityValue.Font = new System.Drawing.Font("Poppins SemiBold", 10F);
             this.tlpStockImpactDetails.Controls.Add(this.lblNewQuantity, 0, 4);
             this.tlpStockImpactDetails.Controls.Add(this.lblNewQuantityValue, 1, 4);
-            this.cmbProduct.SelectedIndexChanged += new System.EventHandler(this.cmbProduct_SelectedIndexChanged);
             this.nudQuantityReceived.ValueChanged += new System.EventHandler(this.nudQuantityReceived_ValueChanged);
             this.nudQuantityReceived.TextChanged += new System.EventHandler(this.nudQuantityReceived_ValueChanged);
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);

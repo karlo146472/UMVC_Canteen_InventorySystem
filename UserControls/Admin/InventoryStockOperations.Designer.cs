@@ -39,7 +39,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.quantityField = new System.Windows.Forms.Panel();
             this.productLabel = new System.Windows.Forms.Label();
             this.productBox = new System.Windows.Forms.Panel();
-            this.product = new System.Windows.Forms.ComboBox();
+            this.product = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.quantityLabel = new System.Windows.Forms.Label();
             this.quantityBox = new System.Windows.Forms.Panel();
             this.quantity = new System.Windows.Forms.TextBox();
@@ -49,7 +49,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.referenceField = new System.Windows.Forms.Panel();
             this.sourceLabel = new System.Windows.Forms.Label();
             this.sourceBox = new System.Windows.Forms.Panel();
-            this.source = new System.Windows.Forms.ComboBox();
+            this.source = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.referenceLabel = new System.Windows.Forms.Label();
             this.referenceBox = new System.Windows.Forms.Panel();
             this.reference = new System.Windows.Forms.TextBox();
@@ -644,7 +644,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.Panel quantityField;
         private System.Windows.Forms.Label productLabel;
         private System.Windows.Forms.Panel productBox;
-        private System.Windows.Forms.ComboBox product;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox product;
         private System.Windows.Forms.Label quantityLabel;
         private System.Windows.Forms.Panel quantityBox;
         private System.Windows.Forms.TextBox quantity;
@@ -654,7 +654,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.Panel referenceField;
         private System.Windows.Forms.Label sourceLabel;
         private System.Windows.Forms.Panel sourceBox;
-        private System.Windows.Forms.ComboBox source;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox source;
         private System.Windows.Forms.Label referenceLabel;
         private System.Windows.Forms.Panel referenceBox;
         private System.Windows.Forms.TextBox reference;

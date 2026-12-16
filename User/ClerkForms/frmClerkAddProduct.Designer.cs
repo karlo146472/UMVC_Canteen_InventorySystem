@@ -31,7 +31,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private System.Windows.Forms.Panel pnlSupplierBorder;
         private System.Windows.Forms.Panel pnlSupplierInput;
         private System.Windows.Forms.Label lblSupplierName;
-        private System.Windows.Forms.ComboBox cmbSupplier;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbSupplier;
         private System.Windows.Forms.TableLayoutPanel tlpPricingFields;
         private System.Windows.Forms.Panel pnlProductCodeField;
         private System.Windows.Forms.Label lblCodeCategoryNote;
@@ -52,8 +52,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
         private System.Windows.Forms.Panel pnlUnitInput;
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.Label lblUnit;
-        private System.Windows.Forms.ComboBox cmbCategory;
-        private System.Windows.Forms.ComboBox cmbUnit;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbCategory;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox cmbUnit;
         private System.Windows.Forms.Panel pnlBarcodeField;
         private System.Windows.Forms.Panel pnlBarcodeBorder;
         private System.Windows.Forms.Panel pnlBarcodeInput;
@@ -134,7 +134,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlSupplierBorder = new System.Windows.Forms.Panel();
             this.pnlSupplierInput = new System.Windows.Forms.Panel();
             this.lblSupplierName = new System.Windows.Forms.Label();
-            this.cmbSupplier = new System.Windows.Forms.ComboBox();
+            this.cmbSupplier = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.tlpPricingFields = new System.Windows.Forms.TableLayoutPanel();
             this.pnlProductCodeField = new System.Windows.Forms.Panel();
             this.lblCodeCategoryNote = new System.Windows.Forms.Label();
@@ -155,8 +155,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.ClerkForms
             this.pnlUnitInput = new System.Windows.Forms.Panel();
             this.lblCategory = new System.Windows.Forms.Label();
             this.lblUnit = new System.Windows.Forms.Label();
-            this.cmbCategory = new System.Windows.Forms.ComboBox();
-            this.cmbUnit = new System.Windows.Forms.ComboBox();
+            this.cmbCategory = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
+            this.cmbUnit = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.pnlBarcodeField = new System.Windows.Forms.Panel();
             this.pnlBarcodeBorder = new System.Windows.Forms.Panel();
             this.pnlBarcodeInput = new System.Windows.Forms.Panel();

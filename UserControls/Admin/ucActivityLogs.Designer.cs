@@ -34,10 +34,10 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Panel filterCard;
         private TextBox searchInput;
         private Button clearFilters;
-        private ComboBox moduleFilter;
-        private ComboBox typeFilter;
-        private ComboBox dateFilter;
-        private ComboBox userFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox moduleFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox typeFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox dateFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox userFilter;
         private Label fromLabel;
         private DateTimePicker dateFrom;
         private Label toLabel;
@@ -58,7 +58,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Label pageIndicator;
         private Button previousPage;
         private Button nextPage;
-        private ComboBox pageSize;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox pageSize;
 
         protected override void Dispose(bool disposing)
         {
@@ -271,7 +271,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.clearFilters.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.clearFilters.FlatAppearance.BorderColor = UiTheme.InputBorder;
             this.roundedCorners.SetCornerRadius(this.clearFilters, 7);
-            this.moduleFilter = new ComboBox();
+            this.moduleFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.filterCard.Controls.Add(this.moduleFilter);
             this.moduleFilter.Name = "moduleFilter";
             this.moduleFilter.Location = new Point(14, 54);
@@ -280,7 +280,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.moduleFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             this.moduleFilter.FlatStyle = FlatStyle.Flat;
             this.moduleFilter.BackColor = UiTheme.MainBackground;
-            this.typeFilter = new ComboBox();
+            this.typeFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.filterCard.Controls.Add(this.typeFilter);
             this.typeFilter.Name = "typeFilter";
             this.typeFilter.Location = new Point(228, 54);
@@ -289,7 +289,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.typeFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             this.typeFilter.FlatStyle = FlatStyle.Flat;
             this.typeFilter.BackColor = UiTheme.MainBackground;
-            this.dateFilter = new ComboBox();
+            this.dateFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.filterCard.Controls.Add(this.dateFilter);
             this.dateFilter.Name = "dateFilter";
             this.dateFilter.Location = new Point(442, 54);
@@ -298,7 +298,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.dateFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             this.dateFilter.FlatStyle = FlatStyle.Flat;
             this.dateFilter.BackColor = UiTheme.MainBackground;
-            this.userFilter = new ComboBox();
+            this.userFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.filterCard.Controls.Add(this.userFilter);
             this.userFilter.Name = "userFilter";
             this.userFilter.Location = new Point(656, 54);
@@ -494,7 +494,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.nextPage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.nextPage.FlatAppearance.BorderColor = UiTheme.InputBorder;
             this.roundedCorners.SetCornerRadius(this.nextPage, 7);
-            this.pageSize = new ComboBox();
+            this.pageSize = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.pagination.Controls.Add(this.pageSize);
             this.pageSize.Name = "pageSize";
             this.pageSize.Location = new Point(979, 13);

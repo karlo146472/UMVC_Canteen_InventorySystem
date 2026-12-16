@@ -42,7 +42,7 @@ namespace UMVC_Canteen_InventorySystem.Utilities
 
             container.Controls.Add(icon);
             container.Controls.Add(shortcut);
-            corners.SetCornerRadius(container, 10);
+            corners.SetCardBorder(container, 10);
             corners.SetCornerRadius(shortcut, 8);
             container.ResumeLayout();
         }

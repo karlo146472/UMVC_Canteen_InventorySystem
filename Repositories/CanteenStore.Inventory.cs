@@ -103,6 +103,8 @@ namespace UMVC_Canteen_InventorySystem.Repositories
         internal static bool TrySaveProduct(Product product, int? supplierId = null, bool generateCode = false,
             int? updatedThreshold = null)
         {
+            if (product.ProductID != 0 && supplierId.HasValue)
+                throw new ArgumentException("The assigned supplier is read-only for existing products.");
             if (string.IsNullOrWhiteSpace(product.ProductName) || (!generateCode && string.IsNullOrWhiteSpace(product.ProductCode)))
                 throw new ArgumentException("Enter a product name and code.");
             if (product.CategoryID <= 0 || product.StockQuantity < 0)
@@ -183,10 +185,9 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                     {
                         Execute(connection, transaction, @"UPDATE products SET CategoryID=@p0,ProductCode=@p1,Barcode=@p2,ProductName=@p3,
                             Description=@p4,CostPrice=@p5,SellingPrice=@p6,ImagePath=@p7,
-                            CriticalStockLevel=COALESCE(@p9, CriticalStockLevel),UnitOfMeasurement=@p10,
-                            SupplierID=COALESCE(@p11, SupplierID)
+                            CriticalStockLevel=COALESCE(@p9, CriticalStockLevel),UnitOfMeasurement=@p10
                             WHERE ProductID=@p8", product.CategoryID, savedCode.Trim(), barcode, product.ProductName.Trim(),
-                            product.Description, cost, newPrice, product.ProductImage, product.ProductID, updatedThreshold, product.UnitOfMeasurement, supplierId);
+                            product.Description, cost, newPrice, product.ProductImage, product.ProductID, updatedThreshold, product.UnitOfMeasurement);
                         break;
                     }
                     catch (MySqlException exception) when (IsDuplicateProductBarcode(exception))
@@ -240,15 +241,23 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                 switch (type)
                 {
                     case "StockIn": delta = amount; break;
-                    case "StockOut": delta = -amount; break;
+                    case "StockOut":
+                        delta = -amount;
+                        if (string.IsNullOrWhiteSpace(reference))
+                            reference = NewReference("BATCH");
+                        break;
                     case "Adjustment": delta = amount - before; break;
                     default: throw new ArgumentException("Choose a stock operation.");
                 }
                 if (delta == 0) return before;
                 int? adjustment = null;
                 if (type == "Adjustment")
+                {
+                    if (string.IsNullOrWhiteSpace(reference))
+                        reference = NewReference("COUNT");
                     adjustment = Insert(connection, transaction, "INSERT INTO stock_adjustments (Reason,Reference) VALUES (@p0,@p1)",
                         string.IsNullOrWhiteSpace(note) ? "Physical count correction" : note, reference);
+                }
                 int after = Move(connection, transaction, product, actor, type, before, delta, supplier, null, null,
                     reference, adjustment.HasValue ? null : note, adjustment: adjustment);
                 Audit(connection, transaction, actor, "Stock " + type, Convert.ToString(item["ProductCode"]) + ": " + delta);

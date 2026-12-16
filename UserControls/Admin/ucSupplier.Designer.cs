@@ -20,7 +20,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Panel searchBox;
         private TextBox search;
         private Panel supplierFilterBox;
-        private ComboBox supplierFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox supplierFilter;
         private Panel suppliersCard;
         private DataGridView suppliers;
         private DataGridViewTextBoxColumn suppliersId;
@@ -31,7 +31,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private DataGridViewTextBoxColumn suppliersPhone;
         private Label ordersHeading;
         private Panel orderFilterBox;
-        private ComboBox orderFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox orderFilter;
         private Panel ordersCard;
         private DataGridView orders;
         private DataGridViewTextBoxColumn ordersOrder;
@@ -63,7 +63,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.searchBox = new Panel();
             this.search = new TextBox();
             this.supplierFilterBox = new Panel();
-            this.supplierFilter = new ComboBox();
+            this.supplierFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.suppliersCard = new Panel();
             this.suppliers = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.suppliersId = new DataGridViewTextBoxColumn();
@@ -74,7 +74,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.suppliersPhone = new DataGridViewTextBoxColumn();
             this.ordersHeading = new Label();
             this.orderFilterBox = new Panel();
-            this.orderFilter = new ComboBox();
+            this.orderFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.ordersCard = new Panel();
             this.orders = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
             this.ordersOrder = new DataGridViewTextBoxColumn();

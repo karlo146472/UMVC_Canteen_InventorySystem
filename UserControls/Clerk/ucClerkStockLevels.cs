@@ -169,15 +169,24 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
                 ClerkGridBadges.Paint(dgvStockMovements, e);
         }
 
-        private void btnStockIn_Click(object sender, EventArgs e)
-        {
-            using (var dialog = new frmClerkStockIn(products))
-                if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK) Reload();
-        }
+        private void btnStockIn_Click(object sender, EventArgs e) =>
+            ShowStockMovement(item => new frmClerkStockIn(item), "Stock in");
 
-        private void btnStockOut_Click(object sender, EventArgs e)
+        private void btnStockOut_Click(object sender, EventArgs e) =>
+            ShowStockMovement(item => new frmClerkStockOut(item), "Stock out");
+
+        private void ShowStockMovement(Func<ClerkInventoryItem, Form> createDialog, string title)
         {
-            using (var dialog = new frmClerkStockOut(products))
+            if (dgvStockLevels.SelectedRows.Count != 1 ||
+                !(dgvStockLevels.SelectedRows[0].Tag is ClerkInventoryItem item))
+            {
+                MessageBox.Show(this, "Select a product in the table first.", title,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                dgvStockLevels.Focus();
+                return;
+            }
+
+            using (var dialog = createDialog(item))
                 if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK) Reload();
         }
 
@@ -189,7 +198,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Clerk
             if (!(dgvStockLevels.Rows[e.RowIndex].Tag is ClerkInventoryItem item))
                 return;
 
-            using (var dialog = new frmClerkAdjustStock(products, item))
+            using (var dialog = new frmClerkAdjustStock(item))
                 if (ClerkMainForm.ShowDimmedDialog(FindForm(), dialog) == DialogResult.OK) Reload();
         }
 

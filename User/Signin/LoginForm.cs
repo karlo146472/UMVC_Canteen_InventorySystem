@@ -1,6 +1,5 @@
 using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 using UMVC_Canteen_InventorySystem.Repositories;
@@ -12,16 +11,22 @@ namespace UMVC_Canteen_InventorySystem.Forms
     public partial class LoginForm : Form
     {
         private const string EmailPlaceholder = "name@umvc.example";
-        private const string PasswordPlaceholder = "Enter your password";
         private bool showingPassword;
 
         public LoginForm()
         {
             InitializeComponent();
+            if (components == null) components = new System.ComponentModel.Container();
+            var corners = new RoundedCorners(components);
+            corners.SetCardBorder(pnlEmailInput, 8);
+            corners.SetCardBorder(pnlPasswordInput, 8);
+            corners.SetCornerRadius(btnSignIn, 10);
             ApplyAvailableFont();
             lblVersion.Text = $"UMVC Version {typeof(LoginForm).Assembly.GetName().Version.ToString(3)}";
-            SetPlaceholder(txtEmail, EmailPlaceholder);
-            SetPlaceholder(txtPassword, PasswordPlaceholder);
+            InventoryInputHint.Set(txtEmail, EmailPlaceholder, showWhileFocused: true);
+            txtPassword.Enter += (sender, args) => lblPasswordPlaceholder.Hide();
+            txtPassword.Leave += (sender, args) => lblPasswordPlaceholder.Visible = txtPassword.TextLength == 0;
+            AcceptButton = btnSignIn;
             CenterLoginForm();
         }
 
@@ -63,49 +68,23 @@ namespace UMVC_Canteen_InventorySystem.Forms
             CenterLoginForm();
         }
 
-        private void SetPlaceholder(TextBox textBox, string placeholder)
-        {
-            textBox.Tag = placeholder;
-            textBox.Text = placeholder;
-            textBox.ForeColor = UiTheme.MutedBrown;
-        }
-
-        private void TextBox_Enter(object sender, EventArgs e)
-        {
-            TextBox textBox = (TextBox)sender;
-            string placeholder = textBox.Tag as string;
-            if (textBox.Text == placeholder)
-            {
-                textBox.Clear();
-                textBox.ForeColor = UiTheme.PrimaryDark;
-            }
-        }
-
-        private void TextBox_Leave(object sender, EventArgs e)
-        {
-            TextBox textBox = (TextBox)sender;
-            if (string.IsNullOrWhiteSpace(textBox.Text))
-            {
-                SetPlaceholder(textBox, textBox.Tag as string);
-            }
-        }
-
         private void btnTogglePassword_Click(object sender, EventArgs e)
         {
-            if (txtPassword.Text == PasswordPlaceholder)
-            {
-                return;
-            }
+            SetPasswordVisibility(!showingPassword);
+            txtPassword.Focus();
+        }
 
-            showingPassword = !showingPassword;
+        private void SetPasswordVisibility(bool visible)
+        {
+            showingPassword = visible;
             txtPassword.UseSystemPasswordChar = !showingPassword;
             btnTogglePassword.Text = showingPassword ? "Hide" : "Show";
         }
 
         private async void btnSignIn_Click(object sender, EventArgs e)
         {
-            bool emailEmpty = string.IsNullOrWhiteSpace(txtEmail.Text) || txtEmail.Text == EmailPlaceholder;
-            bool passwordEmpty = string.IsNullOrWhiteSpace(txtPassword.Text) || txtPassword.Text == PasswordPlaceholder;
+            bool emailEmpty = string.IsNullOrWhiteSpace(txtEmail.Text);
+            bool passwordEmpty = txtPassword.TextLength == 0;
 
 
             if (emailEmpty || passwordEmpty)
@@ -148,7 +127,8 @@ namespace UMVC_Canteen_InventorySystem.Forms
                 main.FormClosed += (closed, args) =>
                 {
                     CanteenStore.CurrentUser = null;
-                    SetPlaceholder(txtPassword, PasswordPlaceholder);
+                    SetPasswordVisibility(false);
+                    txtPassword.Clear();
                     Show();
                     txtPassword.Focus();
                 };
@@ -179,44 +159,9 @@ namespace UMVC_Canteen_InventorySystem.Forms
             btnSignIn.BackColor = UiTheme.PrimaryYellow;
         }
 
-        private void RoundedInput_Paint(object sender, PaintEventArgs e)
+        private void UpdatePasswordHint(object sender, EventArgs e)
         {
-            Panel panel = (Panel)sender;
-            using (GraphicsPath path = CreateRoundedPath(panel.ClientRectangle, 8))
-            using (Pen pen = new Pen(UiTheme.InputBorder, 1F))
-            {
-                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                e.Graphics.DrawPath(pen, path);
-            }
-        }
-
-        private void btnSignIn_Resize(object sender, EventArgs e)
-        {
-            using (GraphicsPath path = CreateRoundedPath(btnSignIn.ClientRectangle, 10))
-            {
-                btnSignIn.Region = new Region(path);
-            }
-        }
-
-        private static GraphicsPath CreateRoundedPath(Rectangle bounds, int radius)
-        {
-            int diameter = radius * 2;
-            Rectangle arc = new Rectangle(bounds.X, bounds.Y, diameter, diameter);
-            GraphicsPath path = new GraphicsPath();
-            path.AddArc(arc, 180, 90);
-            arc.X = bounds.Right - diameter;
-            path.AddArc(arc, 270, 90);
-            arc.Y = bounds.Bottom - diameter;
-            path.AddArc(arc, 0, 90);
-            arc.X = bounds.X;
-            path.AddArc(arc, 90, 90);
-            path.CloseFigure();
-            return path;
-        }
-
-        private void txtPassword_TextChanged(object sender, EventArgs e)
-        {
-            lblPasswordPlaceholder.Visible = txtPassword.Text == PasswordPlaceholder;
+            lblPasswordPlaceholder.Visible = txtPassword.TextLength == 0 && !txtPassword.Focused;
         }
 
         private void lblPasswordPlaceholder_Click(object sender, EventArgs e)
@@ -224,7 +169,7 @@ namespace UMVC_Canteen_InventorySystem.Forms
             txtPassword.Focus();
         }
 
-        private void txtEmail_TextChanged(object sender, EventArgs e)
+        private void pnlLoginForm_Paint(object sender, PaintEventArgs e)
         {
 
         }

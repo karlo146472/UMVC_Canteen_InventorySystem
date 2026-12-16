@@ -25,7 +25,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
         private System.Windows.Forms.Label reasonLabel;
         private System.Windows.Forms.Panel reasonBoxBorder;
         private System.Windows.Forms.Panel reasonBox;
-        private System.Windows.Forms.ComboBox reason;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox reason;
         private System.Windows.Forms.Label pinLabel;
         private System.Windows.Forms.Panel pinBoxBorder;
         private System.Windows.Forms.Panel pinBox;
@@ -56,7 +56,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.reasonLabel = new System.Windows.Forms.Label();
             this.reasonBoxBorder = new System.Windows.Forms.Panel();
             this.reasonBox = new System.Windows.Forms.Panel();
-            this.reason = new System.Windows.Forms.ComboBox();
+            this.reason = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.pinLabel = new System.Windows.Forms.Label();
             this.pinBoxBorder = new System.Windows.Forms.Panel();
             this.pinBox = new System.Windows.Forms.Panel();
@@ -247,8 +247,8 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.Controls.Add(this.cancelRefund);
             this.cancelRefund.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.confirmRefund.Name = "confirmRefund";
-            this.confirmRefund.Location = new System.Drawing.Point(398, 463);
-            this.confirmRefund.Size = new System.Drawing.Size(138, 42);
+            this.confirmRefund.Location = new System.Drawing.Point(370, 463);
+            this.confirmRefund.Size = new System.Drawing.Size(166, 42);
             this.confirmRefund.Text = "Confirm refund";
             this.confirmRefund.Font = new System.Drawing.Font("Poppins", 10F, System.Drawing.FontStyle.Bold);
             this.confirmRefund.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

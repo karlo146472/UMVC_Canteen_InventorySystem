@@ -29,10 +29,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             btnAddProduct.Click += btnAddProduct_Click;
             dgvStockLevels.SelectionChanged += dgvStockLevels_SelectionChanged;
             btnStockIn.Click += (sender, e) => OpenStockIn();
-            btnStockOut.Click += (sender, e) => ShowStockMovement(item => new frmClerkStockOut(new List<ClerkInventoryItem> { item }));
-            btnAdjustStock.Click += (sender, e) => ShowStockMovement(item => new frmClerkAdjustStock(products, item));
+            btnStockOut.Click += (sender, e) => ShowStockMovement(item => new frmClerkStockOut(item));
+            btnAdjustStock.Click += (sender, e) => ShowStockMovement(item => new frmClerkAdjustStock(item));
             dgvStockLevels_SelectionChanged(this, EventArgs.Empty);
-            dgvStockLevels.CellContentClick += dgvStockLevels_CellContentClick;
             cmbCategoryFilter.SelectedIndex = 0;
             cmbStockLevelFilter.SelectedIndex = 0;
             cmbCategoryFilter.SelectedIndexChanged += ApplyStockFilters;
@@ -66,13 +65,14 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
                 ReloadInventory();
         }
 
-        private void dgvStockLevels_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void EditProduct(object sender, DataGridViewCellEventArgs e)
         {
-            if (openStockInOnSelection || e.RowIndex < 0 || e.ColumnIndex != colAction.Index)
+            if (openStockInOnSelection || e.RowIndex < 0 || e.ColumnIndex != colEdit.Index ||
+                !(dgvStockLevels.Rows[e.RowIndex].Tag is ClerkInventoryItem item) || FindForm() == null)
                 return;
 
-            if (dgvStockLevels.Rows[e.RowIndex].Tag is ClerkInventoryItem item && FindForm() is AdminMainForm owner)
-                owner.OpenInventoryEditor(item.Product, new global::UMVC_Canteen_InventorySystem.Database(), CanteenStore.Catalog);
+            if (InventoryProductEditor.ShowEditModal(FindForm(), item.Product))
+                ReloadInventory();
         }
 
         private void dgvStockLevels_SelectionChanged(object sender, EventArgs e)
@@ -103,7 +103,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private void OpenStockIn()
         {
             openStockInOnSelection = false;
-            ShowStockMovement(item => new frmClerkStockIn(new List<ClerkInventoryItem> { item }));
+            ShowStockMovement(item => new frmClerkStockIn(item));
         }
 
         private void ShowStockMovement(Func<ClerkInventoryItem, Form> createDialog)
@@ -227,22 +227,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         {
             if (e.ColumnIndex == colStockStatus.Index)
                 ClerkGridBadges.Paint(dgvStockLevels, e);
-            else if (e.RowIndex >= 0 && e.ColumnIndex == colAction.Index)
-            {
-                e.Paint(e.ClipBounds, DataGridViewPaintParts.Background | DataGridViewPaintParts.SelectionBackground |
-                    DataGridViewPaintParts.Border | DataGridViewPaintParts.Focus);
-                Image icon = Properties.Resources.InventoryEdit;
-                int padding = e.CellStyle.Padding.Left;
-                int x = e.CellBounds.Left + padding;
-                int y = e.CellBounds.Top + (e.CellBounds.Height - icon.Height) / 2;
-                e.Graphics.DrawImageUnscaled(icon, x, y);
-                int textOffset = padding + icon.Width + 6;
-                var textBounds = new Rectangle(e.CellBounds.Left + textOffset, e.CellBounds.Top,
-                    Math.Max(0, e.CellBounds.Width - textOffset), e.CellBounds.Height);
-                TextRenderer.DrawText(e.Graphics, colAction.Text, e.CellStyle.Font, textBounds,
-                    e.CellStyle.ForeColor, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
-                e.Handled = true;
-            }
         }
 
         private void dgvStockMovements_CellPainting(object sender, DataGridViewCellPaintingEventArgs e)

@@ -20,7 +20,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private Panel dateBox;
         private DateTimePicker businessDate;
         private Panel registerBox;
-        private ComboBox registerFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox registerFilter;
         private Label dateCaption;
         private TableLayoutPanel metrics;
         private Panel netSalesCard;
@@ -98,7 +98,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.dateBox = new Panel();
             this.businessDate = new DateTimePicker();
             this.registerBox = new Panel();
-            this.registerFilter = new ComboBox();
+            this.registerFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.dateCaption = new Label();
             this.metrics = new TableLayoutPanel();
             this.netSalesCard = new Panel();

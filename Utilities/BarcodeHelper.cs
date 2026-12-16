@@ -30,18 +30,19 @@ namespace UMVC_Canteen_InventorySystem.Utilities
             return string.IsNullOrEmpty(product.Barcode) ? nameAndSku : nameAndSku + " · " + product.Barcode;
         }
 
-        public static IReadOnlyList<Product> FindMatches(IEnumerable<Product> catalog, string input)
+        public static IReadOnlyList<Product> FindMatches(IEnumerable<Product> catalog, string input, bool includeInactive = false)
         {
             string code = input?.Trim();
             if (string.IsNullOrEmpty(code))
                 return Array.Empty<Product>();
 
-            var matches = catalog.Where(product => product.IsActive &&
+            var candidates = includeInactive ? catalog : catalog.Where(product => product.IsActive);
+            var matches = candidates.Where(product =>
                 string.Equals(product.Barcode?.Trim(), code, StringComparison.Ordinal)).ToList();
             if (matches.Count > 0)
                 return matches;
 
-            return catalog.Where(product => product.IsActive &&
+            return candidates.Where(product =>
                 string.Equals(product.ProductCode?.Trim(), code, StringComparison.OrdinalIgnoreCase)).ToList();
         }
     }

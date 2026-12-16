@@ -104,7 +104,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
 
         private ComboBox AddChoice(string label, int top, int tabIndex, params string[] choices)
         {
-            var input = new ComboBox
+            var input = new SearchableComboBox
             {
                 AccessibleName = label, Location = new Point(26, top), Width = 448, TabIndex = tabIndex,
                 DropDownStyle = ComboBoxStyle.DropDownList, BackColor = UiTheme.MainBackground,

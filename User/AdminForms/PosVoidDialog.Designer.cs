@@ -26,7 +26,7 @@
             this.description = new System.Windows.Forms.Label();
             this.reasonLabel = new System.Windows.Forms.Label();
             this.reasonBox = new System.Windows.Forms.Panel();
-            this.reason = new System.Windows.Forms.ComboBox();
+            this.reason = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.pinLabel = new System.Windows.Forms.Label();
             this.pinBox = new System.Windows.Forms.Panel();
             this.pin = new System.Windows.Forms.TextBox();
@@ -114,8 +114,8 @@
             // keepSale
             this.roundedCorners.SetCornerRadius(this.keepSale, 9);
             this.keepSale.Name = "keepSale";
-            this.keepSale.Location = new System.Drawing.Point(271, 325);
-            this.keepSale.Size = new System.Drawing.Size(87, 44);
+            this.keepSale.Location = new System.Drawing.Point(206, 325);
+            this.keepSale.Size = new System.Drawing.Size(104, 44);
             this.keepSale.Text = "Keep sale";
             this.keepSale.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.keepSale.FlatAppearance.BorderSize = 1;
@@ -127,8 +127,8 @@
             // approve
             this.roundedCorners.SetCornerRadius(this.approve, 9);
             this.approve.Name = "approve";
-            this.approve.Location = new System.Drawing.Point(366, 326);
-            this.approve.Size = new System.Drawing.Size(108, 42);
+            this.approve.Location = new System.Drawing.Point(318, 326);
+            this.approve.Size = new System.Drawing.Size(156, 42);
             this.approve.Text = "Approve void";
             this.approve.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.approve.FlatAppearance.BorderSize = 0;
@@ -194,7 +194,7 @@
         private System.Windows.Forms.Label description;
         private System.Windows.Forms.Label reasonLabel;
         private System.Windows.Forms.Panel reasonBox;
-        private System.Windows.Forms.ComboBox reason;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox reason;
         private System.Windows.Forms.Label pinLabel;
         private System.Windows.Forms.Panel pinBox;
         private System.Windows.Forms.TextBox pin;

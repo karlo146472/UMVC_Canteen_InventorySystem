@@ -16,7 +16,7 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.DataGridViewTextBoxColumn productsOnhand;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsCritical;
         private System.Windows.Forms.DataGridViewTextBoxColumn productsStatus;
-        private System.Windows.Forms.DataGridViewTextBoxColumn productsAction;
+        private System.Windows.Forms.DataGridViewButtonColumn productsAction;
         private System.ComponentModel.IContainer components = null;
         private UMVC_Canteen_InventorySystem.Utilities.RoundedCorners roundedCorners;
 
@@ -57,13 +57,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.search = new System.Windows.Forms.TextBox();
             this.categoryFilterHolder = new System.Windows.Forms.Panel();
             this.categoryFilterBox = new System.Windows.Forms.Panel();
-            this.categoryFilter = new System.Windows.Forms.ComboBox();
+            this.categoryFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.stockFilterHolder = new System.Windows.Forms.Panel();
             this.stockFilterBox = new System.Windows.Forms.Panel();
-            this.stockFilter = new System.Windows.Forms.ComboBox();
+            this.stockFilter = new global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox();
             this.productsFrame = new System.Windows.Forms.Panel();
             this.products = new UMVC_Canteen_InventorySystem.Utilities.CanteenDataGridView();
-            this.editProduct = new System.Windows.Forms.Button();
             this.stockOperations = new System.Windows.Forms.Button();
             this.SuspendLayout();
             this.viewport.SuspendLayout();
@@ -90,8 +89,8 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.surface.Name = "surface";
             this.surface.Size = new System.Drawing.Size(1214, 960);
             this.actions.Name = "actions";
-            this.actions.Location = new System.Drawing.Point(761, 113);
-            this.actions.Size = new System.Drawing.Size(425, 44);
+            this.actions.Location = new System.Drawing.Point(919, 113);
+            this.actions.Size = new System.Drawing.Size(267, 44);
             // header
             this.header.Name = "header";
             this.header.Location = new System.Drawing.Point(0, 0);
@@ -124,9 +123,9 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.subtitle.ForeColor = System.Drawing.Color.FromArgb(109, 100, 91);
             // addProduct
             this.addProduct.Name = "addProduct";
-            this.addProduct.Location = new System.Drawing.Point(306, 0);
+            this.addProduct.Location = new System.Drawing.Point(148, 0);
             this.addProduct.Size = new System.Drawing.Size(119, 44);
-            this.addProduct.TabIndex = 2;
+            this.addProduct.TabIndex = 1;
             this.addProduct.Text = "＋ Add product";
             this.addProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.addProduct.FlatAppearance.BorderSize = 0;
@@ -372,11 +371,17 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.productsStatus.HeaderText = "Status";
             this.productsStatus.FillWeight = 12F;
             this.products.Columns.Add(this.productsStatus);
-            this.productsAction = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.productsAction = new System.Windows.Forms.DataGridViewButtonColumn();
             this.productsAction.Name = "productsAction";
             this.productsAction.HeaderText = "Action";
             this.productsAction.FillWeight = 10F;
+            this.productsAction.MinimumWidth = 65;
+            this.productsAction.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.productsAction.Text = "Edit";
+            this.productsAction.UseColumnTextForButtonValue = true;
+            this.productsAction.ReadOnly = true;
             this.products.Columns.Add(this.productsAction);
+            this.products.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.EditProduct);
             this.products.Name = "products";
             this.products.Dock = System.Windows.Forms.DockStyle.Fill;
             this.products.BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 255);
@@ -396,26 +401,11 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.products.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
             this.products.EnableHeadersVisualStyles = false;
             this.products.RowTemplate.Height = TransactionTableStyle.RowHeight;
-            // editProduct
-            this.editProduct.Name = "editProduct";
-            this.editProduct.Location = new System.Drawing.Point(0, 0);
-            this.editProduct.Size = new System.Drawing.Size(146, 44);
-            this.editProduct.TabIndex = 0;
-            this.editProduct.Text = "  Edit product";
-            this.editProduct.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.editProduct.FlatAppearance.BorderSize = 1;
-            this.editProduct.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(230, 224, 214);
-            this.editProduct.UseVisualStyleBackColor = false;
-            this.editProduct.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.editProduct.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.editProduct.Image = global::UMVC_Canteen_InventorySystem.Properties.Resources.InventoryEdit;
-            this.editProduct.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.editProduct.Click += new System.EventHandler(this.OpenEdit);
             // stockOperations
             this.stockOperations.Name = "stockOperations";
-            this.stockOperations.Location = new System.Drawing.Point(158, 0);
+            this.stockOperations.Location = new System.Drawing.Point(0, 0);
             this.stockOperations.Size = new System.Drawing.Size(136, 44);
-            this.stockOperations.TabIndex = 1;
+            this.stockOperations.TabIndex = 0;
             this.stockOperations.Text = "Stock Operations";
             this.stockOperations.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.stockOperations.FlatAppearance.BorderSize = 1;
@@ -453,7 +443,6 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
             this.stockFilterBox.Controls.Add(this.stockFilter);
             this.surface.Controls.Add(this.productsFrame);
             this.productsFrame.Controls.Add(this.products);
-            this.actions.Controls.Add(this.editProduct);
             this.actions.Controls.Add(this.stockOperations);
             this.actions.Controls.Add(this.addProduct);
             this.viewport.Controls.Add(this.surface);
@@ -508,13 +497,12 @@ namespace UMVC_Canteen_InventorySystem.UserControls.Admin
         private System.Windows.Forms.TextBox search;
         private System.Windows.Forms.Panel categoryFilterHolder;
         private System.Windows.Forms.Panel categoryFilterBox;
-        private System.Windows.Forms.ComboBox categoryFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox categoryFilter;
         private System.Windows.Forms.Panel stockFilterHolder;
         private System.Windows.Forms.Panel stockFilterBox;
-        private System.Windows.Forms.ComboBox stockFilter;
+        private global::UMVC_Canteen_InventorySystem.Utilities.SearchableComboBox stockFilter;
         private System.Windows.Forms.Panel productsFrame;
         private System.Windows.Forms.DataGridView products;
-        private System.Windows.Forms.Button editProduct;
         private System.Windows.Forms.Button stockOperations;
     }
 

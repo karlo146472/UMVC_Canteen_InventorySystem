@@ -51,10 +51,15 @@ namespace UMVC_Canteen_InventorySystem.Repositories
                 if (!isVoid && method != "Cash" && method != "Card") throw new ArgumentException("Select a tender type.");
                 if (!isVoid && method == "Cash" && tendered < total) throw new ArgumentException("Cash received is below the amount due.");
 
+                var recordedAt = DateTime.UtcNow;
+                if (!isVoid && CurrentUser.Role == Cashier &&
+                    !ReadOpeningFloat(Read(connection, transaction, OpeningFloatQuery, recordedAt.ToLocalTime().Date)).HasValue)
+                    throw new InvalidOperationException("Enter today's opening float in Point of Sale before taking payment.");
+
                 int saleId = Insert(connection, transaction, @"INSERT INTO sales
                     (CashierUserID,SaleNumber,CashierNameSnapshot,Status,OpenedAt,PaidAt)
-                    VALUES (@p0,@p1,@p2,@p3,UTC_TIMESTAMP(6),IF(@p3='Paid',UTC_TIMESTAMP(6),NULL))",
-                    actor, number, CurrentUser.Name, status);
+                    VALUES (@p0,@p1,@p2,@p3,@p4,IF(@p3='Paid',@p4,NULL))",
+                    actor, number, CurrentUser.Name, status, recordedAt);
                 decimal allocatedSubtotal = 0m;
                 foreach (var item in items.OrderBy(line => line.Product.ProductID))
                 {
