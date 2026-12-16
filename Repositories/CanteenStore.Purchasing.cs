@@ -10,6 +10,9 @@ namespace UMVC_Canteen_InventorySystem.Repositories
     {
         internal static void CreateSupplier(string name, string contact, string address, string email, string phone, bool active = true)
         {
+            if (string.IsNullOrWhiteSpace(contact) || string.IsNullOrWhiteSpace(phone) ||
+                string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(address))
+                throw new ArgumentException("Enter the contact person, contact number, email address, and business address.");
             ValidateSupplier(name, contact, address, email, phone);
             Transaction((connection, transaction) =>
             {

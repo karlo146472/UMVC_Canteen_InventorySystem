@@ -30,6 +30,11 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             supplierId = (int)supplier["SupplierID"];
             Text = heading.Text = "Supplier details";
             subtitle.Text = "Edit contact information or set this supplier inactive.";
+            contactPersonLabel.Text = "Contact person";
+            contactNumberLabel.Text = "Contact number";
+            emailLabel.Text = "Email";
+            addressLabel.Text = "Business address";
+            supplierStatusLabel.Text = "Supplier status";
             supplierName.Text = Convert.ToString(supplier["SupplierName"]);
             contactPerson.Text = Convert.ToString(supplier["ContactPerson"]);
             contactNumber.Text = Convert.ToString(supplier["Phone"]);
@@ -55,6 +60,31 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
                 supplierName.Focus();
                 return;
             }
+            if (!supplierId.HasValue)
+            {
+                var requiredFields = new[]
+                {
+                    (Field: contactPerson, Message: "Enter a contact person."),
+                    (Field: contactNumber, Message: "Enter a contact number."),
+                    (Field: email, Message: "Enter an email address."),
+                    (Field: address, Message: "Enter the business address.")
+                };
+                foreach (var required in requiredFields)
+                {
+                    if (!string.IsNullOrWhiteSpace(required.Field.Text)) continue;
+                    MessageBox.Show(this, required.Message, "Supplier details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    required.Field.Focus();
+                    return;
+                }
+
+                if (supplierStatus.SelectedIndex < 0)
+                {
+                    MessageBox.Show(this, "Select a supplier status.", "Supplier details", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    supplierStatus.Focus();
+                    return;
+                }
+            }
+
             if (EmailAddress.Length > 0 && !EmailAddress.Contains("@"))
             {
                 MessageBox.Show(this, "Enter a valid email address.", "Supplier details", MessageBoxButtons.OK, MessageBoxIcon.Warning);

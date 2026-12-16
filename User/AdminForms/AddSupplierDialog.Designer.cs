@@ -83,7 +83,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.subtitle.TabIndex = 1;
             this.subtitle.Location = new Point(24, 55);
             this.subtitle.Size = new Size(480, 24);
-            this.subtitle.Text = "Add a supplier to use on future purchase orders.";
+            this.subtitle.Text = "Fields marked * are required.";
             this.subtitle.Font = new Font("Segoe UI", 10.5F);
             this.subtitle.ForeColor = UiTheme.MutedBrown;
             this.subtitle.Name = "subtitle";
@@ -130,7 +130,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.contactPersonLabel.TabIndex = 7;
             this.contactPersonLabel.Location = new Point(24, 171);
             this.contactPersonLabel.Size = new Size(502, 23);
-            this.contactPersonLabel.Text = "Contact person";
+            this.contactPersonLabel.Text = "Contact person *";
             this.contactPersonLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             this.contactPersonLabel.ForeColor = UiTheme.PrimaryDark;
             this.contactPersonLabel.Name = "contactPersonLabel";
@@ -154,7 +154,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.emailLabel.TabIndex = 9;
             this.emailLabel.Location = new Point(24, 251);
             this.emailLabel.Size = new Size(250, 23);
-            this.emailLabel.Text = "Email";
+            this.emailLabel.Text = "Email *";
             this.emailLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             this.emailLabel.ForeColor = UiTheme.PrimaryDark;
             this.emailLabel.Name = "emailLabel";
@@ -178,7 +178,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.contactNumberLabel.TabIndex = 11;
             this.contactNumberLabel.Location = new Point(286, 251);
             this.contactNumberLabel.Size = new Size(240, 23);
-            this.contactNumberLabel.Text = "Contact number";
+            this.contactNumberLabel.Text = "Contact number *";
             this.contactNumberLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             this.contactNumberLabel.ForeColor = UiTheme.PrimaryDark;
             this.contactNumberLabel.Name = "contactNumberLabel";
@@ -202,7 +202,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.addressLabel.TabIndex = 13;
             this.addressLabel.Location = new Point(24, 331);
             this.addressLabel.Size = new Size(502, 23);
-            this.addressLabel.Text = "Address";
+            this.addressLabel.Text = "Business address *";
             this.addressLabel.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             this.addressLabel.ForeColor = UiTheme.PrimaryDark;
             this.addressLabel.Name = "addressLabel";
@@ -224,7 +224,7 @@ namespace UMVC_Canteen_InventorySystem.Forms.AdminForms
             this.address.Name = "address";
             this.address.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.supplierStatusLabel.Name = "supplierStatusLabel";
-            this.supplierStatusLabel.Text = "Supplier status";
+            this.supplierStatusLabel.Text = "Supplier status *";
             this.supplierStatusLabel.Location = new Point(24, 414);
             this.supplierStatusLabel.Size = new Size(230, 24);
             this.supplierStatusLabel.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
